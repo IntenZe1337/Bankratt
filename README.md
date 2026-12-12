@@ -1,28 +1,30 @@
 # Bankrätt
 
-[Öppna Bankrätt](https://intenze1337.github.io/finansmarknadsratt/)
+[Ämnesområden](https://intenze1337.github.io/finansmarknadsratt/) · [Rättskällor](https://intenze1337.github.io/finansmarknadsratt/#rattskallor) · [Läroböcker](https://intenze1337.github.io/finansmarknadsratt/#larobocker)
 
-## Struktur och navigering
+## Redaktionell struktur
 
-Den 13 december 2026 fick portalen namnet Bankrätt. Webbadressen, modulernas adresser och den sparade temainställningen är oförändrade. Startsidan bygger vidare på den grafiska profilen Norden och har fyra områden.
+Den 13 december 2026 fick Bankrätt tre ingångar till samma publicerade innehåll. Den grafiska profilen Norden och de befintliga adresserna behålls.
 
-- **Tillstånd** samlar regler om tillståndsplikt, tillstånd för svenska företag, ägarprövning och godkännande av holdingföretag.
-- **Kapitaltäckning** har underavsnitten [IRK](https://intenze1337.github.io/crr-rts-lasare/#start) och [ÖUP](https://intenze1337.github.io/oup-lasare/). Båda har direktlänkar till läroboken.
-- **Ingripanden och sanktioner** ger ingångar till lagen om bank- och finansieringsrörelse och tillsynslagen.
-- **Förvaltningsrätt** ger ingångar till förvaltningslagen.
+- Ämnesområden är startsidan. Kapitaltäckning samlar IRK och ÖUP samt ett urval ur tillsynslagen.
+- Rättskällor ordnar texter efter källtyp. Tillsynslagen är gemensam för flera ämnen. CRR och CRD öppnas direkt i IRK.
+- Läroböcker leder till de 10 avsnitten om IRK och de 13 avsnitten om ÖUP. Innehåll och rättskällor förvaltas i respektive modul.
 
-[Tillsynslagen](https://intenze1337.github.io/tillsynslagen-lasare/) är en gemensam rättskälla för flera områden. Sidhuvudet ger direktåtkomst till alla tre modulerna även på mobil. Modulerna ansvarar för innehåll och versioner. Portalen länkar till källorna utan att lagra kopior av lagtexterna.
+Tillstånd, Ingripanden och sanktioner samt Förvaltningsrätt är märkta ”Under uppbyggnad”. Sådana avsnitt innehåller enbart text. Behåll tidigare avsnittsadresser, men skapa inga genvägar, sökträffar eller externa ersättningslänkar till delar som saknar eget innehåll. Publicera en ingång när dess innehåll finns i en modul och länken har kontrollerats.
 
-Kapitel och paragrafer i lagen om bank- och finansieringsrörelse och förvaltningslagen öppnas i riksdagens statiska lagtext för att behålla läspositionen. Länkarna till hela lagar öppnar riksdagens vanliga dokumentvy.
+## Navigering och sökning
 
-## Sökning
+Genvägarna till [IRK](https://intenze1337.github.io/crr-rts-lasare/#start), [ÖUP](https://intenze1337.github.io/oup-lasare/), [Tillsynslagen](https://intenze1337.github.io/tillsynslagen-lasare/), CRR och CRD finns i alla vyer. Vanliga ankarlänkar ger direktadresser och historik. Om JavaScript är avstängt visas alla tre avsnitten på samma sida.
 
-Sökningen i portal.js omfattar genvägar, ämnen och 161 kontrollerade paragrafnummer i tillsynslagen. Lagens namn eller förkortning styr uppslag i andra lagar. Urvalet av genvägar behöver ses över vid lagändringar. Sökningen körs lokalt. Endast färgvalet sparas, under nyckeln fmr:v1:theme. Sidan har inga externa skript. Manrope levereras lokalt under licensen i OFL.txt.
+Sökningen i portal.js omfattar publicerade källor, utvalda bestämmelser, läroboksavsnitt och 161 kontrollerade paragrafnummer i tillsynslagen. Uppslag utan lagnamn, exempelvis 2:3, avser tillsynslagen. Se över registret vid lagändringar. Använd samma måladress för samma bestämmelse i ämnesvyn, rättskällevyn och sökningen.
+
+Sökningen körs lokalt. Portalen sparar endast färgvalet under nyckeln fmr:v1:theme. Manrope levereras lokalt under licensen i OFL.txt.
 
 ## Kontroll vid ändringar
 
-1. Kontrollera aktuella huvudgrenar och provöppna ändrade länkar i en ny webbläsarprofil.
-2. Verifiera sidhuvudslänkarna, båda läroböckerna, förarbetsförteckningen och 5 kap. 2 § med författningskommentar. Testa också återgången till portalen.
-3. Prova sökning på 5:2, 2:3, 15:1 LBF, 25 § FL, CRR 178, ÖUP 22 b och 73. Det sista uppslaget ska ge två träffar. Ett okänt lagrum ska inte föreslå en annan paragraf.
-4. Kontrollera smal mobil och bred skärm, tangentbord, ljust och mörkt läge. Modulernas direktlänkar ska fungera även när JavaScript har stängts av.
-5. Kontrollera att main och publiceringsgrenen gh-pages innehåller samma filer. Verifiera de publicerade filerna och följ upp de ändrade målen på GitHub Pages.
+1. Kontrollera aktuella huvudgrenar och publicerade versioner. Bevara parallella ändringar.
+2. Prova navigering mellan alla tre vyer, direktadresser, omladdning och bakåtknappen. Kontrollera enskilda läroboksavsnitt, båda EU-rättsakterna och en författningskommentar.
+3. Prova uppslag på 2:3, 5:2, CRR 178, ÖUP 22 b, Kalibrering och 73. Det sista uppslaget ska ge två träffar. Ett okänt lagrum ska inte föreslå en annan paragraf.
+4. Kontrollera att markerade avsnitt saknar interaktiva element och att alla mål hör till Bankrätt eller någon av de tre modulerna.
+5. Testa tangentbord, pekskärm, smal och bred skärm, ljust och mörkt läge. Kontrollera även att modulerna kan nås utan JavaScript.
+6. Jämför main med publiceringsgrenen gh-pages. Verifiera de publicerade filerna och navigeringen efter publicering.
