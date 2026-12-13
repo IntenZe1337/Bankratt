@@ -62,7 +62,7 @@
     const target = document.getElementById(location.hash.slice(1));
     if (target === select('main') && follow) return;
     const view = target?.closest('.view') || views[0];
-    const inGuide = view.id === 'kapitaltackning';
+    const inGuide = view.classList.contains('guide');
     select('.crumb').hidden = !inGuide;
     select('.eyebrow').hidden = inGuide;
     for (const section of views) section.hidden = section !== view;
@@ -99,25 +99,69 @@
   root.classList.add('enhanced');
   showView();
 
+  // WebKit kan återställa rullningsläget efter att en direktlänk har öppnat ett avsnitt.
+  const initialHash = location.hash;
+  const initialSection = document.getElementById(initialHash.slice(1));
+  if (initialSection?.matches('.guide [id]') && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    window.addEventListener('pageshow', () => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (location.hash !== initialHash || !initialSection.getClientRects().length) return;
+        const top = initialSection.getBoundingClientRect().top;
+        if (top < 0 || top >= window.innerHeight) initialSection.scrollIntoView({block: 'start'});
+      }));
+    }, {once: true});
+  }
+
+  // Ett och samma köp bedöms i förhållande till två olika företag.
+  const deal = select('.deal');
+  const axes = Array.from(deal.querySelectorAll('.deal-axis'));
+  function updateDeal() {
+    const [share, stake] = axes.map(axis => axis.querySelector('[aria-pressed="true"]').dataset.value);
+    const key = share + '-' + stake;
+    axes[0].querySelector('.measurement').textContent = share + ' % av Bank B · gräns 10 %';
+    axes[1].querySelector('.measurement').textContent = stake + ' / 1 000 = ' + Number(stake) / 10 + ' % · gräns 15 %';
+    for (const result of deal.querySelectorAll('[data-outcome]')) result.hidden = result.dataset.outcome !== key;
+  }
+  for (const axis of axes) {
+    const options = Array.from(axis.querySelectorAll('button'));
+    for (const option of options) {
+      option.addEventListener('click', () => {
+        for (const button of options) button.setAttribute('aria-pressed', String(button === option));
+        updateDeal();
+      });
+      option.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+        event.preventDefault();
+        const other = options.find(button => button !== option);
+        other.focus();
+        other.click();
+      });
+    }
+  }
+  updateDeal();
+  deal.querySelector('.deal-inputs').hidden = false;
+
   // Bevara öppna förklaringar och val i just den här historikposten vid modulbesök.
-  const guide = select('.guide');
-  const guideLinks = Array.from(guide.querySelectorAll('a[href^="https://"]'));
-  guide.addEventListener('click', event => {
-    const link = event.target.closest('a');
-    const index = guideLinks.indexOf(link);
-    if (index < 0 || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const bankrattGuide = {
-      index,
-      open: Array.from(guide.querySelectorAll('details[open]'), item => item.id),
-      panels: Array.from(guide.querySelectorAll('.choices [aria-pressed="true"]'), button => button.getAttribute('aria-controls'))
-    };
-    try { history.replaceState({...history.state, bankrattGuide}, ''); } catch {}
-  });
-  const back = history.state?.bankrattGuide;
-  if (back && !guide.hidden && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+  for (const guide of document.querySelectorAll('.guide')) {
+    const guideLinks = Array.from(guide.querySelectorAll('a[href^="https://"]'));
+    guide.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      const index = guideLinks.indexOf(link);
+      if (index < 0 || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const bankrattGuide = {
+        guideId: guide.id,
+        index,
+        open: Array.from(guide.querySelectorAll('details[open]'), item => item.id),
+        panels: Array.from(guide.querySelectorAll('.choices [aria-pressed="true"]'), button => button.getAttribute('aria-controls') || button.id)
+      };
+      try { history.replaceState({...history.state, bankrattGuide}, ''); } catch {}
+    });
+    const back = history.state?.bankrattGuide;
+    if (!back || guide.hidden || (back.guideId && back.guideId !== guide.id)) continue;
+    if (performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') continue;
     for (const item of guide.querySelectorAll('details')) item.open = back.open.includes(item.id);
     for (const button of guide.querySelectorAll('.choices button')) {
-      if (back.panels.includes(button.getAttribute('aria-controls'))) button.click();
+      if (back.panels.includes(button.getAttribute('aria-controls') || button.id)) button.click();
     }
     window.addEventListener('pageshow', () => {
       requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -125,6 +169,7 @@
       }));
     }, {once: true});
   }
+
 
   // Sök bara i publicerat innehåll. Områden under uppbyggnad saknar länkar.
   const navigation = [...views, ...document.querySelectorAll('.shelf')].map(section => [
@@ -151,10 +196,31 @@
       const act = code === 'crr' ? 'CRR' : 'CRD';
       return ['Artikel ' + n + ' i ' + act, act === 'CRR' ? 'Tillsynsförordningen' : 'Kapitaltäckningsdirektivet', href];
     });
+  const permitSections = [...new Set(Array.from(document.querySelectorAll('.permits a[href]'), a => a.href)
+    .filter(href => href.startsWith(law + '#K1aP') && !href.endsWith('#K1aP1~comment')))]
+    .map(href => ['1 a kap. ' + href.split('#K1aP')[1].split('~')[0] + ' § tillsynslagen', 'Lagtext och förarbeten', href]);
   const links = [
     ['IRK', 'Interna riskklassificeringsmetoden för kreditrisk', irk + '#start'],
     ['ÖUP', 'Översyns- och utvärderingsprocessen', oup, 'EBA/GL/2026/06 EBA:s riktlinjer om ÖUP SREP'],
     ...navigation,
+    ['Rörelsetillstånd', 'Bank- och finansieringsrörelse', '#rorelsetillstand', 'banktillstånd starta bank tillståndsplikt'],
+    ['Bankrörelse', 'Tillstånd', '#bankrorelse', 'betalningsförmedling betalsystem'],
+    ['Finansieringsrörelse', 'Tillstånd', '#finansieringsrorelse', 'leasing kredit'],
+    ['Kreditgivning', 'Tillstånd och undantag', '#kreditgivning', 'konsumentkrediter utlåning'],
+    ['Tillståndsprövning', 'Svenska företag', '#tillstandskrav', 'bolagsordning verksamhetsplan'],
+    ['Startkapital', 'Tillstånd och kapitaltäckning', '#startkapital'],
+    ['Ledningsprövning', 'Styrelse, vd och nyckelpersoner', '#ledningsprovning', 'lämplighet'],
+    ['Ägarledningsprövning', 'Ledning i ett ägarbolag', '#agarledning'],
+    ['Utländska institut', 'EES och tredjelandsfilialer', '#utlandska-institut', 'gränsöverskridande filial utländsk bank'],
+    ['Ägarprövning', 'Ägande och förvärv', '#agarprovning', 'ägarförändring ägartillstånd'],
+    ['Kvalificerat innehav', 'Ägarprövning', '#kvalificerat-innehav', 'ägarandel inflytande'],
+    ['Väsentligt förvärv', 'Köparens kapital', '#vasentligt-forvarv', 'godtagbart kapital'],
+    ['Avyttring', 'Ägande och förvärv', '#avyttring', 'säljare'],
+    ['Förvärvsexempel', 'En affär, två gränsvärden', '#forvarvsexempel', 'räkneexempel tillstånd'],
+    ['Holdingföretag', 'Godkännande och undantag', '#holdingforetag', 'holdingbolag koncern'],
+    ['Väsentlig överföring', 'Tillgångar och skulder', '#vasentlig-overforing', 'låneportfölj'],
+    ['Fusion och delning', 'Strukturändringar', '#fusion-delning', 'fusionsplan delningsplan'],
+    ['IRK-tillstånd', 'Metodtillstånd och rörelsetillstånd', '#t-irk', 'tillstånd för IRK'],
     ['Total kapitalrelation', 'Bankens beräkning', '#kapitalberakning', 'TREA kvot kapitalbas'],
     ['ÖUP:s fyra delar', 'Kapitaltäckning och ÖUP', '#oup-delar', 'SREP samband affärsmodell styrning finansiering'],
     ['Kapitalbas', 'Kapitaltäckning', '#kapitalbas', 'primärkapital kärnprimärkapital supplementärkapital CET1 AT1'],
@@ -167,7 +233,7 @@
     ['Kapitalbuffertar', 'Kombinerat buffertkrav', '#kapitalbuffertar', 'kontracyklisk kapitalkonserveringsbuffert systemriskbuffert'],
     ['Pelare 3', 'Offentliggörande', '#pelare-3', 'offentliggörande'],
     ['Räkneexempel', 'Samlat kapitalkrav och vägledning', '#kapitalexempel', 'TSCR SKK OCR'],
-    ...articles, ...sources.filter(item => item[2] !== oup), ...books,
+    ...permitSections, ...articles, ...sources.filter(item => item[2] !== oup), ...books,
     ['1 a kap. 1 § tillsynslagen', 'Lagtext och förarbeten', law + '#K1aP1~comment', 'holdingföretag'],
     ['2 kap. 3 § tillsynslagen', 'Lagtext och förarbeten', law + '#K2P3~comment', 'ingripande särskilda kapitalbas- och likviditetskrav'],
     ['8 kap. 1 § tillsynslagen', 'Lagtext och förarbeten', law + '#K8P1~comment', 'ingripanden'],
