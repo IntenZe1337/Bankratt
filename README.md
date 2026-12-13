@@ -1,6 +1,6 @@
 # Bankrätt
 
-[Ämnesområden](https://intenze1337.github.io/finansmarknadsratt/) · [Rättskällor](https://intenze1337.github.io/finansmarknadsratt/#rattskallor) · [Läroböcker](https://intenze1337.github.io/finansmarknadsratt/#larobocker)
+[Ämnesområden](https://intenze1337.github.io/Bankratt/) · [Rättskällor](https://intenze1337.github.io/Bankratt/#rattskallor) · [Läroböcker](https://intenze1337.github.io/Bankratt/#larobocker)
 
 ## Redaktionell struktur
 
