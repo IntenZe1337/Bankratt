@@ -29,14 +29,45 @@
   const field = select('#q'), results = select('#results'), hits = select('#hits');
   const close = () => { results.hidden = true; };
 
+  // Alla förklaringar står i dokumentet och kan läsas även utan skript.
+  for (const group of document.querySelectorAll('[data-switch]')) {
+    const choices = group.querySelector('.choices');
+    const buttons = Array.from(choices.querySelectorAll('button'));
+    function activate(current) {
+      for (const button of buttons) {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        panel.hidden = button !== current;
+        button.setAttribute('aria-pressed', String(!panel.hidden));
+      }
+      const value = current.getAttribute('aria-controls');
+      if (group.classList.contains('example')) group.dataset.level = value;
+    }
+    for (const button of buttons) {
+      button.addEventListener('click', () => activate(button));
+      button.addEventListener('keydown', event => {
+        if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+        event.preventDefault();
+        const step = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -1 : 1;
+        const next = buttons[(buttons.indexOf(button) + step + buttons.length) % buttons.length];
+        next.focus();
+        activate(next);
+      });
+    }
+    activate(choices.querySelector('[aria-pressed="true"]'));
+    choices.hidden = false;
+  }
+
   // Vanliga fragmentlänkar fungerar även när skript saknas.
   function showView(follow = false) {
     const target = document.getElementById(location.hash.slice(1));
     if (target === select('main') && follow) return;
     const view = target?.closest('.view') || views[0];
+    const inGuide = view.id === 'kapitaltackning';
+    select('.crumb').hidden = !inGuide;
+    select('.eyebrow').hidden = inGuide;
     for (const section of views) section.hidden = section !== view;
     for (const link of menu) {
-      if (link.hash === '#' + view.id) link.setAttribute('aria-current', 'page');
+      if (link.hash === '#' + (inGuide ? 'amnesomraden' : view.id)) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     const label = view.getAttribute('aria-label');
@@ -45,15 +76,21 @@
     document.title = label + ' · Bankrätt';
     close();
     if (target && target !== view && view.contains(target)) {
+      if (target.matches('details')) target.open = true;
+      const panel = target.closest('.answers > div');
+      if (panel) select('[aria-controls="' + panel.id + '"]')?.click();
       target.scrollIntoView({block: 'start'});
-      if (follow) target.querySelector('a')?.focus({preventScroll: true});
+      const focus = target.hasAttribute('tabindex') ? target : target.querySelector('summary, a');
+      if (follow) focus?.focus({preventScroll: true});
     } else if (follow || target === view) {
       window.scrollTo(0, 0);
       if (follow) heading.focus({preventScroll: true});
     }
   }
   window.addEventListener('hashchange', () => showView(true));
-  for (const link of menu) link.addEventListener('click', event => {
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || link.classList.contains('skip')) return;
     if (link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
       showView(true);
@@ -62,8 +99,35 @@
   root.classList.add('enhanced');
   showView();
 
+  // Bevara öppna förklaringar och val i just den här historikposten vid modulbesök.
+  const guide = select('.guide');
+  const guideLinks = Array.from(guide.querySelectorAll('a[href^="https://"]'));
+  guide.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    const index = guideLinks.indexOf(link);
+    if (index < 0 || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const bankrattGuide = {
+      index,
+      open: Array.from(guide.querySelectorAll('details[open]'), item => item.id),
+      panels: Array.from(guide.querySelectorAll('.choices [aria-pressed="true"]'), button => button.getAttribute('aria-controls'))
+    };
+    try { history.replaceState({...history.state, bankrattGuide}, ''); } catch {}
+  });
+  const back = history.state?.bankrattGuide;
+  if (back && !guide.hidden && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+    for (const item of guide.querySelectorAll('details')) item.open = back.open.includes(item.id);
+    for (const button of guide.querySelectorAll('.choices button')) {
+      if (back.panels.includes(button.getAttribute('aria-controls'))) button.click();
+    }
+    window.addEventListener('pageshow', () => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        guideLinks[back.index]?.scrollIntoView({block: 'nearest'});
+      }));
+    }, {once: true});
+  }
+
   // Sök bara i publicerat innehåll. Områden under uppbyggnad saknar länkar.
-  const navigation = [...views, ...document.querySelectorAll('.area, .shelf')].map(section => [
+  const navigation = [...views, ...document.querySelectorAll('.shelf')].map(section => [
     section.getAttribute('aria-label') || section.querySelector('h2').textContent,
     'Bankrätt', '#' + section.id
   ]);
@@ -80,10 +144,30 @@
   }).flat();
   // Kontrollerade id:n för paragrafuppslag. Lydelsen bestäms av lagmodulen.
   const ids = new Set('K1P1 K1P2 K1P3 K1P3a K1P3b K1P4 K1P4a K1P5 K1P6 K1P14 K1aP1 K1aP2 K1aP3 K1aP4 K1aP5 K1aP6 K1aP7 K1aP8 K1aP9 K1aP10 K1aP11 K1aP12 K1aP13 K1aP14 K1aP15 K1aP16 K1aP17 K1aP18 K1aP19 K1aP20 K1aP21 K1aP22 K1aP23 K1aP24 K1aP25 K1aP26 K1aP27 K1aP28 K1aP29 K1aP30 K1aP31 K1aP32 K1aP33 K1aP34 K1aP35 K1aP36 K1aP37 K1aP38 K1aP39 K1aP40 K1aP41 K1aP42 K1aP43 K1aP44 K1aP45 K1aP46 K1aP47 K1aP48 K1aP49 K1aP50 K1aP51 K1aP52 K1aP53 K1aP54 K1aP55 K2P1 K2P1a K2P1b K2P1c K2P1d K2P1e K2P1f K2P2 K2P3 K2aP1 K2aP2 K2aP3 K2aP4 K2aP5 K2aP6 K3P1 K3P2 K3P3 K3P4 K3P5 K3P6 K3P7 K3P8 K3P9 K3P10 K3P11 K3aP1 K3aP2 K4P1 K4P2 K4P3 K4P4 K4P5 K4P6 K4P7 K4P8 K4P9 K4P10 K4P11 K4aP1 K4aP2 K4aP3 K4aP4 K5P1 K5P2 K5P3 K5P4 K5P5 K5P6 K5aP1 K5aP2 K5aP3 K5aP4 K5aP5 K6P1 K6P2 K6P3 K6P4 K6P5 K6P6 K6P7 K6P8 K6P9 K6P10 K6P10a K6P11 K6P12 K7P1 K7P2 K7P3 K7P4 K7P5 K7P6 K7aP1 K7aP2 K7aP3 K8P1 K8P2 K8P2a K8P2b K8P2c K8P2d K8P3 K8P4 K8P5 K8P6 K8P7 K8P8 K8P9 K9P1 K10P1 K10P1a K10P2 K10P3 K10P4 K11P1'.split(' '));
+  const articles = [...new Set(Array.from(document.querySelectorAll('.guide a[href]'), a => a.href)
+    .filter(href => href.startsWith(irk) && /#(?:crr|dcrd)-[0-9]+[a-z]?$/.test(href) && !href.endsWith('#crr-143')))]
+    .map(href => {
+      const [code, n] = href.split('#')[1].split('-');
+      const act = code === 'crr' ? 'CRR' : 'CRD';
+      return ['Artikel ' + n + ' i ' + act, act === 'CRR' ? 'Tillsynsförordningen' : 'Kapitaltäckningsdirektivet', href];
+    });
   const links = [
     ['IRK', 'Interna riskklassificeringsmetoden för kreditrisk', irk + '#start'],
     ['ÖUP', 'Översyns- och utvärderingsprocessen', oup, 'EBA/GL/2026/06 EBA:s riktlinjer om ÖUP SREP'],
-    ...navigation, ...sources.filter(item => item[2] !== oup), ...books,
+    ...navigation,
+    ['Total kapitalrelation', 'Bankens beräkning', '#kapitalberakning', 'TREA kvot kapitalbas'],
+    ['ÖUP:s fyra delar', 'Kapitaltäckning och ÖUP', '#oup-delar', 'SREP samband affärsmodell styrning finansiering'],
+    ['Kapitalbas', 'Kapitaltäckning', '#kapitalbas', 'primärkapital kärnprimärkapital supplementärkapital CET1 AT1'],
+    ['Riskvägning', 'Kapitaltäckning', '#riskvagning', 'TREA IRK kapitalgolv kreditrisk schablonmetoden'],
+    ['Pelare 1', 'Minimikrav', '#pelare-1', 'kapitalrelation minimikrav'],
+    ['Bruttosoliditet', 'Kapitaltäckning', '#bruttosoliditet', 'bruttosoliditetsgrad exponeringsmått'],
+    ['Pelare 2', 'Intern kapitalutvärdering och ÖUP', '#kapitalkrav', 'IKU ICAAP P2R P2G'],
+    ['Pelare 2-krav', 'Särskilt kapitalbaskrav', '#p2r', 'P2R'],
+    ['Pelare 2-vägledning', 'Lämpliga kapitalbasnivåer', '#p2g', 'P2G'],
+    ['Kapitalbuffertar', 'Kombinerat buffertkrav', '#kapitalbuffertar', 'kontracyklisk kapitalkonserveringsbuffert systemriskbuffert'],
+    ['Pelare 3', 'Offentliggörande', '#pelare-3', 'offentliggörande'],
+    ['Räkneexempel', 'Samlat kapitalkrav och vägledning', '#kapitalexempel', 'TSCR SKK OCR'],
+    ...articles, ...sources.filter(item => item[2] !== oup), ...books,
     ['1 a kap. 1 § tillsynslagen', 'Lagtext och förarbeten', law + '#K1aP1~comment', 'holdingföretag'],
     ['2 kap. 3 § tillsynslagen', 'Lagtext och förarbeten', law + '#K2P3~comment', 'ingripande särskilda kapitalbas- och likviditetskrav'],
     ['8 kap. 1 § tillsynslagen', 'Lagtext och förarbeten', law + '#K8P1~comment', 'ingripanden'],
@@ -92,6 +176,17 @@
     ['2 kap. 1 § tillsynslagen', 'Lagtext och förarbeten', law + '#K2P1~comment', 'särskilt kapitalbaskrav'],
     ['ÖUP punkt 22 b', 'Rekommendationer · Svenska', oup + '#sv-p22-b', 'åtgärder förväntningar EBA'],
     ['ÖUP punkt 21 b', 'Recommendations · Engelska', oup + '#en-p21-b', 'EBA engelska recommendations'],
+    ['2 kap. 1 a § tillsynslagen', 'Bruttosoliditet', law + '#K2P1a~comment'],
+    ['2 kap. 1 b § tillsynslagen', 'Särskilt kapitalbaskrav för andra risker', law + '#K2P1b~comment'],
+    ['2 kap. 1 c § tillsynslagen', 'Lämpliga kapitalbasnivåer', law + '#K2P1c~comment'],
+    ['2 kap. 1 d § tillsynslagen', 'Kapital för att följa en underrättelse', law + '#K2P1d~comment'],
+    ['2 kap. 1 e § tillsynslagen', 'Undantag', law + '#K2P1e~comment'],
+    ['2 kap. 2 § tillsynslagen', 'Särskilt likviditetskrav', law + '#K2P2~comment'],
+    ['ÖUP punkt 37', 'Fyra delar · Svenska', oup + '#sv-p37'],
+    ['ÖUP punkt 292', 'Kapitalbedömning · Svenska', oup + '#sv-p292'],
+    ['ÖUP punkt 333', 'Totalt ÖUP-kapitalkrav · Svenska', oup + '#sv-p333'],
+    ['ÖUP punkt 337', 'Samlat kapitalkrav · Svenska', oup + '#sv-p337'],
+    ['ÖUP punkt 342', 'Vägledning · Svenska', oup + '#sv-p342'],
     ['ÖUP punkt 10', 'Tillämpningsdatum', oup + '#sv-p10', 'EBA'],
     ['ÖUP punkt 73 · Avdelning 4', 'Affärsmodellsanalys · Svenska', oup + '#sv-p73'],
     ['ÖUP punkt 73 · Avdelning 5', 'Intern styrning och kontroll · Svenska', oup + '#sv-p73-2'],
@@ -111,6 +206,13 @@
     if (!q) return [];
     if (q === 'tillsynslagen' || q === '2014 968') return links.filter(x => x[2] === law);
     if (q === 'crr' || q === 'crd') return byEnd(q === 'crr' ? '#crr-top' : '#dcrd-top');
+    if (['p2r', 'p2g'].includes(q)) return byEnd('#' + q);
+    const prefix = q.match(/^(crr|crd) (?:artikel |art )?(\d+ ?[a-z]?)$/);
+    const suffix = q.match(/^(?:artikel |art )?(\d+ ?[a-z]?) (?:i )?(crr|crd)$/);
+    if (prefix || suffix) {
+      const [, act, n] = prefix || [null, suffix[2], suffix[1]];
+      return byEnd('#' + (act === 'crr' ? 'crr' : 'dcrd') + '-' + n.replace(' ', ''));
+    }
     if (q === 'forarbeten') return byEnd('#forarbetsforteckning');
     const reference = sources.filter(item => normalize(item[1]) === q);
     if (reference.length) return reference;
@@ -127,7 +229,8 @@
     if (/^(oup |sv |punkt |p )*73$/.test(q)) return links.filter(x => x[2].includes('#sv-p73'));
     if (/^(oup |sv |punkt |p )*22 ?b$/.test(q)) return byEnd('#sv-p22-b');
     if (/^(oup |en |paragraph |punkt |p )*21 ?b$/.test(q)) return byEnd('#en-p21-b');
-    if (/^(oup |sv |punkt |p )*10$/.test(q)) return byEnd('#sv-p10');
+    const point = q.match(/^(?:oup |sv |punkt |p )*(10|37|292|333|337|342)$/);
+    if (point) return byEnd('#sv-p' + point[1]);
     if (/^\d+$/.test(q)) return [];
     const exact = links.filter(x => normalize(x[0]) === q);
     if (exact.length) return exact;
