@@ -66,7 +66,8 @@ main{flex:1}
 .view{margin-bottom:38px;scroll-margin-top:16px}
 .enhanced .fallback{display:none}
 .fallback{margin:1rem 0}
-.source-intro{font-size:.96rem;line-height:1.55;color:var(--muted);margin:0 0 18px;text-wrap:pretty}
+.source-intro{display:grid;gap:8px;font-size:.96rem;line-height:1.55;margin:0 0 18px;text-wrap:pretty}
+.source-intro small{color:var(--muted);font-size:.875rem;font-style:italic}
 @media(max-width:745px){.source-intro{font-size:.92rem;margin-bottom:14px}}
 .area:target,.shelf:target{outline:2px solid var(--accent);outline-offset:4px}
 .areas,.catalog,.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -103,11 +104,8 @@ main{flex:1}
 .status::before{content:'';border:1.5px solid currentColor;width:8px;height:8px;box-sizing:border-box;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 .shelf{flex:auto;padding:17px 22px 10px}
 .shelf h2{font-size:1.22rem;color:var(--accent);padding-bottom:10px;border-bottom:1px solid var(--line)}
-.source{justify-content:space-between;padding:11px 0}
+.source{padding:11px 0}
 .source strong,.book li strong{font-size:.97rem;font-weight:650;line-height:1.4}
-.source span,.longname{color:var(--muted);font-size:.875rem;line-height:1.5}
-.source span{flex:none;text-align:right}
-.longname{margin-bottom:4px}
 .upcoming{display:flex;align-items:baseline;gap:16px;margin-top:22px;padding:0 2px;color:var(--muted);font-size:.88rem}
 .upcoming .status{flex:none}
 .books{align-items:start}
@@ -129,14 +127,13 @@ footer span:first-child{font-weight:750}
  .wrap{width:94%}.areas,.catalog,.books{gap:16px}.head{gap:14px}.intro{gap:18px;margin:28px 0 24px}
  .art{min-height:73px}.print{width:98px}.art h2{max-width:calc(100% - 102px);padding-left:17px}
  .summary,.body,.shelf,.book ol{padding-inline:17px}.summary{font-size:.91rem}
- .source span{flex-shrink:0}.source strong{max-width:65%}
  .subarea h3 a{gap:9px}.related{column-gap:15px}.related a{font-size:.895rem}
  :is(.pending,.available) .print{width:74px}:is(.pending,.available) h2{max-width:calc(100% - 80px);font-size:1.18rem}
 }
 @media(max-width:880px){
  .intro{display:block;margin:22px 0}.eyebrow,h1{text-align:center}h1{margin-bottom:16px}
  .quick{justify-content:center}nav{gap:4px}nav a{padding-inline:12px}
- .art h2{font-size:1.24rem}:is(.pending,.available) h2{font-size:1.13rem}.source span{font-size:.84rem}
+ .art h2{font-size:1.24rem}:is(.pending,.available) h2{font-size:1.13rem}
  .source strong{font-size:.92rem}.upcoming{display:block}
 }
 @media(max-width:745px){
@@ -156,7 +153,7 @@ footer span:first-child{font-weight:750}
  .subarea h3 span,.extracts>a,.extracts strong{font-size:.88rem}
  :is(.pending,.available) h2{font-size:1.18rem;max-width:calc(100% - 80px)}
  :is(.pending,.available){flex:auto}.summary{font-size:.925rem}
- .source{min-height:50px}.source span{max-width:50%}.shelf{padding-top:15px}
+ .source{min-height:50px}.shelf{padding-top:15px}
  .book .art{min-height:98px}.book h2{font-size:1.25rem}
  footer{padding-block:18px;flex-direction:column;align-items:start}
 }
@@ -171,13 +168,9 @@ footer span:first-child{font-weight:750}
  .wrap{width:calc(100% - 22px)}nav a{font-size:.79rem}
  .quick{padding:0;gap:0 4px;font-size:.85rem}.related{column-gap:10px}.related a{font-size:.83rem}
  .art h2{font-size:1.24rem}:is(.pending,.available) h2{font-size:1.1rem}
- .source{flex-wrap:wrap;gap:2px 8px}.source strong,.source span{max-width:100%}
 }
 
 @media(max-width:465px),(min-width:746px) and (max-width:950px){
- .source{flex-wrap:wrap;gap:2px 8px}
- .source span,.source strong{max-width:100%}
- .source span{white-space:nowrap}
  .related{column-gap:13px}
 }
 
@@ -396,7 +389,6 @@ footer span:first-child{font-weight:750}
  .deal .measurement{font-size:.875rem}
 }
 
-#svenska-forfattningar .related + .entries{border-top:1px solid var(--line);margin-top:12px}
 .permits :is(p,.date-note) a[href^="lagar"]{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 @media(min-width:881px) and (max-width:1070px){.quick{column-gap:14px}}
 @media(max-width:355px){.quick{font-size:.79rem;letter-spacing:-.02em}}

@@ -7,7 +7,7 @@
 Den 13 december 2026 fick Bankrätt tre ingångar till samma publicerade innehåll. Den grafiska profilen Norden och de befintliga adresserna behålls.
 
 - Ämnesområden samlar material efter ämne. Kapitaltäckning samlar IRK och ÖUP samt ett urval ur tillsynslagen. Tillstånd samlar frågor om rörelsen, personer och företagsstruktur.
-- Rättskällor är startsidan för både rotadressen och `#rattskallor`. Introduktionen beskriver ett urval av funktioner i de olika läsarna. Rättskällorna ordnas efter källtyp. Tillsynslagen är gemensam för flera ämnen. CRR och CRD öppnas direkt i IRK.
+- Rättskällor är startsidan för både rotadressen och `#rattskallor`. Introduktionen beskriver ett urval av funktioner i de olika läsarna. Rättskällorna ordnas efter källtyp. Varje post visar bara namnet som länk. Nummer finns kvar i sökindexet. Lägg inga ämnes- eller paragrafgenvägar under namnen. Tillsynslagen är gemensam för flera ämnen. CRR och CRD öppnas direkt i IRK.
 - Läroböcker leder till de 10 avsnitten om IRK och de 13 avsnitten om ÖUP. Innehåll och rättskällor förvaltas i respektive modul.
 
 Ingripanden och sanktioner leder till 15 och 17 kap. LBF. Förvaltningsrätt är fortfarande märkt ”Under uppbyggnad”. Sådana avsnitt innehåller enbart text. Behåll tidigare avsnittsadresser, men skapa inga genvägar, sökträffar eller externa ersättningslänkar till delar som saknar eget innehåll. Publicera en ingång när innehållet finns och länken har kontrollerats.
@@ -50,7 +50,7 @@ Nya svenska lagar ska kunna läggas till direkt i Bankrätt. Samma sida, söknin
 
 1. Kontrollera ansvarig utgivares fulltext, ändringsregister, kommande lydelser och ankare. Skapa en fil med suffixet `.lag.json` i `verktyg` med samma fält som för LBF. Ange en stabil unik nyckel, en verifierad grunddag, källa, antal kapitel och antal textposter inklusive dubbla lydelser och övergångsbestämmelser. Granska ord som delats vid radslut. Lägg bara in kontrollerade länkar.
 2. Kör `python verktyg/importera.py` från projektroten med Python 3, requests och beautifulsoup4. Skriptet hämtar källorna och skriver det gemensamma registret och lagfilerna. Importen är gjord för kapitelindelade lagar med motsvarande källstruktur. Utöka och testa importen om en lag avviker. Granska ändringarna och kontrollera att tidigare data inte försvinner.
-3. En ny registerpost ger automatiskt en ingång under Rättskällor, paragrafuppslag, lagval i båda läsrutorna och förarbetsförteckning. Lägg till utvalda redaktionella genvägar i index.html vid behov. Höj versionsnumren på ändrade resurser i båda HTML-filerna.
+3. En ny registerpost ger automatiskt en ingång under Rättskällor, paragrafuppslag, lagval i båda läsrutorna och förarbetsförteckning. Lägg till motsvarande namnlänkar i index.html för besökare utan JavaScript. Höj versionsnumren på ändrade resurser i båda HTML-filerna.
 4. Kör `python verktyg/importera.py --check` för att jämföra källorna med de sparade filerna utan att skriva om dem. Kör sedan `python tester/lagar.py` med Playwright, Chrome och WebKit. Testet startar en tillfällig lokal webbserver, jämför alla LBF-kapitel och prövar även en syntetisk andra lag i minnet. För kontroll på nätet anges portalens fullständiga rotadress med avslutande snedstreck som argument.
 5. För en fristående läskopia kan `python verktyg/offline.py ../Bankratt-LBF.html` bygga en ny fil utanför kodförrådet. Den innehåller lagdata och läsfunktioner. Portalen, originalkällorna och propositionerna nås via nätet. Inga sparade uppgifter följer med.
 

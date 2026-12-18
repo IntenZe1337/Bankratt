@@ -47,6 +47,9 @@ def run(browser, url, width):
     expect(loc('.view:visible')).to_have_id('rattskallor')
     expect(loc('nav a[aria-current="page"]')).to_have_attribute('href','#rattskallor')
     expect(loc('#rattskallor .source-intro')).to_be_visible()
+    expect(loc('.source-intro small')).to_contain_text('Förarbetsförteckningarna är ännu inte fullständiga.')
+    expect(loc('.catalog .related, .catalog .longname, .catalog a:not(.source)')).to_have_count(0)
+    assert loc('.catalog .source').evaluate_all("aa=>aa.length>0 && aa.every(a=>a.textContent.trim()===a.querySelector('strong').textContent.trim())")
     click('nav a[href="#amnesomraden"]')
     expect(loc('.view:visible')).to_have_id('amnesomraden')
     expect(loc('.source-intro')).to_be_hidden()
@@ -63,7 +66,7 @@ def run(browser, url, width):
     checked = {
         'LBF':['#lbf'], 'LBF 13:3':['#lbf/K13P3'], '3 kap. 4 b § LBF':['#lbf/K3P4b'],
         'LBF 6 b:16':['#lbf/K6bP16'], '15 kap. 7 § i LBF':['#lbf/K15P7'],
-        'LBF 15:999':[], 'SFS 2004:297':['#lbf'], '13:3':['#lbf/K13P3'],
+        'LBF 15:999':[], 'SFS 2004:297':['#lbf'], '575/2013':['#crr-top'], 'EBA/GL/2017/16':['#gpd-top'], '13:3':['#lbf/K13P3'],
         'tillsynslagen 5:2':['#K5P2~comment'], '2:3':['#K2P3~comment','#lbf/K2P3'],
         '5:2':['#K5P2~comment','#lbf/K5P2'], '1a:8':['#K1aP8~comment'],
         '2:1 c':['#K2P1c~comment'], 'CRR 178':['#crr-178'], 'ÖUP 22 b':['#sv-p22-b'],

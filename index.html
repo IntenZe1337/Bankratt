@@ -10,11 +10,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="symbol.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="manrope.css">
-<link rel="stylesheet" href="portal.css?v=7">
+<link rel="stylesheet" href="portal.css?v=8">
 <script src="tema.js?v=6" defer></script>
 <script src="lagar/register.js?v=6" defer></script>
 <script src="lagar/uppslag.js?v=6" defer></script>
-<script src="portal.js?v=7" defer></script>
+<script src="portal.js?v=8" defer></script>
 </head>
 <body id="start">
 <a class="skip" href="#innehall">Till innehållet</a>
@@ -55,33 +55,31 @@
  </div>
  <section class="view" id="rattskallor" aria-label="Rättskällor">
   <h2 class="fallback">Rättskällor</h2>
-  <p class="source-intro">Länkarna leder till interaktiva rättsakter och riktlinjer. Sök direkt efter enskilda bestämmelser och förhandsvisa legaldefinitioner och hänvisningar inom och mellan rättsakter genom att hålla muspekaren över dem.</p>
+  <div class="source-intro">
+   <p>Länkarna leder till interaktiva rättsakter och riktlinjer. Sök direkt efter enskilda bestämmelser och förhandsvisa legaldefinitioner och hänvisningar inom och mellan rättsakter genom att hålla muspekaren över dem.</p>
+   <p>Följ hur en bestämmelse har ändrats över tid genom att växla mellan olika lydelser. Läs lagtexten och tillhörande författningskommentarer i ett sammanhang. För svenska lagar finns även förteckningar över relevanta förarbeten.</p>
+   <small>Funktionerna varierar mellan rättsakterna. Förarbetsförteckningarna är ännu inte fullständiga.</small>
+  </div>
   <div class="catalog">
    <div>
     <section class="shelf" id="svenska-forfattningar" aria-labelledby="heading-svenska-forfattningar">
      <h2 id="heading-svenska-forfattningar">Svenska författningar</h2>
      <div class="entries">
-      <a class="source" href="lagar.html#lbf" data-keywords="lag lagen om bank- och finansieringsrörelse"><strong>LBF</strong><span>2004:297</span></a>
+      <a class="source" href="lagar.html#lbf" data-keywords="lag lagen om bank- och finansieringsrörelse" data-ref="2004:297"><strong>Lagen om bank- och finansieringsrörelse (LBF)</strong></a>
+      <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/" data-keywords="lag om särskild tillsyn över kreditinstitut och värdepappersbolag" data-ref="2014:968"><strong>Tillsynslagen</strong></a>
      </div>
-     <p class="longname">Lag (2004:297) om bank- och finansieringsrörelse</p>
-     <div class="related"><a href="lagar.html#lbf/K1P5">Definitioner</a><a href="lagar.html#lbf/K2P1">Tillstånd</a><a href="lagar.html#lbf/K13P1">Tillsyn</a><a href="lagar.html#lbf/K15P1">Ingripanden</a></div>
-     <div class="entries">
-      <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/" data-keywords="lag om särskild tillsyn över kreditinstitut och värdepappersbolag"><strong>Tillsynslagen</strong><span>2014:968</span></a>
-     </div>
-     <p class="longname">Lag (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag</p>
-     <div class="related"><a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP1~comment">1 a kap. 1 §</a><a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP8~comment">1 a kap. 8 §</a><a href="https://intenze1337.github.io/tillsynslagen-lasare/#K2P3~comment">2 kap. 3 §</a><a href="https://intenze1337.github.io/tillsynslagen-lasare/#K5P2~comment">5 kap. 2 §</a><a href="https://intenze1337.github.io/tillsynslagen-lasare/#K8P1~comment">8 kap. 1 §</a></div>
     </section>
     <section class="shelf" id="forarbeten" aria-labelledby="heading-forarbeten">
      <h2 id="heading-forarbeten">Förarbeten</h2>
      <div class="entries">
-      <a class="source" href="lagar.html#lbf/forarbeten" data-keywords="propositioner ändringsregister"><strong>Förarbetsförteckning</strong><span>LBF</span></a>
-      <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/#forarbetsforteckning" data-keywords="propositioner"><strong>Förarbetsförteckning</strong><span>Tillsynslagen</span></a>
+      <a class="source" href="lagar.html#lbf/forarbeten" data-keywords="propositioner ändringsregister" data-ref="Förarbetsförteckning"><strong>Förarbeten till LBF</strong></a>
+      <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/#forarbetsforteckning" data-keywords="propositioner" data-ref="Förarbetsförteckning"><strong>Förarbeten till tillsynslagen</strong></a>
      </div>
     </section>
     <section class="shelf" id="eu-direktiv" aria-labelledby="heading-eu-direktiv">
      <h2 id="heading-eu-direktiv">EU-direktiv</h2>
      <div class="entries">
-      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-top" data-keywords="CRD"><strong>Kapitaltäckningsdirektivet (CRD)</strong><span>2013/36/EU</span></a>
+      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-top" data-keywords="CRD" data-ref="2013/36/EU"><strong>Kapitaltäckningsdirektivet (CRD)</strong></a>
      </div>
     </section>
    </div>
@@ -89,18 +87,18 @@
     <section class="shelf" id="eu-forordningar" aria-labelledby="heading-eu-forordningar">
      <h2 id="heading-eu-forordningar">EU-förordningar</h2>
      <div class="entries">
-      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#crr-top" data-keywords="CRR kapitaltäckningsförordningen"><strong>Tillsynsförordningen (CRR)</strong><span>575/2013</span></a>
-      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#d529-top" data-keywords="delegerad förordning RTS väsentlighet modeller"><strong>Ändringar av interna metoder</strong><span>529/2014</span></a>
-      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#d439-top" data-keywords="delegerad förordning RTS bedömningsmetod"><strong>Bedömning av IRK-metoden</strong><span>2022/439</span></a>
+      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#crr-top" data-keywords="CRR kapitaltäckningsförordningen" data-ref="575/2013"><strong>Tillsynsförordningen (CRR)</strong></a>
+      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#d529-top" data-keywords="delegerad förordning RTS väsentlighet modeller" data-ref="529/2014"><strong>Ändringar av interna metoder</strong></a>
+      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#d439-top" data-keywords="delegerad förordning RTS bedömningsmetod" data-ref="2022/439"><strong>Bedömning av IRK-metoden</strong></a>
      </div>
     </section>
     <section class="shelf" id="riktlinjer" aria-labelledby="heading-riktlinjer">
      <h2 id="heading-riktlinjer">Riktlinjer och vägledning</h2>
      <div class="entries">
-      <a class="source" href="https://intenze1337.github.io/oup-lasare/" data-keywords="SREP översyns- och utvärderingsprocessen"><strong>EBA:s riktlinjer om ÖUP</strong><span>EBA/GL/2026/06</span></a>
-      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#gdod-top" data-keywords="EBA/GL/2026/05 riktlinjer"><strong>Definition av fallissemang</strong><span>EBA/GL/2016/07</span></a>
-      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#gpd-top" data-keywords="EBA riktlinjer fallerade exponeringar"><strong>Skattning av PD och LGD</strong><span>EBA/GL/2017/16</span></a>
-      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#hval-top" data-keywords="EBA handbok internmetoden"><strong>Validering av riskklassificeringssystem</strong><span>EBA/REP/2023/29</span></a>
+      <a class="source" href="https://intenze1337.github.io/oup-lasare/" data-keywords="SREP översyns- och utvärderingsprocessen" data-ref="EBA/GL/2026/06"><strong>EBA:s riktlinjer om ÖUP</strong></a>
+      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#gdod-top" data-keywords="EBA/GL/2026/05 riktlinjer" data-ref="EBA/GL/2016/07"><strong>Definition av fallissemang</strong></a>
+      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#gpd-top" data-keywords="EBA riktlinjer fallerade exponeringar" data-ref="EBA/GL/2017/16"><strong>Skattning av PD och LGD</strong></a>
+      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#hval-top" data-keywords="EBA handbok internmetoden" data-ref="EBA/REP/2023/29"><strong>Validering av riskklassificeringssystem</strong></a>
      </div>
     </section>
    </div>

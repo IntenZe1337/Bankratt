@@ -152,13 +152,12 @@
   }
 
 
-  // Lagar med redaktionella genvägar finns direkt i HTML. Lägg övriga registerposter
-  // på samma hylla så att en ny lag automatiskt går att hitta efter import.
+  // Lägg till importerade lagar som ännu saknar en statisk länk i katalogen.
   for (const meta of Object.values(window.bankrattLagar || {})) {
     const href = 'lagar.html#' + meta.slug;
-    for (const [shelf, path, title, sub] of [
+    for (const [shelf, path, title, ref] of [
       ['svenska-forfattningar', href, meta.abbr, meta.sfs],
-      ['forarbeten', href + '/forarbeten', 'Förarbetsförteckning', meta.abbr]
+      ['forarbeten', href + '/forarbeten', 'Förarbeten till ' + meta.abbr, 'Förarbetsförteckning']
     ]) {
       const area = document.getElementById(shelf);
       if (area.querySelector('a[href="' + path + '"]')) continue;
@@ -166,21 +165,11 @@
       link.href = path;
       link.className = 'source';
       link.dataset.keywords = meta.name;
+      link.dataset.ref = ref;
       const name = document.createElement('strong');
-      const code = document.createElement('span');
       name.textContent = title;
-      code.textContent = sub;
-      link.append(name, code);
-      if (shelf === 'forarbeten') area.querySelector('.entries').append(link);
-      else {
-        const entries = document.createElement('div');
-        entries.className = 'entries';
-        entries.append(link);
-        const description = document.createElement('p');
-        description.className = 'longname';
-        description.textContent = meta.name;
-        area.append(entries, description);
-      }
+      link.append(name);
+      area.querySelector('.entries').append(link);
     }
   }
 
@@ -190,7 +179,7 @@
     'Bankrätt', '#' + section.id
   ]);
   const sources = Array.from(document.querySelectorAll('.source'), a => [
-    a.querySelector('strong').textContent, a.querySelector('span').textContent, a.href, a.dataset.keywords
+    a.textContent, a.dataset.ref, a.href, a.dataset.keywords
   ]);
   const books = Array.from(document.querySelectorAll('.book'), book => {
     const title = book.querySelector('h2 span').textContent;
