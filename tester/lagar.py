@@ -44,6 +44,14 @@ def run(browser, url, width):
           .filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>[e.className,e.scrollWidth,e.clientWidth])""")
 
     page.goto(url)
+    expect(loc('.view:visible')).to_have_id('rattskallor')
+    expect(loc('nav a[aria-current="page"]')).to_have_attribute('href','#rattskallor')
+    expect(loc('#rattskallor .source-intro')).to_be_visible()
+    click('nav a[href="#amnesomraden"]')
+    expect(loc('.view:visible')).to_have_id('amnesomraden')
+    expect(loc('.source-intro')).to_be_hidden()
+    page.go_back()
+    expect(loc('.view:visible')).to_have_id('rattskallor')
     page.evaluate("""localStorage.setItem('irk-test','test')""")
     for route in ['amnesomraden','rattskallor','larobocker','tillstand','kapitaltackning']:
         page.goto(url+'#'+route)

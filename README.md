@@ -1,13 +1,13 @@
 # Bankrätt
 
-[Ämnesområden](https://intenze1337.github.io/Bankratt/) · [Rättskällor](https://intenze1337.github.io/Bankratt/#rattskallor) · [Läroböcker](https://intenze1337.github.io/Bankratt/#larobocker)
+[Rättskällor](https://intenze1337.github.io/Bankratt/) · [Ämnesområden](https://intenze1337.github.io/Bankratt/#amnesomraden) · [Läroböcker](https://intenze1337.github.io/Bankratt/#larobocker)
 
 ## Redaktionell struktur
 
 Den 13 december 2026 fick Bankrätt tre ingångar till samma publicerade innehåll. Den grafiska profilen Norden och de befintliga adresserna behålls.
 
-- Ämnesområden är startsidan. Kapitaltäckning samlar IRK och ÖUP samt ett urval ur tillsynslagen. Tillstånd samlar frågor om rörelsen, personer och företagsstruktur.
-- Rättskällor ordnar texter efter källtyp. Tillsynslagen är gemensam för flera ämnen. CRR och CRD öppnas direkt i IRK.
+- Ämnesområden samlar material efter ämne. Kapitaltäckning samlar IRK och ÖUP samt ett urval ur tillsynslagen. Tillstånd samlar frågor om rörelsen, personer och företagsstruktur.
+- Rättskällor är startsidan för både rotadressen och `#rattskallor`. Introduktionen beskriver ett urval av funktioner i de olika läsarna. Rättskällorna ordnas efter källtyp. Tillsynslagen är gemensam för flera ämnen. CRR och CRD öppnas direkt i IRK.
 - Läroböcker leder till de 10 avsnitten om IRK och de 13 avsnitten om ÖUP. Innehåll och rättskällor förvaltas i respektive modul.
 
 Ingripanden och sanktioner leder till 15 och 17 kap. LBF. Förvaltningsrätt är fortfarande märkt ”Under uppbyggnad”. Sådana avsnitt innehåller enbart text. Behåll tidigare avsnittsadresser, men skapa inga genvägar, sökträffar eller externa ersättningslänkar till delar som saknar eget innehåll. Publicera en ingång när innehållet finns och länken har kontrollerats.

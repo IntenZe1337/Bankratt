@@ -42,7 +42,7 @@
   function showView(follow = false) {
     const target = document.getElementById(location.hash.slice(1));
     if (target === select('main') && follow) return;
-    const view = target?.closest('.view') || views[0];
+    const view = target?.closest('.view') || select('#rattskallor');
     const inGuide = view.classList.contains('guide');
     select('.crumb').hidden = !inGuide;
     select('.eyebrow').hidden = inGuide;
