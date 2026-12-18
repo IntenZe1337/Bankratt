@@ -10,7 +10,7 @@ Den 13 december 2026 fick Bankrätt tre ingångar till samma publicerade innehå
 - Rättskällor ordnar texter efter källtyp. Tillsynslagen är gemensam för flera ämnen. CRR och CRD öppnas direkt i IRK.
 - Läroböcker leder till de 10 avsnitten om IRK och de 13 avsnitten om ÖUP. Innehåll och rättskällor förvaltas i respektive modul.
 
-Ingripanden och sanktioner samt Förvaltningsrätt är märkta ”Under uppbyggnad”. Sådana avsnitt innehåller enbart text. Behåll tidigare avsnittsadresser, men skapa inga genvägar, sökträffar eller externa ersättningslänkar till delar som saknar eget innehåll. Publicera en ingång när dess innehåll finns i en modul och länken har kontrollerats.
+Ingripanden och sanktioner leder till 15 och 17 kap. LBF. Förvaltningsrätt är fortfarande märkt ”Under uppbyggnad”. Sådana avsnitt innehåller enbart text. Behåll tidigare avsnittsadresser, men skapa inga genvägar, sökträffar eller externa ersättningslänkar till delar som saknar eget innehåll. Publicera en ingång när innehållet finns och länken har kontrollerats.
 
 ## Kapitaltäckning
 
@@ -22,7 +22,7 @@ Kontroll den 13 december 2026. Utgångspunkter är CRR (EU) nr 575/2013 i lydels
 
 ## Tillstånd
 
-[Ämnesöversikten](https://intenze1337.github.io/Bankratt/#tillstand) skiljer mellan rörelsetillstånd, lämplighetsprövningar, godkännanden, anmälningar och tillstånd för enskilda transaktioner eller metoder. Den leder till bestämmelser och förarbeten i de befintliga modulerna. Lagen (2004:297) om bank- och finansieringsrörelse (LBF) anges med lagrum i text. Den saknar fortfarande en egen rättskällemodul.
+[Ämnesöversikten](https://intenze1337.github.io/Bankratt/#tillstand) skiljer mellan rörelsetillstånd, lämplighetsprövningar, godkännanden, anmälningar och tillstånd för enskilda transaktioner eller metoder. Den leder till bestämmelser och förarbeten i de befintliga modulerna. Hänvisningar till lagen (2004:297) om bank- och finansieringsrörelse (LBF) leder till den gemensamma lagläsaren. Hänvisningar till flera paragrafer inom samma kapitel öppnar den första i urvalet.
 
 Kontroll den 13 december 2026. Svenska huvudkällor är 1 kap. 3–5 a, 7 och 7 a §§, 2–4 och 14 kap. LBF samt 1 a kap. tillsynslagen (2014:968). Kontrollera särskilt ändringarna i SFS 2026:1064, 2026:1065 och 2026:1072. Vid uppdatering den 11 januari 2027 behöver texten om tredjelandsfilialer ses över med hänsyn till både ikraftträdandet och punkterna 2 och 3 i övergångsbestämmelserna till SFS 2026:1072. EU-hänvisningarna avser samma lydelser av CRD och CRR som i Kapitaltäckning.
 
@@ -30,17 +30,35 @@ Kontroll den 13 december 2026. Svenska huvudkällor är 1 kap. 3–5 a, 7 och 7 
 
 ## Navigering och sökning
 
-Genvägarna till [IRK](https://intenze1337.github.io/crr-rts-lasare/#start), [ÖUP](https://intenze1337.github.io/oup-lasare/), [Tillsynslagen](https://intenze1337.github.io/tillsynslagen-lasare/), CRR och CRD finns i alla vyer. Vanliga ankarlänkar ger direktadresser och historik. Om JavaScript är avstängt visas de tre huvudavsnitten och båda ämnesöversikterna på samma sida.
+Genvägarna till [LBF](lagar.html#lbf), [IRK](https://intenze1337.github.io/crr-rts-lasare/#start), [ÖUP](https://intenze1337.github.io/oup-lasare/), [Tillsynslagen](https://intenze1337.github.io/tillsynslagen-lasare/), CRR och CRD finns i alla vyer. Vanliga ankarlänkar ger direktadresser och historik. Om JavaScript är avstängt visas de tre huvudavsnitten och båda ämnesöversikterna på samma sida.
 
-Sökningen i portal.js omfattar publicerade källor, utvalda bestämmelser, läroboksavsnitt och 161 kontrollerade paragrafnummer i tillsynslagen. Uppslag utan lagnamn, exempelvis 2:3, avser tillsynslagen. Se över registret vid lagändringar. Använd samma måladress för samma bestämmelse i ämnesvyn, rättskällevyn och sökningen.
+Sökningen i portal.js omfattar publicerade källor, utvalda bestämmelser, läroboksavsnitt samt paragrafnummer i tillsynslagen och lagregistret. Uppslag utan lagnamn, exempelvis 2:3, visar samtliga matchande lagar med tillsynslagen först. Skriv LBF 2:3 eller tillsynslagen 2:3 för att gå direkt till en lag. Se över registret vid lagändringar. Använd samma måladress för samma bestämmelse i ämnesvyn, rättskällevyn och sökningen.
 
-Sökningen körs lokalt. I lokal lagring sparas endast färgvalet under nyckeln fmr:v1:theme. När en modul öppnas från en ämnesöversikt bevaras utfällda förklaringar, val i exemplen och länkens position i webbläsarens historikpost för sidan. Manrope levereras lokalt under licensen i OFL.txt.
+Sökningen körs lokalt. Färgvalet delas via fmr:v1:theme. Lagläsaren sparar endast aktivt valda bokmärken och anteckningar under egna nycklar för lag, paragraf och datum. Lagtext och sökfrågor lämnar inte webbläsaren vid sökning. När en modul öppnas från en ämnesöversikt bevaras utfällda förklaringar, val i exemplen och länkens position i webbläsarens historikpost för sidan. Manrope levereras lokalt under licensen i OFL.txt.
+
+## Gemensam lagläsare · 18 december 2026
+
+Nya svenska lagar ska kunna läggas till direkt i Bankrätt. Samma sida, sökning, innehållsförteckning och jämförelse används för alla lagar. De tre fristående läsarna behåller sina adresser. Inga ändringar behövs i IRK för att lägga till en svensk författning.
+
+- [13 kap. 3 § LBF](lagar.html#lbf/K13P3) öppnar den kontrollerade grundvyn. [Jämför 4 kap. 4 §](lagar.html#lbf/K4P4@2026-12-18~lbf/K4P4@2027-01-11). [Förarbetsförteckningen](lagar.html#lbf/forarbeten) bygger på SFS-registret.
+- Varje läsruta anges med lagens stabila nyckel, en paragraf eller övergångsbestämmelse och ett valfritt utgåvedatum. Ett utelämnat datum ger den senast kontrollerade grundvyn. Ett okänt datum ger ett felmeddelande. Bevara daterade länkar och äldre utgåvor när grundvyn uppdateras. Migrera aldrig en äldre anteckning till en ny lydelse automatiskt.
+- Den 18 december 2026 omfattade LBF 22 kapitel, 334 paragrafnummer inklusive 34 upphävda och en ombetecknad paragraf samt 27 poster med övergångsbestämmelser. Underlaget sträcker sig till SFS 2026:1080. Sex paragrafer har två lydelser och fyra andra har ett framtida upphävande. Datumvyerna 11 januari 2027 och 10 januari 2030 visar beslutade ändringar enligt detta underlag. Äldre lydelser före kontrollen ingår inte. Kontrollera gällande underlag vid varje uppdatering.
+- [Riksdagens öppna data](https://data.riksdagen.se/dokument/sfs-2004-297.html) ger styckegränser och ankare. [Regeringskansliets fulltext](https://rkrattsbaser.gov.se/sfst?bet=2004:297) styr tecknen. Importen stannar om texterna skiljer sig efter normalisering av blanktecken och tankstreck. Efter struktureringen jämförs hela den återmonterade texten, även rubriker, ändringsnoter och övergångsbestämmelser, med fulltexten. Daterade noter visas som status och i källvyn. Tillåtna avstavningar vid radslut finns i lagens konfiguration.
+- [Ändringsregistret](https://rkrattsbaser.gov.se/sfsr?bet=2004:297) ger 88 poster inklusive grundförfattningen. Länkarna till 83 propositioner kontrollerades mot respektive dokumenttitel och 27 länkar till Svensk författningssamling mot SFS-numret. Kopplingen följer författningsnumret i lagtextens ändringsnot. Den avser förarbeten till hela författningen. Saknas en not visas grundförfattningens förarbeten som bakgrund. Hänvisningar inom lagen är ett kontrollerat urval. Definitionerna hämtas ur 1 kap. 5 § LBF.
+
+### Lägga till en lag
+
+1. Kontrollera ansvarig utgivares fulltext, ändringsregister, kommande lydelser och ankare. Skapa en fil med suffixet `.lag.json` i `verktyg` med samma fält som för LBF. Ange en stabil unik nyckel, en verifierad grunddag, källa, antal kapitel och antal textposter inklusive dubbla lydelser och övergångsbestämmelser. Granska ord som delats vid radslut. Lägg bara in kontrollerade länkar.
+2. Kör `python verktyg/importera.py` från projektroten med Python 3, requests och beautifulsoup4. Skriptet hämtar källorna och skriver det gemensamma registret och lagfilerna. Importen är gjord för kapitelindelade lagar med motsvarande källstruktur. Utöka och testa importen om en lag avviker. Granska ändringarna och kontrollera att tidigare data inte försvinner.
+3. En ny registerpost ger automatiskt en ingång under Rättskällor, paragrafuppslag, lagval i båda läsrutorna och förarbetsförteckning. Lägg till utvalda redaktionella genvägar i index.html vid behov. Höj versionsnumren på ändrade resurser i båda HTML-filerna.
+4. Kör `python verktyg/importera.py --check` för att jämföra källorna med de sparade filerna utan att skriva om dem. Kör sedan `python tester/lagar.py` med Playwright, Chrome och WebKit. Testet startar en tillfällig lokal webbserver, jämför alla LBF-kapitel och prövar även en syntetisk andra lag i minnet. För kontroll på nätet anges portalens fullständiga rotadress med avslutande snedstreck som argument.
+5. För en fristående läskopia kan `python verktyg/offline.py ../Bankratt-LBF.html` bygga en ny fil utanför kodförrådet. Den innehåller lagdata och läsfunktioner. Portalen, originalkällorna och propositionerna nås via nätet. Inga sparade uppgifter följer med.
 
 ## Kontroll vid ändringar
 
 1. Kontrollera aktuella huvudgrenar och publicerade versioner. Bevara parallella ändringar.
 2. Prova navigering mellan huvudvyer och ämnesöversikt, direktadresser, omladdning och bakåtknappen. Kontrollera enskilda läroboksavsnitt, båda EU-rättsakterna och en författningskommentar.
 3. Prova uppslag på 2:3, 5:2, CRR 178, ÖUP 22 b, Kalibrering och 73. Det sista uppslaget ska ge två träffar. Kontrollera också P2R, P2G, CRR 92, CRD 104a, 2:1 c och ÖUP 37 samt att en direktlänk till riskvägning öppnar förklaringen. Prova även Tillstånd, Ägarprövning, 1a:8, CRD 27a och direktlänken till holdingföretag. Ett okänt lagrum ska inte föreslå en annan paragraf.
-4. Kontrollera att markerade avsnitt saknar interaktiva element och att alla mål hör till Bankrätt eller någon av de tre modulerna.
+4. Kontrollera att markerade avsnitt saknar interaktiva element och att interna mål hör till Bankrätt eller någon av de tre modulerna. Kontrollera originalkällor och propositioner mot utgivaren.
 5. Testa tangentbord, pekskärm, smal och bred skärm, ljust och mörkt läge. Kontrollera även att modulerna kan nås utan JavaScript.
 6. Jämför main med publiceringsgrenen gh-pages. Verifiera de publicerade filerna och navigeringen efter publicering.

@@ -1,26 +1,7 @@
 'use strict';
 (() => {
   const select = selector => document.querySelector(selector);
-  const theme = select('.theme');
   const root = document.documentElement;
-  const preference = matchMedia('(prefers-color-scheme: dark)');
-  const themeKey = 'fmr:v1:theme';
-  let saved;
-  try { saved = localStorage.getItem(themeKey); } catch {}
-  function setTheme(dark) {
-    root.dataset.theme = dark ? 'dark' : 'light';
-    theme.title = dark ? 'Använd ljust läge' : 'Använd mörkt läge';
-    theme.setAttribute('aria-label', theme.title);
-  }
-  setTheme(['light', 'dark'].includes(saved) ? saved === 'dark' : preference.matches);
-  theme.hidden = false;
-  theme.onclick = () => {
-    setTheme(root.dataset.theme !== 'dark');
-    saved = root.dataset.theme;
-    try { localStorage.setItem(themeKey, saved); } catch {}
-  };
-  preference.addEventListener?.('change', e => { if (!saved) setTheme(e.matches); });
-
   const moduleUrl = key => select('[data-module="' + key + '"]').href.split('#')[0];
   const irk = moduleUrl('irk'), oup = moduleUrl('oup'), law = moduleUrl('law');
   const views = Array.from(document.querySelectorAll('.view'));
@@ -143,7 +124,7 @@
 
   // Bevara öppna förklaringar och val i just den här historikposten vid modulbesök.
   for (const guide of document.querySelectorAll('.guide')) {
-    const guideLinks = Array.from(guide.querySelectorAll('a[href^="https://"]'));
+    const guideLinks = Array.from(guide.querySelectorAll('a[href^="https://"],a[href^="lagar.html"]'));
     guide.addEventListener('click', event => {
       const link = event.target.closest('a');
       const index = guideLinks.indexOf(link);
@@ -170,6 +151,38 @@
     }, {once: true});
   }
 
+
+  // Lagar med redaktionella genvägar finns direkt i HTML. Lägg övriga registerposter
+  // på samma hylla så att en ny lag automatiskt går att hitta efter import.
+  for (const meta of Object.values(window.bankrattLagar || {})) {
+    const href = 'lagar.html#' + meta.slug;
+    for (const [shelf, path, title, sub] of [
+      ['svenska-forfattningar', href, meta.abbr, meta.sfs],
+      ['forarbeten', href + '/forarbeten', 'Förarbetsförteckning', meta.abbr]
+    ]) {
+      const area = document.getElementById(shelf);
+      if (area.querySelector('a[href="' + path + '"]')) continue;
+      const link = document.createElement('a');
+      link.href = path;
+      link.className = 'source';
+      link.dataset.keywords = meta.name;
+      const name = document.createElement('strong');
+      const code = document.createElement('span');
+      name.textContent = title;
+      code.textContent = sub;
+      link.append(name, code);
+      if (shelf === 'forarbeten') area.querySelector('.entries').append(link);
+      else {
+        const entries = document.createElement('div');
+        entries.className = 'entries';
+        entries.append(link);
+        const description = document.createElement('p');
+        description.className = 'longname';
+        description.textContent = meta.name;
+        area.append(entries, description);
+      }
+    }
+  }
 
   // Sök bara i publicerat innehåll. Områden under uppbyggnad saknar länkar.
   const navigation = [...views, ...document.querySelectorAll('.shelf')].map(section => [
@@ -203,6 +216,7 @@
     ['IRK', 'Interna riskklassificeringsmetoden för kreditrisk', irk + '#start'],
     ['ÖUP', 'Översyns- och utvärderingsprocessen', oup, 'EBA/GL/2026/06 EBA:s riktlinjer om ÖUP SREP'],
     ...navigation,
+    ['Ingripanden och sanktioner', '15 kap. LBF', 'lagar.html#lbf/K15P1', 'sanktionsavgift förelägganden varning'],
     ['Rörelsetillstånd', 'Bank- och finansieringsrörelse', '#rorelsetillstand', 'banktillstånd starta bank tillståndsplikt'],
     ['Bankrörelse', 'Tillstånd', '#bankrorelse', 'betalningsförmedling betalsystem'],
     ['Finansieringsrörelse', 'Tillstånd', '#finansieringsrorelse', 'leasing kredit'],
@@ -279,16 +293,27 @@
       const [, act, n] = prefix || [null, suffix[2], suffix[1]];
       return byEnd('#' + (act === 'crr' ? 'crr' : 'dcrd') + '-' + n.replace(' ', ''));
     }
-    if (q === 'forarbeten') return byEnd('#forarbetsforteckning');
+    if (q === 'forarbeten') return [...byEnd('#forarbetsforteckning'), ...byEnd('/forarbeten')];
+    for (const meta of Object.values(window.bankrattLagar || {})) {
+      if (q === meta.slug || q === normalize(meta.sfs) || q === 'sfs ' + normalize(meta.sfs)) {
+        return [[meta.abbr, meta.name, 'lagar.html#' + meta.slug]];
+      }
+      if (q === meta.slug + ' forarbeten' || q === 'forarbeten ' + meta.slug) return byEnd('#' + meta.slug + '/forarbeten');
+    }
+    const matches = window.bankrattUppslag?.(literal) || [];
+    if (matches.length && !/^\d/.test(literal)) return matches;
     const reference = sources.filter(item => normalize(item[1]) === q);
     if (reference.length) return reference;
     const m = literal.replace(/tillsynslagen/g,'').trim().match(/^(\d+\s*[ab]?)\s*(?:kap\.?|:|\.)\s*(\d+\s*[a-z]?)\s*§?$/);
     if (m) {
       const id = ('K' + m[1] + 'P' + m[2]).replace(/\s/g,'');
-      if (!ids.has(id)) return [];
+      if (!ids.has(id)) return matches;
       const known = byEnd('#' + id + '~comment');
-      return known.length ? known : [[m[1].trim() + ' kap. ' + m[2].trim() + ' §', 'Tillsynslagen', law + '#' + id]];
+      const original = known.length ? known : [[m[1].trim() + ' kap. ' + m[2].trim() + ' §', 'Tillsynslagen', law + '#' + id]];
+      return [...original, ...matches];
     }
+    if (matches.length) return matches;
+    if (q.split(' ').some(word => Object.hasOwn(window.bankrattLagar || {}, word)) && /\d/.test(q)) return [];
     const article = q.match(/^(?:crr )?(?:art |artikel )?(143|178)(?: i crr)?$/);
     if (article) return byEnd('#crr-' + article[1]);
     if (/^(?:rts )?529 2014 (?:artikel |art )?3$/.test(q)) return byEnd('#d529-3');

@@ -1,0 +1,290 @@
+{
+  "slug": "lbf",
+  "example": "13:3",
+  "name": "Lag (2004:297) om bank- och finansieringsrörelse",
+  "abbr": "LBF",
+  "sfs": "2004:297",
+  "version": "2026:1080",
+  "checked": "2026-12-18",
+  "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2004297-om-bank-och-finansieringsrorelse_sfs-2004-297/",
+  "chapters": 23,
+  "rows": 367,
+  "definitions": [
+    "K1P5"
+  ],
+  "hyphenation": [
+    "värdepappers-bolag",
+    "värde-pappersföretag",
+    "aktie-bolagslagen",
+    "moder-företag",
+    "före-tag",
+    "kredit-instituts",
+    "kreditmarknads-förening",
+    "moder-holdingföretag",
+    "verk-samhet",
+    "arbets-dagar",
+    "lämplighets-kraven",
+    "sär-skild",
+    "ut-ländska",
+    "kvali-ficerat",
+    "säker-ställda",
+    "bruttosoliditets-graden",
+    "under-rättelse"
+  ],
+  "related": {
+    "K1P3": [
+      [
+        "Bankrörelse",
+        "./#bankrorelse"
+      ]
+    ],
+    "K1P4": [
+      [
+        "Finansieringsrörelse",
+        "./#finansieringsrorelse"
+      ]
+    ],
+    "K1P7a": [
+      [
+        "Kreditgivning",
+        "./#kreditgivning"
+      ]
+    ],
+    "K2P1": [
+      [
+        "Rörelsetillstånd",
+        "./#rorelsetillstand"
+      ]
+    ],
+    "K3P2": [
+      [
+        "Tillståndsprövning",
+        "./#tillstandskrav"
+      ]
+    ],
+    "K3P4b": [
+      [
+        "Ledningsprövning",
+        "./#ledningsprovning"
+      ]
+    ],
+    "K4P4": [
+      [
+        "Utländska institut",
+        "./#utlandska-institut"
+      ]
+    ],
+    "K13P3": [
+      [
+        "6 kap. 1 § tillsynslagen",
+        "https://intenze1337.github.io/tillsynslagen-lasare/#K6P1"
+      ]
+    ],
+    "K14P1": [
+      [
+        "Ägarprövning",
+        "./#agarprovning"
+      ],
+      [
+        "Förvärvsexempel",
+        "./#forvarvsexempel"
+      ]
+    ]
+  },
+  "links": {
+    "2002/03:139": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/reformerade-regler-for-bank-och_gq03139/",
+    "2003/04:112": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/europabolag_gr03112/",
+    "2004/05:144": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/internationell-rattslig-hjalp-i-brottmal_gs03144/",
+    "2004/05:158": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/prospekt_gs03158/",
+    "2004/05:30": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/finansiella-sakerheter_gs0330/",
+    "2005/06:150": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/europakooperativ_gt03150/",
+    "2005/06:25": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/foljdandringar-med-anledning-av-ny-aktiebolagslag_gt0325/",
+    "2005/06:37": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/eus-insolvensreglering_gt0337/",
+    "2005/06:45": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/finansiella-konglomerat_gt0345/",
+    "2005/06:97": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/revisorns-oberoende-och-vissa-redovisningstjanster_gt0397/",
+    "2006/07:115": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/ny-lag-om-vardepappersmarknaden_gu03115/",
+    "2006/07:5": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/nya-kapitaltackningsregler_gu035/",
+    "2006/07:70": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/nagra-aktiebolagsrattsliga-fragor_gu0370/",
+    "2007/08:135": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/ny-konkurrenslag-m-m_gv03135/",
+    "2007/08:15": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/gransoverskridande-fusioner-m-m_gv0315/",
+    "2007/08:150": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/formynderskapsrattsliga-fragor_gv03150/",
+    "2007/08:35": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/elektronisk-ingivning-for-vissa-finansiella_gv0335/",
+    "2008/09:148": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/saljstodjande-finansiering_gw03148/",
+    "2008/09:150": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/offentlighets-och-sekretesslag_gw03150/",
+    "2008/09:155": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/forvarv-av-kvalificerade-innehav-i-finansiella_gw03155/",
+    "2008/09:180": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/gransoverskridande-fusioner-for-finansiella_gw03180/",
+    "2009/10:204": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-frivillig-revision_gx03204/",
+    "2009/10:220": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/betaltjanster_gx03220/",
+    "2009/10:235": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/enklare-redovisning_gx03235/",
+    "2009/10:242": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/ny-konsumentkreditlag_gx03242/",
+    "2010/11:109": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/andringar-av-insattningsgarantin_gy03109/",
+    "2010/11:119": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/domstolarnas-handlaggning-av-arenden_gy03119/",
+    "2010/11:124": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/nya-regler-for-elektroniska-pengar_gy03124/",
+    "2010/11:135": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/investeringsfondsfragor_gy03135/",
+    "2010/11:23": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/andring-av-tackningsbeloppet-for_gy0323/",
+    "2010/11:71": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/lagandring-med-anledning-av-att-sveriges-allmanna_gy0371/",
+    "2011/12:143": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/auktionering-av-utslappsratter_gz03143/",
+    "2011/12:70": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/europeiskt-tillsynssamarbete-for-finansmarknaden_gz0370/",
+    "2012/13:166": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/handlaggningen-av-vissa-associationsrattsliga_h003166/",
+    "2012/13:45": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-mer-andamalsenlig-forvaltningsprocess_h00345/",
+    "2012/13:61": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/forsenad-arsredovisning-och-bokforingsbrott-samt_h00361/",
+    "2012/13:95": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/andrad-beslutskompetens-i-vissa-arenden-pa-bank-_h00395/",
+    "2013/14:161": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-databas-for-overvakning-av-och-tillsyn-over_h103161/",
+    "2013/14:228": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/forstarkta-kapitaltackningsregler_h103228/",
+    "2013/14:86": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/forenklingar-i-aktiebolagslagen_h10386/",
+    "2014/15:57": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/nya-administrativa-sanktioner-pa_h20357/",
+    "2015/16:106": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/forstarkt-insattningsgaranti_h303106/",
+    "2015/16:162": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/revisorer-och-revision_h303162/",
+    "2015/16:170": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-uppdaterad-fondlagstiftning-ucits-v_h303170/",
+    "2015/16:4": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/modernisering-av-lagen-om-ekonomiska-foreningar_h3034/",
+    "2015/16:5": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/genomforande-av-krishanteringsdirektivet_h3035/",
+    "2015/16:89": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/amorteringskrav_h30389/",
+    "2016/17:162": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/nya-regler-om-marknader-for-finansiella-instrument_h403162/",
+    "2016/17:173": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/ytterligare-atgarder-mot-penningtvatt-och_h403173/",
+    "2016/17:218": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/nya-regler-om-bevisinhamtning-inom-eu_h403218/",
+    "2016/17:76": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/ny-lag-om-pensionsmyndighetens_h40376/",
+    "2017/18:137": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/upplosning-av-sparbankernas-sakerhetskassa-och_h503137/",
+    "2017/18:142": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/forfattningsandringar-pa-finansmarknadsomradet-med_h503142/",
+    "2017/18:185": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-ny-lag-om-ekonomiska-foreningar_h503185/",
+    "2017/18:22": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/ytterligare-verktyg-for-makrotillsyn_h50322/",
+    "2017/18:235": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/foljdandringar-till-ny-forvaltningslag_h503235/",
+    "2017/18:267": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/modernare-regler-om-varumarken-och-en-ny-lag-om_h503267/",
+    "2017/18:291": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/finansiella-foretags-uppgifter-till_h503291/",
+    "2017/18:4": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/avgifter-for-provning-av-arenden-enligt-eus_h5034/",
+    "2018/19:150": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/skarpta-atgarder-mot-penningtvatt-och-finansiering_h603150/",
+    "2018/19:158": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-ny-reglering-for-tjanstepensionsforetag_h603158/",
+    "2018/19:83": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/kompletterande-bestammelser-till-eus_h60383/",
+    "2019/20:14": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/ingripanden-mot-utlandska-kreditinstitut-och-vissa_h70314/",
+    "2019/20:173": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/nagra-sekretessfragor-pa-finansmarknadsomradet_h703173/",
+    "2019/20:194": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/ett-andamalsenligt-minoritetsskydd-i-aktiebolag_h703194/",
+    "2019/20:195": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/starkt-konsumentskydd-pa-inlaningsmarknaden_h703195/",
+    "2019/20:97": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/ny-associationsratt-for-medlemsbanker_h70397/",
+    "2019:1248": "https://svenskforfattningssamling.se/doc/20191248.html",
+    "2019:416": "https://svenskforfattningssamling.se/doc/2019416.html",
+    "2019:727": "https://svenskforfattningssamling.se/doc/2019727.html",
+    "2019:757": "https://svenskforfattningssamling.se/doc/2019757.html",
+    "2020/21:155": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/andringar-i-regelverket-om-hantering-av_h803155/",
+    "2020/21:173": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/nya-kapitaltackningsregler-for-vardepappersbolag_h803173/",
+    "2020/21:36": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/andringar-i-regelverket-om-kapitaltackning_h80336/",
+    "2020:1025": "https://svenskforfattningssamling.se/doc/20201025.html",
+    "2020:1209": "https://svenskforfattningssamling.se/doc/20201209.html",
+    "2020:1215": "https://svenskforfattningssamling.se/doc/20201215.html",
+    "2020:671": "https://svenskforfattningssamling.se/doc/2020671.html",
+    "2020:907": "https://svenskforfattningssamling.se/doc/2020907.html",
+    "2020:991": "https://svenskforfattningssamling.se/doc/2020991.html",
+    "2021/22:133": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-samlad-straffrattslig-terrorismlagstiftning_h903133/",
+    "2021/22:286": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/bolags-rorlighet-over-granserna-inom-eu_h903286/",
+    "2021/22:76": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/andrade-regler-om-sakerstallda-obligationer_h90376/",
+    "2021:470": "https://svenskforfattningssamling.se/doc/2021470.html",
+    "2021:492": "https://svenskforfattningssamling.se/doc/2021492.html",
+    "2022/23:124": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/forstarkt-reglering-av-valutavaxlare-och-andra_ha03124/",
+    "2022:1649": "https://svenskforfattningssamling.se/doc/20221649.html",
+    "2022:674": "https://svenskforfattningssamling.se/doc/2022674.html",
+    "2022:804": "https://svenskforfattningssamling.se/doc/2022804.html",
+    "2023/24:124": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/nya-regler-om-hallbarhetsrapportering_hb03124/",
+    "2023/24:144": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-ny-forverkandelagstiftning_hb03144/",
+    "2023:828": "https://svenskforfattningssamling.se/doc/2023828.html",
+    "2024/25:138": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/starkt-konsumentskydd-pa-kreditmarknaden_hc03138/",
+    "2024/25:43": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-ny-eu-reglering-om-marknader-for_hc0343/",
+    "2024/25:44": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/digital-operativ-motstandskraft-for-finanssektorn_hc0344/",
+    "2024/25:65": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/okat-informationsflode-till-brottsbekampningen_hc0365/",
+    "2024:1162": "https://svenskforfattningssamling.se/doc/20241162.html",
+    "2024:1284": "https://svenskforfattningssamling.se/doc/20241284.html",
+    "2024:356": "https://svenskforfattningssamling.se/doc/2024356.html",
+    "2024:845": "https://svenskforfattningssamling.se/doc/2024845.html",
+    "2025/26:119": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/utveckling-av-makrotillsynsomradet_hd03119/",
+    "2025/26:124": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-europeisk-gemensam-atkomstpunkt-for-finansiell_hd03124/",
+    "2025/26:253": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/eus-bankpaket_hd03253/",
+    "2025:176": "https://svenskforfattningssamling.se/doc/2025176.html",
+    "2025:599": "https://svenskforfattningssamling.se/doc/2025599.html",
+    "2026:1064": "https://svenskforfattningssamling.se/doc/20261064.html",
+    "2026:1065": "https://svenskforfattningssamling.se/doc/20261065.html",
+    "2026:1080": "https://svenskforfattningssamling.se/doc/20261080.html",
+    "2026:227": "https://svenskforfattningssamling.se/doc/2026227.html",
+    "2026:630": "https://svenskforfattningssamling.se/doc/2026630.html"
+  },
+  "references": {
+    "K1P5a": [
+      [
+        "enligt 5 §",
+        "K1P5"
+      ]
+    ],
+    "K4P1": [
+      [
+        "7 kap. 1 §",
+        "K7P1"
+      ]
+    ],
+    "K6P4": [
+      [
+        "1-3 §§",
+        "K6P1"
+      ],
+      [
+        "1-3 §§",
+        "K6P2"
+      ],
+      [
+        "1-3 §§",
+        "K6P3"
+      ]
+    ],
+    "K13P2": [
+      [
+        "4 kap. 4 §",
+        "K4P4"
+      ],
+      [
+        "3 kap. 4 b §",
+        "K3P4b"
+      ]
+    ],
+    "K13P4": [
+      [
+        "4 kap. 1 §",
+        "K4P1"
+      ]
+    ],
+    "K15P2": [
+      [
+        "3 kap. 2 §",
+        "K3P2"
+      ]
+    ],
+    "K15P7": [
+      [
+        "enligt 1 §",
+        "K15P1"
+      ],
+      [
+        "enligt 3 §",
+        "K15P3"
+      ]
+    ],
+    "K15P9": [
+      [
+        "1 b och 1 c §§",
+        "K15P1b"
+      ],
+      [
+        "1 b och 1 c §§",
+        "K15P1c"
+      ]
+    ],
+    "K17P1": [
+      [
+        "13 kap. 12 §",
+        "K13P12"
+      ],
+      [
+        "15 kap. 9 a §",
+        "K15P9a"
+      ],
+      [
+        "15 kap. 18 §",
+        "K15P18"
+      ]
+    ]
+  }
+}

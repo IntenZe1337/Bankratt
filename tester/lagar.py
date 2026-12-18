@@ -1,0 +1,261 @@
+"""Starta från repots rot. Kör med en lokal HTTP-server eller ange den publicerade rotadressen."""
+import functools
+import http.server
+import json
+from pathlib import Path
+import sys
+import threading
+from playwright.sync_api import sync_playwright, expect
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+def run(browser, url, width):
+    context = browser.new_context(viewport=dict(width=width, height=847),
+                                  is_mobile=width<600, has_touch=width<600, color_scheme="light")
+    page = context.new_page()
+    page.set_default_timeout(6500)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    loc = page.locator
+
+    def click(selector):
+        item = loc(selector).first
+        if width < 600:
+            item.tap()
+        else:
+            item.click()
+
+    def chosen(key):
+        expect(loc('.pane.active .selected')).to_have_attribute('data-id', key)
+        page.wait_for_timeout(70)
+        assert page.evaluate("""() => {
+          const rect = document.querySelector('.active .selected').getBoundingClientRect();
+          const box = document.querySelector('.active .scroll').getBoundingClientRect();
+          return rect.top >= box.top-2 && rect.top < box.bottom;
+        }"""), (key, page.url)
+
+    def layout():
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert not page.evaluate("""()=>[...document.querySelectorAll('.pane,.scroll,#desk,.mast,.tools,#comparebar, .reading, .arthead')]
+          .filter(e=>e.scrollWidth>e.clientWidth+2).map(e=>[e.className,e.scrollWidth,e.clientWidth])""")
+
+    page.goto(url)
+    page.evaluate("""localStorage.setItem('irk-test','test')""")
+    for route in ['amnesomraden','rattskallor','larobocker','tillstand','kapitaltackning']:
+        page.goto(url+'#'+route)
+        expect(loc('#'+route)).to_be_visible()
+        assert loc('.quick a').all_text_contents() == ['IRK','ÖUP','LBF','Tillsynslagen','CRR','CRD']
+        layout()
+    assert not loc('.pending a,.upcoming a,.pending button,.upcoming button').count()
+    assert loc('.book li a').count()==23
+    checked = {
+        'LBF':['#lbf'], 'LBF 13:3':['#lbf/K13P3'], '3 kap. 4 b § LBF':['#lbf/K3P4b'],
+        'LBF 6 b:16':['#lbf/K6bP16'], '15 kap. 7 § i LBF':['#lbf/K15P7'],
+        'LBF 15:999':[], 'SFS 2004:297':['#lbf'], '13:3':['#lbf/K13P3'],
+        'tillsynslagen 5:2':['#K5P2~comment'], '2:3':['#K2P3~comment','#lbf/K2P3'],
+        '5:2':['#K5P2~comment','#lbf/K5P2'], '1a:8':['#K1aP8~comment'],
+        '2:1 c':['#K2P1c~comment'], 'CRR 178':['#crr-178'], 'ÖUP 22 b':['#sv-p22-b'],
+        'CRR 92':['#crr-92'],'CRD 104a':['#dcrd-104a'],'ÖUP 37':['#sv-p37'],
+        'P2R':['#p2r'], 'P2G':['#p2g'], '73':['#sv-p73','#sv-p73-2'],
+        'CRD 27a':['#dcrd-27a'],'Kalibrering':['#larobok-irk-1-kalibrering'],
+        '99:94':[], 'LBF förarbeten':['#lbf/forarbeten']
+    }
+    for key,suffix in checked.items():
+        page.fill('#q',key)
+        actual=loc('#hits a').evaluate_all("aa=>aa.map(a=>a.hash)")
+        assert actual==suffix, (key,actual)
+    assert page.evaluate("""()=>window.bankrattLagar.lbf.ids.filter(i=>i[0]==='K').every(id =>
+      window.bankrattUppslag('LBF '+id.slice(1).replace('P',':'))[0]?.[3]===id)""")
+    assert page.evaluate("""()=>[...document.querySelectorAll('a[href^="lagar.html"]')].every(a=>
+      a.hash.slice(1).split('~').every(s=>{
+        const [slug,ref]=s.split('/'), law=window.bankrattLagar[slug];
+        return law && (!ref || ref==='forarbeten' || law.ids.includes(ref.split('@')[0]));
+      }))""")
+    page.fill('#q','LBF 13:3')
+    page.press('#q','Enter')
+    chosen('K13P3')
+    layout()
+    assert 'om sin verksamhet' in loc('.selected .lawtext').inner_text()
+    click('.selected .term')
+    expect(loc('dialog')).to_contain_text('bank och kreditmarknadsföretag')
+    page.keyboard.press('Escape')
+    click('.selected .citations button')
+    expect(loc('dialog')).to_contain_text('2013/14:228')
+    expect(loc('#detail a').first).to_have_attribute('href', page.evaluate('bankrattLagar.lbf.url')+'#K13P3')
+    click('#dismiss')
+    click('.theme')
+    assert page.get_attribute('html','data-theme')=='dark'
+    click('.selected button[aria-label^="Bokmärke"]')
+    click('.selected button[aria-label^="Anteckning"]')
+    page.fill('textarea','Syntetisk anteckning / test')
+    click('dialog button:text-is("Spara")')
+    page.reload()
+    chosen('K13P3')
+    click('#saved')
+    expect(loc('dialog')).to_contain_text('Syntetisk anteckning / test')
+    click('#dismiss')
+    assert page.get_attribute('html','data-theme')=='dark'
+    assert page.evaluate("localStorage.getItem('irk-test')")=='test'
+    loc('.versions select').select_option('2027-01-11')
+    expect(loc('.selected button[aria-label^="Anteckning"]')).to_have_attribute('aria-pressed','false')
+    page.go_back()
+    expect(loc('.selected button[aria-label^="Anteckning"]')).to_have_attribute('aria-pressed','true')
+    page.keyboard.press('/')
+    assert page.evaluate('document.activeElement.id')=='query'
+    page.fill('#query','"den samordnande tillsynsmyndigheten"')
+    assert loc('#list button').count()>=2
+    page.keyboard.press('F3')
+    page.wait_for_timeout(130)
+    first_url=page.url
+    page.keyboard.press('F3')
+    page.wait_for_timeout(130)
+    assert page.url!=first_url
+    page.keyboard.press('Shift+F3')
+    page.wait_for_timeout(130)
+    assert page.url==first_url
+    page.fill('#query','13:999')
+    assert loc('#list button').count()==0
+    page.fill('#query','4:4')
+    page.press('#query','Enter')
+    chosen('K4P4')
+    click('.selected .dateflag button')
+    expect(loc('.pane')).to_have_count(2)
+    if width<746:
+        click('#second')
+    expect(loc('.pane').nth(1).locator('.selected')).to_contain_text('Upphävd')
+    assert not loc('.pane').nth(1).locator('.selected .lawtext').count()
+    layout()
+    click('#single')
+    expect(loc('.pane')).to_have_count(1)
+    if width<881:
+        click('#menu')
+        click('dialog button:text-is("Ändringar")')
+    else:
+        click('#changes')
+    assert loc('#detail .options button').count()==10
+    click('dialog button:has-text("6 b kap. 16 §")')
+    chosen('K6bP16')
+    if width<746:
+        click('#second')
+        chosen('K6bP16')
+    expect(loc('.pane').nth(1).locator('.selected')).to_contain_text('samtidigt lämnas till Finansinspektionen')
+    assert 'samtidigt lämnas till Finansinspektionen' not in loc('.pane').first.locator('.selected').text_content()
+    click('#single')
+    expect(loc('.pane')).to_have_count(1)
+    click('#compare')
+    expect(loc('.pane')).to_have_count(2)
+    expect(loc('#second')).to_be_visible()
+    expect(loc('#second')).to_have_attribute('aria-pressed','true')
+    page.fill('#query','13:3')
+    assert loc('#list button').count()==2
+    click('#list button:nth-child(2)')
+    chosen('K13P3')
+    assert loc('.pane').first.locator('.selected').get_attribute('data-id')=='K6bP16'
+    click('#first')
+    chosen('K6bP16')
+    click('#single')
+    expect(loc('.pane')).to_have_count(1)
+    if width<881: click('#toggle')
+    page.fill('#filter','Övergångsbestämmelser')
+    click('#chapters a:has-text("2026:1064")')
+    chosen('T2026-1064')
+    page.goto(url+'lagar.html#lbf/forarbeten')
+    expect(loc('dialog')).to_be_visible()
+    assert loc('.sourceblock').count()==88
+    page.fill('#detail input','2025/26:253')
+    assert loc('.sourceblock').count()==3
+    click('#dismiss')
+    page.keyboard.press('Alt+l')
+    assert loc('body.focusmode').count()
+    page.keyboard.press('Alt+l')
+    assert not loc('body.focusmode').count()
+    page.goto(url+'lagar.html#lbf/K15P7')
+    chosen('K15P7')
+    click('.selected button:has-text("Hänvisningar")')
+    click('dialog button:text-is("Visa intill")')
+    expect(loc('.pane')).to_have_count(2)
+    chosen('K15P1')
+    page.goto(url+'#ledningsprovning')
+    expect(loc('#ledningsprovning')).to_have_attribute('open','')
+    click('#ledningsprovning a[href*="K3P4b"]')
+    chosen('K3P4b')
+    page.go_back()
+    expect(loc('#ledningsprovning')).to_have_attribute('open','')
+    assert not errors,errors
+    context.close()
+    print('OK',browser.browser_type.name,width,flush=True)
+
+
+def all_chapters(browser,url):
+    page=browser.new_page(viewport=dict(width=1160,height=810))
+    page.goto(url+'lagar.html#lbf')
+    page.wait_for_selector('.selected')
+    raw=json.loads((Path(__file__).resolve().parents[1]/'lagar/lbf.js').read_text(encoding="utf-8").split(" = ",1)[1].strip()[:-1])
+    for date in ['2026-12-18','2027-01-11','2030-01-10']:
+        for chapter in raw['chapters']:
+            rows=[r for r in raw['rows'] if r['chapter']==chapter and r.get('from','')<=date<r.get('until','9999')]
+            key=rows[0]['id']
+            page.goto(url+'lagar.html#lbf/'+key+'@'+date)
+            page.wait_for_function("""([id,date])=>document.querySelector('.selected')?.dataset.id===id &&
+              document.querySelector('.versions select').value===date""",arg=[key,date])
+            values=page.locator('article').evaluate_all("""articles=>Object.fromEntries(articles.map(a=>[a.dataset.id,
+              [...a.querySelectorAll('.lawtext p')].map(p=>p.textContent.trim()).join('\\n\\n')]).filter(([,t])=>t))""")
+            assert values=={r['id']:r['text'] for r in rows},(date,chapter)
+        print('Alla kapitel verifierade',date,flush=True)
+    page.close()
+
+
+def second_law(browser,url):
+    """Pröva en andra lag i minnet. Inga extra författningar levereras till läsaren."""
+    page=browser.new_page(viewport=dict(width=1300,height=900))
+    page.set_default_timeout(6000)
+    extra=dict(slug="test",name="Fiktiv lag",abbr="TEST",sfs="0000:1",example="1:1",
+               version="0000:1",checked="2026-12-18",dates=["2026-12-18"],ids=["K1P1"],hash="test")
+    fixture=dict(chapters={"K1":"1 kap. Test"},rows=[dict(id="K1P1",chapter="K1",number="1 §",text="Syntetisk söktext.")],
+                 definitions=[],related={},references={},records={},links={})
+    def add_entry(route):
+        response=route.fetch()
+        route.fulfill(content_type="text/javascript",body=response.text()+"\nwindow.bankrattLagar.test="+json.dumps(extra)+";")
+    page.route("**/lagar/register.js*",add_entry)
+    page.route("**/lagar/test.js*",lambda route:route.fulfill(content_type="text/javascript",body="window.bankrattData.test="+json.dumps(fixture)+";"))
+    page.goto(url)
+    assert page.locator('#svenska-forfattningar a[href="lagar.html#test"]').count()==1
+    page.fill("#q","TEST 1:1")
+    assert page.locator("#hits a").get_attribute("href")=="lagar.html#test/K1P1"
+    page.goto(url+"lagar.html#lbf/K13P3")
+    page.locator(".selected").wait_for()
+    page.click("#compare")
+    page.locator(".pane").nth(1).locator(".panehead>select").select_option("test")
+    expect(page.locator(".pane").nth(1).locator(".selected")).to_contain_text("Syntetisk söktext")
+    expect(page.locator(".pane").first.locator(".selected")).to_contain_text("om sin verksamhet")
+    page.fill("#query","söktext")
+    expect(page.locator("#list button")).to_have_count(1)
+    page.locator("#list button").click()
+    expect(page.locator(".active .selected")).to_contain_text("Syntetisk söktext")
+    page.close()
+    print("Två separata lagar, gemensam läsare OK",flush=True)
+
+
+if __name__=="__main__":
+    server=None
+    if len(sys.argv)>1:
+        root=sys.argv[1]
+    else:
+        server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(Path(__file__).resolve().parents[1])))
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        root='http://127.0.0.1:'+str(server.server_port)+'/'
+    with sync_playwright() as pw:
+        for engine in ('chrome','webkit'):
+            b=pw.chromium.launch(channel='chrome') if engine=='chrome' else pw.webkit.launch()
+            if engine=='chrome':
+                all_chapters(b,root)
+                second_law(b,root)
+            for w in [1390,390]:
+                run(b,root,w)
+            b.close()
+    if server:
+        server.shutdown()

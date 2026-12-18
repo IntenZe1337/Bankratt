@@ -4,14 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ämnesområden · Bankrätt</title>
-<meta name="description" content="Bankrätt samlar rättskällor och läroböcker om tillstånd, kapitaltäckning och tillsyn. Läs om IRK och ÖUP eller gå direkt till Tillsynslagen, CRR och CRD.">
+<meta name="description" content="Bankrätt samlar rättskällor och läroböcker om tillstånd, kapitaltäckning och tillsyn. Läs om IRK och ÖUP eller gå direkt till LBF, Tillsynslagen, CRR och CRD.">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="symbol.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="manrope.css">
-<link rel="stylesheet" href="portal.css?v=5">
-<script src="portal.js?v=5" defer></script>
+<link rel="stylesheet" href="portal.css?v=6">
+<script src="tema.js?v=6" defer></script>
+<script src="lagar/register.js?v=6" defer></script>
+<script src="lagar/uppslag.js?v=6" defer></script>
+<script src="portal.js?v=6" defer></script>
 </head>
 <body id="start">
 <a class="skip" href="#innehall">Till innehållet</a>
@@ -36,13 +39,14 @@
     <div id="results" hidden>
      <div class="resulthead"><strong role="status" id="count"></strong><button type="button" aria-label="Stäng sökresultat" class="close"><svg class="icon close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
      <div id="hits"></div>
-     <p class="caption">Sök ämnen, rättskällor och läroboksavsnitt. Prova P2G, 2:1 c, CRR 92 eller ÖUP 22 b.</p>
+     <p class="caption">Sök ämnen, rättskällor och läroboksavsnitt. Prova LBF 13:3, 2:1 c, CRR 92 eller ÖUP 22 b.</p>
     </div>
    </div>
    <div class="quick" role="group" aria-label="Genvägar">
     <span>Genvägar</span>
     <a data-module="irk" href="https://intenze1337.github.io/crr-rts-lasare/#start">IRK</a>
     <a data-module="oup" href="https://intenze1337.github.io/oup-lasare/">ÖUP</a>
+    <a href="lagar.html#lbf">LBF</a>
     <a data-module="law" href="https://intenze1337.github.io/tillsynslagen-lasare/">Tillsynslagen</a>
     <a href="https://intenze1337.github.io/crr-rts-lasare/#crr-top">CRR</a>
     <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-top">CRD</a>
@@ -81,13 +85,14 @@
       <div class="overview-link">
        <a href="#tillstand">Från bankens start till nya ägare och förvärv <span aria-hidden="true">→</span></a>
        <p>Vad kräver tillstånd, när behövs ett godkännande och när räcker det att anmäla en förändring?</p>
-       <div class="related"><a href="#rorelsetillstand">Rörelsetillstånd</a><a href="#agarprovning">Ägarprövning</a><a href="#holdingforetag">Holdingföretag</a></div>
+       <div class="related"><a href="#rorelsetillstand">Rörelsetillstånd</a><a href="#agarprovning">Ägarprövning</a><a href="#holdingforetag">Holdingföretag</a><a href="lagar.html#lbf/K3P1">3 kap. LBF</a></div>
       </div>
      </div>
     </section>
-    <section class="pending mod2" id="ingripanden-och-sanktioner" aria-labelledby="heading-ingripanden-och-sanktioner">
+    <section class="available mod2" id="ingripanden-och-sanktioner" aria-labelledby="heading-ingripanden-och-sanktioner">
      <div class="art"><h2 id="heading-ingripanden-och-sanktioner">Ingripanden och sanktioner</h2><svg class="print" viewBox="0 0 192 144" aria-hidden="true"><path d="M8 145V59l29 -13V146Z" fill="#c15839"/><path d="M8 59l14 8v79h-14Z" fill="#993f2e" opacity=".56"/><path d="M37 145V49l29 -13V146Z" fill="#db7c51"/><path d="M37 49l14 8v79h-14Z" fill="#993f2e" opacity=".56"/><path d="M66 145V39l29 -13V146Z" fill="#e59c73"/><path d="M66 39l14 8v79h-14Z" fill="#993f2e" opacity=".56"/><path d="M95 145V29l29 -13V146Z" fill="#c15839"/><path d="M95 29l14 8v79h-14Z" fill="#993f2e" opacity=".56"/><path d="M124 145V19l29 -13V146Z" fill="#db7c51"/><path d="M124 19l14 8v79h-14Z" fill="#993f2e" opacity=".56"/><path d="M153 145V9l29 -13V146Z" fill="#e59c73"/><path d="M153 9l14 8v79h-14Z" fill="#993f2e" opacity=".56"/></svg></div>
-     <div class="summary"><p class="status">Under uppbyggnad</p><p>Förelägganden, anmärkningar, varningar, sanktionsavgifter och återkallelse av tillstånd.</p></div>
+     <div class="summary"><p>Förelägganden, anmärkningar, varningar, sanktionsavgifter och återkallelse av tillstånd.</p>
+      <div class="related"><a href="lagar.html#lbf/K15P1">Ingripanden i 15 kap. LBF</a><a href="lagar.html#lbf/K17P1">Överklagande</a></div></div>
     </section>
     <section class="pending mod3" id="forvaltningsratt" aria-labelledby="heading-forvaltningsratt">
      <div class="art"><h2 id="heading-forvaltningsratt">Förvaltningsrätt</h2><svg class="print" viewBox="0 0 192 144" aria-hidden="true"><path d="M6 144v-72l39-43v72z" fill="#7f67a8"/><path d="M6 144v-29l39-43v29z" fill="#58417c" opacity=".55"/><path d="M43 144v-72l39-43v72z" fill="#997cbe"/><path d="M43 144v-29l39-43v29z" fill="#58417c" opacity=".55"/><path d="M80 144v-72l39-43v72z" fill="#af95d2"/><path d="M80 144v-29l39-43v29z" fill="#58417c" opacity=".55"/><path d="M117 144v-72l39-43v72z" fill="#876aae"/><path d="M117 144v-29l39-43v29z" fill="#58417c" opacity=".55"/><path d="M154 144v-72l39-43v72z" fill="#a78dcb"/><path d="M154 144v-29l39-43v29z" fill="#58417c" opacity=".55"/></svg></div>
@@ -329,7 +334,7 @@
      </div>
     </div>
    </div>
-   <aside class="date-note">Översikten utgår från lagen (2004:297) om bank- och finansieringsrörelse (LBF) och tillsynslagen (2014:968). Kapitaltäckningsdirektivet (CRD) ger den EU-rättsliga bakgrunden. Hänvisningar till LBF anges med kapitel och paragraf.</aside>
+   <aside class="date-note">Översikten utgår från <a href="lagar.html#lbf">lagen (2004:297) om bank- och finansieringsrörelse (LBF)</a> och tillsynslagen (2014:968). Kapitaltäckningsdirektivet (CRD) ger den EU-rättsliga bakgrunden. Hänvisningar till LBF anges med kapitel och paragraf.</aside>
   </section>
 
   <section class="chapter" id="rorelsetillstand" tabindex="-1">
@@ -337,7 +342,7 @@
    <p>Banker och kreditmarknadsföretag kallas gemensamt kreditinstitut i LBF. För att avgöra vilket tillstånd som behövs måste man se vad företaget faktiskt ska göra. För varje rörelsetyp ska båda leden i definitionen vara uppfyllda. I 2 kap. LBF finns undantag från tillståndsplikten.</p>
    <div class="distinction">
     <section id="bankrorelse" tabindex="-1">
-     <p class="kicker">1 kap. 3 § LBF</p>
+     <p class="kicker"><a href="lagar.html#lbf/K1P3">1 kap. 3 § LBF</a></p>
      <h3>Bankrörelse</h3>
      <ol class="criteria">
       <li>Företaget förmedlar betalningar via generella betalsystem.</li>
@@ -346,7 +351,7 @@
      <p>Ett generellt betalsystem är avsett att förmedla betalningar från många inbördes fristående betalare till många inbördes fristående slutliga mottagare.</p>
     </section>
     <section id="finansieringsrorelse" tabindex="-1">
-     <p class="kicker">1 kap. 4 § LBF</p>
+     <p class="kicker"><a href="lagar.html#lbf/K1P4">1 kap. 4 § LBF</a></p>
      <h3>Finansieringsrörelse</h3>
      <ol class="criteria">
       <li>Näringsverksamheten syftar till att ta emot återbetalningspliktiga medel från allmänheten.</li>
@@ -355,39 +360,39 @@
      <p>Här är det kombinationen av finansieringskälla och användning av medlen som är central.</p>
     </section>
    </div>
-   <div class="refs"><span>1 kap. 3–5 §§ och 2 kap. 1–3 §§ LBF</span> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-8">CRD artikel 8</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-9">CRD artikel 9</a></div>
+   <div class="refs"><a href="lagar.html#lbf/K1P3">1 kap. 3–5 §§ LBF</a> <a href="lagar.html#lbf/K2P1">2 kap. 1–3 §§ LBF</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-8">CRD artikel 8</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-9">CRD artikel 9</a></div>
    <div class="readmore">
     <details id="kreditgivning">
      <summary>Räcker det att företaget lämnar lån?</summary>
      <p>Utlåning till företag med enbart egna medel uppfyller i sig inte definitionen av finansieringsrörelse. Bedömningen kan ändras om långivaren också tar emot återbetalningspliktiga medel från allmänheten.</p>
      <p>Två regler behöver kontrolleras särskilt. Som huvudregel får bara kreditinstitut driva näringsverksamhet som syftar till att ta emot återbetalningspliktiga medel från allmänheten. Detsamma gäller verksamhet som syftar till att lämna eller förmedla konsumentkrediter, oavsett hur den finansieras. Särregler och övergångsbestämmelser kan påverka bedömningen.</p>
-     <div class="refs"><span>1 kap. 4, 7 och 7 a §§ LBF</span> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-9">CRD artikel 9</a></div>
+     <div class="refs"><a href="lagar.html#lbf/K1P4">1 kap. 4, 7 och 7 a §§ LBF</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-9">CRD artikel 9</a></div>
     </details>
     <details id="tillstandskrav">
      <summary>Vad granskas när ett svenskt företag söker tillstånd?</summary>
      <p>Företagsformen avgör vilka tillstånd som är möjliga. Aktiebolag och ekonomiska föreningar kan få tillstånd till bank- eller finansieringsrörelse. Sparbanker kan få tillstånd till bankrörelse.</p>
      <p>Verksamhetsplanen visar hur företaget avser att organisera och styra rörelsen. Prövningen omfattar bland annat förutsättningarna att följa regelverket, större ägares och ledningens lämplighet samt om nära förbindelser kan hindra effektiv tillsyn.</p>
      <p>Bolagsordning, stadgar eller reglemente godkänns i samband med tillståndet. Senare ändringar kräver ett nytt godkännande innan de får registreras.</p>
-     <div class="refs"><span>3 kap. 1–4, 8 och 8 a §§ LBF</span> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-10">CRD artikel 10</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-14">CRD artikel 14</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-16">CRD artikel 16</a></div>
+     <div class="refs"><a href="lagar.html#lbf/K3P1">3 kap. 1–4, 8 och 8 a §§ LBF</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-10">CRD artikel 10</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-14">CRD artikel 14</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-16">CRD artikel 16</a></div>
     </details>
     <details id="startkapital">
      <summary>Hur skiljer sig startkapital från löpande kapitalkrav?</summary>
      <p>Vid starten ska ett bankaktiebolag ha ett startkapital som vid tillståndsbeslutet motsvarar minst fem miljoner euro. För en sparbank är nivån en miljon euro. För en medlemsbank eller ett kreditmarknadsföretag är huvudregeln fem miljoner euro, med möjlighet till lägre nivå under särskilda förutsättningar.</p>
      <p>När rörelsen är igång måste banken fortlöpande uppfylla kapitalkraven. De beror bland annat på vilka risker banken tar. En växande låneportfölj kan därför förändra kapitalbehovet.</p>
-     <div class="refs"><span>3 kap. 5–7 §§ LBF</span> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-12">CRD artikel 12</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#crr-92">CRR artikel 92</a> <a href="#kapitalberakning">Så mäts kapitaltäckningen</a></div>
+     <div class="refs"><a href="lagar.html#lbf/K3P5">3 kap. 5–7 §§ LBF</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-12">CRD artikel 12</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#crr-92">CRR artikel 92</a> <a href="#kapitalberakning">Så mäts kapitaltäckningen</a></div>
     </details>
     <details id="ledningsprovning">
      <summary>Hur prövas ledningen och nyckelpersonerna?</summary>
      <p>Vid tillståndsprövningen bedöms både enskilda personers lämplighet och styrelsens samlade kunskaper och erfarenheter. Kraven gäller även efter starten. Banken har ett eget ansvar att agera om någon inte uppfyller dem.</p>
-     <p>Stora institut och stora dotterföretag enligt CRR ska anmäla en tilltänkt styrelseledamot eller vd senast 30 arbetsdagar innan uppdraget eller anställningen börjar. De ska även anmäla vissa utsedda nyckelpersoner, exempelvis den som ansvarar för riskhanteringsfunktionen. Fristen på 30 arbetsdagar i 3 kap. 4 b § LBF avser styrelseledamot och vd.</p>
-     <div class="refs"><span>3 kap. 2, 4 a och 4 b §§ LBF</span> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-91">CRD artikel 91</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-91a">CRD artikel 91a</a></div>
+     <p>Stora institut och stora dotterföretag enligt CRR ska anmäla en tilltänkt styrelseledamot eller vd senast 30 arbetsdagar innan uppdraget eller anställningen börjar. De ska även anmäla vissa utsedda nyckelpersoner, exempelvis den som ansvarar för riskhanteringsfunktionen. Fristen på 30 arbetsdagar i <a href="lagar.html#lbf/K3P4b">3 kap. 4 b § LBF</a> avser styrelseledamot och vd.</p>
+     <div class="refs"><a href="lagar.html#lbf/K3P2">3 kap. 2, 4 a och 4 b §§ LBF</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-91">CRD artikel 91</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-91a">CRD artikel 91a</a></div>
     </details>
     <details id="utlandska-institut">
      <summary>Vad gäller när en utländsk bank vill verka i Sverige?</summary>
-     <p><strong>Inom Europeiska ekonomiska samarbetsområdet (EES).</strong> Ett kreditinstitut som omfattas av 4 kap. 1 § LBF kan använda sitt hemlandstillstånd i Sverige. För en filial är huvudregeln att verksamheten får börja två månader efter att den svenska tillsynsmyndigheten fått den föreskrivna underrättelsen från hemlandsmyndigheten. För tjänster utan filial kan verksamheten börja när underrättelsen om tjänsterna har kommit fram.</p>
-     <p><strong>Utanför EES.</strong> Fram till den 11 januari 2027 finns bestämmelserna om filialtillstånd i 4 kap. 4–5 §§ LBF. Då träder nya regler för tredjelandsfilialer i kraft i 1 a kap. 56–59 §§ tillsynslagen. De gäller redan för ansökningar som lämnats in från den 1 juli 2026 och avser tid från den 11 januari 2027.</p>
+     <p><strong>Inom Europeiska ekonomiska samarbetsområdet (EES).</strong> Ett kreditinstitut som omfattas av <a href="lagar.html#lbf/K4P1">4 kap. 1 § LBF</a> kan använda sitt hemlandstillstånd i Sverige. För en filial är huvudregeln att verksamheten får börja två månader efter att den svenska tillsynsmyndigheten fått den föreskrivna underrättelsen från hemlandsmyndigheten. För tjänster utan filial kan verksamheten börja när underrättelsen om tjänsterna har kommit fram.</p>
+     <p><strong>Utanför EES.</strong> Fram till den 11 januari 2027 finns bestämmelserna om filialtillstånd i <a href="lagar.html#lbf/K4P4">4 kap. 4–5 §§ LBF</a>. Då träder nya regler för tredjelandsfilialer i kraft i 1 a kap. 56–59 §§ tillsynslagen. De gäller redan för ansökningar som lämnats in från den 1 juli 2026 och avser tid från den 11 januari 2027.</p>
      <p>Övergångsbestämmelserna anger också vilka avtal tillståndsplikten omfattar. De ska ha ingåtts efter den 10 juli 2026 och avse nya förpliktelser.</p>
-     <div class="refs"><span>4 kap. 1, 2 och 4–7 §§ LBF · SFS 2026:1065 · Punkterna 1–3 i övergångsbestämmelserna till SFS 2026:1072</span> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-35">CRD artikel 35</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-39">CRD artikel 39</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP56~comment">1 a kap. 56 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP57~comment">1 a kap. 57 § tillsynslagen</a></div>
+     <div class="refs"><a href="lagar.html#lbf/K4P1">4 kap. 1, 2 och 4–7 §§ LBF</a> <a href="lagar.html#lbf/K4P4@2026-12-18~lbf/K4P4@2027-01-11">4 kap. 4 § LBF · SFS 2026:1065</a> <span>Punkterna 1–3 i övergångsbestämmelserna till SFS 2026:1072</span> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-35">CRD artikel 35</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-39">CRD artikel 39</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP56~comment">1 a kap. 56 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP57~comment">1 a kap. 57 § tillsynslagen</a></div>
     </details>
    </div>
   </section>
@@ -402,7 +407,7 @@
      <p>En direkt eller indirekt ägarandel är kvalificerad om den motsvarar minst <strong>10 procent av kapitalet eller rösterna</strong>. Även ett mindre innehav räknas om det ger möjlighet till väsentligt inflytande över ledningen.</p>
      <p>Vid köp krävs tillstånd i förväg. Ytterligare tillstånd krävs när innehavet ökas så att det når eller passerar 20, 30 eller 50 procent, eller så att institutet blir ett dotterföretag.</p>
      <p>Prövningen gäller förvärvarens lämplighet och om förvärvet är ekonomiskt sunt.</p>
-     <div class="refs"><span>1 kap. 5 och 5 a §§ samt 14 kap. 1 och 2 §§ LBF</span> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-22">CRD artikel 22</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-23">CRD artikel 23</a></div>
+     <div class="refs"><a href="lagar.html#lbf/K1P5">1 kap. 5 och 5 a §§ LBF</a> <a href="lagar.html#lbf/K14P1">14 kap. 1 och 2 §§ LBF</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-22">CRD artikel 22</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-23">CRD artikel 23</a></div>
     </section>
     <section id="vasentligt-forvarv" tabindex="-1">
      <p class="kicker">Åtagandet för köparen</p>
@@ -419,13 +424,13 @@
      <summary>Vad behöver säljaren och banken göra?</summary>
      <p>En ägare som beslutar att avyttra ett kvalificerat innehav eller minska det så att en relevant gräns underskrids ska underrätta tillsynsmyndigheten skriftligen. Kreditinstitutet ska i sin tur snarast anmäla de förvärv och avyttringar som omfattas när det får kännedom om dem.</p>
      <p>Om säljaren själv omfattas av reglerna om väsentliga innehav finns även en särskild underrättelseskyldighet vid en planerad avyttring.</p>
-     <div class="refs"><span>14 kap. 3–4 §§ LBF</span> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP20~comment">1 a kap. 20 § tillsynslagen</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-25">CRD artikel 25</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-27d">CRD artikel 27d</a></div>
+     <div class="refs"><a href="lagar.html#lbf/K14P3">14 kap. 3–4 §§ LBF</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP20~comment">1 a kap. 20 § tillsynslagen</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-25">CRD artikel 25</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-27d">CRD artikel 27d</a></div>
     </details>
     <details id="agarledning">
      <summary>Vad är skillnaden mellan ledningsprövning och ägarledningsprövning?</summary>
      <p>Vid en ledningsprövning är det personerna i institutets egen ledning som står i fokus. Vid en ägarledningsprövning ligger fokus på ledningen hos en juridisk person som äger ett kvalificerat innehav i institutet.</p>
      <p>Om ett sådant ägarbolag byter vd ska ägarbolaget snarast anmäla ändringen. Bankens egen vd kan samtidigt sitta kvar.</p>
-     <div class="refs"><span>3 kap. 2, 4 a och 4 b §§ samt 14 kap. 5 § LBF</span> <a href="#ledningsprovning">Bankens egen ledning</a></div>
+     <div class="refs"><a href="lagar.html#lbf/K3P2">3 kap. 2, 4 a och 4 b §§ LBF</a> <a href="lagar.html#lbf/K14P5">14 kap. 5 § LBF</a> <a href="#ledningsprovning">Bankens egen ledning</a></div>
     </details>
    </div>
   </section>
@@ -480,7 +485,7 @@
     </div>
    </div>
    <p class="formula-note">Förenklat exempel med två svenska banker i olika grupper. Bank A äger inga aktier i Bank B före köpet. Kapitalandel och röstandel är lika. Beräkningen ger samma resultat individuellt och på gruppnivå. Vi antar att inget undantag gäller. Beloppen är fiktiva.</p>
-   <div class="refs"><span>14 kap. 1–2 b §§ LBF</span> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP8~comment">1 a kap. 8 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP10~comment">1 a kap. 10 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP14~comment">1 a kap. 14 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP15~comment">1 a kap. 15 § tillsynslagen</a></div>
+   <div class="refs"><a href="lagar.html#lbf/K14P1">14 kap. 1–2 b §§ LBF</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP8~comment">1 a kap. 8 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP10~comment">1 a kap. 10 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP14~comment">1 a kap. 14 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP15~comment">1 a kap. 15 § tillsynslagen</a></div>
   </section>
 
   <section class="chapter" id="strukturandringar" tabindex="-1">
@@ -492,7 +497,7 @@
      <p>Anta att ett nytt moderbolag läggs ovanför banken. Om det är ett finansiellt holdingföretag eller blandat finansiellt holdingföretag som omfattas av 1 a kap. 1 § tillsynslagen ska det ansöka om godkännande eller om undantag från kravet.</p>
      <p>Vid godkännande prövas bland annat om ansvarsfördelningen gör det möjligt att uppfylla reglerna på gruppnivå och om strukturen medger effektiv tillsyn. Ett undantag förutsätter att samtliga villkor i 3 § är uppfyllda. Bland annat behöver ett annat företag i gruppen ha det föreskrivna ansvaret.</p>
      <p>En ägarprövning kan pågå samtidigt. Då finns särskilda regler om samordning av bedömningsperioderna. Ägarprövningen och godkännandet av holdingföretaget besvarar fortfarande olika frågor.</p>
-     <div class="refs"><span>14 kap. 2 c § LBF</span> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP1~comment">1 a kap. 1 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP2~comment">1 a kap. 2 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP3~comment">1 a kap. 3 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP4~comment">1 a kap. 4 § tillsynslagen</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-21a">CRD artikel 21a</a></div>
+     <div class="refs"><a href="lagar.html#lbf/K14P2c">14 kap. 2 c § LBF</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP1~comment">1 a kap. 1 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP2~comment">1 a kap. 2 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP3~comment">1 a kap. 3 § tillsynslagen</a> <a href="https://intenze1337.github.io/tillsynslagen-lasare/#K1aP4~comment">1 a kap. 4 § tillsynslagen</a> <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-21a">CRD artikel 21a</a></div>
     </details>
     <details id="vasentlig-overforing">
      <summary>Tillgångar och skulder – när är en överföring väsentlig?</summary>
@@ -522,6 +527,11 @@
     <section class="shelf" id="svenska-forfattningar" aria-labelledby="heading-svenska-forfattningar">
      <h2 id="heading-svenska-forfattningar">Svenska författningar</h2>
      <div class="entries">
+      <a class="source" href="lagar.html#lbf" data-keywords="lag lagen om bank- och finansieringsrörelse"><strong>LBF</strong><span>2004:297</span></a>
+     </div>
+     <p class="longname">Lag (2004:297) om bank- och finansieringsrörelse</p>
+     <div class="related"><a href="lagar.html#lbf/K1P5">Definitioner</a><a href="lagar.html#lbf/K2P1">Tillstånd</a><a href="lagar.html#lbf/K13P1">Tillsyn</a><a href="lagar.html#lbf/K15P1">Ingripanden</a></div>
+     <div class="entries">
       <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/" data-keywords="lag om särskild tillsyn över kreditinstitut och värdepappersbolag"><strong>Tillsynslagen</strong><span>2014:968</span></a>
      </div>
      <p class="longname">Lag (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag</p>
@@ -530,6 +540,7 @@
     <section class="shelf" id="forarbeten" aria-labelledby="heading-forarbeten">
      <h2 id="heading-forarbeten">Förarbeten</h2>
      <div class="entries">
+      <a class="source" href="lagar.html#lbf/forarbeten" data-keywords="propositioner ändringsregister"><strong>Förarbetsförteckning</strong><span>LBF</span></a>
       <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/#forarbetsforteckning" data-keywords="propositioner"><strong>Förarbetsförteckning</strong><span>Tillsynslagen</span></a>
      </div>
     </section>
@@ -560,7 +571,7 @@
     </section>
    </div>
   </div>
-  <div class="upcoming"><p class="status">Under uppbyggnad</p><p>Lagen om bank- och finansieringsrörelse (LBF), förvaltningslagen, myndighetsföreskrifter, rättspraxis och tillsynspraxis.</p></div>
+  <div class="upcoming"><p class="status">Under uppbyggnad</p><p>Förvaltningslagen, myndighetsföreskrifter, rättspraxis och tillsynspraxis.</p></div>
  </section>
  <section class="view" id="larobocker" aria-label="Läroböcker">
   <h2 class="fallback">Läroböcker</h2>

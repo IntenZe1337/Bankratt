@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagar · Bankrätt</title>
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="symbol.svg?v=3" type="image/svg+xml">
+<link rel="stylesheet" href="manrope.css">
+<link rel="stylesheet" href="portal.css?v=6">
+<link rel="stylesheet" href="lagar/lasning.css?v=6">
+<script src="tema.js?v=6" defer></script>
+<script src="lagar/register.js?v=6" defer></script>
+<script src="lagar/uppslag.js?v=6" defer></script>
+<script src="lagar/lasning.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#lagtext">Till lagtexten</a>
+<header><div class="wrap head">
+ <a href="./" class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M5 3h16c14 0 17 11 9 16 11 5 7 18-7 18H5V3Zm9 7v7h7c6 0 6-7 0-7Zm0 13v7h9c6 0 6-7 0-7Z" fill-rule="evenodd"/><path fill="#59b9a2" d="M5 37V22h9v8Z"/></svg>Bankrätt</a>
+<nav aria-label="Huvudmeny">
+  <a href="./#amnesomraden">Ämnesområden</a>
+  <a href="./#rattskallor" aria-current="page">Rättskällor</a>
+  <a href="./#larobocker">Läroböcker</a>
+ </nav>
+ <button type="button" class="theme" hidden aria-label="Växla färgtema"><svg class="icon sun" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1"/></svg><svg class="icon moon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button>
+</div></header>
+<noscript><p class="wrap">Slå på JavaScript för att använda lagläsaren eller <a href="https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2004297-om-bank-och-finansieringsrorelse_sfs-2004-297/">läs LBF hos riksdagen</a>.</p></noscript>
+<main id="reader">
+ <div class="mast">
+  <div><p class="eyebrow" id="series">Svenska författningar</p><h1 id="lawname">Lagar</h1></div>
+  <div class="actions">
+   <button id="compare" aria-pressed="false" data-icon="split">Jämför</button>
+   <button id="saved" data-icon="pin">Sparat</button>
+   <button id="menu" data-icon="menu">Läsmeny</button>
+  </div>
+ </div>
+ <div class="tools">
+  <button id="toggle" aria-expanded="true" aria-controls="contents" data-icon="list">Innehåll</button>
+  <div class="finder">
+   <form role="search" autocomplete="off">
+    <span data-icon="find"></span><input id="query" type="search" maxlength="160" spellcheck="false" aria-label="Sök i lagtexten eller gå till ett lagrum" aria-controls="result" placeholder="Sök i lagen eller gå till ett lagrum"><kbd>/</kbd>
+    <button>Sök</button>
+   </form>
+   <div id="result" hidden><div class="resultbar"><strong id="count" role="status"></strong><button data-icon="x" aria-label="Stäng träfflista"></button></div><div id="list"></div></div>
+  </div>
+  <button id="repeat" hidden>Träffar</button>
+  <button id="changes" data-icon="date">Ändringar</button>
+  <button id="works" data-icon="book">Förarbeten</button>
+ </div>
+ <div id="comparebar" hidden>
+  <div class="switches"><button id="first">Ruta 1</button><button id="second">Ruta 2</button></div>
+  <label><input id="both" type="checkbox" checked> Sök i båda</label>
+  <label id="followLabel"><input id="follow" type="checkbox"> Samma lagrum</label>
+  <button id="layout">Stapla</button><button id="single" data-icon="x">Avsluta</button>
+ </div>
+ <div id="desk">
+  <aside id="contents" aria-label="Innehållsförteckning">
+   <div class="tochead"><strong id="tocname">Innehåll</strong><button id="hide" data-icon="x" aria-label="Stäng innehåll"></button></div>
+   <input id="filter" type="search" aria-label="Filtrera innehållet" placeholder="Filtrera kapitel och rubriker">
+   <div id="chapters"></div>
+  </aside>
+  <div id="panes"><p role="status">Hämtar lagtexten …</p></div>
+ </div>
+ <div id="foot"><button id="info">Om källorna</button><span id="review"></span></div>
+</main>
+<dialog id="modal" aria-labelledby="modalHeading"><div class="modalhead"><h2 id="modalHeading"></h2><button aria-label="Stäng" data-icon="x" id="dismiss"></button></div><div id="detail"></div></dialog>
+<div id="toast" role="status"></div>
+</body>
+</html>
