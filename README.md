@@ -98,6 +98,8 @@ Skriv exempelvis `13:3` eller `13 kap. 3 §` i **Paragrafsök**. **Fritext i lag
 
 Välj **Alla författningskommentarer** under exempelvis [13 kap. 3 § LBF](lagar.html#lbf/K13P3). Läs från den äldsta kommentaren eller hoppa med datumknapparna. Utdragen länkar till originalen. Där en ny bestämmelse har fått ett äldre nummer går det att växla mellan bestämmelserna i läsvyn. Saknade kommentarer markeras.
 
+Öppna **FAQ** i rubrikraden för att läsa hur kommentarerna kopplas till paragraferna, vad datumen avser och vilka förarbeten som ingår. **Tillbaka** eller Escape tar dig till samma läsposition. Frågorna och länkarna till originalkällorna finns också under **Källor och FAQ** i sidfoten och läsmenyn.
+
 På bred skärm läser du kommentarerna i den blå högerspalten. Den gröna vänsterspalten visar laglydelsen för samma datum. Långa lagutdrag kan rullas separat. På smal skärm visas kommentarerna i en spalt. Välj **Visa laglydelse** vid ett datum för att läsa utdraget i ett eget fönster på båda skärmstorlekarna. **Tillbaka** eller Escape tar dig till samma plats i kommentarerna.
 
 Välj en understruken avsnittshänvisning i **Alla författningskommentarer** eller **Historik och kommentar**. Prova **avsnitt 4.8** i [15 kap. 14 § LBF](lagar.html#lbf/K15P14) eller **avsnitten 11.2–11.4** i [22 § förvaltningslagen](lagar.html#fl/P22). Varje avsnitt har en egen länk till rubriken i propositionen. Där det finns ett kort utdrag ur skälen på en annan sida länkas också den sidan. Välj hänvisningen igen för att fälla ihop den. Utdragen ingår inte i sparade citat av kommentaren.

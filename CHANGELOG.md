@@ -24,6 +24,8 @@
 
 ### Ändrat
 
+- 2026-12-19. Lagläsaren samlar återkommande förklaringar om författningskommentarer, historiska lydelser och förarbeten under **Källor och FAQ**. Frågorna kan öppnas direkt i läsvyn utan att läspositionen går förlorad.
+
 - 2026-12-19. Kapitalöversikten preciserar vilka aspekter av en risk som får omfattas av pelare 2-vägledningen när ett särskilt krav redan gäller enligt artikel 104b.4 i CRD.
 
 - 2026-12-19. **Alla författningskommentarer** i LBF och förvaltningslagen visar laglydelsen till vänster och kommentaren till höger. Kommentaren styr radens höjd. På smala skärmar öppnas laglydelsen vid behov utan att läspositionen går förlorad.

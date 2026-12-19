@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post12"
+__version__ = "2026.12.19.post13"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -136,6 +136,32 @@ def check_columns(page, click, width):
     assert abs(scroll.evaluate("el=>el.scrollTop") - before) <= 1
 
 
+def check_faq(page, click):
+    """Kontrollera metodförklaringar och originalkällor för den valda lagen."""
+    loc = page.locator
+    expect(loc("#info")).to_have_text("Källor och FAQ")
+    click("#info")
+    expect(loc("#modalHeading")).to_have_text("Källor och FAQ")
+    expect(loc(".faq details[open]")).to_have_count(0)
+    method = loc(".faq details").filter(has_text="Hur kopplas")
+    question = method.locator("summary")
+    question.press("Enter")
+    expect(method.locator("p").first).to_be_visible()
+    expect(method).to_contain_text("rubriker")
+    expect(method).to_contain_text("proposition")
+    question.press("Space")
+    expect(method.locator("p").first).to_be_hidden()
+    expect(loc(".faq a").first).to_have_attribute(
+        "href", page.evaluate("bankrattLagar.lbf.url")
+    )
+    expect(loc(".faq a")).to_have_count(4)
+    click("#dismiss")
+    click("#menu")
+    click('dialog button:text-is("Källor och FAQ")')
+    expect(loc(".faq")).to_be_visible()
+    click("#dismiss")
+
+
 def check_reasons(page, click):
     """Kontrollera citat, avsnittsintervall, osäker hänvisning och sökmarkering."""
     loc = page.locator
@@ -158,6 +184,8 @@ def check_reasons(page, click):
     expect(quote).to_have_text(original)
     click("#dismiss")
     click('.selected button:text-is("Historik och kommentar")')
+    expect(loc("#detail")).not_to_contain_text("Utdrag ur kommentaren")
+    expect(loc("#detail")).not_to_contain_text("Radbrytningar har anpassats")
     click(".historyGrid .reason-cite")
     expect(loc(".reason-preview a")).to_contain_text("2014/15:57")
     click("#dismiss")
@@ -366,6 +394,7 @@ def run(browser, url, width):
         "href", page.evaluate("bankrattLagar.lbf.url") + "#K13P3"
     )
     click("#dismiss")
+    check_faq(page, click)
     comments = loc(".selected .all-comments")
     expect(comments).to_have_accessible_name("Alla författningskommentarer")
     click(".selected .all-comments")
@@ -373,6 +402,8 @@ def run(browser, url, width):
     expect(loc(".reading-intro")).to_contain_text("2 kommentarer · äldst först")
     entries = loc(".reading-entry")
     expect(entries).to_have_count(2)
+    expect(loc(".reading-quote > .source-note")).to_have_count(0)
+    expect(loc(".reading-history")).not_to_contain_text("Maskinellt kopplat")
     check_columns(page, click, width)
     sources = [("2004", "2002/03:139"), ("2014", "2013/14:228")]
     for n, (year, prop) in enumerate(sources):
@@ -381,6 +412,12 @@ def run(browser, url, width):
     click(".reading-rail button:last-child")
     expect(entries.last.locator("h3")).to_be_focused()
     assert loc(".reading-scroll").evaluate("el=>el.scrollTop>0")
+    top = loc(".reading-scroll").evaluate("el=>el.scrollTop")
+    click("#faqShortcut")
+    expect(loc(".faq")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(loc("#faqShortcut")).to_be_focused()
+    assert loc(".reading-scroll").evaluate("el=>el.scrollTop") == top
     page.keyboard.press("Escape")
     expect(loc("dialog")).to_be_hidden()
     expect(loc(".selected")).to_have_attribute("data-id", "K13P3")
@@ -498,6 +535,7 @@ def run(browser, url, width):
     chosen("T2026-1064")
     page.goto(url + "lagar.html#lbf/forarbeten")
     expect(loc("dialog")).to_be_visible()
+    expect(loc("#detail")).not_to_contain_text("Urval, kontrollera alltid PDF")
     assert loc(".sourceblock").count() == 88
     page.fill("#detail input", "2025/26:253")
     assert loc(".sourceblock").count() == 3
@@ -583,6 +621,15 @@ def all_chapters(browser, url):
             }
             assert len(ids) == len(expected) and set(ids) == expected, (date, chapter)
         print("Alla kapitel verifierade", date, flush=True)
+    page.goto(url + "lagar.html#lbf/K7P3")
+    page.locator('[data-id="K7P3"] .all-comments').click()
+    expect(page.locator(".reading-quote > a").first).to_contain_text(
+        "Gemensam kommentar · 3–8 §§"
+    )
+    expect(page.locator(".reading-history")).not_to_contain_text(
+        "Kontrollerat textställe"
+    )
+    page.keyboard.press("Escape")
     # Samma SFS flyttar flera paragrafer ett steg samtidigt.
     page.goto(url + "lagar.html#lbf/K15P1d")
     page.locator('[data-id="K15P1d"] .all-comments').click()
@@ -767,6 +814,11 @@ def administration(browser, url):
     loc('#svenska-forfattningar a[href="lagar.html#fl"]').click()
     expect(loc(".selected")).to_have_attribute("data-id", "P1")
     expect(loc(".selected .all-comments")).to_be_visible()
+    loc("#info").click()
+    expect(loc(".faq a").first).to_have_attribute(
+        "href", page.evaluate("bankrattLagar.fl.url")
+    )
+    loc("#dismiss").click()
     expect(loc("#chapters details")).to_have_count(9)
     expect(loc("#chapters a")).to_have_count(50)
     expect(loc(".selected .cross")).to_have_text("5–8 §§")
