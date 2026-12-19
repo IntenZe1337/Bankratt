@@ -201,28 +201,25 @@
     const next = local[index+1];
     const example = el('section','worked');
     example.append(el('h2','','I praktiken'),el('p','',item.example));
-    const scene = el('div','scene');
-    scene.append(el('div','eyebrow','Fallet Åbanken'),el('p','',item.scene));
-    page.append(el('p','eyebrow', 'Kapitel ' + number(index+1) + ' / ' + local.length + '   ·   ' + item.title),
-      el('h1','',item.question),scene);
-    const origin = item.history || (item.code === 'kapital' && window.capitalHistory?.[item.id]);
-    if (origin) {
-      const past = el('section','history');
-      past.append(el('div','eyebrow','Hur regeln växte fram'),el('h2','',origin.title));
-      for (const p of origin.text) past.append(el('p','',p));
-      const purpose = el('p','reason');
-      purpose.append(el('strong','','Syftet. '),origin.purpose);
-      const notes = el('details');
-      notes.append(el('summary','','Källor till bakgrunden'));
-      for (const [label,url] of origin.links) {
-        const a = link(label + ' ↗',url,'under');
-        a.target = '_blank';
-        a.rel = 'noopener';
-        notes.append(a);
-      }
-      past.append(purpose,notes);
-      page.append(past,el('h2','apply','Tillbaka till Åbanken'));
+    const origin = item.history || window.bankBackground[code][item.id];
+    const past = el('section','history');
+    past.append(el('div','eyebrow','Bakgrund'),el('h2','',origin.title));
+    for (const p of origin.text) past.append(el('p','',p));
+    const purpose = el('div','reason');
+    purpose.append(el('div','eyebrow','Syfte'),el('p','',origin.purpose));
+    const notes = el('details');
+    notes.append(el('summary','','Källor till bakgrunden'));
+    for (const [label,url] of origin.links) {
+      const a = link(label + ' ↗',url,'under');
+      a.target = '_blank';
+      a.rel = 'noopener';
+      notes.append(a);
     }
+    past.append(purpose,notes);
+    const scene = el('section','scene');
+    scene.append(el('div','eyebrow','Fallet Åbanken'),el('h2','',item.question),el('p','',item.scene));
+    page.append(el('p','eyebrow', 'Kapitel ' + number(index+1) + ' / ' + local.length + '   ·   ' + titles[code]),
+      el('h1','',item.title),el('p','introduction',origin.lead),past,scene);
     const prose = el('div','prose');
     for (const p of item.body) prose.append(el('p','',p));
     page.append(prose);
@@ -236,7 +233,7 @@
     page.append(sources(item), challenge(item,'quiz'));
     const recap = el('section','recap');
     recap.append(el('div','eyebrow','Förklara med egna ord'),el('h2','',item.recall[0]),recall(item));
-    if (origin?.review) {
+    if (origin.review) {
       const review = el('div','past-question');
       const answer = el('details');
       answer.append(el('summary','','Visa förklaringen'),el('p','',origin.review[1]));

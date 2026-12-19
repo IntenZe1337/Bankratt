@@ -39,6 +39,9 @@ progress::-webkit-progress-value{background:var(--accent);border-radius:4px}
 #lektion .eyebrow{text-align:left}
 .scene{position:relative;isolation:isolate;border-radius:14px;padding:20px 110px 22px 24px;margin:23px 0 25px;background:var(--paper);color:var(--inkprint);font-weight:630;line-height:1.56}
 .scene .eyebrow{color:inherit}
+.scene h2{margin-bottom:10px}
+.scene p{font-weight:510}
+.introduction{font-size:1.13em;line-height:1.63;margin:18px 0 25px;text-wrap:pretty}
 .scene:after{content:"";position:absolute;inset:0 0 0 auto;width:102px;opacity:.88;background:var(--emblem) no-repeat right bottom / contain;z-index:-1}
 body[data-book="styrning"]{--emblem:url(styrning.svg)}
 body[data-book="kapital"]{--emblem:url(kapital.svg)}
@@ -110,10 +113,10 @@ meter::-webkit-meter-optimum-value{background:var(--accent)}
 }
 .history{border-block:1px solid var(--line);padding-block:20px 10px}
 .history p{margin-top:14px}
-.history .reason{color:var(--accent);border-left:3px solid currentColor;padding-left:16px;font-weight:580}
+.history .reason{margin-block:20px 10px;color:var(--accent);border-left:3px solid currentColor;padding-left:16px;font-weight:580}
 .history summary,.levels summary{color:var(--accent);font-size:.94rem;padding:10px 0}
 .history .under{margin-top:4px;min-height:32px}
-.apply{margin:24px 0 12px}
+.history .reason p{margin:0}
 .deeper{margin:0 0 20px}
 .level-controls{display:flex;flex-wrap:wrap;gap:6px;padding:12px 0}
 .level-controls button{border:1px solid var(--border);padding:8px 11px;font-size:.92rem;font-weight:680;min-height:42px;border-radius:8px}

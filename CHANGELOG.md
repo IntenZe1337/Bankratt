@@ -26,6 +26,8 @@
 
 ### Ändrat
 
+- 2026-12-19. De 31 kapitlen om styrning, kapitaltäckning och tillstånd inleds med en förklaring, historisk bakgrund, syfte och källor. Fallfrågan visas när Åbanken introduceras.
+
 - 2026-12-19. På sidan **Rättskällor** får korten större rubriker i Georgia. ÖUP och IRK har egna tonade rubrikrader med lättare förklaringstext. En pil markerar varje källänk i korten.
 
 - 2026-12-19. Lagläsaren samlar återkommande förklaringar om författningskommentarer, historiska lydelser och förarbeten under **Källor och FAQ**. Frågorna kan öppnas direkt i läsvyn utan att läspositionen går förlorad.

@@ -8,11 +8,12 @@
   const riks = 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/';
   window.capitalHistory = {
     forlust: {
+      lead: 'Banker finansierar en stor del av sin utlåning med pengar som de själva lånar, bland annat av sparare. Om en låntagare inte kan betala har spararna ändå kvar sina fordringar. Vem bär då förlusten? Svaret förklarar varför banken behöver eget kapital.',
       title: '1990–1992 · När hyrorna sinade och husen föll i värde',
       text: [
         'När Sverige avreglerade kreditmarknaden under andra halvan av 1980-talet blev det enklare att låna. Köpare av kontorshus räknade med stigande priser vid sidan av hyrorna. Bankerna var ovana vid att bedöma riskerna i en så snabbt växande utlåning.',
-        'I oktober 1990 ställde finansbolaget Nyckeln in betalningarna. Priserna på kommersiella fastigheter föll. Tänk på en långivare som räknat med två skydd. Först ska hyrorna räcka till räntan. I andra hand kan huset säljas. När lokaler står tomma vill också nästa köpare betala mindre för huset. Båda skydden kan alltså försvagas samtidigt.',
-        'Vid rekonstruktionen av Nordbanken 1992 hamnade en stor del av problemkrediterna hos Securum. Staten fick skjuta till kapital. I Åbankens fall börjar vi ett steg tidigare. Vem bär förlusten när lånefordran sjunker i värde medan bankens skulder ligger kvar?'
+        'I oktober 1990 ställde finansbolaget Nyckeln in betalningarna. Priserna på kommersiella fastigheter föll. Minskade hyresintäkter gjorde det svårare att betala räntor på lånen. Samtidigt blev fastigheterna mindre värda som säkerhet. Båda skydden för långivarna försvagades på en gång.',
+        'Vid rekonstruktionen av Nordbanken 1992 hamnade en stor del av problemkrediterna hos Securum. Staten fick skjuta till kapital. Krisen visade hur kreditförluster kan förbruka ägarnas kapital och till slut bli en fråga för hela samhället.'
       ],
       review: [
         'Varför var en pant i ett kontorshus ett svagare skydd än banken trodde under 1990-talskrisen?',
@@ -25,11 +26,12 @@
       ]
     },
     kapitalbas: {
+      lead: 'En bank kan få in pengar på flera sätt. Det avgörande för dess motståndskraft är vilka av pengarna som får täcka förluster medan verksamheten fortsätter. Det är den egenskapen som avses med kapitalets kvalitet.',
       title: '2007–2010 · Vilket kapital bar faktiskt förlusten?',
       text: [
         'Under den globala finanskrisen som började 2007 fick banker skriva ned lån och andra tillgångar. Förlusterna slog mot vinsten och därmed mot det egna kapitalet. Samtidigt kunde bankerna i olika länder räkna in olika slags finansiering i sin rapporterade kapitalbas. Hur stor del av kapitalet kunde bära en förlust medan banken fortsatte sin verksamhet? Det var svårt för en utomstående att avgöra.',
         'I december 2010 lade Baselkommittén fram en ny internationell standard för bankernas kapital som en del av Basel III. Stamaktier och vinster som ägarna låtit stå kvar i banken fick större vikt. Kommittén skärpte också villkoren för andra instrument och gjorde avdragen mer enhetliga.',
-        'Pröva finanschefens förslag med en fråga. Om Åbanken förlorar en miljon i morgon, kan de nya pengarna bära den förlusten eller är banken fortfarande skyldig någon hela miljonen?'
+        'Därmed blev villkoren för finansieringen viktiga för tillsynen. Vem har rätt att få pengarna tillbaka? Vem tar en förlust först? Svaren avgör hur stort skydd finansieringen ger.'
       ],
       review: [
         'Två banker redovisar lika mycket kapital. Varför kunde den ena behöva nya pengar från ägarna tidigare under finanskrisen?',
@@ -42,10 +44,11 @@
       ]
     },
     riskvikt: {
-      title: '1988 · Varför fick två hundralappar olika vikt?',
+      lead: 'Utlåningens storlek säger hur mycket kunderna är skyldiga banken. För att bedöma hur mycket kapital banken behöver måste man också fråga hur stor förlust den riskerar. En riskvikt är ett sätt att låta den bedömningen påverka hur tungt en fordran räknas.',
+      title: '1988 · Lån delas in efter risk',
       text: [
         'Skuldkrisen i Latinamerika i början av 1980-talet väckte oro för att stora internationella banker hade allt mindre kapital i förhållande till sina risker. Länderna ställde olika krav. En bank kunde få en konkurrensfördel enbart genom att höra hemma i ett land med lägre krav.',
-        'Basel I från 1988 gav länderna ett gemensamt sätt att räkna. Ett lån på 100 med fullgod säkerhet i en bostad kunde under vissa villkor väga 50. En vanlig osäkrad fordran på ett privat företag vägde 100. Båda kunderna var fortfarande skyldiga banken 100. Det här är historiska vikter.',
+        'Basel I från 1988 gav länderna ett gemensamt sätt att räkna. Fordringarna delades in i breda grupper. Vissa bostadslån med säkerhet fick en lägre riskvikt än vanliga lån till privata företag. Det var en tidig form av den riskvägning som dagens regler bygger vidare på.',
         'Det blev lättare att jämföra banker. Samtidigt kunde två företag med helt olika förmåga att betala hamna i samma kategori. I Basel II från 2004 öppnade kommittén därför för att banker med tillsynsmyndighetens tillstånd skulle få använda egna bedömningar av kreditrisken.'
       ],
       review: [
@@ -60,11 +63,12 @@
       ]
     },
     golv: {
+      lead: 'Banker kan använda sina egna erfarenheter av kreditförluster för att bedöma framtida risker. Det kan ge en mer träffsäker beräkning. Samtidigt blir det svårare att veta om skillnader mellan banker beror på lånen eller på sättet att räkna.',
       title: '2017–2025 · Hur mycket får modellen avgöra?',
       text: [
-        'Ge två banker precis samma tillgångar och låt dem använda var sin riskmodell. Hur olika kan resultatet bli? I en studie som Internationella regleringsbanken (BIS) redovisade 2018 kunde skillnaden i kapitalrelation bli upp till fyra procentenheter vid en jämförelsenivå på tio procent. En läsare kunde alltså få intrycket att den ena banken var mycket starkare enbart på grund av modellvalen.',
+        'En studie som Internationella regleringsbanken (BIS) redovisade 2018 jämförde bankernas beräkningar för samma tillgångar. Skillnaden i kapitalrelation kunde bli upp till fyra procentenheter vid en jämförelsenivå på tio procent. En bank kunde alltså framstå som betydligt starkare enbart på grund av modellvalen.',
         'När Baselkommittén slutförde reformpaketet 2017 behöll den möjligheten att använda interna modeller men satte en gräns för hur långt det sammanlagda beräkningsunderlaget får sjunka jämfört med schablonmetoderna. Det gör bankerna lättare att jämföra. Priset är att även en väl underbyggd modell kan få mindre genomslag.',
-        'EU beslutade om genomförandet i förordning 2024/1623. Infasningen av golvet började 2025. Det är därför Åbanken måste kontrollera både beräkningsmetoden och kalenderåret.'
+        'EU beslutade om genomförandet i förordning 2024/1623. Infasningen av golvet började 2025. Under övergången spelar därför både beräkningsmetoden och kalenderåret roll.'
       ],
       review: [
         'Vad skulle hända med jämförbarheten om en bank fick sänka kapitalkravet obegränsat genom ett modellbyte?',
@@ -78,6 +82,7 @@
       ]
     },
     miniminivaer: {
+      lead: 'Ett kapitalkrav behöver ge svar på två frågor. Hur mycket kapital finns det sammanlagt? Hur stor del av det kan bära förluster direkt? För att båda svaren ska gå att kontrollera behövs flera gränser som gäller samtidigt.',
       title: '2013–2014 · Åtta procent stod kvar men innehållet ändrades',
       text: [
         'Den som jämför Basel I från 1988 med EU:s tillsynsförordning från 2013 kan lätt missa skärpningen. Båda anger åtta procent för det totala kapitalet i förhållande till det riskvägda beloppet. Titta i stället på vad som måste finnas inuti de åtta procenten.',
@@ -96,15 +101,16 @@
       ]
     },
     pelare: {
-      title: '2004–2015 · När hundra låntagare är beroende av en enda fabrik',
+      lead: 'Gemensamma regler gör det möjligt att jämföra banker. De säger mindre om vilka kunder som kan få svårt att betala samtidigt. För att upptäcka den sårbarheten behöver tillsynen också se hur just den enskilda bankens risker hänger ihop.',
+      title: '2004–2015 · Tillsynen får en egen plats i kapitalreglerna',
       text: [
-        'Tänk dig två banker med hundra företagslån var och samma minimikrav. Den ena har kunder över hela landet. Den andra har lånat ut till hundra underleverantörer som alla behöver beställningar från samma fabrik. Om fabriken stänger kan många kunder samtidigt få svårt att betala. Det syns dåligt när man granskar en kund i taget.',
+        'De första internationella kapitalkraven förde samman lån i breda riskklasser. Det gjorde bankernas beräkningar mer enhetliga. Ett problem återstod. Ett starkt beroende av en enda kund, bransch eller region kunde döljas i totalsumman. Det kallas koncentrationsrisk.',
         'I Basel II från 2004 fick minimikraven i pelare 1 två komplement. I pelare 2 bedömer banken sitt samlade kapitalbehov och tillsynsmyndigheten granskar bedömningen. I pelare 3 får utomstående insyn genom uppgifter som banken måste offentliggöra.',
-        'Delar av EU:s kapitaltäckningsdirektiv införlivades genom den svenska tillsynslagen, som trädde i kraft den 2 augusti 2014. Året därpå beskrev FI hur myndigheten avsåg att bedöma koncentration till enskilda kunder, branscher och geografiska områden. En individuell bedömning kan fånga Åbankens lokala beroenden men kräver att FI förklarar varför just den banken behöver mer kapital.'
+        'Delar av EU:s kapitaltäckningsdirektiv införlivades genom den svenska tillsynslagen, som trädde i kraft den 2 augusti 2014. Året därpå beskrev Finansinspektionen (FI) hur myndigheten avsåg att bedöma koncentration till enskilda kunder, branscher och geografiska områden.'
       ],
       review: [
-        'Vad missar en granskare som bara räknar antalet låntagare i exemplet med fabriken?',
-        'Hundra olika kunder kan förlora sin betalningsförmåga samtidigt om deras inkomster är beroende av samma fabrik. Banken och tillsynsmyndigheten måste undersöka detta gemensamma beroende.'
+        'Vad missar en granskare som bara räknar antalet låntagare hos Åbanken?',
+        'Flera kunder kan förlora sin betalningsförmåga samtidigt om deras inkomster är beroende av samma verkstad. Banken och tillsynsmyndigheten måste undersöka detta gemensamma beroende.'
       ],
       purpose: 'Pelare 2 ska fånga väsentliga risker som de gemensamma beräkningarna missar eller underskattar.',
       links: [
@@ -115,11 +121,12 @@
       ]
     },
     buffert: {
+      lead: 'När ekonomin försvagas behöver många företag låna samtidigt som bankerna blir försiktigare. Om bankerna då minskar sin utlåning kan nedgången fördjupas. En kapitalbuffert är en extra marginal som byggs upp i förväg för att kunna användas när ekonomin pressas.',
       title: 'Mars 2020 · Varför sänkte FI ett kapitalkrav när risken ökade?',
       text: [
-        'När pandemin bröt ut förlorade många företag intäkter. Föreställ dig en restaurang som fortfarande behöver betala löner och hyra. Om alla banker samtidigt försöker skydda sina kapitalrelationer genom att dra in krediter kan även företag som skulle klara en kort nedgång tvingas stänga. Då riskerar bankerna ännu större förluster.',
+        'När pandemin bröt ut förlorade många företag intäkter. Löner och hyror skulle fortfarande betalas. Om banker drog in krediter samtidigt kunde även företag som skulle klara en kort nedgång tvingas stänga. Det skulle i sin tur kunna ge bankerna ännu större förluster.',
         'Den svenska lagen om kapitalbuffertar trädde i kraft 2014. En av buffertarna, den kontracykliska, låter FI bygga upp en marginal under goda år och frigöra den när ekonomin behöver krediter. FI sänkte det svenska buffertvärdet från 2,5 till 0 procent med verkan från den 16 mars 2020. Bankerna fick större handlingsutrymme med det kapital de redan hade.',
-        'I Åbankens utdelningsfråga är det avgörande vad som ändrats. Har FI sänkt ett buffertvärde, eller har en förlust minskat bankens kapital så att den underskrider ett oförändrat buffertkrav? Det senare kan begränsa utdelningen.'
+        'En myndighet kan alltså sänka själva buffertkravet för att frigöra kapital i hela ekonomin. När en enskild bank förlorar pengar ligger däremot kravet normalt kvar. Ett underskott kan då begränsa bankens utdelning.'
       ],
       review: [
         'Hur kunde en sänkning av buffertkravet i mars 2020 hjälpa ett företag som ännu inte hade fått något banklån?',
@@ -133,11 +140,12 @@
       ]
     },
     vagledning: {
+      lead: 'Dagens kapital kan räcka för de risker banken redan har tagit. En svår nedgång kan ändå förbruka marginalen på kort tid. Tillsynen behöver därför kunna tala om både vad banken måste ha i dag och vad den bör ha i beredskap.',
       title: '2020–2021 · Varför slutade FI tala om en kapitalplaneringsbuffert?',
       text: [
         'En bank kan uppfylla alla krav i dag och ändå behöva mer kapital för att klara ett svårt år. FI brukade ange en kapitalplaneringsbuffert för den osäkerheten. Ordet buffert kan få en läsare att vänta sig samma utdelningsbegränsningar som vid ett underskott i det kombinerade buffertkravet.',
         'År 2019 förtydligade EU skillnaden mellan särskilda kapitalbaskrav och vägledning i kapitaltäckningsdirektivet. Svenska lagändringar trädde i kraft den 29 december 2020. I maj 2021 beskrev FI hur pelare 2-vägledningen ersatte kapitalplaneringsbufferten. Med bland annat stresstester som stöd skulle FI bedöma två marginaler, en för riskvägt kapital och en för bruttosoliditet.',
-        'Om Åbanken hamnar under vägledningen utlöser det i sig ingen automatisk utdelningsbegränsning. Banken får utrymme att använda marginalen i en kris. Upprepade underskridanden kan däremot ge FI skäl att pröva ett bindande krav.'
+        'Om en bank hamnar under vägledningen utlöser det i sig ingen automatisk utdelningsbegränsning. Banken får utrymme att använda marginalen i en kris. Upprepade underskridanden kan däremot ge FI skäl att pröva ett bindande krav.'
       ],
       review: [
         'Varför kunde det gamla ordet kapitalplaneringsbuffert leda styrelsen fel när den diskuterade utdelning?',
@@ -150,11 +158,12 @@
       ]
     },
     bruttosoliditet: {
+      lead: 'En bank som lånar för att växa måste betala tillbaka sina skulder även när tillgångarna förlorar i värde. Ju mindre eget kapital som bär upp verksamheten, desto mindre behöver värdet falla innan förlusten blir svår att bära. Bruttosoliditeten visar hur stor kapitalmarginalen är i förhållande till bankens samlade exponeringar.',
       title: '2007–2021 · Hur kunde en högt skuldsatt bank se stark ut?',
       text: [
         'Inför finanskrisen 2007 hade många banker byggt upp stora exponeringar både i och utanför balansräkningen. Samtidigt såg deras riskvägda kapitalrelationer starka ut. När förlusterna kom behövde flera banker snabbt minska sina skulder. De sålde tillgångar samtidigt, priserna föll och andra banker fick se värdet på sina innehav sjunka. Även de fick skäl att sälja.',
         'Baselkommittén föreslog därför 2010 ett kompletterande mått som sätter primärkapitalet i relation till exponeringarna utan att använda riskvikter. EU tog steget i etapper. Bankerna skulle rapportera måttet från 2014 och offentliggöra det från 2015. Den 28 juni 2021 blev tre procent ett bindande minimikrav i EU.',
-        'Det förklarar varför Åbankens affär kan stöta på en gräns trots att tillgångarna har låg riskvikt. Fördelen med det enklare måttet är också dess svaghet. Det gör mindre skillnad mellan säkra och riskfyllda lån.'
+        'Även tillgångar med låg riskvikt tar utrymme i det nya måttet. Eftersom det gör mindre skillnad mellan säkra och riskfyllda lån behövs den riskvägda beräkningen fortfarande.'
       ],
       review: [
         'Varför kunde en banks försök att snabbt minska sina skulder under finanskrisen försvaga också en annan bank?',
@@ -168,11 +177,12 @@
       ]
     },
     helhet: {
+      lead: 'Styrelsen behöver veta hur länge banken kan fortsätta låna ut om ekonomin försämras. Ett stresstest undersöker hur en tänkt påfrestning skulle påverka banken. Det ger tid att förbereda åtgärder innan en förlust är ett faktum.',
       title: '2025 · Fem svenska banker möter samma tänkta lågkonjunktur',
       text: [
-        'I början av boken föll värdet på ett enda lån. Vad händer om en hel ekonomi drabbas samtidigt? År 2025 lät Europeiska bankmyndigheten (EBA) 64 banker pröva ett treårigt scenario. Handelshinder störde leveranserna, energi blev dyrare och räntorna steg. Det var ett tankeexperiment för åren 2025–2027.',
+        'År 2025 lät Europeiska bankmyndigheten (EBA) 64 banker pröva samma treåriga scenario. Handelshinder störde leveranserna, energi blev dyrare och räntorna steg. Det var ett tankeexperiment för åren 2025–2027.',
         'I beräkningen med gradvis infasning av de nya kapitalreglerna sjönk kärnprimärkapitalrelationen för Handelsbanken, SEB och Swedbank med mellan 0,7 och 2,1 procentenheter. Alla fem svenska deltagare klarade FI:s kapitalkrav i scenariot. FI väger in resultaten tillsammans med andra stresstester i sin översyns- och utvärderingsprocess.',
-        'Ett gemensamt scenario gör utfallen lättare att jämföra. Nästa kris kan ändå se annorlunda ut. Börja därför med en enklare fråga i Åbankens räkneexempel. Vilken marginal försvinner först när en förlust slår mot det kapital som räknas med i flera olika mått?'
+        'Ett gemensamt scenario gör utfallen lättare att jämföra. Nästa kris kan ändå se annorlunda ut. En styrelse behöver också förstå vilka förluster som kan uppstå i den egna banken och vilken kapitalmarginal som då förbrukas först.'
       ],
       review: [
         'Alla svenska deltagare klarade kraven i EBA:s scenario 2025. Vad kunde styrelserna fortfarande behöva ta reda på?',

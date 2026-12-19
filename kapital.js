@@ -42,9 +42,10 @@ window.bankBooks.kapital = [
     question: 'Hur kan 14 miljarder både räcka och vara för lite?',
     scene: 'Åbankens styrelse får två besked. Banken uppfyller kapitalkraven men ligger en miljard under den nivå som Finansinspektionen bedömer lämplig. En ledamot undrar om banken har brutit mot en regel. Vad behöver du veta för att kunna svara?',
     history: {
+      lead: 'Hur mycket kapital en bank behöver beror både på vilka risker den tar och på hur stora åtaganden den har. De två frågorna växte fram ur olika erfarenheter av bankkriser. De förklarar varför tillsynen i dag använder två mått sida vid sida.',
       title: '1988–2021 · När en stark kvot dolde en växande skuld',
       text: [
-        'Baselkommittén ville 1988 att internationella banker skulle möta ett gemensamt golv för kapitalet. En krona i en riskfylld fordran skulle väga tyngre än en krona i en säkrare. Men tänk dig en bank som lånar upp allt mer pengar för att köpa tillgångar med låg riskvikt. Balansräkningen kan växa snabbt medan den riskvägda kvoten knappt rör sig.',
+        'Baselkommittén ville 1988 att internationella banker skulle möta ett gemensamt golv för kapitalet. En krona i en riskfylld fordran skulle väga tyngre än en krona i en säkrare. Det gav utrymme för stor upplåning till köp av tillgångar med låg riskvikt. Balansräkningen kunde då växa snabbt medan den riskvägda kapitalrelationen knappt rörde sig.',
         'Inför finanskrisen 2007–2009 byggde många banker upp stora exponeringar trots till synes goda riskbaserade kapitalrelationer. När de tvingades minska sina skulder genom att sälja tillgångar pressades priserna. Det skadade även andra banker som ägde liknande tillgångar.',
         'Basel III kompletterade därför riskvägningen med ett mått på bankens primärkapital i förhållande till de totala exponeringarna. I EU började minimikravet på 3 procent i bruttosoliditet tillämpas den 28 juni 2021. Ett krav som bara tog hänsyn till storleken skulle å andra sidan behandla många olika risker lika. Därför används båda måtten.',
         'En annan fråga återstod. Om banken klarar kraven i dag men kan få problem under en kris, ska hela den extra marginalen då vara bindande? EU förtydligade 2019 skillnaden mellan särskilda krav och vägledning. När Sverige genomförde reglerna 2020–2021 fick FI ange en lämplig marginal för vart och ett av de två måtten.'
@@ -136,7 +137,8 @@ window.bankBooks.kapital = [
     scene: 'Åbanken jämför två låneportföljer på vardera 100 miljoner kronor. I kreditkommitténs underlag står det 20 miljoner på ena raden och 100 på den andra. Har 80 miljoner försvunnit?',
     body: [
       'En kapitalrelation är en kvot. Överst i bråket står det kapital som får räknas med. Under bråkstrecket står ett mått på riskerna. En större nämnare gör kvoten mindre om kapitalet är oförändrat.',
-      'Börja med kreditrisk enligt schablonmetoden. Bestäm exponeringsvärdet, alltså det belopp reglerna utgår från. Det kan avvika från lånets ursprungliga storlek. Klassificera sedan exponeringen och pröva bland annat hur eventuella säkerheter får beaktas.',
+      'Gå tillbaka till Basel I för att se hur vikten fungerade. Ett bostadslån på 100 med fullgod säkerhet kunde under vissa villkor räknas som 50, medan en vanlig osäkrad fordran på ett privat företag på 100 räknades som 100. Båda låntagarna var fortfarande skyldiga banken lika mycket. Vikterna hör till 1988 års regler.',
+      'Hur gör banken i dag? Börja med kreditrisk enligt schablonmetoden. Bestäm exponeringsvärdet, alltså det belopp reglerna utgår från. Det kan avvika från lånets ursprungliga storlek. Klassificera sedan exponeringen och pröva bland annat hur eventuella säkerheter får beaktas.',
       'Multiplicera exponeringsvärdet med tillämplig riskvikt. Vikten styr hur mycket exponeringen bidrar till det riskvägda beloppet. En vikt på 20 procent betyder alltså varken att var femte kund kommer att få problem eller att banken ska hålla 20 procent i kapital.',
       'Med tillstånd kan banken använda intern riskklassificering (IRK) för berörda exponeringar. Då används bland annat egna skattningar av sannolikheten för fallissemang. I det totala riskvägda exponeringsbeloppet, TREA, ingår också bidrag från exempelvis marknadsrisk och operativ risk.'
     ],

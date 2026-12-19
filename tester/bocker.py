@@ -9,7 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from lagar import Handler, TestServer
 
-__version__ = "2026.12.19.post1"
+__version__ = "2026.12.19.post2"
 
 
 def width_ok(page):
@@ -55,16 +55,26 @@ def chapters(page, targets, registry):
             return window.bankBooks[k].find(l=>l.id===id);
         }""")
         assert title == data["title"]
+        expect(loc("h1")).to_have_text(title)
+        expect(loc("h1 + .introduction + .history + .scene + .prose")).to_be_visible()
+        assert len(loc(".introduction").inner_text()) > 100
+        expect(loc(".history h2")).to_be_visible()
+        assert len(loc(".history > p").first.inner_text()) > 100
+        assert len(loc(".history .reason p").inner_text()) > 40
+        start = loc(
+            "#lektion > .eyebrow, h1, .introduction, .history"
+        ).all_inner_texts()
+        assert "åbank" not in " ".join(start).lower(), target
+        loc(".history summary").click()
+        assert loc('.history a[href^="https://"]').count() >= 1
+        expect(loc(".scene h2")).to_have_text(data["question"])
+        expect(loc(".scene p")).to_have_text(data["scene"])
         if "#kapital/" in target:
-            expect(loc(".history h2")).to_be_visible()
-            assert len(loc(".history .reason").inner_text()) > 40
-            loc(".history summary").click()
             assert loc('.history a[href^="https://"]').count() >= 2
             loc(".past-question summary").click()
             expect(loc(".past-question p")).to_be_visible()
             assert len(loc(".past-question p").inner_text()) > 60
             width_ok(page)
-        expect(loc("h1")).to_have_text(data["question"])
         assert len(data["body"]) >= 2 and len(data["recall"]) == 2
         assert data["quiz"][0] != data["exam"][0]
         for question in (data["quiz"], data["exam"]):
@@ -152,7 +162,10 @@ def labs(page, base):
     inputs(10, 145, "Ett av")
     go("kapital/uppbyggnad")
     assert loc(".capital-overview b").all_text_contents() == [
-        "P2R", "P2R-LR", "P2G", "P2G-LR"
+        "P2R",
+        "P2R-LR",
+        "P2G",
+        "P2G-LR",
     ]
     verdict = loc(".level-conclusion")
     slider = loc(".levels input[type=range]")
