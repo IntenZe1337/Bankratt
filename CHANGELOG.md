@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- 2026-12-19. I LBF visar **Alla författningskommentarer** paragrafens kommentarutdrag i tidsordning, med datumknappar, SFS-utdrag och länkar till propositionerna. Omnumrerade bestämmelser går att följa även under äldre beteckningar.
 - Nya direkta uppslag på strecksatser, handbokens listor och samma punktnummer i skilda delar av EU-bilagor.
 - 2026-12-19. Startsidan använder ett genererat målindex från IRK, ÖUP och tillsynslagen. Det omfattar även led och bilagor.
 - Lagläsaren visar undernivåer, kapitelspecifika definitioner och förhandsvisningar. Två läsare kan öppnas intill varandra via jämförelsevyn.

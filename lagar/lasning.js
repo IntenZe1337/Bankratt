@@ -526,6 +526,7 @@
     const links=tag('div',null,'citations');
     links.append(button('Källor och förarbeten',()=>sources(r,i),'book'));
     if (r.chapter!=='overgang' && ed.archive) links.append(button('Historik och kommentar',()=>timeline(r,i),'date'));
+    if (r.chapter!=='overgang' && ed.archive?.history[r.id]) links.append(allComments(r,i));
     if (r.text && !r.status) links.append(button('Citera',()=>cite(key,r,ed,i),'copy'),button('Fäst',()=>pinText(key,r,ed),'pin'));
     for (const [name,url] of ed.doc.related[r.id]||[]) links.append(anchor(name,url));
     const targets=ed.doc.references[r.id]?.filter(([phrase])=>r.text.includes(phrase))||[];
@@ -793,13 +794,152 @@
       return open('Textkonflikt',tag('p','Ett annat citat är sparat på adressen. Det sparade citatet ligger kvar.'));
     if (store(pin,{...entry,quote:item})) saved();
   }
+  function appendLaw(node,ed,r,act,info) {
+    node.append(tag('p',info.extract,'quote archiveText'));
+    for (const note of info.footnotes||[]) node.append(tag('p','Not '+note,'source-note'));
+    node.append(excerptActions(ed,r,act,'sfs'));
+  }
+  function appendComment(node,ed,r,act,c,idx) {
+    node.append(anchor('Prop. '+c.prop+' · '+c.section+' · PDF-sida '+c.page+' ↗',c.url),
+      tag('p',scopeText(c)+'Utdrag ur kommentaren till förslaget. '+(c.anchor?'Kontrollerat textställe i äldre eller avvikande tryck.':'Maskinellt kopplat via rubriker i SFS och proposition.'),'source-note'),
+      tag('p',c.text,'quote archiveText'),excerptActions(ed,r,act,'c'+idx));
+  }
+  function allComments(r,i,act=r.act) {
+    const b=button('Alla författningskommentarer',()=>commentReading(r,i,act),'book');
+    b.className='all-comments';
+    b.title='Läs alla författningskommentarer';
+    b.setAttribute('aria-haspopup','dialog');
+    return b;
+  }
+  const eventDate=(archive,act,info)=>info.effective||archive.sources[act].sortDate||'';
+  function commentTimeline(ed,id,act) {
+    const archive=ed.archive;
+    // Dela vid återanvända nummer. En flytt i en SFS avser den gamla
+    // bestämmelsen även när en annan flyttar in på samma nummer samma dag.
+    function segments(key) {
+      const groups=[];
+      const events=Object.entries(archive.history[key]||{}).map(([sfs,info])=>({
+        row:archivedRow(ed,key),sfs,info,date:eventDate(archive,sfs,info)
+      })).sort((a,b)=>a.date.localeCompare(b.date)||a.sfs.localeCompare(b.sfs,'sv',{numeric:true}));
+      for (const entry of events) {
+        const {info,sfs}=entry,prev=groups.at(-1);
+        if (info.to && prev) {
+          prev.move={id:info.to,sfs};
+          if (!info.from && !info.extract && !info.comments) continue;
+        }
+        if (!prev || info.from || info.to || prev.entries.at(-1).info.repeal) groups.push({entries:[]});
+        groups.at(-1).entries.push(entry);
+      }
+      return groups;
+    }
+    const groups=segments(id);
+    const current=groups.find(g=>g.entries.some(e=>e.sfs===act))||groups.at(-1);
+    const rows=[...current.entries],seen=new Set([id]);
+    while (rows[0].info.from && !seen.has(rows[0].info.from)) {
+      const {info,sfs,row}=rows[0];
+      const prev=segments(info.from).find(g=>g.move?.id===row.id && g.move.sfs===sfs);
+      if (!prev) break;
+      seen.add(info.from);
+      rows.unshift(...prev.entries);
+    }
+    let move=current.move;
+    while (move && !seen.has(move.id)) {
+      const next=segments(move.id).find(g=>g.entries[0].sfs===move.sfs && g.entries[0].info.from===rows.at(-1).row.id);
+      if (!next) break;
+      seen.add(move.id);
+      rows.push(...next.entries);
+      move=next.move;
+    }
+    return {rows,groups,current};
+  }
+  function commentReading(r,i,act) {
+    const ed=editions[i],{rows,groups,current}=commentTimeline(ed,r.id,act);
+    const pane=tag('div',null,'reading-history'),intro=tag('div',null,'reading-intro');
+    const rail=tag('div',null,'reading-rail'),scroller=tag('div',null,'reading-scroll');
+    rail.setAttribute('role','navigation');
+    rail.setAttribute('aria-label','Hoppa till ändringsdatum');
+    scroller.tabIndex=0;
+    scroller.setAttribute('role','region');
+    scroller.setAttribute('aria-label','Kronologisk läsvy');
+    function jump(n,text,title) {
+      const b=button(text,()=>{
+        const entry=scroller.children[n];
+        scroller.scrollTop+=entry.getBoundingClientRect().top-scroller.getBoundingClientRect().top;
+        entry.querySelector('h3').focus({preventScroll:true});
+      },null,title);
+      b.className='reading-jump';
+      return b;
+    }
+    const shown=new Map();
+    rows.forEach(({row,sfs,info,date},n)=>{
+      const source=ed.archive.sources[sfs],earlier=new Set(),fresh=[];
+      for (const [idx,c] of (info.comments||[]).entries()) {
+        const key=JSON.stringify([c.prop,c.section,c.page,c.text]);
+        if (shown.has(key)) earlier.add(shown.get(key));
+        else {shown.set(key,n);fresh.push([idx,c]);}
+      }
+      const year=date.slice(0,4);
+      const repeated=rows.some((v,j)=>j!==n && v.date.slice(0,4)===year);
+      const sameDay=rows.some((v,j)=>j!==n && v.date===date);
+      let short=info.effective?(repeated?dayText(date):year):'Publ. '+source.public;
+      if (sameDay) short+=' · SFS '+sfs;
+      let heading=info.effective?dayText(date):'Publicerad '+source.public+' · ikraftträdande ej fastställt';
+      if (info.superseded) {
+        heading='Avsett datum '+heading+' · trädde aldrig i kraft';
+        short+=' · ej i kraft';
+      } else if (info.repeal) {heading+=' · upphävd';short+=' · upphävd';}
+      else if (info.from) heading+=' · omnumrerad';
+      if (row.id!==r.id) heading+=' · då '+label(row);
+      rail.append(jump(n,short,heading+' · SFS '+sfs+(fresh.length?'':' · ingen ny kommentar')));
+      const entry=tag('section',null,'reading-entry'),h=tag('h3',heading);
+      h.tabIndex=-1;
+      const meta=tag('p',null,'reading-source');
+      meta.append(anchor('SFS '+sfs+(info.page?' · PDF-sida '+pageSpan(info):'')+' ↗',
+        source.url+(info.page?'#page='+info.page:'')));
+      if (info.superseded) meta.append(' · Ersatt genom SFS '+info.superseded);
+      if (info.event) meta.append(' · '+info.event);
+      entry.append(h,meta);
+      if (info.extract) {
+        const frame=tag('div',null,'law-frame');
+        frame.append(tag('strong',label(row)+' · Utdrag ur SFS '+sfs));
+        appendLaw(frame,ed,row,sfs,info);
+        if (fresh.length) entry.append(frame);
+        else {
+          const law=tag('details',null,'reading-law');
+          law.append(tag('summary','Visa laglydelsen'),frame);
+          entry.append(law);
+        }
+      }
+      for (const [idx,c] of fresh) {
+        const quote=tag('div',null,'reading-quote');
+        appendComment(quote,ed,row,sfs,c,idx);
+        entry.append(quote);
+      }
+      if (earlier.size) {
+        const old=tag('p','Redan visad vid ','source-note');
+        for (const j of earlier) old.append(jump(j,'SFS '+rows[j].sfs));
+        entry.append(old);
+      } else if (!fresh.length && !info.repeal) {
+        entry.append(tag('p','Ingen separat författningskommentar i läsaren.','source-note'));
+      }
+      scroller.append(entry);
+    });
+    intro.append(shown.size+(shown.size===1?' kommentar':' kommentarer')+' · äldst först');
+    if (groups.length>1) {
+      const first=g=>g.entries[0];
+      intro.append(choice('Olika bestämmelser med samma paragrafnummer',groups.map(g=>
+        [first(g).sfs,'Numret från '+dayText(first(g).date)]),
+        first(current).sfs,k=>commentReading(r,i,k)));
+    }
+    pane.append(intro,rail,scroller);
+    open(label(r)+' · alla författningskommentarer',pane);
+  }
   function timeline(r,i,act,onDate='') {
     const ed=editions[i], archive=ed.archive, records=ed.doc.records;
     const sequence=archive.history[r.id]||{};
     const day=k=>sequence[k].effective||'se SFS';
     const ordered=Object.keys(records).filter(k=>sequence[k]).sort((a,b)=>
-      (sequence[a].effective||archive.sources[a].sortDate||'').localeCompare(
-        sequence[b].effective||archive.sources[b].sortDate||''));
+      eventDate(archive,a,sequence[a]).localeCompare(eventDate(archive,b,sequence[b])));
     const entry=r.act||ed.meta.sfs;
     const name=k=>'SFS '+k+' · '+day(k);
     const applicable=k=>!sequence[k].notice&&!sequence[k].superseded&&sequence[k].effective;
@@ -879,21 +1019,16 @@
         if (target) node.append(button('Följ till '+label(row)+' · SFS '+target,()=>timeline(row,i,target)));
       }
       if (info.extract) {
-        node.append(tag('p','Utdrag ur utfärdad text. Radbrytningar har anpassats.'),
-          tag('p',info.extract,'quote archiveText'));
-        for (const note of info.footnotes||[]) node.append(tag('p','Not '+note,'source-note'));
+        node.append(tag('p','Utdrag ur utfärdad text. Radbrytningar har anpassats.'));
+        appendLaw(node,ed,r,k,info);
       }
       else node.append(tag('p','Ingen säkerställd separat lydelsetext här. Kontrollera ändringen i originalet.'));
-      if (info.extract) node.append(excerptActions(ed,r,k,'sfs'));
       node.append(anchor('Läs SFS '+k+(info.page?' · PDF-sida '+pages(info):''),source.url+(info.page?'#page='+info.page:'')));
     }
     if (!onDate && currentAct===entry && !rec.superseded) law.append(tag('h3','Lagtext · '+states[i].date),tag('p',r.text||r.status,'quote'));
     original(law,currentAct);
     commentary.append(tag('h3','Författningskommentar'));
-    if (rec.comments) for (const [idx,c] of rec.comments.entries()) commentary.append(
-      anchor('Prop. '+c.prop+' · '+c.section+' · PDF-sida '+c.page+' ↗',c.url),
-      tag('p',scope(c)+'Utdrag ur kommentaren till förslaget. '+(c.anchor?'Kontrollerat textställe i äldre eller avvikande tryck.':'Maskinellt kopplat via rubriker i SFS och proposition.')),
-      tag('p',c.text,'quote archiveText'),excerptActions(ed,r,currentAct,'c'+idx));
+    if (rec.comments) for (const [idx,c] of rec.comments.entries()) appendComment(commentary,ed,r,currentAct,c,idx);
     else commentary.append(tag('p','Kommentar saknas eller kopplingen är oklar. Se förarbetena till hela författningen.'));
     background(commentary,archive,currentAct);
     const works=ed.archive?.related?.[currentAct]||[];
@@ -913,7 +1048,7 @@
       [['','Jämför med …'],...ordered.filter(k=>k!==currentAct).map(k=>[k,name(k)])],'',together));
     grid.append(law,commentary);
     open(label(r)+' · '+ed.meta.abbr,tag('p','Originalutdrag per paragrafnummer. Kontrollera numrering och övergångsregler.','source-note'),
-      search,evidence,steps,grid,button('Till förarbetena för hela författningen',()=>sources(r,i),'book'));
+      search,evidence,steps,grid,allComments(r,i,currentAct),button('Till förarbetena för hela författningen',()=>sources(r,i),'book'));
     modal.classList.add('wide');
     if (onDate && !dated) { select(); return; }
     const selected=steps.querySelector('[aria-pressed=true]');

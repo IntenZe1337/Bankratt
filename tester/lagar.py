@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post2"
+__version__ = "2026.12.19.post3"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -191,6 +191,23 @@ def run(browser, url, width):
         "href", page.evaluate("bankrattLagar.lbf.url") + "#K13P3"
     )
     click("#dismiss")
+    comments = loc(".selected .all-comments")
+    expect(comments).to_have_accessible_name("Alla författningskommentarer")
+    click(".selected .all-comments")
+    expect(loc("#modalHeading")).to_contain_text("13 kap. 3 §")
+    expect(loc(".reading-intro")).to_contain_text("2 kommentarer · äldst först")
+    entries = loc(".reading-entry")
+    expect(entries).to_have_count(2)
+    sources = [("2004", "2002/03:139"), ("2014", "2013/14:228")]
+    for n, (year, prop) in enumerate(sources):
+        expect(entries.nth(n).locator("h3")).to_contain_text(year)
+        expect(entries.nth(n)).to_contain_text("Prop. " + prop)
+    click(".reading-rail button:last-child")
+    expect(entries.last.locator("h3")).to_be_focused()
+    assert loc(".reading-scroll").evaluate("el=>el.scrollTop>0")
+    page.keyboard.press("Escape")
+    expect(loc("dialog")).to_be_hidden()
+    expect(loc(".selected")).to_have_attribute("data-id", "K13P3")
     click(".theme")
     assert page.get_attribute("html", "data-theme") == "dark"
     click('.selected button[aria-label^="Bokmärke"]')
@@ -329,13 +346,37 @@ def all_chapters(browser, url):
               document.querySelector('.versions select').value===date""",
                 arg=[key, date],
             )
-            values = page.locator(
-                "article"
-            ).evaluate_all("""articles=>Object.fromEntries(articles.map(a=>[a.dataset.id,
+            values = page.locator("article").evaluate_all("""articles=>
+              Object.fromEntries(articles.map(a=>[a.dataset.id,
               [...a.querySelectorAll('.lawtext p')]
               .map(p=>p.textContent.trim()).join('\\n\\n')]).filter(([,t])=>t))""")
             assert values == {r["id"]: r["text"] for r in rows}, (date, chapter)
+            # Även upphävda paragrafer har kvar sitt nummer och sina kommentarer.
+            ids = page.locator("article .all-comments").evaluate_all(
+                "buttons=>buttons.map(b=>b.closest('article').dataset.id)"
+            )
+            expected = {
+                r["id"]
+                for r in raw["rows"]
+                if r["chapter"] == chapter and r["id"].startswith("K")
+            }
+            assert len(ids) == len(expected) and set(ids) == expected, (date, chapter)
         print("Alla kapitel verifierade", date, flush=True)
+    # Samma SFS flyttar flera paragrafer ett steg samtidigt.
+    page.goto(url + "lagar.html#lbf/K15P1d")
+    page.locator('[data-id="K15P1d"] .all-comments').click()
+    expect(page.locator(".reading-entry")).to_have_count(2)
+    expect(page.locator(".reading-entry h3").first).to_contain_text("då 15 kap. 1 c §")
+    expect(page.locator(".reading-quote")).to_have_count(1)
+    page.keyboard.press("Escape")
+    # Den gamla 3 b § ska inte räknas in när 3 c § får dess nummer.
+    page.goto(url + "lagar.html#lbf/K6P3b")
+    page.locator('[data-id="K6P3b"] .all-comments').click()
+    expect(page.locator(".reading-entry")).to_have_count(2)
+    expect(page.locator(".reading-entry h3").first).to_contain_text("då 6 kap. 3 c §")
+    page.locator(".reading-intro select").select_option("2016:346")
+    expect(page.locator(".reading-entry")).to_have_count(1)
+    expect(page.locator(".reading-source")).to_contain_text("2016:346")
     page.close()
 
 
@@ -394,6 +435,7 @@ def second_law(browser, url):
     expect(page.locator(".pane").nth(1).locator(".selected")).to_contain_text(
         "Syntetisk söktext"
     )
+    expect(page.locator(".pane").nth(1).locator(".all-comments")).to_have_count(0)
     expect(page.locator(".pane").first.locator(".selected")).to_contain_text(
         "om sin verksamhet"
     )

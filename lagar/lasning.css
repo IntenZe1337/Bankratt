@@ -292,5 +292,32 @@ dialog.wide{width:min(1120px,96vw)}
  .wide .historyGrid section{padding:0 6px 8px;overscroll-behavior:auto}
 }
 
+dialog[open]:has(.reading-history){display:flex;flex-direction:column;width:min(95vw,55rem);max-height:90dvh;overflow:hidden}
+dialog:has(.reading-history) .modalhead h2{font-size:clamp(1.35rem,3.8vw,1.9rem);overflow-wrap:anywhere}
+#detail:has(.reading-history){display:flex;flex-direction:column;padding-top:.45rem;min-height:0;max-height:none;overflow:hidden}
+.reading-history{display:flex;flex-direction:column;min-height:0}
+.reading-intro{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem 1rem;margin:.1rem 0 .35rem;font-size:.86rem;color:var(--muted)}
+#detail .reading-intro select{width:auto;padding:.22rem}
+.reading-rail{display:flex;flex:none;gap:.36rem;overflow:auto;padding:.22rem .2rem .55rem;scrollbar-width:thin}
+#detail .reading-jump{flex:none;font-size:.8rem;white-space:nowrap;min-height:32px;padding:.2rem .48rem;border:1px solid var(--line);border-radius:.45rem}
+.reading-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;border-block:1px solid var(--line);padding-right:.6rem;scrollbar-width:thin}
+.reading-entry{padding:1rem .15rem 1.15rem;overflow-wrap:anywhere}
+.reading-entry+.reading-entry{border-top:1px solid var(--line)}
+#detail .reading-entry h3{margin:0;color:var(--accent);font-size:clamp(1.13rem,3.6vw,1.45rem)}
+.reading-history :focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.reading-source,.reading-entry .source-note,.reading-entry details,.reading-quote>a{color:var(--muted);font-size:.86rem}
+.reading-quote{padding:.32rem 0}
+.reading-entry .quote{max-width:73ch}
+.reading-entry summary{cursor:pointer;color:var(--accent);font-weight:620}
+.law-frame{margin:.65rem 0 .85rem;padding:.7rem .85rem .82rem;border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:.5rem;background:var(--soft)}
+.law-frame strong{font:.8rem/1.45 system-ui,sans-serif;font-weight:750;color:var(--accent)}
+@media(max-width:470px),(max-height:500px){
+ dialog:has(.reading-history) .modalhead{padding:8px 12px}
+ dialog:has(.reading-history) .modalhead h2{font-size:clamp(1rem,5.6vw,1.35rem)}
+ #detail:has(.reading-history){padding:6px 12px 12px}
+ .law-frame{padding:.53rem .65rem .65rem}
+ .reading-scroll{padding-right:.2rem}
+}
+
 #build{margin-right:auto}
 @media(max-width:745px){#build{display:none}}
