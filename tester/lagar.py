@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post15"
+__version__ = "2026.12.20"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -289,6 +289,17 @@ def run(browser, url, width):
     page.goto(url)
     expect(loc(".view:visible")).to_have_id("rattskallor")
     guidelines = "https://intenze1337.github.io/oup-lasare/#eba-gl-2026-06"
+    irk = "https://intenze1337.github.io/crr-rts-lasare/"
+    crr = irk + "?portal=bankratt"
+    law = "https://intenze1337.github.io/tillsynslagen-lasare/#tillsynslagen"
+    expect(loc("[data-module=irk]")).to_have_attribute("href", irk + "#start")
+    for selector, href in (("law", law), ("crr", crr + "#crr-top")):
+        expect(loc(f"[data-module={selector}]")).to_have_attribute("href", href)
+        expect(loc(f'.catalog .source[href="{href}"]')).to_have_count(1)
+    assert page.evaluate("""() => [...document.links].every(a =>
+      !a.pathname.endsWith('/crr-rts-lasare/') ||
+      (new URL(a.href).searchParams.get('portal') === 'bankratt') ===
+        a.hash.startsWith('#crr-'))""")
     for selector in ("[data-module=oup]", "#riktlinjer-oup + a", "#oup .related a"):
         expect(loc(selector).first).to_have_attribute("href", guidelines)
     expect(loc("#oup h3 a")).to_have_attribute("href", "#oup-delar")
@@ -360,6 +371,7 @@ def run(browser, url, width):
         "575/2013": ["#crr-top"],
         "EBA/GL/2017/16": ["#gpd-top"],
         "13:3": ["#lbf/K13P3"],
+        "tillsynslagen": ["#tillsynslagen"],
         "tillsynslagen 5:2": ["#K5P2~comment"],
         "2:3": ["#K2P3~comment", "#lbf/K2P3"],
         "5:2": ["#K5P2~comment", "#lbf/K5P2"],
@@ -391,6 +403,13 @@ def run(browser, url, width):
         page.fill("#q", key)
         actual = loc("#hits a").evaluate_all("aa=>aa.map(a=>a.hash)")
         assert actual == suffix, (key, actual)
+    for query, href in (
+        ("CRR 178", crr + "&v=20260626#crr-178"),
+        ("CRR 2024-07-09 181.1", crr + "&v=20240709#crr-181-1"),
+        ("CRD 104a", irk + "#dcrd-104a"),
+    ):
+        page.fill("#q", query)
+        expect(loc("#hits a").first).to_have_attribute("href", href)
     assert page.evaluate("""()=>
       window.bankrattLagar.lbf.ids.filter(i=>i[0]==='K').every(id =>
       window.bankrattUppslag('LBF '+id.slice(1).replace('P',':'))[0]?.[3]===id)""")

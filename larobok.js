@@ -87,7 +87,7 @@
     if (type === 'lbf') return 'lagar.html#lbf/K' + a + 'P' + b;
     const base = 'https://intenze1337.github.io/';
     if (type === 'tl') return base + 'tillsynslagen-lasare/#K' + a + 'P' + b;
-    return base + 'crr-rts-lasare/#' + (type === 'crd' ? 'dcrd-' : 'crr-') + a;
+    return base + 'crr-rts-lasare/' + (type === 'crd' ? '#dcrd-' : '?portal=bankratt#crr-') + a;
   }
   function sources(item) {
     const group = el('div', 'citations');

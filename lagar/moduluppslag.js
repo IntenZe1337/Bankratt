@@ -40,7 +40,7 @@
   }
   const same=new Set(data?.same);
   const datedCrr=new Map();
-  function crrEdition(date,query,irk) {
+  function crrEdition(date,query,crr) {
     const code=date.replaceAll('-','');
     if(code!=='20260626' && !data?.crr?.[code]) return [];
     if (!datedCrr.has(code)) {
@@ -54,7 +54,7 @@
     }
     const names=datedCrr.get(code);
     const key=names.has(norm(query)) ? norm(query) : euro(query);
-    return (names.get(key)||[]).map(([label,id])=>[label,'CRR · '+date,irk+'?v='+code+'#'+id]);
+    return (names.get(key)||[]).map(([label,id])=>[label,'CRR · '+date,crr+'&v='+code+'#'+id]);
   }
   function supervision(input,law) {
     const split=input.match(/^(?:(\d{4}-\d\d-\d\d) )?(\d+\s*[a-z]?)\s*(?:kap\.?|:|\.)\s*(\d+(?:\s*[a-z](?!\w))?)\s*§?(?:\s+(.+))?$/);
@@ -81,7 +81,7 @@
     }
     return rows;
   }
-  function lookup(value,{irk,oup,law}) {
+  function lookup(value,{irk,crr,oup,law}) {
     const q=value.trim().toLowerCase().replace(/\s+/g,' ');
     const pdf=q.match(/^(eba\/(?:gl|rep)\/\d{4}\/\d+)(?: (sv|en|svenska|engelska))? (?:s\.?|sid\.?|sida|page|pdf)\s*(\d+)$/);
     if(pdf) {
@@ -93,7 +93,7 @@
           'PDF-sida · textutdrag',irk+'#ebapdf-'+code+'-'+Number(page)]);
     }
     const date=q.match(/^(\w+) (\d{4}-\d\d-\d\d) (.+)$/);
-    if (date?.[1]==='crr') return crrEdition(date[2],'crr '+date[3],irk);
+    if (date?.[1]==='crr') return crrEdition(date[2],'crr '+date[3],crr);
     if (date && Object.hasOwn(window.bankrattLagar,date[1])) {
       const meta=window.bankrattLagar[date[1]];
       if (!meta.dates.includes(date[2])) return [];
@@ -104,7 +104,7 @@
       const precise=supervision(sw,law);
       if(precise) return precise;
     }
-    if (/^(?:sfs\s*)?2014:\s*968$/.test(q)) return [['Tillsynslagen','2014:968',law]];
+    if (/^(?:sfs\s*)?2014:\s*968$/.test(q)) return [['Tillsynslagen','2014:968',law+'#tillsynslagen']];
     const p=sw.match(/^(\d+\s*[a-z]?)\s*(?:kap\.?|:|\.)\s*(\d+\s*[a-z]?)\s*§?$/);
     if (p && !/^\d{4}:/.test(sw)) {
       const id=('K'+p[1]+'P'+p[2]).replace(/\s/g,'');
@@ -135,9 +135,15 @@
         return [label,id];
       });
       return selected.filter(([,id])=>!dated||id.startsWith('crd2027-')===(dated[1]==='2027-01-11'))
-        .map(([label,id])=>[label,id.startsWith('crd2027-')?'CRD 2027-01-11':
-        id.startsWith('dcrd-')?'CRD 2026-07-11':'IRK · '+id.split('-')[0].toUpperCase(),
-        irk+(id.startsWith('crr-')&&!id.endsWith('-top')?'?v=20260626':'')+'#'+id]);
+        .map(([label,id])=>{
+          if (id.startsWith('crr-')) {
+            const href=crr+(id.endsWith('-top')?'':'&v=20260626')+'#'+id;
+            return [label,'Tillsynsförordningen (CRR)',href];
+          }
+          const source=id.startsWith('crd2027-')?'CRD 2027-01-11':
+            id.startsWith('dcrd-')?'CRD 2026-07-11':'IRK · '+id.split('-')[0].toUpperCase();
+          return [label,source,irk+'#'+id];
+        });
     }
   }
   window.bankrattModuluppslag=lookup;

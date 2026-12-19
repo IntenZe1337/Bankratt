@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-20. Tillsynslagen och tillsynsförordningen har egna ingångar med Bankrätts meny. Även sökning, jämförelse, ämneslänkar och läroböcker leder dit. IRK-läsaren finns kvar med samma CRR-innehåll och en egen startsida.
+
 - 2026-12-19. **FAQ** ligger till höger om **Läroböcker** i huvudmenyn. Startsidan samlar 14 frågor i fem kategorier. Sökning och direktlänkar öppnar den aktuella frågan.
 
 - 2026-12-19. Kapitaltäckningsboken får ett nytt andra kapitel med två parallella kapitalberäkningar och en jämförelse mellan krav och vägledning. Alla elva kapitel får historiska exempel, syfte, källor och återblicksfrågor. Portalens innehållsförteckning leder till alla 21 avsnitt i ÖUP-boken.

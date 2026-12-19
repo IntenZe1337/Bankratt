@@ -7,7 +7,7 @@
 Den 13 december 2026 fick Bankrätt tre ingångar till samma publicerade innehåll. Den grafiska profilen Norden och de befintliga adresserna behålls.
 
 - Ämnesområden samlar material efter ämne. Kapitaltäckning samlar IRK och ÖUP samt ett urval ur tillsynslagen. Tillstånd samlar frågor om rörelsen, personer och företagsstruktur.
-- Rättskällor är startsidan för både rotadressen och `#rattskallor`. Introduktionen beskriver ett urval av funktioner i de olika läsarna. Rättskällorna ordnas efter källtyp. Varje post visar bara namnet som länk. Nummer finns kvar i sökindexet. Lägg inga ämnes- eller paragrafgenvägar under namnen. Tillsynslagen är gemensam för flera ämnen. CRR och CRD öppnas direkt i IRK.
+- Rättskällor är startsidan för både rotadressen och `#rattskallor`. Introduktionen beskriver ett urval av funktioner i de olika läsarna. Rättskällorna ordnas efter källtyp. Varje post visar bara namnet som länk. Nummer finns kvar i sökindexet. Lägg inga ämnes- eller paragrafgenvägar under namnen. Tillsynslagen är gemensam för flera ämnen. Tillsynslagen och CRR nås direkt med Bankrätts meny. IRK har kvar sin egen startsida och samma CRR-lydelser. CRD öppnas som tidigare i IRK.
 - Läroböcker samlar fem böcker. IRK (10 avsnitt) och ÖUP (21 avsnitt) förvaltas i sina moduler. De tre böckerna om Åbanken har var sin innehållsförteckning i portalen och en gemensam läsare.
 - FAQ samlar vanliga frågor i fem kategorier. Frågorna finns i `index.html` och kan läsas utan JavaScript. Varje fråga har ett stabilt id för sökning och direktlänkar, exempelvis [Var hittar jag regeringens överväganden?](https://intenze1337.github.io/Bankratt/#faq-overvaganden). Lagläsaren har också en egen FAQ med källor för den valda lagen.
 
@@ -51,7 +51,7 @@ Kontroll den 13 december 2026. Svenska huvudkällor är 1 kap. 3–5 a, 7 och 7 
 
 ## Navigering och sökning
 
-Genvägarna till [LBF](lagar.html#lbf), [IRK](https://intenze1337.github.io/crr-rts-lasare/#start), [ÖUP](https://intenze1337.github.io/oup-lasare/), [Tillsynslagen](https://intenze1337.github.io/tillsynslagen-lasare/), CRR och CRD finns i alla vyer. Vanliga ankarlänkar ger direktadresser och historik. Om JavaScript är avstängt visas de tre huvudavsnitten och båda ämnesöversikterna på samma sida.
+Genvägarna till [LBF](lagar.html#lbf), [IRK](https://intenze1337.github.io/crr-rts-lasare/#start), [ÖUP](https://intenze1337.github.io/oup-lasare/), [Tillsynslagen](https://intenze1337.github.io/tillsynslagen-lasare/#tillsynslagen), [CRR](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-top) och CRD finns i alla vyer. Vanliga ankarlänkar ger direktadresser och historik. Om JavaScript är avstängt visas de tre huvudavsnitten och båda ämnesöversikterna på samma sida.
 
 Sökningen i portal.js omfattar publicerade källor, utvalda bestämmelser, läroboksavsnitt samt paragrafnummer i tillsynslagen och lagregistret. Uppslag utan lagnamn, exempelvis 2:3, visar samtliga matchande lagar med tillsynslagen först. Skriv LBF 2:3 eller tillsynslagen 2:3 för att gå direkt till en lag. Se över registret vid lagändringar. Använd samma måladress för samma bestämmelse i ämnesvyn, rättskällevyn och sökningen.
 

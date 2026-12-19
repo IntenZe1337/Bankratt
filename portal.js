@@ -4,6 +4,7 @@
   const root = document.documentElement;
   const moduleUrl = key => select('[data-module="' + key + '"]').href.split('#')[0];
   const irk = moduleUrl('irk'), oup = moduleUrl('oup'), law = moduleUrl('law');
+  const crr = moduleUrl('crr');
   const views = Array.from(document.querySelectorAll('.view'));
   const menu = Array.from(document.querySelectorAll('header nav a'));
   const heading = select('h1');
@@ -291,8 +292,8 @@
     ['ÖUP punkt 10', 'Tillämpningsdatum', oup + '#sv-p10', 'EBA'],
     ['ÖUP punkt 73 · Avdelning 4', 'Affärsmodellsanalys · Svenska', oup + '#sv-p73'],
     ['ÖUP punkt 73 · Avdelning 5', 'Intern styrning och kontroll · Svenska', oup + '#sv-p73-2'],
-    ['Artikel 178 i CRR', 'Fallissemang', irk + '#crr-178', 'definition default'],
-    ['Artikel 143 i CRR', 'Tillstånd att använda IRK-metoden', irk + '#crr-143'],
+    ['Artikel 178 i CRR', 'Fallissemang', crr + '#crr-178', 'definition default'],
+    ['Artikel 143 i CRR', 'Tillstånd att använda IRK-metoden', crr + '#crr-143'],
     ['Artikel 3 i 529/2014', 'Klassificering av ändringar', irk + '#d529-3', 'RTS'],
     ['Rättsfrågor om IRK', 'Analys', irk + '#rattsfragor', 'temakartor'],
     ['Brister efter ett godkännande', 'IRK · Analys', irk + '#tema-brister', 'modellbrister'],
@@ -315,13 +316,14 @@
           'Finansinspektionen · '+(window.bankrattFFFS.statusText?.(row)||'Se FI:s register'),row.url]);
     }
     if (q==='forvaltningslagen' || q==='forvaltningslag') return byEnd('#fl');
-    if (q === 'tillsynslagen' || q === '2014 968') return links.filter(x => x[2] === law);
+    if (q === 'tillsynslagen' || q === '2014 968') return byEnd('#tillsynslagen');
+    if (q === 'tillsynsforordningen') return byEnd('#crr-top');
     if (q === 'crr' || q === 'crd') return byEnd(q === 'crr' ? '#crr-top' : '#dcrd-top');
     if (/^p2[rg]( lr)?$/.test(q)) {
       const chapter = '#larobok-oup-1-' + q.replace(' ', '-');
       return [...byEnd('#' + q), ...byEnd(chapter), ...byEnd('#kapital/uppbyggnad')];
     }
-    const direct=window.bankrattModuluppslag(literal,{irk,oup,law});
+    const direct=window.bankrattModuluppslag(literal,{irk,crr,oup,law});
     if (direct) return direct;
     if (q === 'forarbeten') return [...byEnd('#forarbetsforteckning'), ...byEnd('/forarbeten')];
     for (const meta of Object.values(window.bankrattLagar || {})) {
