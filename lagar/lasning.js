@@ -856,8 +856,74 @@
     for (const note of info.footnotes||[]) node.append(tag('p','Not '+note,'source-note'));
     node.append(excerptActions(ed,r,act,'sfs'));
   }
+  function reasonPreview(panel,c,nums) {
+    const source=window.bankrattOvervaganden.sections[c.prop];
+    for (const sec of nums) {
+      const item=source[sec],part=tag('span',null,'reason-section');
+      part.append(tag('strong','Avsnitt '+sec+(item?' · '+item.title:'')));
+      if (item) {
+        part.append(anchor('Öppna prop. '+c.prop+' · PDF-sida '+item.page+' ↗',item.url));
+        if (item.note) part.append(tag('span',item.note,'source-note'));
+        if (item.excerpt) {
+          const label=item.heading?item.heading+' · utdrag':'Utdrag ur avsnittets inledning';
+          const note=tag('span',label,'source-note');
+          if (item.from && item.from!==item.page)
+            note.append(' · ',anchor('PDF-sida '+item.from+' ↗',item.url.split('#')[0]+'#page='+item.from));
+          part.append(note,tag('span',item.excerpt,'reason-excerpt'));
+        }
+      } else {
+        part.append(tag('span','Avsnittsnumret står i kommentaren men kunde inte beläggas i prop. '+c.prop+'.','source-note'),
+          anchor('Öppna kommentaren i original · PDF-sida '+c.page+' ↗',c.url));
+      }
+      panel.append(part);
+    }
+  }
+  let reasonId=0;
+  function commentText(key,c) {
+    const node=tag('p',null,'quote archiveText'),index=window.bankrattOvervaganden;
+    const ref=index?.refs[key];
+    let pos=0;
+    if (ref && ref[0]===c.prop) for (const [start,phrase,nums] of ref[1]) {
+      // Vid ändrat källunderlag ska originaltexten stå kvar utan gissade länkar.
+      if (start<pos || !c.text.startsWith(phrase,start) || !index.sections[c.prop] ||
+          !nums.every(n=>Object.hasOwn(index.sections[c.prop],n))) continue;
+      const panel=tag('span',null,'reason-preview');
+      panel.id='reason-'+(++reasonId);
+      panel.hidden=true;
+      const cite=button(phrase,()=>{
+        const opening=panel.hidden;
+        if (opening) reasonPreview(panel,c,nums);
+        else panel.replaceChildren();
+        panel.hidden=!opening;
+        cite.setAttribute('aria-expanded',String(opening));
+        if (opening) panel.firstElementChild.scrollIntoView({block:'nearest'});
+      });
+      cite.className='reason-cite';
+      cite.setAttribute('aria-expanded','false');
+      cite.setAttribute('aria-controls',panel.id);
+      node.append(c.text.slice(pos,start),cite);
+      pos=start+phrase.length;
+      const suffix=c.text.slice(pos).match(/^[.,)\]]*/)[0];
+      node.append(suffix,panel);
+      pos+=suffix.length;
+    }
+    node.append(c.text.slice(pos));
+    return node;
+  }
+  // Markera även sökfraser som korsar en avsnittslänk utan att ersätta knappen.
+  function markExcerpt(node,ranges) {
+    const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT),parts=[];
+    while (walker.nextNode()) parts.push(walker.currentNode);
+    let offset=0;
+    for (const part of parts) {
+      const fragment=document.createDocumentFragment();
+      marked(fragment,part.data,ranges,offset);
+      offset+=part.length;
+      part.replaceWith(fragment);
+    }
+  }
   function appendComment(node,ed,r,act,c,idx,textFirst=false) {
-    const text=tag('p',c.text,'quote archiveText');
+    const text=commentText([ed.meta.slug,r.id,act,idx].join('/'),c);
     const note=tag('p',scopeText(c)+'Utdrag ur kommentaren till förslaget. '+(c.anchor?'Kontrollerat textställe i äldre eller avvikande tryck.':'Maskinellt kopplat via rubriker i SFS och proposition.'),'source-note');
     node.append(anchor('Prop. '+c.prop+' · '+c.section+' · PDF-sida '+c.page+' ↗',c.url),
       ...(textFirst?[text,note]:[note,text]),excerptActions(ed,r,act,'c'+idx));
@@ -1100,8 +1166,7 @@
     pane.append(intro,rail,scroller);
     open(label(r)+' · alla författningskommentarer',pane);
     if (match) {
-      match.replaceChildren();
-      marked(match,hit.text);
+      markExcerpt(match,matchRanges(hit.text));
       const first=match.querySelector('mark')||match;
       scroller.scrollTop+=first.getBoundingClientRect().top-scroller.getBoundingClientRect().top-50;
       pane.classList.add('search-hit');
@@ -1255,8 +1320,7 @@
       const target=mode.value==='sfs'?blocks[0].querySelector('.archiveText'):
         blocks[1].querySelectorAll('.archiveText')[hit.n];
       const text=target.textContent;
-      target.replaceChildren();
-      highlight(target,text);
+      markExcerpt(target,Array.from(text.matchAll(expression),m=>[m.index,m.index+m[0].length]));
       const prev=button('Föregående träff',()=>show(n-1)),next=button('Nästa träff',()=>show(n+1));
       prev.disabled=!n;next.disabled=n===hits.length-1;
       const nav=tag('div',null,'archivedate');

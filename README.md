@@ -98,6 +98,14 @@ Välj **Alla författningskommentarer** under exempelvis [13 kap. 3 § LBF](laga
 
 På bred skärm läser du kommentarerna i den blå högerspalten. Den gröna vänsterspalten visar laglydelsen för samma datum. Långa lagutdrag kan rullas separat. På smal skärm visas kommentarerna i en spalt. Välj **Visa laglydelse** vid ett datum för att läsa utdraget i ett eget fönster på båda skärmstorlekarna. **Tillbaka** eller Escape tar dig till samma plats i kommentarerna.
 
+Välj en understruken avsnittshänvisning i **Alla författningskommentarer** eller **Historik och kommentar**. Prova **avsnitt 4.8** i [15 kap. 14 § LBF](lagar.html#lbf/K15P14) eller **avsnitten 11.2–11.4** i [22 § förvaltningslagen](lagar.html#fl/P22). Varje avsnitt har en egen länk till rubriken i propositionen. Där det finns ett kort utdrag ur skälen på en annan sida länkas också den sidan. Välj hänvisningen igen för att fälla ihop den. Utdragen ingår inte i sparade citat av kommentaren.
+
+#### Kontroll av överväganden
+
+Efter en arkivuppdatering kör du `python verktyg/overvaganden.py <LBF-mapp> <FL-mapp> --check` med PyMuPDF och de två PDF-mapparna med tillhörande `manifest.jsonl`. Utelämna `--check` för att bygga om `lagar/overvaganden.js` och uppdatera resursversionen i lagar.html. Kontrollera ändrade hänvisningar, avstavningar, rubriker och utdrag mot originalen. Länkarna använder fysisk PDF-sida. Prop. 2002/03:139 har flera delar och prop. 2016/17:180 har ett omslag före första numrerade sidan.
+
+I underlaget 2026-12-19 finns 328 numrerade hänvisningar i 321 kommentarer. Av 390 avsnittsnummer leder 387 till 232 olika avsnitt i 61 propositioner. Tre nummer har inte kunnat beläggas som rubriker i respektive proposition. Det gäller 12.4.2 och 28.2.1 i prop. 2015/16:5 samt 4.1 i prop. 2025/26:253. Läsaren visar då en upplysning och länkar till den hänvisande kommentaren. En hänvisning kan vara missvisande även om avsnittsnumret finns. Kopplingen följer det tryckta numret.
+
 Välj **Övriga förarbeten** under [3 kap. 9 § LBF](lagar.html#lbf/K3P9) för att öppna propositionerna, utskottsbetänkandena och riksdagsskrivelserna för varje lydelse. Vald lydelse visas först. Från **Historik och kommentar** kan du utgå från en tidigare ändring. Länkarna gäller hela författningen. Där arkivet anger ett bakgrundsavsnitt finns en direktlänk till det.
 
 Säkerhetskopior av LBF-citat med den tidigare namnformen ”Lag (2004:297) …” går att läsa in via **Sparat**. Befintliga poster behålls. När samma citat sparas på nytt får det lagens nuvarande visningsnamn och behåller bokmärket och anteckningen.

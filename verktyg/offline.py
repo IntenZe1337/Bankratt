@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import re
 
-__version__ = "2026.12.19"
+__version__ = "2026.12.19.post1"
 
 ROOT = Path(__file__).resolve().parents[1]
 PORTAL = "https://intenze1337.github.io/Bankratt/"
@@ -43,6 +43,7 @@ def build():
         if (ROOT / extra).is_file():
             payload += "\n" + read(extra)
     payload = payload.replace('"./#', '"' + PORTAL + "#")
+    payload += "\n" + read("lagar/overvaganden.js")
     js = read("lagar/lasning.js")
     start = js.index("  const ready =")
     end = js.index("  function parse(", start)

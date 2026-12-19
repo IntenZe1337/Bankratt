@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- 2026-12-19. I LBF och förvaltningslagen kan avsnittshänvisningar i författningskommentarerna fällas ut med rubriker, korta utdrag och direktlänkar till propositionernas överväganden. Funktionen finns även vid sökning och i läskopian. Hänvisningar utan belagt mål markeras.
 - 2026-12-19. Tre sökbara läroböcker om styrning, kapitaltäckning och tillstånd följer den fiktiva Åbanken i 30 kapitel med källhänvisningar, nio experiment, övningar och kunskapstest med omprov. Minneskort kan repeteras per bok eller blandat. Läsaren sparar framsteg och läsläge lokalt.
 
 - 2026-12-19. Bankregistret kompletteras med FFFS 2026:31, 2026:36 och 2026:38. **Kommande** visar beslutade föreskrifter före ikraftträdandet. De tre originaltrycken styr datum och upphävanden för 2016:29 och 2008:25.

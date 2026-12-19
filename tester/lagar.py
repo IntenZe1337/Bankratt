@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post10"
+__version__ = "2026.12.19.post11"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -134,6 +134,55 @@ def check_columns(page, click, width):
     expect(expanded).to_have_count(0)
     expect(entry.locator(".show-law")).to_be_focused()
     assert abs(scroll.evaluate("el=>el.scrollTop") - before) <= 1
+
+
+def check_reasons(page, click):
+    """Kontrollera citat, avsnittsintervall, osäker hänvisning och sökmarkering."""
+    loc = page.locator
+    page.fill("#jumpbox", "15:14")
+    page.press("#jumpbox", "Enter")
+    expect(loc(".selected")).to_have_attribute("data-id", "K15P14")
+    click(".selected .all-comments")
+    ref = loc(".reading-quote .reason-cite")
+    expect(ref).to_have_text("avsnitt 4.8")
+    quote = loc(".reading-quote .quote").last
+    original = quote.text_content()
+    click(".reason-cite")
+    expect(ref).to_have_attribute("aria-expanded", "true")
+    expect(loc(".reason-preview")).to_contain_text("Preskription och verkställighet")
+    expect(loc(".reason-preview a")).to_have_attribute(
+        "href",
+        "https://data.riksdagen.se/fil/DEA9C05B-CFA0-4940-AE0B-C0171EF91E48#page=63",
+    )
+    click(".reason-cite")
+    expect(quote).to_have_text(original)
+    click("#dismiss")
+    click('.selected button:text-is("Historik och kommentar")')
+    click(".historyGrid .reason-cite")
+    expect(loc(".reason-preview a")).to_contain_text("2014/15:57")
+    click("#dismiss")
+    page.fill("#query", '"avsnitt 4.8"')
+    loc("#scope").select_option("comment")
+    click('#list button:has-text("15 kap. 14 §")')
+    expect(loc(".reason-cite mark")).to_be_in_viewport()
+    click(".reason-cite")
+    expect(loc(".reason-preview a")).to_be_visible()
+    click('dialog button:text-is("Till träfflistan")')
+    loc("#scope").select_option("all")
+    page.fill("#query", "")
+    page.fill("#jumpbox", "14:1 a")
+    page.press("#jumpbox", "Enter")
+    expect(loc(".selected")).to_have_attribute("data-id", "K14P1a")
+    click(".selected .all-comments")
+    click('.reason-cite:has-text("12.4.2")')
+    panel = loc(".reason-preview:visible")
+    expect(panel).to_contain_text("kunde inte beläggas")
+    expect(panel.locator("a").first).to_have_attribute(
+        "href",
+        loc(".reading-quote:has(.reason-preview:visible) > a").get_attribute("href"),
+    )
+    expect(panel).to_contain_text("Avsnitt 15.3")
+    click("#dismiss")
 
 
 def run(browser, url, width):
@@ -332,6 +381,7 @@ def run(browser, url, width):
     page.keyboard.press("Escape")
     expect(loc("dialog")).to_be_hidden()
     expect(loc(".selected")).to_have_attribute("data-id", "K13P3")
+    check_reasons(page, click)
     page.fill("#jumpbox", "3:9")
     page.press("#jumpbox", "Enter")
     chosen("K3P9")
@@ -745,6 +795,21 @@ def administration(browser, url):
     loc("#jumpbox").fill("25 § första stycket 2 p.")
     loc("#jumpbox").press("Enter")
     expect(loc(".selected .targetPart")).to_contain_text("svårare")
+    loc("#jumpbox").fill("22 §")
+    loc("#jumpbox").press("Enter")
+    expect(loc(".selected")).to_have_attribute("data-id", "P22")
+    loc(".selected .all-comments").click()
+    loc(".reason-cite").click()
+    links = loc(".reason-section > a")
+    expect(links).to_have_count(3)
+    assert [a.get_attribute("href") for a in links.all()] == [
+        f"https://data.riksdagen.se/dokument/H403180.pdf#page={n}"
+        for n in (140, 143, 147)
+    ]
+    expect(loc(".reason-section").first.locator(".source-note a")).to_have_attribute(
+        "href", "https://data.riksdagen.se/dokument/H403180.pdf#page=141"
+    )
+    loc("#dismiss").click()
     loc("#jumpbox").fill("33 §")
     loc("#jumpbox").press("Enter")
     expect(loc(".selected")).to_have_attribute("data-id", "P33")

@@ -359,6 +359,21 @@ dialog[open]:has(.comment-history){width:min(96vw,72rem)}
 #detail .law-frame .reading-source,#detail .reading-quote>a{margin:0 0 .8rem;padding:0 0 .75rem;border-bottom:1px solid var(--edge)}
 #detail .reading-quote>a,#detail .law-frame a,.comment-history summary{color:var(--key)}
 .reading-quote+.reading-quote{margin-top:1rem;border-top:1px solid var(--edge);padding-top:1rem}
+#detail button.reason-cite{
+ display:inline;min-height:0;padding:0;border:0;border-radius:.15em;
+ font:inherit;color:var(--key,var(--accent));vertical-align:baseline;
+ text-decoration:underline dotted 1.5px;text-underline-offset:.2em;
+}
+.reason-cite::after{content:"";display:inline-block;width:.4em;height:.4em;margin:0 .2em .22em .32em;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.reason-cite[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:0}
+#detail .reason-cite:is(:hover,[aria-expanded=true]){text-decoration-style:solid;background:var(--edge,var(--soft))}
+.reason-preview{display:block;margin:.75rem 0;padding:.8rem 1rem;border-left:3px solid var(--key,var(--accent));background:var(--panel);white-space:normal;font:.92rem/1.5 system-ui,sans-serif}
+.reason-section,.reason-section>span{display:block}
+.reason-section strong,#detail .reason-section a{color:var(--key,var(--accent))}
+#detail .reason-section a{display:block;padding:.36rem 0;font-size:.86rem}
+#detail .reason-section .source-note a{display:inline;padding:0}
+.reason-section+.reason-section{margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--edge,var(--line))}
+.reason-excerpt{margin-top:.28rem;white-space:pre-line;font:1rem/1.55 var(--serif)}
 .law-preview[open]{display:flex;flex-direction:column;width:min(94vw,48rem);max-height:92dvh}
 .law-preview .modalhead{gap:.65rem;padding:.55rem 1rem}
 .law-preview button{flex:none}
