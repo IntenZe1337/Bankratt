@@ -26,6 +26,8 @@
 
 ### Ändrat
 
+- 2026-12-19. Genvägen ÖUP, rättskällekatalogen och sökningen leder direkt till EBA:s riktlinjer om ÖUP. Ämnesrubriken leder till processens fyra delar. FAQ förklarar hur språkversionerna jämförs. Länkarna till enskilda punkter och lärobokens avsnitt är oförändrade.
+
 - 2026-12-19. De 31 kapitlen om styrning, kapitaltäckning och tillstånd inleds med en förklaring, historisk bakgrund, syfte och källor. Fallfrågan visas när Åbanken introduceras.
 
 - 2026-12-19. På sidan **Rättskällor** får korten större rubriker i Georgia. ÖUP och IRK har egna tonade rubrikrader med lättare förklaringstext. En pil markerar varje källänk i korten.

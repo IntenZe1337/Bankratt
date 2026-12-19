@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post14"
+__version__ = "2026.12.19.post15"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -288,6 +288,12 @@ def run(browser, url, width):
 
     page.goto(url)
     expect(loc(".view:visible")).to_have_id("rattskallor")
+    guidelines = "https://intenze1337.github.io/oup-lasare/#eba-gl-2026-06"
+    for selector in ("[data-module=oup]", "#riktlinjer-oup + a", "#oup .related a"):
+        expect(loc(selector).first).to_have_attribute("href", guidelines)
+    expect(loc("#oup h3 a")).to_have_attribute("href", "#oup-delar")
+    expect(loc('[aria-labelledby="book-oup"] li a')).to_have_count(21)
+    expect(loc("#faq-oup a")).to_have_count(2)
     expect(loc('nav a[aria-current="page"]')).to_have_attribute("href", "#rattskallor")
     expect(loc("#rattskallor .source-intro")).to_be_visible()
     expect(loc(".source-intro small")).to_contain_text(
@@ -360,6 +366,9 @@ def run(browser, url, width):
         "1a:8": ["#K1aP8~comment"],
         "2:1 c": ["#K2P1c~comment"],
         "CRR 178": ["#crr-178"],
+        "ÖUP": ["#eba-gl-2026-06"],
+        "SREP": ["#eba-gl-2026-06"],
+        "EBA/GL/2026/06": ["#eba-gl-2026-06"],
         "ÖUP 22 b": ["#sv-p22-b"],
         "CRR 92": ["#crr-92"],
         "CRD 104a": ["#dcrd-104a"],

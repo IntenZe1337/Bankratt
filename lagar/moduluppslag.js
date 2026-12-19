@@ -114,7 +114,8 @@
     }
     const asked=q.replace(/^(?:öup|oup|srep|eba\/gl\/2026\/06) +/,'');
     const language=asked.match(/^(en|sv|engelska|svenska) /);
-    if (q==='eba/gl/2026/06') return [['ÖUP','EBA/GL/2026/06',oup]];
+    if (['öup','oup','srep','eba/gl/2026/06'].includes(q))
+      return [['EBA:s riktlinjer om ÖUP','EBA/GL/2026/06',oup+'#eba-gl-2026-06']];
     if (asked!==q || language || /^(?:paragraph|punkt|p\.?) \d/.test(q) || /^(?:73|22 ?b|21 ?b|10|37|292|333|337|342)$/.test(q)) {
       const lang=language?.[1].slice(0,2)||(/^(?:paragraph |21 ?b$)/.test(q)?'en':'sv');
       const key=norm(asked.replace(/^(?:en|sv|engelska|svenska) /,'').replace(/^(?:paragraph|punkt|p\.?)\s*(?=\d)/, ''));

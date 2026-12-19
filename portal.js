@@ -231,7 +231,6 @@
     .map(href => ['1 a kap. ' + href.split('#K1aP')[1].split('~')[0] + ' § tillsynslagen', 'Lagtext och förarbeten', href]);
   const links = [
     ['IRK', 'Interna riskklassificeringsmetoden för kreditrisk', irk + '#start'],
-    ['ÖUP', 'Översyns- och utvärderingsprocessen', oup, 'EBA/GL/2026/06 EBA:s riktlinjer om ÖUP SREP'],
     ...navigation,
     ['Förvaltningsrätt', 'Förvaltningslagen', '#forvaltningsratt'],
     ['Ingripanden och sanktioner', '15 kap. LBF', 'lagar.html#lbf/K15P1', 'sanktionsavgift förelägganden varning'],
@@ -265,7 +264,7 @@
     ['Kapitalbuffertar', 'Kombinerat buffertkrav', '#kapitalbuffertar', 'kontracyklisk kapitalkonserveringsbuffert systemriskbuffert'],
     ['Pelare 3', 'Offentliggörande', '#pelare-3', 'offentliggörande'],
     ['Räkneexempel', 'Samlat kapitalkrav och vägledning', '#kapitalexempel', 'TSCR SKK OCR'],
-    ...permitSections, ...articles, ...sources.filter(item => item[2] !== oup), ...books,
+    ...permitSections, ...articles, ...sources, ...books,
     ...Array.from(document.querySelectorAll('#faq details'), item => [
       item.querySelector('summary').textContent, 'FAQ · ' + item.closest('section').querySelector('h2').textContent,
       '#' + item.id

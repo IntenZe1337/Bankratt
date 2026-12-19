@@ -11,6 +11,8 @@ Den 13 december 2026 fick Bankrätt tre ingångar till samma publicerade innehå
 - Läroböcker samlar fem böcker. IRK (10 avsnitt) och ÖUP (21 avsnitt) förvaltas i sina moduler. De tre böckerna om Åbanken har var sin innehållsförteckning i portalen och en gemensam läsare.
 - FAQ samlar vanliga frågor i fem kategorier. Frågorna finns i `index.html` och kan läsas utan JavaScript. Varje fråga har ett stabilt id för sökning och direktlänkar, exempelvis [Var hittar jag regeringens överväganden?](https://intenze1337.github.io/Bankratt/#faq-overvaganden). Lagläsaren har också en egen FAQ med källor för den valda lagen.
 
+ÖUP har tre ingångar. [EBA:s riktlinjer om ÖUP](https://intenze1337.github.io/oup-lasare/#eba-gl-2026-06) ligger under Rättskällor, [processens fyra delar](https://intenze1337.github.io/Bankratt/#oup-delar) under Ämnesområden och [Så fungerar ÖUP](https://intenze1337.github.io/Bankratt/#book-oup) under Läroböcker. Text, läsfunktioner och bok publiceras fortfarande från `oup-lasare`. Behåll adresserna för äldre länkar, punkter, citat och jämförelser.
+
 Ingripanden och sanktioner leder till 15 och 17 kap. LBF. Förvaltningsrätt är fortfarande märkt ”Under uppbyggnad”. Sådana avsnitt innehåller enbart text. Behåll tidigare avsnittsadresser, men skapa inga genvägar, sökträffar eller externa ersättningslänkar till delar som saknar eget innehåll. Publicera en ingång när innehållet finns och länken har kontrollerats.
 
 ## Tre läroböcker om Åbanken · 2026-12-19
