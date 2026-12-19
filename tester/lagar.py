@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post1"
+__version__ = "2026.12.19.post2"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -20,6 +20,38 @@ class TestServer(http.server.ThreadingHTTPServer):
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
+
+
+def check_theme(browser, url):
+    """Startsidan och lagläsaren börjar ljust och minns sina val var för sig."""
+    for scheme in ("dark", "light"):
+        page = browser.new_page(color_scheme=scheme)
+        html = page.locator("html")
+        theme = page.locator("button.theme")
+        page.goto(url)
+        expect(html).to_have_attribute("data-theme", "light")
+        expect(theme).to_have_accessible_name("Använd mörkt läge")
+        theme.click()
+        page.reload()
+        expect(html).to_have_attribute("data-theme", "dark")
+        page.locator('.catalog a.source[href="lagar.html#lbf"]').click()
+        expect(page.locator("article.selected")).to_be_visible()
+        expect(html).to_have_attribute("data-theme", "light")
+        expect(theme).to_have_accessible_name("Använd mörkt läge")
+        expect(page.locator("article.selected")).to_have_css(
+            "background-color", "rgb(255, 254, 250)"
+        )
+        theme.click()
+        page.reload()
+        expect(html).to_have_attribute("data-theme", "dark")
+        expect(theme).to_have_accessible_name("Använd ljust läge")
+        theme.click()
+        page.goto(url)
+        expect(html).to_have_attribute("data-theme", "dark")
+        page.goto(url + "lagar.html#lbf/K13P3")
+        expect(html).to_have_attribute("data-theme", "light")
+        page.close()
+        print("Separat ljust förval OK", browser.browser_type.name, scheme, flush=True)
 
 
 def run(browser, url, width):
@@ -393,6 +425,7 @@ if __name__ == "__main__":
                 if engine == "chrome"
                 else pw.webkit.launch()
             )
+            check_theme(b, root)
             if engine == "chrome":
                 all_chapters(b, root)
                 second_law(b, root)

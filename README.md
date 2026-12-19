@@ -34,7 +34,7 @@ Genvägarna till [LBF](lagar.html#lbf), [IRK](https://intenze1337.github.io/crr-
 
 Sökningen i portal.js omfattar publicerade källor, utvalda bestämmelser, läroboksavsnitt samt paragrafnummer i tillsynslagen och lagregistret. Uppslag utan lagnamn, exempelvis 2:3, visar samtliga matchande lagar med tillsynslagen först. Skriv LBF 2:3 eller tillsynslagen 2:3 för att gå direkt till en lag. Se över registret vid lagändringar. Använd samma måladress för samma bestämmelse i ämnesvyn, rättskällevyn och sökningen.
 
-Sökningen körs lokalt. Färgvalet delas via fmr:v1:theme. Lagläsaren sparar valda bokmärken, citat och anteckningar lokalt med lag, nivå och datum eller SFS-nummer och utdragstyp. Flikens läshistorik använder sessionStorage. Lagtext och sökfrågor lämnar inte webbläsaren vid sökning. När en modul öppnas från en ämnesöversikt bevaras utfällda förklaringar, val i exemplen och länkens position i webbläsarens historikpost för sidan. Manrope levereras lokalt under licensen i OFL.txt.
+Sökningen körs lokalt. Ljust läge är förvalt oavsett systemtema. Startsidan och jämförelsevyn delar färgval via `fmr:v1:theme`. Lagläsarens eget färgval sparas i `fmr:v1:lagar:theme`. I jämförelsevyn styr det gemensamma temat båda rutorna. Lagläsaren sparar valda bokmärken, citat och anteckningar lokalt med lag, nivå och datum eller SFS-nummer och utdragstyp. Flikens läshistorik använder sessionStorage. Lagtext och sökfrågor lämnar inte webbläsaren vid sökning. När en modul öppnas från en ämnesöversikt bevaras utfällda förklaringar, val i exemplen och länkens position i webbläsarens historikpost för sidan. Manrope levereras lokalt under licensen i OFL.txt.
 
 ## Uppslag och källunderlag 2026-12-19
 

@@ -13,6 +13,7 @@
 
 ### Ändrat
 
+- Bankrätts startsida och LBF öppnas i ljust läge även när datorn använder mörkt läge. Startsidan och lagläsaren minns dina färgval var för sig. Jämförelsevyn följer startsidan.
 - LBF har samma typsnitt, textstorlek, radavstånd, radlängd och bakgrundsfärger som tillsynslagen i ljust och mörkt läge. Det gäller även när två lydelser visas intill varandra.
 
 ### Rättat
