@@ -54,7 +54,7 @@ python verktyg/euoriginal.py ../kallor/eur --check
 python verktyg/eut.py ../kallor/eur --check
 ```
 
-`lagar/lbf.kallor.js` är ett separat underlag som kontrolleras mot lagens kontrollsumma. Efter ny import ska SFS-tryck, hänvisningar, utdrag och motivkopplingar stämmas av igen. `historyOnly` anger historiska paragrafnummer utanför aktuell förteckning. Utelämna fältet på lagar som saknar ett eget kontrollerat arkiv.
+`lagar/lbf.kallor.js` är ett separat underlag som kontrolleras mot lagens kontrollsumma. Efter ny import ska SFS-tryck, hänvisningar, utdrag och motivkopplingar stämmas av igen. `historyOnly` anger historiska paragrafnummer utanför aktuell förteckning. När fältet finns läser webbversionen automatiskt in `lagar/<nyckel>.kallor.js`. En tom lista är tillåten. Utelämna fältet på lagar som saknar ett eget kontrollerat arkiv.
 
 ## Gemensam lagläsare · 18 december 2026
 

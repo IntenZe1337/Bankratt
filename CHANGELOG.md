@@ -15,3 +15,4 @@
 - Precisa uppslag som CRR 4.1.1 och artikel 2 i 529/2014 kan inte längre ge fritextförslag till andra artiklar.
 - Läspositionen bevaras vid rutbyte och omladdning. Återläsningen lämnar befintliga poster orörda och avvisar felaktiga citat och noter.
 - Lagimporten validerar före byte och återställer filer om installationen avbryts. Provservern tar emot samtidiga anrop från webbläsare.
+- Vid avbruten inläsning prövas lagfil och arkiv var för sig en gång till. Oåtkomlig lagtext stoppar vyn. Felaktigt eller saknat arkiv ger ett synligt besked och kan aldrig användas för ett historiskt citat.

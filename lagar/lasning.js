@@ -89,13 +89,23 @@
   const encode = s => s.slug+'/'+s.id+(s.level?'!'+s.level:'')+'@'+s.date;
   const hash = list => '#'+list.map(encode).join('~');
   const ready = slug => {
-    if (!loads.has(slug)) loads.set(slug,new Promise((resolve,reject) => {
-      const script = tag('script');
-      script.src = 'lagar/'+slug+'.js?v='+laws[slug].hash;
-      script.onload = () => data[slug] ? resolve() : reject();
-      script.onerror = reject;
-      document.head.append(script);
-    }));
+    const meta=laws[slug];
+    function script(url) {
+      return new Promise(resolve=>{
+        const el=tag('script');
+        el.src=url;
+        el.onload=()=>resolve(true);
+        el.onerror=()=>{el.remove();resolve(false);};
+        document.head.append(el);
+      });
+    }
+    if (!loads.has(slug)) loads.set(slug,(async()=>{
+      const main='lagar/'+slug+'.js?v='+meta.hash;
+      const archive='lagar/'+slug+'.kallor.js?v='+meta.hash+'-202612190219';
+      async function load(url) { if (!await script(url)) await script(url+'&retry=1'); }
+      await Promise.all([load(main),meta.historyOnly&&load(archive)]);
+      if (!data[slug]) throw Error('Kunde inte hämta lagtexten. Ladda om sidan eller öppna originalet.');
+    })());
     return loads.get(slug).catch(e=>{loads.delete(slug);throw e;});
   };
   function parse(part) {
@@ -277,13 +287,15 @@
       if (event && !editions[0].doc.records[event]) throw Error('SFS-numret finns inte i denna utgåva.');
       if (historic) {
         const ed=editions[0];
-        const chain=ed.archive?.history[historic[2]];
+        if (!ed.archive) throw Error('Arkivet för vald utgåva kunde inte öppnas. Ladda om eller kontrollera originalet.');
+        const chain=ed.archive.history[historic[2]];
         if (!chain || (event && !chain[event])) throw Error('Ingen belagd koppling till den angivna ändringen.');
         timeline(archivedRow(ed,historic[2]),0,event,till?.[1]);
       } else if (parts[0].endsWith('/forarbeten')) works(event);
       else if (event) {
         const ed=editions[0], row=ed.byId.get(states[0].id);
-        if (!ed.archive?.history[row.id]?.[event]) throw Error('Ingen belagd koppling till den angivna ändringen.');
+        if (!ed.archive) throw Error('Arkivet för vald utgåva kunde inte öppnas. Ladda om eller kontrollera originalet.');
+        if (!ed.archive.history[row.id]?.[event]) throw Error('Ingen belagd koppling till den angivna ändringen.');
         timeline(row,0,event);
       }
       if (old.length && !modal.open) $('panes').children[active].querySelector('.selected')?.focus({preventScroll:true});
@@ -328,7 +340,7 @@
     }
     active=i;
     const s=current(), ed=editions[i], r=ed.byId.get(s.id);
-    document.title=label(r)+' '+ed.meta.abbr+' · Bankrätt · Byggversion: 2026-12-19 02:15:06';
+    document.title=label(r)+' '+ed.meta.abbr+' · Bankrätt · Byggversion: 2026-12-19 02:20:04';
     $('lawname').textContent=ed.meta.name;
     $('series').textContent='Svenska författningar · '+ed.meta.abbr;
     $('review').textContent='Svenska · Kontrollerad '+dayText(ed.meta.checked)+' · Ändrad t.o.m. SFS '+ed.meta.version;
@@ -436,6 +448,10 @@
       const strip=tag('div','Beslutade ändringar t.o.m. '+dayText(s.date)+' enligt underlaget den '+dayText(ed.meta.checked)+'.','warning');
       bar.classList.add('future');
       bar.append(strip);
+    }
+    if (ed.meta.historyOnly && !ed.archive) {
+      bar.classList.add('future');
+      bar.append(tag('div','Arkivet saknas eller avser en annan version. Ladda om eller kontrollera originalet.','warning'));
     }
     const body=tag('div',null,'reading');
     for (const item of ed.sections.get(r.chapter)) body.append(article(item,i));
@@ -1014,7 +1030,7 @@
   $('works').onclick=works;
   $('info').onclick=()=>{
     const ed=editions[active];
-    open('Om källorna',tag('h3',ed.meta.name),tag('p','Byggversion: 2026-12-19 02:15:06'),tag('p',$('review').textContent),
+    open('Om källorna',tag('h3',ed.meta.name),tag('p','Byggversion: 2026-12-19 02:20:04'),tag('p',$('review').textContent),
       tag('p','Bankrätt är en fristående lästjänst. Lagtexten bygger på Regeringskansliets och riksdagens konsoliderade text. Radbrytningar och avstavningar har anpassats för skärm.'),
       tag('p','Datumvalen visar den kontrollerade texten samt beslutade ändringar i samma underlag. Senare lagstiftning kan ändra utfallet. Övergångsbestämmelser kan göra äldre regler tillämpliga.'),
       anchor('Riksdagens lagtext ↗',ed.meta.url),anchor('Regeringskansliets fulltext ↗',ed.doc.full),
@@ -1314,7 +1330,7 @@
     controls.append(button('Lästa vyer i fliken',trail,'list'),button('Bokmärken och anteckningar',saved,'pin'),
       button('Källor och versioner',$('info').onclick,'book'),
       button('Skriv ut kapitlet',()=>{modal.close();window.print();}));
-    open('Läsmeny',controls,tag('p','Byggversion: 2026-12-19 02:15:06'),tag('p','Tryck / för att söka. Skriv kapitel och paragraf eller ange en exakt fras inom citattecken. F3 och Skift+F3 bläddrar mellan träffarna. Understrukna ord med prickad linje visar lagens definition.'));
+    open('Läsmeny',controls,tag('p','Byggversion: 2026-12-19 02:20:04'),tag('p','Tryck / för att söka. Skriv kapitel och paragraf eller ange en exakt fras inom citattecken. F3 och Skift+F3 bläddrar mellan träffarna. Understrukna ord med prickad linje visar lagens definition.'));
   };
   document.addEventListener('keydown',e=>{
     if (modal.open || !states.length) return;
