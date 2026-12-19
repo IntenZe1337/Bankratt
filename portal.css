@@ -104,6 +104,9 @@ main{flex:1}
 .status::before{content:'';border:1.5px solid currentColor;width:8px;height:8px;box-sizing:border-box;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
 .shelf{flex:auto;padding:17px 22px 10px}
 .shelf h2{font-size:1.22rem;color:var(--accent);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.entries+.entries{border-top:1px solid var(--line)}
+.entries h3{display:grid;grid-template-columns:2.5rem 1fr;align-items:baseline;gap:8px;margin:0;padding-top:13px;font-size:1rem;font-weight:800;line-height:1.4;color:var(--accent)}
+.entries h3 span{color:var(--muted);font-size:.875rem;font-weight:550;overflow-wrap:anywhere}
 .source{padding:11px 0}
 .source strong,.book li strong{font-size:.97rem;font-weight:650;line-height:1.4}
 .upcoming{display:flex;align-items:baseline;gap:16px;margin-top:22px;padding:0 2px;color:var(--muted);font-size:.88rem}
