@@ -545,7 +545,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-01",
     "extract": "Med finansieringsrörelse avses rörelse i vilken det ingår närings- verksamhet som har till ändamål att 1. ta emot återbetalningspliktiga medel från allmänheten, och 2. lämna kredit, ställa garanti för kredit eller i finansieringssyfte förvärva fordringar eller upplåta lös egendom till nyttjande (leasing).",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Ändringen innebär bl.a. att andra stycket upphävs. (PDF-sida 1)"
+    ]
    }
   },
   "K1P5": {
@@ -590,6 +593,7 @@ window.bankrattKallor.lbf = {
     "extract": "I denna lag betyder 1. anknutet företag: ett svenskt eller utländskt företag vars huvudsakliga verksamhet består i att äga eller förvalta fast egendom, tillhandahålla data- tjänster eller driva annan liknande verksamhet som har samband med den huvudsakliga verksamheten i ett eller flera kreditinstitut, värdepappersbolag, institut för elektroniska pengar eller motsvarande utländska företag, 2. bank: bankaktiebolag, sparbank och medlemsbank, 3. bankaktiebolag: ett aktiebolag som har fått tillstånd att driva bankrö- relse, 4. behörig myndighet: en utländsk myndighet som har behörighet att ut- öva tillsyn över utländska kreditinstitut, 5. EES: Europeiska ekonomiska samarbetsområdet, 6. filial: ett avdelningskontor med självständig förvaltning, varvid även ett utländskt kreditinstituts etablering av flera driftställen skall anses som en enda filial, 7. finansiellt institut: ett företag som inte är kreditinstitut, värdepappers- bolag, institut för elektroniska pengar eller motsvarande utländskt företag och vars huvudsakliga verksamhet är att a) förvärva eller inneha aktier eller andelar, b) driva värdepappersrörelse utan att vara tillståndspliktigt enligt 2 kap. 1 § lagen (2007:528) om värdepappersmarknaden, eller c) driva en eller flera av de verksamheter som anges i 7 kap. 1 § andra stycket 2–10 och 12 utan att vara tillståndspliktigt enligt 2 kap. 1 §, 8. hemland: det land där ett företag har fått tillstånd till rörelse som avses i denna lag, 9. kapitalbas: detsamma som i 3 kap. lagen (2006:1371) om kapitaltäck- ning och stora exponeringar, 10. kreditinstitut: bank och kreditmarknadsföretag, 11. kreditmarknadsbolag: ett aktiebolag som har fått tillstånd att driva fi- nansieringsrörelse, 12. kreditmarknadsförening: en ekonomisk förening som har fått tillstånd att driva finansieringsrörelse, 13. kreditmarknadsföretag: kreditmarknadsbolag och kreditmarknadsför- ening, 14. kvalificerat innehav: ett direkt eller indirekt ägande i ett företag, om innehavet representerar tio procent eller mer av kapitalet eller av samtliga röster eller annars möjliggör ett väsentligt inflytande över ledningen av före- taget, 15. medlemsbank: en ekonomisk förening som avses i lagen (1995:1570) om medlemsbanker, 16. sparbank: ett företag som avses i sparbankslagen (1987:619), 17. startkapital: det kapital som definieras i artikel 57 a och b i Europa- parlamentets och rådets direktiv 2006/48/EG av den 14 juni 2006 om rätten att starta och driva verksamhet i kreditinstitut (omarbetning), 18. utländskt bankföretag: ett utländskt företag som i hemlandet har till- stånd att driva bankrörelse, 19. utländskt kreditföretag: ett utländskt företag som i hemlandet har till- stånd att driva finansieringsrörelse, och 20. utländskt kreditinstitut: ett utländskt bankföretag och ett utländskt kre- ditföretag.",
     "lastPage": 2,
     "footnotes": [
+     "2 Senaste lydelse 2006:1387. (PDF-sida 1)",
      "3 EUT L 177, 30.6.2006, s. 1 (Celex 32006L0048). (PDF-sida 2)"
     ]
    },
@@ -609,6 +613,7 @@ window.bankrattKallor.lbf = {
     "extract": "I denna lag betyder 1. anknutet företag: ett svenskt eller utländskt företag vars huvudsakliga verksamhet består i att äga eller förvalta fast egendom, tillhandahålla data- tjänster eller driva annan liknande verksamhet som har samband med den huvudsakliga verksamheten i ett eller flera kreditinstitut, värdepappersbolag, institut för elektroniska pengar eller motsvarande utländska företag, 2. bank: bankaktiebolag, sparbank och medlemsbank, 3. bankaktiebolag: ett aktiebolag som har fått tillstånd att driva bankrörel- se, 4. behörig myndighet: en utländsk myndighet som har behörighet att utö- va tillsyn över utländska kreditinstitut, 5. EES: Europeiska ekonomiska samarbetsområdet, 6. filial: ett avdelningskontor med självständig förvaltning, varvid även ett utländskt kreditinstituts etablering av flera driftställen ska anses som en enda filial, 7. finansiellt institut: ett företag som inte är kreditinstitut, värdepappers- bolag, institut för elektroniska pengar eller motsvarande utländskt företag och vars huvudsakliga verksamhet är att a) förvärva eller inneha aktier eller andelar, b) driva värdepappersrörelse utan att vara tillståndspliktigt enligt 2 kap. 1 § lagen (2007:528) om värdepappersmarknaden, eller c) driva en eller flera av de verksamheter som anges i 7 kap. 1 § andra stycket 2–10 och 12 utan att vara tillståndspliktigt enligt 2 kap. 1 §, 8. hemland: det land där ett företag har fått tillstånd till rörelse som avses i denna lag, 9. kapitalbas: detsamma som i 3 kap. lagen (2006:1371) om kapitaltäck- ning och stora exponeringar, 10. kreditinstitut: bank och kreditmarknadsföretag, 11. kreditmarknadsbolag: ett aktiebolag som har fått tillstånd att driva finansieringsrörelse, 12. kreditmarknadsförening: en ekonomisk förening som har fått tillstånd att driva finansieringsrörelse, 13. kreditmarknadsföretag: kreditmarknadsbolag och kreditmarknadsför- ening, 14. kvalificerat innehav: ett direkt eller indirekt ägande i ett företag, om innehavet beräknat på det sätt som anges i 5 a § representerar tio procent el- ler mer av kapitalet eller av samtliga röster eller annars möjliggör ett väsent- ligt inflytande över ledningen av företaget, 15. medlemsbank: en ekonomisk förening som avses i lagen (1995:1570) om medlemsbanker, 16. sparbank: ett företag som avses i sparbankslagen (1987:619), 17. startkapital: det kapital som definieras i artikel 57 a och b i Europa- parlamentets och rådets direktiv 2006/48/EG av den 14 juni 2006 om rätten att starta och driva verksamhet i kreditinstitut (omarbetning), senast ändrat genom Europaparlamentets och rådets direktiv 2007/44/EG, 18. utländskt bankföretag: ett utländskt företag som i hemlandet har till- stånd att driva bankrörelse, 19. utländskt kreditföretag: ett utländskt företag som i hemlandet har till- stånd att driva finansieringsrörelse, och 20. utländskt kreditinstitut: ett utländskt bankföretag och ett utländskt kre- ditföretag.",
     "lastPage": 2,
     "footnotes": [
+     "3 Senaste lydelse 2007:563. (PDF-sida 1)",
      "4 EUT L 177, 30.6.2006, s. 1 (Celex 32006L0048). (PDF-sida 2)",
      "5 EUT L 247, 21.9.2007, s. 1 (Celex 32007L0044). (PDF-sida 2)"
     ]
@@ -618,7 +623,10 @@ window.bankrattKallor.lbf = {
     "page": 1,
     "effective": "2011-07-01",
     "extract": "I denna lag betyder 1. anknutet företag: ett svenskt eller utländskt företag vars huvudsakliga verksamhet består i att äga eller förvalta fast egendom, tillhandahålla data- tjänster eller driva annan liknande verksamhet som har samband med den huvudsakliga verksamheten i ett eller flera kreditinstitut, värdepappersbolag eller motsvarande utländska företag, 2. bank: bankaktiebolag, sparbank och medlemsbank, 3. bankaktiebolag: ett aktiebolag som har fått tillstånd att driva bank- rörelse, 4. behörig myndighet: en utländsk myndighet som har behörighet att utö- va tillsyn över utländska kreditinstitut, 5. EES: Europeiska ekonomiska samarbetsområdet, 6. filial: ett avdelningskontor med självständig förvaltning, varvid även ett utländskt kreditinstituts etablering av flera driftställen ska anses som en enda filial, 7. finansiellt institut: ett företag som inte är kreditinstitut, värdepappers- bolag eller motsvarande utländskt företag och vars huvudsakliga verksamhet är att a) förvärva eller inneha aktier eller andelar, b) driva värdepappersrörelse utan att vara tillståndspliktigt enligt 2 kap. 1 § lagen (2007:528) om värdepappersmarknaden, eller c) driva en eller flera av de verksamheter som anges i 7 kap. 1 § andra stycket 2–10, 12 och 15 utan att vara tillståndspliktigt enligt 2 kap. 1 §, 8. hemland: det land där ett företag har fått tillstånd till rörelse som avses i denna lag, 9. kapitalbas: detsamma som i 3 kap. lagen (2006:1371) om kapital- täckning och stora exponeringar, 10. kreditinstitut: bank och kreditmarknadsföretag, 11. kreditmarknadsbolag: ett aktiebolag som har fått tillstånd att driva finansieringsrörelse, 12. kreditmarknadsförening: en ekonomisk förening som har fått tillstånd att driva finansieringsrörelse, 13. kreditmarknadsföretag: kreditmarknadsbolag och kreditmarknads- förening, 14. kvalificerat innehav: ett direkt eller indirekt ägande i ett företag, om innehavet beräknat på det sätt som anges i 5 a § representerar tio procent el- ler mer av kapitalet eller av samtliga röster eller annars möjliggör ett väsent- ligt inflytande över ledningen av företaget, 15. medlemsbank: en ekonomisk förening som avses i lagen (1995:1570) om medlemsbanker, 16. sparbank: ett företag som avses i sparbankslagen (1987:619), 17. startkapital: det kapital som definieras i artikel 57 a och b i Europa- parlamentets och rådets direktiv 2006/48/EG av den 14 juni 2006 om rätten att starta och driva verksamhet i kreditinstitut (omarbetning), senast ändrat genom Europaparlamentets och rådets direktiv 2010/78/EU,3 18. utländskt bankföretag: ett utländskt företag som i hemlandet har till- stånd att driva bankrörelse, 19. utländskt kreditföretag: ett utländskt företag som i hemlandet har till- stånd att driva finansieringsrörelse, och 20. utländskt kreditinstitut: ett utländskt bankföretag och ett utländskt kre- ditföretag.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "2 Senaste lydelse 2009:361. (PDF-sida 1)"
+    ]
    },
    "2014:982": {
     "register": true,
@@ -636,6 +644,7 @@ window.bankrattKallor.lbf = {
     "extract": "I denna lag betyder 1. anknutet företag: ett svenskt eller utländskt företag vars huvudsakliga verksamhet består i att äga eller förvalta fast egendom, tillhandahålla data- tjänster eller driva annan liknande verksamhet som har samband med den huvudsakliga verksamheten i ett eller flera kreditinstitut, värdepappersbolag eller motsvarande utländska företag, 2. bank: bankaktiebolag, sparbank och medlemsbank, 3. bankaktiebolag: ett aktiebolag som har fått tillstånd att driva bank- rörelse, 4. behörig myndighet: en utländsk myndighet som har behörighet att utöva tillsyn över utländska kreditinstitut, 5. EES: Europeiska ekonomiska samarbetsområdet, 6. filial: ett avdelningskontor med självständig förvaltning, varvid även ett utländskt kreditinstituts etablering av flera driftställen ska anses som en enda filial, 7. finansiellt institut: ett företag som inte är kreditinstitut, värdepappers- bolag eller motsvarande utländskt företag och vars huvudsakliga verksamhet är att a) förvärva eller inneha aktier eller andelar, b) driva värdepappersrörelse utan att vara tillståndspliktigt enligt 2 kap. 1 § lagen (2007:528) om värdepappersmarknaden, eller c) driva en eller flera av de verksamheter som anges i 7 kap. 1 § andra stycket 2–10, 12 och 15 utan att vara tillståndspliktigt enligt 2 kap. 1 §, 8. hemland: det land där ett företag har fått tillstånd till rörelse som avses i denna lag, 9. kapitalbas: detsamma som avses i artikel 72 i Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och värdepappersföretag och om ändring av förordning (EU) nr 648/20125, 10. kreditinstitut: bank och kreditmarknadsföretag, 11. kapitaltäckningsdirektivet: Europaparlamentets och rådets direktiv 2013/36/EU av den 26 juni 2013 om behörighet att utöva verksamhet i kredit- institut och om tillsyn av kreditinstitut och värdepappersföretag, om ändring av direktiv 2002/87/EG och om upphävande av direktiv 2006/48/EG och 2006/49/EG, 12. kreditmarknadsbolag: ett aktiebolag som har fått tillstånd att driva finansieringsrörelse, 13. kreditmarknadsförening: en ekonomisk förening som har fått tillstånd att driva finansieringsrörelse, 14. kreditmarknadsföretag: kreditmarknadsbolag och kreditmarknadsför- ening, 15. kvalificerat innehav: ett direkt eller indirekt ägande i ett företag, om innehavet beräknat på det sätt som anges i 5 a § representerar tio procent eller mer av kapitalet eller av samtliga röster eller annars möjliggör ett väsentligt inflytande över ledningen av företaget, 16. medlemsbank: en ekonomisk förening som avses i lagen (1995:1570) om medlemsbanker, 17. sparbank: ett företag som avses i sparbankslagen (1987:619), 18. startkapital: det kapital som för kreditinstitut avses i artikel 4.51 i för- ordning (EU) nr 575/2013, 19. utländskt bankföretag: ett utländskt företag som i hemlandet har till- stånd att driva bankrörelse, 20. utländskt kreditföretag: ett utländskt företag som i hemlandet har till- stånd att driva finansieringsrörelse, och 21. utländskt kreditinstitut: ett utländskt bankföretag och ett utländskt kre- ditföretag.",
     "lastPage": 2,
     "footnotes": [
+     "4 Senaste lydelse 2011:768. (PDF-sida 1)",
      "6 EUT L 176, 27.6.2013, s. 338 (Celex 32013L0036). (PDF-sida 2)"
     ]
    },
@@ -653,7 +662,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-02-01",
     "extract": "I denna lag betyder 1. anknutet företag: ett svenskt eller utländskt företag vars huvudsakliga verksamhet består i att äga eller förvalta fast egendom, tillhandahålla data- tjänster eller driva annan liknande verksamhet som har samband med den hu- vudsakliga verksamheten i ett eller flera kreditinstitut, värdepappersbolag el- ler motsvarande utländska företag, 2. bank: bankaktiebolag, sparbank och medlemsbank, 3. bankaktiebolag: ett aktiebolag som har fått tillstånd att driva bank- rörelse, 4. behörig myndighet: en utländsk myndighet som har behörighet att utöva tillsyn över utländska kreditinstitut, 5. EES: Europeiska ekonomiska samarbetsområdet, 6. filial: ett avdelningskontor med självständig förvaltning, varvid även ett utländskt kreditinstituts etablering av flera driftställen ska anses som en enda filial, 7. finansiellt institut: ett företag som inte är kreditinstitut, värdepappersbo- lag eller motsvarande utländskt företag och vars huvudsakliga verksamhet är att a) förvärva eller inneha aktier eller andelar, b) driva värdepappersrörelse utan att vara tillståndspliktigt enligt 2 kap. 1 § lagen (2007:528) om värdepappersmarknaden, eller c) driva en eller flera av de verksamheter som anges i 7 kap. 1 § andra stycket 2–10, 12 och 15 utan att vara tillståndspliktigt enligt 2 kap. 1 §, 8. hemland: det land där ett företag har fått tillstånd till rörelse som avses i denna lag, 9. kapitalbas: detsamma som i artikel 72 i tillsynsförordningen, 10.  kreditinstitut: bank och kreditmarknadsföretag, 11. kapitaltäckningsdirektivet: Europaparlamentets och rådets direktiv 2013/36/EU av den 26 juni 2013 om behörighet att utöva verksamhet i kredit- institut och om tillsyn av kreditinstitut och värdepappersföretag, om ändring av direktiv 2002/87/EG och om upphävande av direktiv 2006/48/EG och 2006/49/EG i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU, 12. kreditmarknadsbolag: ett aktiebolag som har fått tillstånd att driva finansieringsrörelse, 13. kreditmarknadsförening: en ekonomisk förening som har fått tillstånd att driva finansieringsrörelse, 14. kreditmarknadsföretag: kreditmarknadsbolag och kreditmarknadsför- ening, 15. kvalificerat innehav: ett direkt eller indirekt ägande i ett företag, om innehavet beräknat på det sätt som anges i 5 a § representerar tio procent eller mer av kapitalet eller av samtliga röster eller annars möjliggör ett väsentligt inflytande över ledningen av företaget, 16. medlemsbank: en ekonomisk förening som avses i lagen (1995:1570) om medlemsbanker, 17. sparbank: ett företag som avses i sparbankslagen (1987:619), 18. startkapital: det kapital som för kreditinstitut avses i artikel 4.51 i till- synsförordningen, 19. utländskt bankföretag: ett utländskt företag som i hemlandet har till- stånd att driva bankrörelse, 20. utländskt kreditföretag: ett utländskt företag som i hemlandet har till- stånd att driva finansieringsrörelse, 21. utländskt kreditinstitut: ett utländskt bankföretag och ett utländskt kre- ditföretag, 22. betydande filial: en filial som är betydande enligt artikel 51.1 i kapital- täckningsdirektivet, 23. blandat finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.21 i tillsynsförordningen, 24. blandat finansiellt moderholdingföretag inom EES: ett inom EES etab- lerat blandat finansiellt holdingföretag som inte självt är ett dotterföretag till ett a) kreditinstitut, värdepappersbolag eller EES-institut, eller b) annat blandat finansiellt holdingföretag eller ett finansiellt holdingföre- tag som är etablerat i något land inom EES, 25. EES-institut: ett utländskt kreditinstitut eller ett utländskt värdepap- persföretag som är hemmahörande i något annat land inom EES än Sverige, 26. finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.20 i till- synsförordningen, 27. finansiellt moderholdingföretag inom EES: ett inom EES etablerat finansiellt holdingföretag som inte självt är ett dotterföretag till ett a) kreditinstitut, värdepappersbolag eller EES-institut, eller b) annat finansiellt holdingföretag eller ett blandat finansiellt holdingföre- tag som är etablerat i något land inom EES, 28. holdingföretag med blandad verksamhet: holdingföretag enligt artikel 4.1.22 i tillsynsförordningen, 29. koncern: a) i 6 a, 6 b och 15 b kap., detsamma som i 2 kap. 1 § lagen (2015:1016) om resolution, b) i övriga kapitel, detsamma som i 1 kap. 11 och 12 §§ aktiebolagslagen (2005:551), varvid det som sägs om moderbolag tillämpas även på andra juri- diska personer än aktiebolag, 30. koncernåterhämtningsplan: en plan som upprättas av ett moderföretag inom EES i syfte att identifiera åtgärder som de företag i en koncern som om- fattas av gruppbaserad tillsyn avser att vidta för att bevara eller återställa koncer- nens eller ett i koncernen ingående kreditinstituts eller utländskt kreditinstituts finansiella ställning och livskraft efter en betydande försämring av den finan- siella situationen, 31. krishanteringsdirektivet: Europaparlamentets och rådets direktiv 2014/59/EU av den 15 maj 2014 om inrättande av en ram för återhämtning och resolution av kreditinstitut och värdepappersföretag och om ändring av rådets direktiv 82/891/EEG och Europaparlamentets och rådets direktiv 2001/24/EG, 2002/47/EG, 2004/25/EG, 2005/56/EG, 2007/36/EG, 2011/35/EU, 2012/30/EU och 2013/36/EU samt Europaparlamentets och rådets förord- ningar (EU) nr 1093/2010 och (EU) nr 648/2012, i den ursprungliga lydel- sen, 32. moderföretag inom EES: ett moderinstitut inom EES, ett finansiellt moder- holdingföretag inom EES eller ett blandat finansiellt moderholdingföretag inom EES, 33. moderinstitut inom EES: ett kreditinstitut, värdepappersbolag eller EES-institut som är ett moderföretag och som inte självt är ett dotterföretag till ett a) annat kreditinstitut, värdepappersbolag eller EES-institut, eller b) finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i något land inom EES, 34. samordnande tillsynsmyndighet: en behörig myndighet som ansvarar för att utöva gruppbaserad tillsyn av moderinstitut inom EES och av institut som kontrolleras av finansiella moderholdingföretag inom EES eller blandade finansiella moderholdingföretag inom EES, 35. tillsynsförordningen: Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och värde- pappersföretag och om ändring av förordning (EU) nr 648/2012, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU, 36. utländskt värdepappersföretag: ett utländskt företag som i hemlandet har tillstånd att driva värdepappersrörelse, och 37. återhämtningsplan: en plan som upprättas av ett kreditinstitut i syfte att identifiera åtgärder som institutet avser att vidta för att bevara eller återställa sin finansiella ställning och livskraft efter en betydande försämring av den fi- nansiella situationen.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "3 Senaste lydelse 2014:982. (PDF-sida 1)"
+    ]
    },
    "2018:1397": {
     "register": true,
@@ -669,7 +681,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-08-01",
     "extract": "I denna lag betyder 1. anknutet företag: ett svenskt eller utländskt företag vars huvudsakliga verksamhet består i att äga eller förvalta fast egendom, tillhandahålla data- tjänster eller driva annan liknande verksamhet som har samband med den huvudsakliga verksamheten i ett eller flera kreditinstitut, värdepappersbolag eller motsvarande utländska företag, 2. bank: bankaktiebolag, sparbank och medlemsbank, 3. bankaktiebolag: ett aktiebolag som har fått tillstånd att driva bankrörelse, 4. behörig myndighet: en utländsk myndighet som har behörighet att ut- öva tillsyn över utländska kreditinstitut, 5. EES: Europeiska ekonomiska samarbetsområdet, 6. filial: ett avdelningskontor med självständig förvaltning, varvid även ett utländskt kreditinstituts etablering av flera driftställen ska anses som en enda filial, 7. finansiellt institut: ett företag som inte är kreditinstitut, värdepappers- bolag eller motsvarande utländskt företag och vars huvudsakliga verksamhet är att a) förvärva eller inneha aktier eller andelar, b) driva värdepappersrörelse utan att vara tillståndspliktigt enligt 2 kap. 1 § lagen (2007:528) om värdepappersmarknaden, eller c) driva en eller flera av de verksamheter som anges i 7 kap. 1 § andra stycket 2–10, 12 och 15 utan att vara tillståndspliktigt enligt 2 kap. 1 §, 8. hemland: det land där ett företag har fått tillstånd till rörelse som avses i denna lag, 9. kapitalbas: detsamma som i artikel 72 i tillsynsförordningen, 10. kreditinstitut: bank och kreditmarknadsföretag, 11. kapitaltäckningsdirektivet: Europaparlamentets och rådets direktiv 2013/36/EU av den 26 juni 2013 om behörighet att utöva verksamhet i kreditinstitut och om tillsyn av kreditinstitut och värdepappersföretag, om ändring av direktiv 2002/87/EG och om upphävande av direktiv 2006/48/EG och 2006/49/EG, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU, 12. kreditmarknadsbolag: ett aktiebolag som har fått tillstånd att driva finansieringsrörelse, 13. kreditmarknadsförening: en ekonomisk förening som har fått tillstånd att driva finansieringsrörelse, 14. kreditmarknadsföretag: kreditmarknadsbolag och kreditmarknadsför- ening, 15. kvalificerat innehav: ett direkt eller indirekt ägande i ett företag, om innehavet beräknat på det sätt som anges i 5 a § representerar tio procent eller mer av kapitalet eller av samtliga röster eller annars möjliggör ett väsentligt inflytande över ledningen av företaget, 16. medlemsbank: en ekonomisk förening som avses i lagen (1995:1570) om medlemsbanker, 17. sparbank: ett företag som avses i sparbankslagen (1987:619), 18. startkapital: det kapital som för kreditinstitut avses i artikel 4.51 i tillsynsförordningen, 19. utländskt bankföretag: ett utländskt företag som i hemlandet har till- stånd att driva bankrörelse, 20. utländskt kreditföretag: ett utländskt företag som i hemlandet har till- stånd att driva finansieringsrörelse, 21. utländskt kreditinstitut: ett utländskt bankföretag och ett utländskt kreditföretag, 22. betydande filial: en filial som är betydande enligt artikel 51.1 i kapital- täckningsdirektivet, 23. blandat finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.21 i tillsynsförordningen, 24. blandat finansiellt moderholdingföretag inom EES: ett inom EES etablerat blandat finansiellt holdingföretag som inte självt är ett dotterföre- tag till ett a) kreditinstitut, värdepappersbolag eller EES-institut, eller b) annat blandat finansiellt holdingföretag eller ett finansiellt holding- företag som är etablerat i något land inom EES, 25. EES-institut: ett utländskt kreditinstitut eller ett utländskt värdepap- persföretag som är hemmahörande i något annat land inom EES än Sverige, 26. finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.20 i tillsynsförordningen, 27. finansiellt moderholdingföretag inom EES: ett inom EES etablerat finansiellt holdingföretag som inte självt är ett dotterföretag till ett a) kreditinstitut, värdepappersbolag eller EES-institut, eller b) annat finansiellt holdingföretag eller ett blandat finansiellt holdingföre- tag som är etablerat i något land inom EES, 28. holdingföretag med blandad verksamhet: holdingföretag enligt artikel 4.1.22 i tillsynsförordningen, 29. koncern: a) i 6 a, 6 b och 15 b kap., detsamma som i 2 kap. 1 § lagen (2015:1016) om resolution, b) i övriga kapitel, detsamma som i 1 kap. 11 och 12 §§ aktiebolagslagen (2005:551), varvid det som sägs om moderbolag tillämpas även på andra juridiska personer än aktiebolag, 30. koncernåterhämtningsplan: en plan som upprättas av ett moderföretag inom EES i syfte att identifiera åtgärder som de företag i en koncern som omfattas av gruppbaserad tillsyn avser att vidta för att bevara eller återställa koncernens eller ett i koncernen ingående kreditinstituts eller utländskt kre- ditinstituts finansiella ställning och livskraft efter en betydande försämring av den finansiella situationen, 31. krishanteringsdirektivet: Europaparlamentets och rådets direktiv 2014/59/EU av den 15 maj 2014 om inrättande av en ram för återhämtning och resolution av kreditinstitut och värdepappersföretag och om ändring av rådets direktiv 82/891/EEG och Europaparlamentets och rådets direktiv 2001/24/EG, 2002/47/EG, 2004/25/EG, 2005/56/EG, 2007/36/EG, 2011/35/EU, 2012/30/EU och 2013/36/EU samt Europaparlamentets och rådets förordningar (EU) nr 1093/2010 och (EU) nr 648/2012, i den ur- sprungliga lydelsen, 32. moderföretag inom EES: ett moderinstitut inom EES, ett finansiellt moderholdingföretag inom EES eller ett blandat finansiellt moderholding- företag inom EES, 33. moderinstitut inom EES: ett kreditinstitut, värdepappersbolag eller EES-institut som är ett moderföretag och som inte självt är ett dotterföretag till ett a) annat kreditinstitut, värdepappersbolag eller EES-institut, eller b) finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i något land inom EES, 34. samordnande tillsynsmyndighet: en behörig myndighet som ansvarar för att utöva gruppbaserad tillsyn av moderinstitut inom EES och av institut som kontrolleras av finansiella moderholdingföretag inom EES eller blan- dade finansiella moderholdingföretag inom EES, 35. tillsynsförordningen: Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och värde- pappersföretag och om ändring av förordning (EU) nr 648/2012, 36. utländskt värdepappersföretag: ett utländskt företag som i hemlandet har tillstånd att driva värdepappersrörelse, och 37. återhämtningsplan: en plan som upprättas av ett kreditinstitut i syfte att identifiera åtgärder som institutet avser att vidta för att bevara eller åter- ställa sin finansiella ställning och livskraft efter en betydande försämring av den finansiella situationen.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "3 Senaste lydelse 2015:1029. (PDF-sida 1)"
+    ]
    },
    "2020:671": {
     "register": true,
@@ -686,7 +701,10 @@ window.bankrattKallor.lbf = {
     "effective": "2021-01-01",
     "superseded": "2020:1215",
     "extract": "I denna lag betyder 1. anknutet företag: ett svenskt eller utländskt företag vars huvudsakliga verksamhet består i att äga eller förvalta fast egendom, tillhandahålla datatjänster eller driva annan liknande verksamhet som har samband med den huvudsakliga verksamheten i ett eller flera kreditinstitut, värdepappers- bolag eller motsvarande utländska företag, 2. bank: bankaktiebolag, sparbank och medlemsbank, 3. bankaktiebolag: ett aktiebolag som har fått tillstånd att driva bank- rörelse, 4. behörig myndighet: en utländsk myndighet som har behörighet att utöva tillsyn över utländska kreditinstitut, 5. EES: Europeiska ekonomiska samarbetsområdet, 6. filial: ett avdelningskontor med självständig förvaltning, varvid även ett utländskt kreditinstituts etablering av flera driftställen ska anses som en enda filial, 7. finansiellt institut: ett företag som inte är kreditinstitut, värdepappers- bolag eller motsvarande utländskt företag och vars huvudsakliga verksamhet är att a) förvärva eller inneha aktier eller andelar, b) driva värdepappersrörelse utan att vara tillståndspliktigt enligt 2 kap. 1 § lagen (2007:528) om värdepappersmarknaden, eller c) driva en eller flera av de verksamheter som anges i 7 kap. 1 § andra stycket 2–10, 12 och 15 utan att vara tillståndspliktigt enligt 2 kap. 1 §, 8. hemland: det land där ett företag har fått tillstånd till rörelse som avses i denna lag, 9. kapitalbas: detsamma som i artikel 72 i tillsynsförordningen, 10. kreditinstitut: bank och kreditmarknadsföretag, 11. kapitaltäckningsdirektivet: Europaparlamentets och rådets direktiv 2013/36/EU av den 26 juni 2013 om behörighet att utöva verksamhet i kreditinstitut och om tillsyn av kreditinstitut och värdepappersföretag, om ändring av direktiv 2002/87/EG och om upphävande av direktiv 2006/48/EG och 2006/49/EG, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU, 12. kreditmarknadsbolag: ett aktiebolag som har fått tillstånd att driva finansieringsrörelse, 13. kreditmarknadsförening: en ekonomisk förening som har fått tillstånd att driva finansieringsrörelse, 14. kreditmarknadsföretag: kreditmarknadsbolag och kreditmarknads- förening, 15. kvalificerat innehav: ett direkt eller indirekt ägande i ett företag, om innehavet beräknat på det sätt som anges i 5 a § representerar tio procent eller mer av kapitalet eller av samtliga röster eller annars möjliggör ett väsentligt inflytande över ledningen av företaget, 16. medlemsbank: en ekonomisk förening som har fått tillstånd att driva bankrörelse, 17. sparbank: ett företag som avses i sparbankslagen (1987:619), 18. startkapital: det kapital som för kreditinstitut avses i artikel 4.51 i tillsynsförordningen, 19. utländskt bankföretag: ett utländskt företag som i hemlandet har till- stånd att driva bankrörelse, 20. utländskt kreditföretag: ett utländskt företag som i hemlandet har till- stånd att driva finansieringsrörelse, 21. utländskt kreditinstitut: ett utländskt bankföretag och ett utländskt kreditföretag, 22. betydande filial: en filial som är betydande enligt artikel 51.1 i kapital- täckningsdirektivet, 23. blandat finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.21 i tillsynsförordningen, 24. blandat finansiellt moderholdingföretag inom EES: ett inom EES etablerat blandat finansiellt holdingföretag som inte självt är ett dotterföre- tag till ett a) kreditinstitut, värdepappersbolag eller EES-institut, eller b) annat blandat finansiellt holdingföretag eller ett finansiellt holdingföre- tag som är etablerat i något land inom EES, 25. EES-institut: ett utländskt kreditinstitut eller ett utländskt värde- pappersföretag som är hemmahörande i något annat land inom EES än Sverige, 26. finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.20 i tillsynsförordningen, 27. finansiellt moderholdingföretag inom EES: ett inom EES etablerat finansiellt holdingföretag som inte självt är ett dotterföretag till ett a) kreditinstitut, värdepappersbolag eller EES-institut, eller b) annat finansiellt holdingföretag eller ett blandat finansiellt holding- företag som är etablerat i något land inom EES, 28. holdingföretag med blandad verksamhet: holdingföretag enligt artikel 4.1.22 i tillsynsförordningen, 29. koncern: a) i 6 a, 6 b och 15 b kap., detsamma som i 2 kap. 1 § lagen (2015:1016) om resolution, b) i övriga kapitel, detsamma som i 1 kap. 11 och 12 §§ aktiebolagslagen (2005:551), varvid det som sägs om moderbolag tillämpas även på andra juridiska personer än aktiebolag, 30. koncernåterhämtningsplan: en plan som upprättas av ett moderföretag inom EES i syfte att identifiera åtgärder som de företag i en koncern som omfattas av gruppbaserad tillsyn avser att vidta för att bevara eller återställa koncernens eller ett i koncernen ingående kreditinstituts eller utländskt kreditinstituts finansiella ställning och livskraft efter en betydande försämring av den finansiella situationen, 31. krishanteringsdirektivet: Europaparlamentets och rådets direktiv 2014/59/EU av den 15 maj 2014 om inrättande av en ram för återhämtning och resolution av kreditinstitut och värdepappersföretag och om ändring av rådets direktiv 82/891/EEG och Europaparlamentets och rådets direktiv 2001/24/EG, 2002/47/EG, 2004/25/EG, 2005/56/EG, 2007/36/EG, 2011/35/EU, 2012/30/EU och 2013/36/EU samt Europaparlamentets och rådets förordningar (EU) nr 1093/2010 och (EU) nr 648/2012, i den ursprungliga lydelsen, 32. moderföretag inom EES: ett moderinstitut inom EES, ett finansiellt moderholdingföretag inom EES eller ett blandat finansiellt moderholding- företag inom EES, 33. moderinstitut inom EES: ett kreditinstitut, värdepappersbolag eller EES-institut som är ett moderföretag och som inte självt är ett dotterföretag till ett a) annat kreditinstitut, värdepappersbolag eller EES-institut, eller b) finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i något land inom EES, 34. samordnande tillsynsmyndighet: en behörig myndighet som ansvarar för att utöva gruppbaserad tillsyn av moderinstitut inom EES och av institut som kontrolleras av finansiella moderholdingföretag inom EES eller blandade finansiella moderholdingföretag inom EES, 35. tillsynsförordningen: Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och värde- pappersföretag och om ändring av förordning (EU) nr 648/2012, 36. utländskt värdepappersföretag: ett utländskt företag som i hemlandet har tillstånd att driva värdepappersrörelse, och 37. återhämtningsplan: en plan som upprättas av ett kreditinstitut i syfte att identifiera åtgärder som institutet avser att vidta för att bevara eller åter- ställa sin finansiella ställning och livskraft efter en betydande försämring av den finansiella situationen.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "2 Senaste lydelse 2018:1397. (PDF-sida 1)"
+    ]
    },
    "2020:1215": {
     "register": true,
@@ -710,7 +728,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2021-06-26",
     "extract": "I denna lag betyder 1. anknutet företag: ett svenskt eller utländskt företag vars huvudsakliga verksamhet består i att äga eller förvalta fast egendom, tillhandahålla data- tjänster eller driva annan liknande verksamhet som har samband med den huvudsakliga verksamheten i ett eller flera kreditinstitut, värdepappersbolag eller motsvarande utländska företag, 2. bank: bankaktiebolag, sparbank och medlemsbank, 3. bankaktiebolag: ett aktiebolag som har fått tillstånd att driva bank- rörelse, 4. behörig myndighet: en utländsk myndighet som har behörighet att utöva tillsyn över utländska kreditinstitut, 5. EES: Europeiska ekonomiska samarbetsområdet, 6. filial: ett avdelningskontor med självständig förvaltning, varvid även ett utländskt kreditinstituts etablering av flera driftställen ska anses som en enda filial, 7. finansiellt institut: ett finansiellt institut enligt artikel 4.1.26 i tillsyns- förordningen, 8. hemland: det land där ett företag har fått tillstånd till rörelse som avses i denna lag, 9. kapitalbas: detsamma som i artikel 72 i tillsynsförordningen, 10. kreditinstitut: bank och kreditmarknadsföretag, 11. kapitaltäckningsdirektivet: Europaparlamentets och rådets direktiv 2013/36/EU av den 26 juni 2013 om behörighet att utöva verksamhet i kreditinstitut och om tillsyn av kreditinstitut, om ändring av direktiv 2002/87/EG och om upphävande av direktiven 2006/48/EG och 2006/49/EG, i lydelsen enligt Europaparlamentets och rådets direktiv (EU) 2019/2034, 12. kreditmarknadsbolag: ett aktiebolag som har fått tillstånd att driva finansieringsrörelse, 13. kreditmarknadsförening: en ekonomisk förening som har fått tillstånd att driva finansieringsrörelse, 14. kreditmarknadsföretag: kreditmarknadsbolag och kreditmarknads- förening, 15. kvalificerat innehav: ett direkt eller indirekt ägande i ett företag, om innehavet beräknat på det sätt som anges i 5 a § representerar 10 procent eller mer av kapitalet eller av samtliga röster eller annars möjliggör ett väsentligt inflytande över ledningen av företaget, 16. medlemsbank: en ekonomisk förening som har fått tillstånd att driva bankrörelse, 17. sparbank: ett företag som avses i sparbankslagen (1987:619), 18. startkapital: det kapital som för kreditinstitut avses i artikel 4.51 i till- synsförordningen, 19. utländskt bankföretag: ett utländskt företag som i hemlandet har till- stånd att driva bankrörelse, 20. utländskt kreditföretag: ett utländskt företag som i hemlandet har till- stånd att driva finansieringsrörelse, 21. utländskt kreditinstitut: ett utländskt bankföretag och ett utländskt kreditföretag, 22. betydande filial: en filial som är betydande enligt artikel 51.1 i kapital- täckningsdirektivet, 23. blandat finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.21 i tillsynsförordningen, 24. blandat finansiellt moderholdingföretag inom EES: ett inom EES etablerat blandat finansiellt holdingföretag som inte självt är ett dotterföre- tag till ett a) kreditinstitut, värdepappersbolag eller EES-institut, eller b) annat blandat finansiellt holdingföretag eller ett finansiellt holdingföre- tag som är etablerat i något land inom EES, 25. EES-institut: ett utländskt kreditinstitut eller ett utländskt värde- pappersföretag som är hemmahörande i något annat land inom EES än Sverige, 26. finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.20 i till- synsförordningen, 27. finansiellt moderholdingföretag inom EES: ett inom EES etablerat finansiellt holdingföretag som inte självt är ett dotterföretag till ett a) kreditinstitut, värdepappersbolag eller EES-institut, eller b) annat finansiellt holdingföretag eller ett blandat finansiellt holdingföre- tag som är etablerat i något land inom EES, 28. holdingföretag med blandad verksamhet: holdingföretag enligt artikel 4.1.22 i tillsynsförordningen, 29. koncern: a) i 6 a, 6 b och 15 b kap., detsamma som i 2 kap. 1 § lagen (2015:1016) om resolution, b) i övriga kapitel, detsamma som i 1 kap. 11 och 12 §§ aktiebolagslagen (2005:551), varvid det som sägs om moderbolag tillämpas även på andra juridiska personer än aktiebolag, 30. koncernåterhämtningsplan: en plan som upprättas av ett moderföretag inom EES i syfte att identifiera åtgärder som de företag i en koncern som omfattas av gruppbaserad tillsyn avser att vidta för att bevara eller återställa koncernens eller ett i koncernen ingående kreditinstituts eller utländskt kreditinstituts finansiella ställning och livskraft efter en betydande försämring av den finansiella situationen, 31. krishanteringsdirektivet: Europaparlamentets och rådets direktiv 2014/59/EU av den 15 maj 2014 om inrättande av en ram för återhämtning och resolution av kreditinstitut och värdepappersföretag och om ändring av rådets direktiv 82/891/EEG och Europaparlamentets och rådets direk- tiv 2001/24/EG, 2002/47/EG, 2004/25/EG, 2005/56/EG, 2007/36/EG, 2011/35/EU, 2012/30/EU och 2013/36/EU samt Europaparlamentets och rådets förordningar (EU) nr 1093/2010 och (EU) nr 648/2012, i den ursprung- liga lydelsen, 32. moderföretag inom EES: ett moderinstitut inom EES, ett finansiellt moderholdingföretag inom EES eller ett blandat finansiellt moderholding- företag inom EES, 33. moderinstitut inom EES: ett kreditinstitut, värdepappersbolag eller EES-institut som är ett moderföretag och som inte självt är ett dotterföretag till ett a) annat kreditinstitut, värdepappersbolag eller EES-institut, eller b) finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i något land inom EES, 34. samordnande tillsynsmyndighet: en behörig myndighet som ansvarar för att utöva gruppbaserad tillsyn av moderinstitut inom EES och av institut som kontrolleras av finansiella moderholdingföretag inom EES eller blan- dade finansiella moderholdingföretag inom EES, 35. tillsynsförordningen: Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och om ändring av förordning (EU) nr 648/2012, 36. utländskt värdepappersföretag: ett utländskt företag som i hemlandet har tillstånd att driva värdepappersrörelse, och 37. återhämtningsplan: en plan som upprättas av ett kreditinstitut i syfte att identifiera åtgärder som institutet avser att vidta för att bevara eller åter- ställa sin finansiella ställning och livskraft efter en betydande försämring av den finansiella situationen.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "3 Senaste lydelse 2020:1215. (PDF-sida 1)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -727,7 +748,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "I denna lag betyder anknutet företag: ett svenskt eller utländskt företag vars huvudsakliga verksamhet består i att äga eller förvalta fast egendom, tillhandahålla data- tjänster eller driva annan liknande verksamhet som har samband med den huvudsakliga verksamheten i ett eller flera kreditinstitut, värdepappersbolag eller motsvarande utländska företag, bank: bankaktiebolag, sparbank och medlemsbank, bankaktiebolag: ett aktiebolag som har fått tillstånd att driva bankrörelse, behörig myndighet: en utländsk myndighet som har behörighet att utöva tillsyn över utländska kreditinstitut, betydande filial: en filial som är betydande enligt artikel 51.1 i kapital- täckningsdirektivet, blandat finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.21 i tillsynsförordningen, blandat finansiellt moderholdingföretag inom EES: ett inom EES etablerat blandat finansiellt holdingföretag som inte självt är ett dotterföretag till ett a) kreditinstitut, värdepappersbolag eller EES-institut, eller b) annat blandat finansiellt holdingföretag eller ett finansiellt holding- företag som är etablerat i något land inom EES, EES: Europeiska ekonomiska samarbetsområdet, EES-institut: ett utländskt kreditinstitut eller värdepappersföretag som är hemmahörande i något annat land inom EES än Sverige, filial: ett avdelningskontor med självständig förvaltning, varvid även ett utländskt kreditinstituts etablering av flera driftställen ska anses som en enda filial, finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.20 i tillsyns- förordningen, finansiellt institut: ett finansiellt institut enligt artikel 4.1.26 i tillsyns- förordningen, finansiellt moderholdingföretag inom EES: ett inom EES etablerat finansiellt holdingföretag som inte självt är ett dotterföretag till ett a) kreditinstitut, värdepappersbolag eller EES-institut, eller b) annat finansiellt holdingföretag eller ett blandat finansiellt holding- företag som är etablerat i något land inom EES, hemland: det land där ett företag har fått tillstånd till rörelse som avses i denna lag, holdingföretag med blandad verksamhet: holdingföretag enligt artikel 4.1.22 i tillsynsförordningen, kapitalbas: detsamma som i artikel 72 i tillsynsförordningen, kapitaltäckningsdirektivet: Europaparlamentets och rådets direktiv 2013/36/EU av den 26 juni 2013 om behörighet att utöva verksamhet i kreditinstitut och om tillsyn av kreditinstitut, om ändring av direktiv 2002/87/EG och om upphävande av direktiven 2006/48/EG och 2006/49/EG, i lydelsen enligt Europaparlamentets och rådets direktiv (EU) 2024/1619, koncern: a) i 6 a, 6 b och 15 b kap., detsamma som i 2 kap. 1 § lagen (2015:1016) om resolution, b) i övriga kapitel, detsamma som i 1 kap. 11 och 12 §§ aktiebolagslagen (2005:551), varvid det som sägs om moderbolag tillämpas även på andra juridiska personer än aktiebolag, koncernåterhämtningsplan: en plan som upprättas av ett moderföretag inom EES i syfte att identifiera åtgärder som de företag i en koncern som omfattas av gruppbaserad tillsyn avser att vidta för att bevara eller återställa koncernens eller ett i koncernen ingående kreditinstituts eller utländskt kreditinstituts finansiella ställning och livskraft efter en betydande försämring av den finansiella situationen, kreditinstitut: bank och kreditmarknadsföretag, kreditmarknadsbolag: ett aktiebolag som har fått tillstånd att driva finan- sieringsrörelse, kreditmarknadsförening: en ekonomisk förening som har fått tillstånd att driva finansieringsrörelse, kreditmarknadsföretag: kreditmarknadsbolag och kreditmarknadsförening, krishanteringsdirektivet: Europaparlamentets och rådets direktiv 2014/59/EU av den 15 maj 2014 om inrättande av en ram för återhämtning och resolution av kreditinstitut och värdepappersföretag och om ändring av rådets direktiv 82/891/EEG och Europaparlamentets och rådets direktiv 2001/24/EG, 2002/47/EG, 2004/25/EG, 2005/56/EG, 2007/36/EG, 2011/35/EU, 2012/30/EU och 2013/36/EU samt Europaparlamentets och rådets förordningar (EU) nr 1093/2010 och (EU) nr 648/2012, i den ursprungliga lydelsen, kvalificerat innehav: ett direkt eller indirekt ägande i ett företag, om inne- havet beräknat på det sätt som anges i 5 a § representerar 10 procent eller mer av kapitalet eller av samtliga röster eller annars möjliggör ett väsentligt inflytande över ledningen av företaget, medlemsbank: en ekonomisk förening som har fått tillstånd att driva bankrörelse, moderföretag inom EES: ett moderinstitut inom EES, ett finansiellt moder- holdingföretag inom EES eller ett blandat finansiellt moderholdingföretag inom EES, moderinstitut inom EES: ett kreditinstitut, värdepappersbolag eller EES- institut som är ett moderföretag och som inte självt är ett dotterföretag till ett a) annat kreditinstitut, värdepappersbolag eller EES-institut, eller b) finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i något land inom EES, nyckelperson: den som utan att vara styrelseledamot eller verkställande direktör i ett kreditinstitut utövar ett betydande inflytande över verksam- heten, samordnande tillsynsmyndighet: en behörig myndighet som ansvarar för att utöva gruppbaserad tillsyn över moderinstitut inom EES och över institut som kontrolleras av finansiella moderholdingföretag inom EES eller bland- ade finansiella moderholdingföretag inom EES, sparbank: ett företag som avses i sparbankslagen (1987:619), startkapital: det kapital som för kreditinstitut avses i artikel 4.51 i tillsyns- förordningen, tillsynsförordningen: Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och om ändring av förordning (EU) nr 648/2012, utländskt bankföretag: ett utländskt företag som i hemlandet har tillstånd att driva bankrörelse, utländskt kreditföretag: ett utländskt företag som i hemlandet har tillstånd att driva finansieringsrörelse, utländskt kreditinstitut: ett utländskt bankföretag och ett utländskt kredit- företag, utländskt värdepappersföretag: ett utländskt företag som i hemlandet har tillstånd att driva värdepappersrörelse, och återhämtningsplan: en plan som upprättas av ett kreditinstitut i syfte att identifiera åtgärder som institutet avser att vidta för att bevara eller återställa sin finansiella ställning och livskraft efter en betydande försämring av dess finansiella situation.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "4 Senaste lydelse 2021:492. (PDF-sida 1)"
+    ]
    }
   },
   "K1P6": {
@@ -789,7 +813,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2006-01-01",
     "extract": "Bara ett svenskt eller utländskt kreditinstitut får driva näringsverk- samhet som har till ändamål att ta emot återbetalningspliktiga medel från all- mänheten, om inte annat är särskilt föreskrivet. Första stycket gäller inte för verksamhet för vilken det skall upprättas pro- spekt enligt lagen (1991:980) om handel med finansiella instrument eller motsvarande utländska bestämmelser.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2004:444. (PDF-sida 1)"
+    ]
    },
    "2019:416": {
     "register": true,
@@ -806,7 +833,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2019-07-21",
     "extract": "Bara ett svenskt eller utländskt kreditinstitut får driva näringsverk- samhet som har till ändamål att ta emot återbetalningspliktiga medel från allmänheten, om inte annat är särskilt föreskrivet. Första stycket gäller inte för verksamhet för vilken det ska upprättas prospekt enligt Europaparlamentets och rådets förordning (EU) 2017/1129 av den 14 juni 2017 om prospekt som ska offentliggöras när värdepapper erbjuds till allmänheten eller tas upp till handel på en reglerad marknad, och om upphävande av direktiv 2003/71/EG.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    }
   },
   "K1P8": {
@@ -846,7 +876,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2013-07-15",
     "extract": "Om ett kreditinstitut ingår i en finansiell företagsgrupp enligt 9 kap. 1 § lagen (2006:1371) om kapitaltäckning och stora exponeringar, ska bestäm- melserna i 6–9, 13 och 15 kap. denna lag samt bestämmelserna i lagen om kapitaltäckning och stora exponeringar om ett instituts rörelse och om tillsyn över ett institut, gälla i tillämpliga delar för övriga företag i företagsgruppen. Begränsningarna i fråga om ett instituts rörelse ska avse företagen i företags- gruppen gemensamt. Om det finns särskilda skäl får ett företag undantas från bestämmelserna i första stycket. Frågor om sådana undantag prövas av Finansinspektionen.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2006:1387. (PDF-sida 1)"
+    ]
    },
    "2014:982": {
     "register": true,
@@ -863,7 +896,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Om ett kreditinstitut står under tillsyn på gruppnivå i enlighet med ar- tiklarna 11–23 i förordning (EU) nr 575/2013, ska bestämmelserna i 6–9, 13 och 15 kap. denna lag samt bestämmelserna i lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag om ett instituts rörelse och om tillsyn över ett institut, gälla i tillämpliga delar för övriga företag i före- tagsgruppen. Begränsningarna i fråga om ett instituts rörelse ska avse företa- gen i företagsgruppen gemensamt. Om det finns särskilda skäl får ett företag undantas från bestämmelserna i första stycket. Frågor om sådana undantag prövas av Finansinspektionen.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "7 Senaste lydelse 2013:455. (PDF-sida 2)"
+    ]
    }
   },
   "K1P9": {
@@ -895,7 +931,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2019-01-01",
     "extract": "Bara banker, Sveriges riksbank och utländska kreditinstitut får i sitt företagsnamn eller i övrigt vid beteckning av sin affärsrörelse använda ordet bank. Ett utländskt kreditinstitut får driva verksamhet i Sverige under det företagsnamn som institutet använder i det land där det har sitt huvudkontor. En sammanslutning eller annan juridisk person med nära anknytning till någon som avses i första stycket får, efter tillstånd av Finansinspektionen, använda ordet bank i sitt företagsnamn. Vad som sägs i denna paragraf hindrar inte att ett företag som omfattas av pantbankslagen (1995:1000) använder ordet pantbank i sitt företagsnamn eller annars i sin rörelse.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2011:460. (PDF-sida 1)"
+    ]
    }
   },
   "K1P10": {
@@ -935,7 +974,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Enskildas förhållanden till kreditinstitut får inte obehörigen röjas. Detsamma gäller en uppgift i en anmälan eller en utsaga om en misstänkt överträdelse av en bestämmelse som gäller för kreditinstitutets verksamhet, om uppgiften kan avslöja anmälarens identitet. I det allmännas verksamhet tillämpas i stället bestämmelserna i offentlig- hets- och sekretesslagen (2009:400). Ansvar enligt 20 kap. 3 § brottsbalken ska inte följa för den som bryter mot förbudet i första stycket. I 5 a § kreditupplysningslagen (1973:1173) finns bestämmelser som inne- bär att vad som gäller om tystnadsplikt enligt första stycket inte hindrar att uppgifter i vissa fall utväxlas för kreditupplysningsändamål.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "8 Senaste lydelse 2009:504. (PDF-sida 3)"
+    ]
    },
    "2020:907": {
     "register": true,
@@ -952,7 +994,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2020-12-01",
     "extract": "Enskildas förhållanden till kreditinstitut får inte obehörigen röjas. Detsamma gäller en uppgift i en anmälan eller en utsaga om en misstänkt överträdelse av en bestämmelse som gäller för kreditinstitutets verksamhet, om uppgiften kan avslöja anmälarens eller den anmäldes identitet. I det allmännas verksamhet tillämpas i stället bestämmelserna i offent- lighets- och sekretesslagen (2009:400). Ansvar enligt 20 kap. 3 § brottsbalken ska inte följa för den som bryter mot förbudet i första stycket. I 5 a § kreditupplysningslagen (1973:1173) finns bestämmelser som inne- bär att vad som gäller om tystnadsplikt enligt första stycket inte hindrar att uppgifter i vissa fall utväxlas för kreditupplysningsändamål.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2014:982. (PDF-sida 1)"
+    ]
    }
   },
   "K1P11": {
@@ -1001,7 +1046,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2019-09-01",
     "extract": "Ett kreditinstitut är skyldigt att lämna ut uppgifter om enskildas för- hållanden till institutet, om det under en utredning enligt bestämmelserna om förundersökning i brottmål begärs av undersökningsledaren eller om det begärs av åklagare i ett ärende om rättslig hjälp i brottmål, på framställning av en annan stat eller en mellanfolklig domstol, eller i ett ärende om erkän- nande och verkställighet av en europeisk utredningsorder. Uppgifterna ska lämnas ut utan dröjsmål och i elektronisk form.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2017:1008. (PDF-sida 1)"
+    ]
    },
    "2024:845": {
     "register": true,
@@ -1018,7 +1066,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2024-11-08",
     "extract": "Ett kreditinstitut är skyldigt att lämna ut uppgifter om enskildas förhållanden till institutet om det 1. under en utredning enligt bestämmelserna om förundersökning i brottmål begärs av undersökningsledaren, 2. under en utredning om självständigt förverkande begärs av åklagaren, 3. i ett ärende om rättslig hjälp i brottmål begärs av åklagaren på framställ- ning av en annan stat eller en mellanfolklig domstol, eller 4. i ett ärende om erkännande och verkställighet av en europeisk utred- ningsorder begärs av åklagaren. Uppgifterna ska lämnas ut utan dröjsmål och i elektronisk form.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2018:1791. (PDF-sida 1)"
+    ]
    }
   },
   "K2P1": {
@@ -1077,7 +1128,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2011-07-01",
     "extract": "Tillstånd att driva bankrörelse behövs inte för 1. utgivning av elektroniska pengar enligt lagen (2011:755) om elektro- niska pengar, eller 2. tillhandahållande av betaltjänster enligt lagen (2010:751) om betal- tjänster.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "4 Senaste lydelse 2010:760. (PDF-sida 2)"
+    ]
    }
   },
   "K2P3": {
@@ -1127,14 +1181,20 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2010-08-01",
     "extract": "Tillstånd enligt denna lag behövs inte för finansieringsrörelse som drivs av 1. en bank, 2. ett utländskt bankföretag som har tillstånd att driva bankrörelse i Sve- rige enligt 4 kap. 4 §, 3. ett försäkringsföretag, ett värdepappersföretag, Svenska skepps- hypotekskassan eller en pantbank enligt pantbankslagen (1995:1000), i den utsträckning det är tillåtet enligt den för dem tillämpliga lagstiftningen, 4. ett företag som tillhandahåller finansiering i samband med avsättning av tjänster som erbjuds eller varor som framställs eller säljs av a) företaget, eller b) ett annat företag i samma koncern eller motsvarande utländska före- tagsgrupp, förutsatt att – koncernen eller företagsgruppen inte har som huvudsakligt ändamål att driva finansiell verksamhet, och – företaget som tillhandahåller finansieringen lånar upp medel från all- mänheten bara genom att ge ut sådana överlåtbara värdepapper som avses i 1 kap. 4 § första stycket 2 b lagen (2007:528) om värdepappersmarknaden med en löptid på minst ett år, 5. ett aktiebolag eller en ekonomisk förening om a) verksamheten består i att vid enstaka tillfällen  förvärva fordringar, och b) medel för verksamheten inte löpande  anskaffas från allmänheten, 6. ett företag som bara finansierar andra företag i samma koncern eller motsvarande utländska företagsgrupp, förutsatt att koncernen eller företagsgruppen inte har som huvudsakligt ändamål att driva finansiell verksamhet, 7. en ekonomisk förening, vilken a) som medlemmar vid varje tillfälle har högst 1 000 fysiska personer, b) som medlemmar antar bara personer som ingår i en i förväg identifier- bar begränsad krets som också anges i föreningens stadgar, c) tar emot återbetalningspliktiga medel bara från medlemmarna eller från finansiella företag, och d) har till ändamål bara att med sådana medel som avses i c tillgodose finansieringsbehov hos medlemmarna. Undantagen enligt första stycket 5 och 7 för rörelse som drivs av aktie- bolag eller ekonomisk förening gäller även för sådan rörelse som drivs av motsvarande utländska företag. Tillstånd att driva finansieringsrörelse behövs inte heller för tillhanda- hållande av betaltjänster enligt lagen (2010:751) om betaltjänster.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "2 Senaste lydelse 2009:616. (PDF-sida 1)"
+    ]
    },
    "2017:691": {
     "register": true,
     "page": 1,
     "effective": "2018-01-03",
     "extract": "Tillstånd enligt denna lag behövs inte för finansieringsrörelse som drivs av 1. en bank, 2. ett utländskt bankföretag som har tillstånd att driva bankrörelse i Sverige enligt 4 kap. 4 §, 3. ett försäkringsföretag, ett värdepappersföretag, Svenska skeppshypo- tekskassan eller en pantbank enligt pantbankslagen (1995:1000), i den utsträckning det är tillåtet enligt den för dem tillämpliga lagstiftningen, 4. ett företag som tillhandahåller finansiering i samband med avsättning av tjänster som erbjuds eller varor som framställs eller säljs av a) företaget, eller b) ett annat företag i samma koncern eller motsvarande utländska företags- grupp, förutsatt att – koncernen eller företagsgruppen inte har som huvudsakligt ändamål att driva finansiell verksamhet, och – företaget som tillhandahåller finansieringen lånar upp medel från allmän- heten bara genom att ge ut sådana överlåtbara värdepapper som avses i punkt 2 i definitionen i 1 kap. 4 § lagen (2007:528) om värdepappersmarkna- den med en löptid på minst ett år, 5. ett aktiebolag eller en ekonomisk förening om a) verksamheten består i att vid enstaka tillfällen förvärva fordringar, och b) medel för verksamheten inte löpande anskaffas från allmänheten, 6. ett företag som bara finansierar andra företag i samma koncern eller mot- svarande utländska företagsgrupp, förutsatt att koncernen eller företagsgrup- pen inte har som huvudsakligt ändamål att driva finansiell verksamhet, 7. en ekonomisk förening, vilken a) som medlemmar vid varje tillfälle har högst 1 000 fysiska personer, b) som medlemmar antar bara personer som ingår i en i förväg identifierbar begränsad krets som också anges i föreningens stadgar, c) tar emot återbetalningspliktiga medel bara från medlemmarna eller från finansiella företag, och d) har till ändamål bara att med sådana medel som avses i c tillgodose finansieringsbehov hos medlemmarna. Undantagen enligt första stycket 5 och 7 för rörelse som drivs av aktie- bolag eller ekonomisk förening gäller även för sådan rörelse som drivs av motsvarande utländska företag. Tillstånd att driva finansieringsrörelse behövs inte heller för tillhandahål- lande av betaltjänster enligt lagen (2010:751) om betaltjänster.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "3 Senaste lydelse 2010:760. (PDF-sida 1)"
+    ]
    },
    "2019:757": {
     "register": true,
@@ -1150,7 +1210,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2019-12-15",
     "extract": "Tillstånd enligt denna lag behövs inte för finansieringsrörelse som drivs av 1. en bank, 2. ett utländskt bankföretag som har tillstånd att driva bankrörelse i Sverige enligt 4 kap. 4 §, 3. ett försäkringsföretag, ett tjänstepensionsföretag, ett värdepappersföre- tag, Svenska skeppshypotekskassan eller en pantbank enligt pantbankslagen (1995:1000), i den utsträckning det är tillåtet enligt den för dem tillämpliga lagstiftningen, 4. ett företag som tillhandahåller finansiering i samband med avsättning av tjänster som erbjuds eller varor som framställs eller säljs av a) företaget, eller b) ett annat företag i samma koncern eller motsvarande utländska företags- grupp, förutsatt att – koncernen eller företagsgruppen inte har som huvudsakligt ändamål att driva finansiell verksamhet, och – företaget som tillhandahåller finansieringen lånar upp medel från allmän- heten bara genom att ge ut sådana överlåtbara värdepapper som avses i punkt 2 i definitionen i 1 kap. 4 § lagen (2007:528) om värdepappersmarknaden med en löptid på minst ett år, 5. ett aktiebolag eller en ekonomisk förening om a) verksamheten består i att vid enstaka tillfällen förvärva fordringar, och b) medel för verksamheten inte löpande anskaffas från allmänheten, 6. ett företag som bara finansierar andra företag i samma koncern eller motsvarande utländska företagsgrupp, förutsatt att koncernen eller företags- gruppen inte har som huvudsakligt ändamål att driva finansiell verksamhet, 7. en ekonomisk förening, vilken a) som medlemmar vid varje tillfälle har högst 1 000 fysiska personer, b) som medlemmar antar bara personer som ingår i en i förväg identifier- bar begränsad krets som också anges i föreningens stadgar, c) tar emot återbetalningspliktiga medel bara från medlemmarna eller från finansiella företag, och d) har till ändamål bara att med sådana medel som avses i c tillgodose finansieringsbehov hos medlemmarna. Undantagen enligt första stycket 5 och 7 för rörelse som drivs av aktie- bolag eller ekonomisk förening gäller även för sådan rörelse som drivs av motsvarande utländska företag. Tillstånd att driva finansieringsrörelse behövs inte heller för tillhanda- hållande av betaltjänster enligt lagen (2010:751) om betaltjänster.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "2 Senaste lydelse 2017:691. (PDF-sida 1)"
+    ]
    },
    "2020:1025": {
     "register": true,
@@ -1167,7 +1230,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2021-01-01",
     "extract": "Tillstånd enligt denna lag behövs inte för finansieringsrörelse som drivs av 1. en bank, 2. ett utländskt bankföretag som har tillstånd att driva bankrörelse i Sverige enligt 4 kap. 4 §, 3. ett försäkringsföretag, ett tjänstepensionsföretag, ett värdepappersföre- tag, Svenska skeppshypotekskassan eller en pantbank enligt pantbankslagen (1995:1000), i den utsträckning det är tillåtet enligt den för dem tillämpliga lagstiftningen, 4. ett företag som tillhandahåller finansiering i samband med avsättning av tjänster som erbjuds eller varor som framställs eller säljs av a) företaget, eller b) ett annat företag i samma koncern eller motsvarande utländska före- tagsgrupp, förutsatt att – koncernen eller företagsgruppen inte har som huvudsakligt ändamål att driva finansiell verksamhet, och – företaget som tillhandahåller finansieringen lånar upp medel från all- mänheten bara genom att ge ut sådana överlåtbara värdepapper som avses i punkt 2 i definitionen i 1 kap. 4 § lagen (2007:528) om värdepappers- marknaden med en löptid på minst ett år, 5. ett aktiebolag eller en ekonomisk förening om a) verksamheten består i att vid enstaka tillfällen förvärva fordringar, och b) medel för verksamheten inte löpande anskaffas från allmänheten, 6. ett företag som bara finansierar andra företag i samma koncern eller motsvarande utländska företagsgrupp, förutsatt att koncernen eller företags- gruppen inte har som huvudsakligt ändamål att driva finansiell verksamhet. Undantagen enligt första stycket 5 för rörelse som drivs av aktiebolag eller ekonomisk förening gäller även för sådan rörelse som drivs av motsvarande utländska företag. Tillstånd att driva finansieringsrörelse behövs inte heller för tillhanda- hållande av betaltjänster enligt lagen (2010:751) om betaltjänster.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2019:757. (PDF-sida 1)"
+    ]
    },
    "2026:1065": {
     "register": true,
@@ -1184,7 +1250,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2027-01-11",
     "extract": "Tillstånd enligt denna lag behövs inte för finansieringsrörelse som drivs av 1. en bank, 2. ett utländskt kreditinstitut som har tillstånd att driva verksamhet i Sverige enligt 1 a kap. 56 § lagen (2014:968) om särskild tillsyn över kredit- institut och värdepappersbolag, 3. ett försäkringsföretag, ett tjänstepensionsföretag, ett värdepappers- företag, Svenska skeppshypotekskassan eller en pantbank enligt pantbanks- lagen (1995:1000), i den utsträckning det är tillåtet enligt den för dem tillämpliga lagstiftningen, 4. ett företag som tillhandahåller finansiering i samband med avsättning av tjänster som erbjuds eller varor som framställs eller säljs av a) företaget, eller b) ett annat företag i samma koncern eller motsvarande utländska företags- grupp, förutsatt att – koncernen eller företagsgruppen inte har som huvudsakligt ändamål att driva finansiell verksamhet, och – företaget som tillhandahåller finansieringen lånar upp medel från allmän- heten bara genom att ge ut sådana överlåtbara värdepapper som avses i punkt 2 i definitionen i 1 kap. 4 § lagen (2007:528) om värdepappersmarknaden med en löptid på minst ett år, 5. ett aktiebolag eller en ekonomisk förening om a) verksamheten består i att vid enstaka tillfällen förvärva fordringar, och b) medel för verksamheten inte löpande anskaffas från allmänheten, 6. ett företag som bara finansierar andra företag i samma koncern eller motsvarande utländska företagsgrupp, förutsatt att koncernen eller företags- gruppen inte har som huvudsakligt ändamål att driva finansiell verksamhet. Undantagen enligt första stycket 5 för rörelse som drivs av aktiebolag eller ekonomisk förening gäller även för sådan rörelse som drivs av mot- svarande utländska företag. Tillstånd att driva finansieringsrörelse behövs inte heller för tillhanda- hållande av betaltjänster enligt lagen (2010:751) om betaltjänster.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "4 Senaste lydelse 2020:1025. (PDF-sida 1)"
+    ]
    }
   },
   "K3P1": {
@@ -1269,7 +1338,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2007-02-01",
     "extract": "Ett svenskt företag skall ges tillstånd att driva bankrörelse eller finan- sieringsrörelse, om 1. bolagsordningen, stadgarna eller reglementet stämmer överens med denna lag och andra författningar och i övrigt innehåller de särskilda bestämmelser som behövs med hänsyn till omfattningen och arten av den planerade verksamheten, 2. det finns skäl att anta att den planerade rörelsen kommer att drivas en- ligt bestämmelserna i denna lag och andra författningar som reglerar företa- gets verksamhet, 3. det finns skäl att anta att den som har eller kan förväntas komma att få ett kvalificerat innehav i företaget a) inte kommer att motverka att rörelsen drivs på ett sätt som är förenligt med denna lag och andra författningar som reglerar företagets verksamhet, och b) även i övrigt är lämplig att utöva ett väsentligt inflytande över led- ningen av ett kreditinstitut, och 4. den som skall ingå i företagets styrelse eller vara verkställande direktör, eller vara ersättare för någon av dem, har tillräcklig insikt och erfarenhet för att delta i ledningen av ett kreditinstitut och även i övrigt är lämplig för en sådan uppgift. Tillstånd får inte ges, om 1. någon som i väsentlig utsträckning har åsidosatt sina skyldigheter i näringsverksamhet eller andra ekonomiska angelägenheter eller gjort sig skyldig till allvarlig brottslighet har eller kan förväntas komma att få ett kva- lificerat innehav i företaget, eller 2. ledningen i ett finansiellt holdingföretag eller ett blandat finansiellt hol- dingföretag som kommer att ha ett kvalificerat innehav i företaget inte upp- fyller de krav som ställs på ledningen i ett sådant företag enligt 9 kap. 13 § lagen (2006:1371) om kapitaltäckning och stora exponeringar respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglome- rat. Om företaget har eller kan förväntas komma att få nära förbindelser med någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av företaget.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "4 Senaste lydelse 2006:543. (PDF-sida 3)"
+    ]
    },
    "2009:361": {
     "register": true,
@@ -1287,7 +1359,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-01",
     "extract": "Ett svenskt företag ska ges tillstånd att driva bankrörelse eller finan- sieringsrörelse, om 1. bolagsordningen, stadgarna eller reglementet stämmer överens med denna lag och andra författningar och i övrigt innehåller de särskilda bestäm- melser som behövs med hänsyn till omfattningen och arten av den planerade verksamheten, 2. det finns skäl att anta att den planerade rörelsen kommer att drivas en- ligt bestämmelserna i denna lag och andra författningar som reglerar företa- gets verksamhet, 3. den som har eller kan förväntas komma att få ett kvalificerat innehav i företaget bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett kreditinstitut, och 4. den som ska ingå i styrelsen för företaget eller vara verkställande direk- tör i det, eller vara ersättare för någon av dem, har tillräcklig insikt och erfa- renhet för att delta i ledningen av ett kreditinstitut och även i övrigt är lämp- lig för en sådan uppgift. Vid bedömningen enligt första stycket 3 av om en innehavare är lämplig ska dennes anseende och kapitalstyrka beaktas. Det ska också beaktas om det finns skäl att anta att 1. innehavaren kommer att motverka att kreditinstitutets verksamhet drivs på ett sätt som är förenligt med kraven i denna lag och andra författningar som reglerar företagets verksamhet, eller 2. innehavet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 5 § 6 lagen (2009:62) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) brott enligt 2 § 2, 3 § eller 4 § lagen (2002:444) om straff för finansie- ring av särskilt allvarlig brottslighet i vissa fall, såvitt avser brott enligt 2 § lagen (2003:148) om straff för terroristbrott. Om den som kommer att ha ett kvalificerat innehav i företaget är ett finan- siellt holdingföretag eller ett blandat finansiellt holdingföretag, ska det vid bedömningen av innehavarens anseende särskilt beaktas om dess ledning uppfyller de krav som ställs på ledningen i ett sådant företag enligt 9 kap. 13 § lagen (2006:1371) om kapitaltäckning och stora exponeringar respek- tive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglo- merat. Om företaget har eller kan förväntas komma att få nära förbindelser med någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av företaget.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "6 Senaste lydelse 2006:1387. (PDF-sida 3)"
+    ]
    },
    "2014:982": {
     "register": true,
@@ -1303,7 +1378,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Ett svenskt företag ska ges tillstånd att driva bankrörelse eller finansie- ringsrörelse, om 1. bolagsordningen, stadgarna eller reglementet stämmer överens med denna lag och andra författningar och i övrigt innehåller de särskilda bestäm- melser som behövs med hänsyn till omfattningen och arten av den planerade verksamheten, 2. det finns skäl att anta att den planerade rörelsen kommer att drivas enligt bestämmelserna i denna lag och andra författningar som reglerar företagets verksamhet, 3. den som har eller kan förväntas komma att få ett kvalificerat innehav i företaget bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett kreditinstitut, 4. den som ska ingå i styrelsen för företaget eller vara verkställande direk- tör i det, eller vara ersättare för någon av dem, har tillräcklig insikt och erfa- renhet för att delta i ledningen av ett kreditinstitut och även i övrigt är lämplig för en sådan uppgift, och 5. styrelsen i sin helhet har tillräckliga kunskaper och erfarenheter för att leda företaget. Vid bedömningen enligt första stycket 3 av om en innehavare är lämplig ska dennes anseende och kapitalstyrka beaktas. Det ska också beaktas om det finns skäl att anta att 1. innehavaren kommer att motverka att kreditinstitutets verksamhet drivs på ett sätt som är förenligt med kraven i denna lag och andra författningar som reglerar företagets verksamhet, eller 2. innehavet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 5 § 6 lagen (2009:62) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) brott enligt 2 § 2, 3 § eller 4 § lagen (2002:444) om straff för finansie- ring av särskilt allvarlig brottslighet i vissa fall, såvitt avser brott enligt 2 § lagen (2003:148) om straff för terroristbrott. Om den som kommer att ha ett kvalificerat innehav i företaget är ett finan- siellt holdingföretag eller ett blandat finansiellt holdingföretag, ska det vid bedömningen av innehavarens anseende särskilt beaktas om dess ledning uppfyller de krav som ställs på ledningen i ett sådant företag enligt 3 kap. 5 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappers- bolag respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finan- siella konglomerat. Om företaget har eller kan förväntas komma att få nära förbindelser med någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av företaget.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "9 Senaste lydelse 2009:361. (PDF-sida 3)"
+    ]
    },
    "2019:1248": {
     "register": true,
@@ -1319,7 +1397,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2020-01-01",
     "extract": "Ett svenskt företag ska ges tillstånd att driva bankrörelse eller finan- sieringsrörelse, om 1. bolagsordningen, stadgarna eller reglementet stämmer överens med denna lag och andra författningar och i övrigt innehåller de särskilda bestäm- melser som behövs med hänsyn till omfattningen och arten av den planerade verksamheten, 2. det finns skäl att anta att den planerade rörelsen kommer att drivas enligt bestämmelserna i denna lag och andra författningar som reglerar före- tagets verksamhet, 3. den som har eller kan förväntas komma att få ett kvalificerat innehav i företaget bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett kreditinstitut, 4. den som ska ingå i styrelsen för företaget eller vara verkställande direk- tör i det, eller vara ersättare för någon av dem, har tillräcklig insikt och erfa- renhet för att delta i ledningen av ett kreditinstitut och även i övrigt är lämplig för en sådan uppgift, och 5. styrelsen i sin helhet har tillräckliga kunskaper och erfarenheter för att leda företaget. Vid bedömningen enligt första stycket 3 av om en innehavare är lämplig ska dennes anseende och kapitalstyrka beaktas. Det ska också beaktas om det finns skäl att anta att 1. innehavaren kommer att motverka att kreditinstitutets verksamhet drivs på ett sätt som är förenligt med kraven i denna lag och andra författningar som reglerar företagets verksamhet, eller 2. innehavet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 6 § lagen (2017:630) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) brott enligt 2 § 2, 3 § eller 4 § lagen (2002:444) om straff för finansie- ring av särskilt allvarlig brottslighet i vissa fall, såvitt avser brott enligt 2 § lagen (2003:148) om straff för terroristbrott. Om den som kommer att ha ett kvalificerat innehav i företaget är ett finan- siellt holdingföretag eller ett blandat finansiellt holdingföretag, ska det vid bedömningen av innehavarens anseende särskilt beaktas om dess ledning uppfyller de krav som ställs på ledningen i ett sådant företag enligt 3 kap. 5 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepap- persbolag respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglomerat. Om företaget har eller kan förväntas komma att få nära förbindelser med någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av företaget.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "3 Senaste lydelse 2014:982. (PDF-sida 1)"
+    ]
    },
    "2022:674": {
     "register": true,
@@ -1335,7 +1416,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2022-07-01",
     "extract": "Ett svenskt företag ska ges tillstånd att driva bankrörelse eller finan- sieringsrörelse, om 1. bolagsordningen, stadgarna eller reglementet stämmer överens med denna lag och andra författningar och i övrigt innehåller de särskilda bestäm- melser som behövs med hänsyn till omfattningen och arten av den planerade verksamheten, 2. det finns skäl att anta att den planerade rörelsen kommer att drivas enligt bestämmelserna i denna lag och andra författningar som reglerar före- tagets verksamhet, 3. den som har eller kan förväntas komma att få ett kvalificerat innehav i företaget bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett kreditinstitut, 4. den som ska ingå i styrelsen för företaget eller vara verkställande direk- tör i det, eller vara ersättare för någon av dem, har tillräcklig insikt och erfa- renhet för att delta i ledningen av ett kreditinstitut och även i övrigt är lämplig för en sådan uppgift, och 5. styrelsen i sin helhet har tillräckliga kunskaper och erfarenheter för att leda företaget. Vid bedömningen enligt första stycket 3 av om en innehavare är lämplig ska dennes anseende och kapitalstyrka beaktas. Det ska också beaktas om det finns skäl att anta att 1. innehavaren kommer att motverka att kreditinstitutets verksamhet drivs på ett sätt som är förenligt med kraven i denna lag och andra författningar som reglerar företagets verksamhet, eller 2. innehavet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 6 § lagen (2017:630) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) finansiering av terrorism enligt 6 § terroristbrottslagen (2022:666) eller försök till sådant brott, avseende terroristbrott enligt 4 § samma lag. Om den som kommer att ha ett kvalificerat innehav i företaget är ett finan- siellt holdingföretag eller ett blandat finansiellt holdingföretag, ska det vid bedömningen av innehavarens anseende särskilt beaktas om dess ledning uppfyller de krav som ställs på ledningen i ett sådant företag enligt 3 kap. 5 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepap- persbolag respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglomerat. Om företaget har eller kan förväntas komma att få nära förbindelser med någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av företaget.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "2 Senaste lydelse 2019:1248. (PDF-sida 1)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -1352,7 +1436,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Ett svenskt företag ska ges tillstånd att driva bankrörelse eller finansi- eringsrörelse, om 1. bolagsordningen, stadgarna eller reglementet stämmer överens med denna lag och andra författningar och i övrigt innehåller de särskilda bestäm- melser som behövs med hänsyn till den planerade verksamhetens omfattning och art, 2. det finns skäl att anta att den planerade rörelsen kommer att drivas enligt bestämmelserna i denna lag och andra författningar som reglerar före- tagets verksamhet, 3. den som har eller kan förväntas komma att få ett kvalificerat innehav i företaget bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett kreditinstitut, 4. den som ska vara a) styrelseledamot, verkställande direktör eller ersättare för någon av dem är lämplig för en sådan uppgift genom att ha tillräckligt gott anseende och tillräcklig insikt, kunskap och erfarenhet för att delta i ledningen och även i övrigt agerar med ärlighet, integritet och självständigt tänkande, b) nyckelperson är lämplig för en sådan uppgift genom att ha tillräckligt gott anseende och tillräcklig insikt, kunskap och erfarenhet för att utöva betydande inflytande över verksamheten och även i övrigt agerar med ärlig- het och integritet, och 5. styrelsen i sin helhet har tillräckliga kunskaper och erfarenheter för att leda företaget. Vid bedömningen enligt första stycket 3 av om en innehavare är lämplig ska dennes anseende och kapitalstyrka beaktas. Det ska också beaktas om det finns skäl att anta att 1. innehavaren kommer att motverka att kreditinstitutets verksamhet drivs på ett sätt som är förenligt med kraven i denna lag och andra författningar som reglerar företagets verksamhet, eller 2. innehavet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 6 § lagen (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism, eller b) finansiering av terrorism enligt 6 § terroristbrottslagen (2022:666) eller försök till sådant brott, avseende terroristbrott enligt 4 § samma lag. Om den som kommer att ha ett kvalificerat innehav i företaget är ett finansiellt holdingföretag eller ett blandat finansiellt holdingföretag, ska det vid bedömningen av innehavarens anseende särskilt beaktas om dess ledning uppfyller de krav som ställs på ledningen i ett sådant företag enligt 1 a kap. 2 § och 3 kap. 5 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglomerat. Om företaget har eller kan förväntas komma att få nära förbindelser med någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av företaget.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "6 Senaste lydelse 2022:674. (PDF-sida 4)"
+    ]
    }
   },
   "K3P3": {
@@ -1529,7 +1616,10 @@ window.bankrattKallor.lbf = {
     "page": 1,
     "effective": "2006-01-01",
     "extract": "Ett aktiebolag och en ekonomisk förening får ansöka om tillstånd innan företaget registrerats i aktiebolags-, europabolags- eller förenings- registret. Om ett aktiebolag har ansökt om tillstånd inom sex månader från stiftelse- urkundens undertecknande, räknas den tid som anges i 2 kap. 22 § aktie- bolagslagen (2005:551) från tillståndsbeslutet. Om en ekonomisk förening har ansökt om tillstånd inom sex månader från beslutet om att bilda före- ningen, räknas den tid som anges i 2 kap. 3 § första stycket lagen (1987:667) om ekonomiska föreningar från tillståndsbeslutet.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "4 Senaste lydelse 2004:591. (PDF-sida 1)"
+    ]
    },
    "2006:612": {
     "register": true,
@@ -1546,7 +1636,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2006-08-18",
     "extract": "Ett aktiebolag och en ekonomisk förening får ansöka om tillstånd innan företaget registrerats i aktiebolags-, europabolags-, förenings- eller eu- ropakooperativsregistret. Om ett aktiebolag har ansökt om tillstånd inom sex månader från stiftelse- urkundens undertecknande, räknas den tid som anges i 2 kap. 22 § aktie- bolagslagen (2005:551) från tillståndsbeslutet. Om en ekonomisk förening har ansökt om tillstånd inom sex månader från beslutet om att bilda före- ningen, räknas den tid som anges i 2 kap. 3 § första stycket lagen (1987:667) om ekonomiska föreningar från tillståndsbeslutet.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    },
    "2018:725": {
     "register": true,
@@ -1554,7 +1647,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-07-01",
     "extract": "Ett aktiebolag och en ekonomisk förening får ansöka om tillstånd innan företaget registrerats i aktiebolags-, europabolags-, förenings- eller europakooperativsregistret. Om ett aktiebolag har ansökt om tillstånd inom sex månader från stiftelse- urkundens undertecknande, räknas den tid som anges i 2 kap. 22 § aktie- bolagslagen (2005:551) från tillståndsbeslutet. Om en ekonomisk förening har ansökt om tillstånd inom sex månader från det att föreningen bildades, räknas den tid som anges i 2 kap. 2 § första stycket lagen (2018:672) om ekonomiska föreningar från tillståndsbeslutet.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2006:612. (PDF-sida 1)"
+    ]
    }
   },
   "K4P1": {
@@ -1658,7 +1754,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-07-01",
     "extract": "Ett annat utländskt kreditinstitut än ett sådant som avses i 1 § får ges tillstånd att driva bankrörelse eller finansieringsrörelse från filial i Sverige. Tillstånd ska ges om 1. institutet står under betryggande tillsyn av en behörig myndighet i hem- landet och den myndigheten har medgett att företaget etablerar sig i Sverige, 2. det finns skäl att anta att den planerade verksamheten kommer att drivas på ett sätt som är förenligt med 3 kap. 2–7 §§, och 3. insättningar hos filialen omfattas av garanti enligt lagen (1995:1571) om insättningsgaranti eller av en utländsk garanti som a) omfattar insättningar som anges i 2 § lagen om insättningsgaranti och b) åtminstone motsvarar garantin enligt 4 och 4 c §§ lagen om insättnings- garanti.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2010:1866. (PDF-sida 1)"
+    ]
    },
    "2026:1065": {
     "register": true,
@@ -1768,7 +1867,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2027-01-11",
     "extract": "Ett utländskt kreditinstitut som driver rörelse med stöd av 1 eller 2 § får här driva bara sådan verksamhet som omfattas av institutets verksamhets- tillstånd i hemlandet. Ett utländskt företag som avses i 3 § får här driva bara sådan verksamhet som är tillåten enligt företagets bolagsordning eller stadgar och bara i den utsträckning det eller de utländska kreditinstitut som äger företaget eller dess moderföretag skulle ha rätt enligt första stycket att driva sådan verksamhet. I 4 kap. 2 § 2 och 3 lagen (2007:528) om värdepappersmarknaden finns bestämmelser om att verksamhet som avses i 2 kap. 1 § samma lag under vissa förutsättningar får drivas av utländska kreditinstitut som driver verk- samhet med stöd av 1 och 2 §§ och av finansiella institut och dotterföretag som driver verksamhet med stöd av 3 §.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "5 Senaste lydelse 2007:563. (PDF-sida 2)"
+    ]
    }
   },
   "K5P1": {
@@ -1925,7 +2027,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-02-01",
     "extract": "Ett kreditinstitut ska identifiera, mäta, styra, internt rapportera och ha kontroll över de risker som dess rörelse är förknippad med. Institutet ska se till att det har en tillfredsställande intern kontroll. Det ska också upprätta en återhämtningsplan eller koncernåterhämtningsplan enligt 6 a kap. Ett kreditinstitut ska särskilt se till att dess kreditrisker, marknadsrisker, operativa risker och andra risker sammantagna inte medför att institutets för- måga att fullgöra sina förpliktelser äventyras. För att uppfylla detta krav ska det åtminstone ha metoder som gör det möjligt att fortlöpande värdera och upprätthålla ett kapital som till belopp, slag och fördelning är tillräckligt för att täcka arten och nivån på de risker som det är eller kan komma att bli expo- nerat för. Kreditinstitutet ska utvärdera dessa metoder för att säkerställa att de är heltäckande.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "4 Senaste lydelse 2006:1387. (PDF-sida 4)"
+    ]
    },
    "2020:1209": {
     "register": true,
@@ -1942,7 +2047,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2020-12-29",
     "extract": "Ett kreditinstitut ska identifiera, mäta, styra, internt rapportera och ha kontroll över de risker som dess rörelse är förknippad med. Institutet ska se till att det har en tillfredsställande intern kontroll. Det ska också upprätta en återhämtningsplan eller koncernåterhämtningsplan enligt 6 a kap. Ett kreditinstitut ska särskilt se till att dess kreditrisker, marknadsrisker, operativa risker och andra risker sammantagna inte medför att institutets förmåga att fullgöra sina förpliktelser äventyras. För att uppfylla detta krav ska det åtminstone ha metoder som gör det möjligt att fortlöpande värdera och upprätthålla ett kapital som till belopp, slag och fördelning är tillräckligt för att täcka arten och nivån på de risker som det är eller kan komma att bli exponerat för. Institutet ska utvärdera dessa metoder för att säkerställa att de är heltäckande. Ett kreditinstitut ska på grundval av de metoder som avses i andra stycket fastställa tillräckliga kapitalbasnivåer.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2015:1029. (PDF-sida 1)"
+    ]
    }
   },
   "K6P3": {
@@ -2044,7 +2152,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Styrelsen i ett kreditinstitut ska se till att det finns skriftliga interna riktlinjer och instruktioner i den omfattning som behövs för att uppfylla kraven i 1–3 och 4 a §§ och för att i övrigt styra rörelsen. Dessa riktlinjer och instruktioner ska utvärderas och ses över minst vartannat år.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "7 Senaste lydelse 2006:1387. (PDF-sida 6)"
+    ]
    }
   },
   "K6P6": {
@@ -2104,7 +2215,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-01-03",
     "extract": "Om ett kreditinstitut vill uppdra åt någon annan att utföra någon av de tjänster som avses i 7 kap. 1 §, ska institutet anmäla detta till Finansinspektio- nen och ge in uppdragsavtalet. Ett sådant uppdrag får ges om 1. institutet svarar för den anförtrodda verksamheten mot kunden, 2. verksamheten drivs av uppdragstagaren under kontrollerade och säker- hetsmässigt betryggande former, och 3. uppdraget inte har sådan omfattning att institutet inte kan uppfylla de skyldigheter som följer av denna lag eller andra författningar som reglerar institutets verksamhet. Första stycket gäller inte uppdrag åt någon annan att driva värdepappers- rörelse. I fråga om värdepappersrörelse gäller i stället 8 kap. 22 § lagen (2007:528) om värdepappersmarknaden.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "4 Senaste lydelse 2007:563. (PDF-sida 2)"
+    ]
    }
   },
   "K7P1": {
@@ -2145,14 +2259,20 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2010-08-01",
     "extract": "Ett kreditinstitut får driva bara finansiell verksamhet och verksamhet som har ett naturligt samband med den. Ett kreditinstitut får i sin verksamhet, bland annat 1. låna upp medel, till exempel genom att ta emot inlåning från allmän- heten eller ge ut obligationer eller andra jämförbara fordringsrätter, 2. lämna och förmedla kredit, till exempel i form av konsumentkredit och kredit mot panträtt i fast egendom eller fordringar, 3. medverka vid finansiering, till exempel genom att förvärva fordringar och upplåta lös egendom till nyttjande (leasing), 4. tillhandahålla betaltjänster enligt lagen (2010:751) om betaltjänster, 5. tillhandahålla betalningsmedel, 6. ikläda sig garantiförbindelser och göra liknande åtaganden, 7. medverka vid värdepappersemissioner, 8. lämna ekonomisk rådgivning, 9. förvara värdepapper, 10. driva rembursverksamhet, 11. tillhandahålla värdefackstjänster, 12. driva valutahandel, 13. driva värdepappersrörelse under de förutsättningar som föreskrivs i lagen (2007:528) om värdepappersmarknaden, samt 14. lämna kreditupplysning under de förutsättningar som föreskrivs i kreditupplysningslagen (1973:1173).",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "3 Senaste lydelse 2007:563. (PDF-sida 2)"
+    ]
    },
    "2011:768": {
     "register": true,
     "page": 2,
     "effective": "2011-07-01",
     "extract": "Ett kreditinstitut får driva bara finansiell verksamhet och verksamhet som har ett naturligt samband med den. Ett kreditinstitut får i sin verksamhet, bland annat 1. låna upp medel, till exempel genom att ta emot inlåning från allmänhe- ten eller ge ut obligationer eller andra jämförbara fordringsrätter, 2. lämna och förmedla kredit, till exempel i form av konsumentkredit och kredit mot panträtt i fast egendom eller fordringar, 3. medverka vid finansiering, till exempel genom att förvärva fordringar och upplåta lös egendom till nyttjande (leasing), 4. tillhandahålla betaltjänster enligt lagen (2010:751) om betaltjänster, 5. tillhandahålla betalningsmedel, 6. ikläda sig garantiförbindelser och göra liknande åtaganden, 7. medverka vid värdepappersemissioner, 8. lämna ekonomisk rådgivning, 9. förvara värdepapper, 10. driva rembursverksamhet, 11. tillhandahålla värdefackstjänster, 12. driva valutahandel, 13. driva värdepappersrörelse under de förutsättningar som föreskrivs i lagen (2007:528) om värdepappersmarknaden, 14. lämna kreditupplysning under de förutsättningar som föreskrivs i kreditupplysningslagen (1973:1173), samt 15. ge ut elektroniska pengar enligt lagen (2011:755) om elektroniska pengar.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "5 Senaste lydelse 2010:760. (PDF-sida 2)"
+    ]
    },
    "2012:374": {
     "register": true,
@@ -2170,6 +2290,7 @@ window.bankrattKallor.lbf = {
     "extract": "Ett kreditinstitut får driva bara finansiell verksamhet och verksamhet som har ett naturligt samband med den. Ett kreditinstitut får i sin verksamhet, bland annat 1. låna upp medel, till exempel genom att ta emot inlåning från allmän- heten eller ge ut obligationer eller andra jämförbara fordringsrätter, 2. lämna och förmedla kredit, till exempel i form av konsumentkredit och kredit mot panträtt i fast egendom eller fordringar, 3. medverka vid finansiering, till exempel genom att förvärva fordringar och upplåta lös egendom till nyttjande (leasing), 4. tillhandahålla betaltjänster enligt lagen (2010:751) om betaltjänster, 5. tillhandahålla betalningsmedel, 6. ikläda sig garantiförbindelser och göra liknande åtaganden, 7. medverka vid värdepappersemissioner, 8. lämna ekonomisk rådgivning, 9. förvara värdepapper, 10. driva rembursverksamhet, 11. tillhandahålla värdefackstjänster, 12. driva valutahandel, 13. driva värdepappersrörelse under de förutsättningar som föreskrivs i lagen (2007:528) om värdepappersmarknaden, 14. lämna kreditupplysning under de förutsättningar som föreskrivs i kreditupplysningslagen (1973:1173), 15. ge ut elektroniska pengar enligt lagen (2011:755) om elektroniska pengar, samt 16. tillhandahålla investeringstjänster och driva investeringsverksamhet som avser sådana utsläppsrätter som inte är finansiella instrument och som auktioneras i enlighet med kommissionens förordning (EU) nr 1031/2010 av den 12 november 2010 om tidsschema, administration och andra aspekter av auktionering av utsläppsrätter för växthusgaser i enlighet med Europaparla- mentets och rådets direktiv 2003/87/EG om ett system för handel med utsläppsrätter för växthusgaser inom gemenskapen.",
     "lastPage": 2,
     "footnotes": [
+     "2 Senaste lydelse 2011:768. (PDF-sida 1)",
      "3 EUT L 302, 18.11.2010, s. 1 (Celex 32010R1031). (PDF-sida 2)"
     ]
    },
@@ -2188,7 +2309,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-01-03",
     "extract": "Ett kreditinstitut får driva bara finansiell verksamhet och verksamhet som har ett naturligt samband med den. Ett kreditinstitut får i sin verksamhet, bland annat 1. låna upp medel, till exempel genom att ta emot inlåning från allmän- heten eller ge ut obligationer eller andra jämförbara fordringsrätter, 2. lämna och förmedla kredit, till exempel i form av konsumentkredit och kredit mot panträtt i fast egendom eller fordringar, 3. medverka vid finansiering, till exempel genom att förvärva fordringar och upplåta lös egendom till nyttjande (leasing), 4. tillhandahålla betaltjänster enligt lagen (2010:751) om betaltjänster, 5. tillhandahålla betalningsmedel, 6. ikläda sig garantiförbindelser och göra liknande åtaganden, 7. medverka vid värdepappersemissioner, 8. lämna ekonomisk rådgivning, 9. förvara värdepapper, 10. driva rembursverksamhet, 11. tillhandahålla värdefackstjänster, 12. driva valutahandel, 13. driva värdepappersrörelse under de förutsättningar som föreskrivs i lagen (2007:528) om värdepappersmarknaden, 14. lämna kreditupplysning under de förutsättningar som föreskrivs i kre- ditupplysningslagen (1973:1173), och 15. ge ut elektroniska pengar enligt lagen (2011:755) om elektroniska pengar.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "5 Senaste lydelse 2012:374. (PDF-sida 2)"
+    ]
    }
   },
   "K7P2": {
@@ -2275,7 +2399,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-01-03",
     "extract": "För att skydda en fordran får ett kreditinstitut 1. på offentlig auktion, på en reglerad marknad eller en motsvarande mark- nad utanför EES, på en handelsplattform enligt 1 kap. 4 b § lagen (2007:528) om värdepappersmarknaden eller vid exekutiv försäljning köpa egendom som är utmätt eller utgör säkerhet för fordran, och 2. om det finns skäl att anta att institutet annars skulle lida avsevärd förlust, som betalning för en fordran överta egendom som utgör säkerhet för fordran eller annan egendom.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "6 Senaste lydelse 2007:563. (PDF-sida 3)"
+    ]
    }
   },
   "K7P4": {
@@ -2538,7 +2665,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2011-01-01",
     "extract": "Innan ett kreditinstitut beslutar att bevilja en kredit ska det pröva risken för att de förpliktelser som följer av kreditavtalet inte kan fullgöras. Institutet får bevilja en kredit bara om förpliktelserna på goda grunder kan förväntas bli fullgjorda.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Ändringen innebär bl.a. att andra stycket upphävs. (PDF-sida 1)"
+    ]
    }
   },
   "K8P2": {
@@ -2626,7 +2756,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-08-01",
     "extract": "Ett kreditinstitut får inte ingå avtal om tjänster på andra villkor än sådana som institutet normalt tillämpar eller ingå andra avtal på villkor som inte är affärsmässigt betingade med eller till förmån för 1. en styrelseledamot, 2. en person i ledande ställning som ensam eller i förening med någon annan får avgöra kreditärenden som annars ska avgöras av styrelsen, 3. en anställd som har en ledande ställning inom institutet, 4. någon annan aktie- eller andelsägare än staten med ett innehav som motsvarar minst tre procent av hela kapitalet, 5. den som är make eller sambo till någon som avses i 1–4, eller 6. en juridisk person i vilken någon som avses i 1–5 har ett väsentligt ekonomiskt intresse i egenskap av delägare eller medlem. En medlemsbank får inte heller ingå sådana avtal som avses i första stycket med eller till förmån för en lekmannarevisor i banken.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "4 Ändringen innebär bl.a. att tredje stycket tas bort. (PDF-sida 4)"
+    ]
    }
   },
   "K8P6": {
@@ -2701,7 +2834,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Bestämmelser om kapitaltäckning och stora exponeringar finns i Europaparlamentets och rådets förordning (EU) nr 575/2013, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag och lagen (2014:966) om kapitalbuffertar.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "10 Senaste lydelse 2006:1387. (PDF-sida 4)"
+    ]
    }
   },
   "K9P2": {
@@ -2806,7 +2942,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-01-01",
     "extract": "Om ett bevis som avses i 9 kap. 8 § andra stycket föräldrabalken har visats upp ska detta antecknas på ett sätt som gör förhållandet känt inom banken eller kreditmarknadsföretaget. Anteckning av motsvarande slag ska göras om inskränkningar i 1. föräldrars rätt att förfoga över insatta medel som följer av 13 kap. 8 § föräldrabalken eller av beslut som har fattats enligt 13 kap. 19 § föräldrabal- ken och 2. förmyndares, förvaltares och gode mäns rätt att förfoga över medel som följer av beslut som har fattats enligt 14 kap. 21 § föräldrabalken.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Ändringen innebär bl.a. att andra och tredje styckena upphävs. (PDF-sida 1)"
+    ]
    }
   },
   "K10P1": {
@@ -2857,7 +2996,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "För bankaktiebolag gäller föreskrifterna för aktiebolag i allmänhet, om inte något annat följer av denna lag eller är särskilt föreskrivet. Hänvis- ningar i aktiebolagslagen (2005:551) till bestämmelser i samma lag ska i förekommande fall avse de bestämmelser i denna lag som gäller i stället för eller utöver bestämmelserna i aktiebolagslagen. I fråga om bankaktiebolag ska det som föreskrivs om Bolagsverket i 1. 2 kap. 1 § tredje stycket, 8 kap. 9 och 30 §§ och 37 § andra stycket aktiebolagslagen i stället gälla Finansinspektionen, och 2. 23 kap. 21 a § samma lag i stället gälla Finansinspektionen eller reger- ingen.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    },
    "2013:455": {
     "register": true,
@@ -2873,7 +3015,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2013-07-15",
     "extract": "För bankaktiebolag gäller föreskrifterna för aktiebolag i allmänhet, om inte något annat följer av denna lag eller är särskilt föreskrivet. Hänvisningar i aktiebolagslagen (2005:551) till bestämmelser i samma lag ska i förekom- mande fall avse de bestämmelser i denna lag som gäller i stället för eller ut- över bestämmelserna i aktiebolagslagen. I fråga om bankaktiebolag ska det som föreskrivs om Bolagsverket i föl- jande bestämmelser i stället gälla Finansinspektionen: 1. 2 kap. 1 § tredje stycket samt 8 kap. 9 och 30 §§ samt 37 § andra stycket aktiebolagslagen, och 2. 23 kap. 21 a § aktiebolagslagen.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "4 Senaste lydelse 2009:711. (PDF-sida 2)"
+    ]
    },
    "2014:557": {
     "register": true,
@@ -2889,7 +3034,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-01",
     "extract": "För bankaktiebolag gäller föreskrifterna för aktiebolag i allmänhet, om inte något annat följer av denna lag eller är särskilt föreskrivet. Hänvisningar i aktiebolagslagen (2005:551) till bestämmelser i samma lag ska i förekom- mande fall avse de bestämmelser i denna lag som gäller i stället för eller utöver bestämmelserna i aktiebolagslagen. I fråga om bankaktiebolag ska det som föreskrivs om Bolagsverket i föl- jande bestämmelser i stället gälla Finansinspektionen: 1. 8 kap. 9 och 30 §§ samt 37 § andra stycket aktiebolagslagen, och 2. 23 kap. 21 a § aktiebolagslagen.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2013:455. (PDF-sida 1)"
+    ]
    },
    "2022:1649": {
     "register": true,
@@ -2905,7 +3053,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2023-01-31",
     "extract": "För bankaktiebolag gäller föreskrifterna för aktiebolag i allmänhet, om inte något annat följer av denna lag eller är särskilt föreskrivet. Hänvis- ningar i aktiebolagslagen (2005:551) till bestämmelser i samma lag ska i de fall de förekommer avse de bestämmelser i denna lag som gäller i stället för eller utöver bestämmelserna i aktiebolagslagen. I fråga om bankaktiebolag ska det som anges om Bolagsverket i följande bestämmelser avse Finansinspektionen: – 8 kap. 9 och 30 §§ samt 37 § andra stycket aktiebolagslagen, – 23 kap. 45 b § aktiebolagslagen, – 24 kap. 47 § aktiebolagslagen, och – 24 a kap. 24 § aktiebolagslagen.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2014:557. (PDF-sida 1)"
+    ]
    },
    "2024:1284": {
     "register": true,
@@ -2921,7 +3072,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2025-01-17",
     "extract": "För bankaktiebolag gäller föreskrifterna för aktiebolag i allmänhet, om inte något annat följer av denna lag eller är särskilt föreskrivet. Hänvis- ningar i aktiebolagslagen (2005:551) till bestämmelser i samma lag ska i de fall de förekommer avse de bestämmelser i denna lag som gäller i stället för eller utöver bestämmelserna i aktiebolagslagen. I fråga om bankaktiebolag ska det som anges om Bolagsverket i följande bestämmelser avse Finansinspektionen: 1. 8 kap. 9 och 30 §§ samt 37 § andra stycket aktiebolagslagen, 2. 23 kap. 45 b § aktiebolagslagen, 3. 24 kap. 47 § aktiebolagslagen, och 4. 24 a kap. 24 § aktiebolagslagen.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "5 Senaste lydelse 2022:1649. (PDF-sida 2)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -2938,7 +3092,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "För bankaktiebolag gäller föreskrifterna för aktiebolag i allmänhet, om inte något annat följer av denna lag eller är särskilt föreskrivet. Hänvis- ningar i aktiebolagslagen (2005:551) till bestämmelser i samma lag ska i de fall de förekommer avse de bestämmelser i denna lag som gäller i stället för eller utöver bestämmelserna i aktiebolagslagen. I fråga om bankaktiebolag ska det som anges om Bolagsverket i följande bestämmelser avse Finansinspektionen: 1. 8 kap. 9 och 30 §§ samt 37 § andra stycket aktiebolagslagen, och 2. 24 a kap. 24 § aktiebolagslagen.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "8 Senaste lydelse 2024:1284. (PDF-sida 6)"
+    ]
    }
   },
   "K10P2": {
@@ -3010,7 +3167,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-01",
     "extract": "Om teckning av aktier innebär att någon som inte har prövats enligt 3 kap. 2 § första stycket 3 samt andra och tredje styckena kommer att ha ett kvalificerat innehav i bankaktiebolaget, får bolaget inte bildas utan att en så- dan prövning av aktietecknaren görs. Om denne vid den prövningen inte an- ses lämplig, får bolaget inte heller bildas.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "7 Senaste lydelse 2005:932. (PDF-sida 4)"
+    ]
    }
   },
   "K10P4": {
@@ -3196,14 +3356,20 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2010-11-01",
     "extract": "Ett bankaktiebolag ska ha minst en revisor. Minst en revisor som bolagsstämman utsett ska vara auktoriserad revisor eller godkänd revisor som har avlagt revisorsexamen. Om bolagsstämman inte har utsett en auktoriserad revisor eller godkänd revisor som har avlagt revisorsexamen, är bestämmelserna om länsstyrelse- förordnande i 9 kap. 25 och 27 §§ aktiebolagslagen (2005:551) tillämpliga.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    },
    "2013:231": {
     "register": true,
     "page": 1,
     "effective": "2013-06-01",
     "extract": "Ett bankaktiebolag ska ha minst en revisor. Minst en revisor som bo- lagsstämman utsett ska vara auktoriserad revisor. Om bolagsstämman inte har utsett en auktoriserad revisor, är bestämmel- serna om länsstyrelseförordnande i 9 kap. 25 och 27 §§ aktiebolagslagen (2005:551) tillämpliga.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2010:843. (PDF-sida 1)"
+    ]
    },
    "2013:743": {
     "register": true,
@@ -3211,7 +3377,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2013-11-01",
     "extract": "Ett bankaktiebolag ska ha minst en revisor. Minst en revisor som bo- lagsstämman utsett ska vara auktoriserad revisor. Om bolagsstämman inte har utsett en auktoriserad revisor, är bestämmel- serna om Bolagsverkets förordnande av revisor i 9 kap. 25 och 27 §§ aktiebo- lagslagen (2005:551) tillämpliga.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2013:231. (PDF-sida 1)"
+    ]
    }
   },
   "K10P10": {
@@ -3254,7 +3423,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2021-01-01",
     "extract": "Utöver vad som föreskrivs om upplysningsplikt gentemot bolags- stämman i 9 kap. 45 § samt 10 kap. 17 och 24 §§ aktiebolagslagen (2005:551) gäller att upplysningar får lämnas bara om det kan göras utan nämnvärd olägenhet för någon enskild person.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    }
   },
   "K10P11": {
@@ -3472,7 +3644,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2021-01-01",
     "extract": "I stället för 20 kap. 35 § aktiebolagslagen (2005:551) ska denna para- graf tillämpas. Minskning av den bundna överkursfonden eller reservfonden får ske för 1. täckning av förlust, om det inte finns fritt eget kapital som motsvarar förlusten, 2. ökning av aktiekapitalet genom fondemission eller nyemission av aktier, och 3. återbetalning till aktieägarna eller något annat ändamål, om allmän domstol med tillämpning av 14 § ger tillstånd till minskningen.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    }
   },
   "K10P17": {
@@ -3550,7 +3725,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "Ett bankaktiebolag får vara överlåtande bolag vid en fusion bara om ett annat bankaktiebolag eller en motsvarande juridisk person med hemvist i en annan stat inom EES än Sverige är övertagande bolag.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "4 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -3599,7 +3777,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2008-02-15",
     "extract": "Vid fusion med ett bankaktiebolag tillämpas inte 23 kap. 19–24 §§ aktiebolagslagen (2005:551). I stället tillämpas 20–22 §§ detta kapitel. I 24 och 25 §§ finns särskilda bestämmelser om fusion genom absorption av hel- ägt dotterbolag. Bestämmelserna om gränsöverskridande fusion i 23 kap. 36–51 §§ aktie- bolagslagen gäller inte bankaktiebolag.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    },
    "2009:711": {
     "register": true,
@@ -3615,7 +3796,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "Vid fusion med ett bankaktiebolag tillämpas inte 23 kap. 19–21, 22–24 och 45 §§ aktiebolagslagen (2005:551). I stället tillämpas 20–22 §§ detta kapi- tel. I 24 och 25 §§ finns särskilda bestämmelser om fusion genom absorption av helägt dotterbolag.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "5 Senaste lydelse 2008:7. Ändringen innebär bl.a. att andra stycket har upphävts. (PDF-sida 1)"
+    ]
    },
    "2022:1649": {
     "register": true,
@@ -3631,7 +3815,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2023-01-31",
     "extract": "Vid fusion med ett bankaktiebolag tillämpas inte 23 kap. 19–21, 22– 24, 45, 45 a och 45 c–45 e §§ aktiebolagslagen (2005:551). I stället tillämpas 20–22 §§ i detta kapitel. I 24 och 25 §§ finns det särskilda bestämmelser om fusion genom absorption av ett helägt dotterbolag.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "4 Senaste lydelse 2009:711. (PDF-sida 1)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -3691,7 +3878,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "När fusionsplanen har blivit gällande i samtliga bolag, ska såväl överlåtande som övertagande bolag ansöka om tillstånd att verkställa planen. Vid en gränsöverskridande fusion ska ansökan göras av det eller de svenska bolag som deltar i fusionen. Ansökan ska göras hos Finansinspektionen. Ärenden som är av principiell betydelse eller av särskild vikt ska prövas av regeringen. Vid fusion genom kombination ska bolagen dessutom ansöka om tillstånd enligt 3 kap. 2 § och godkännande av bolagsordningen enligt 3 kap. 3 § för det övertagande bolaget. Vid gränsöverskridande fusion gäller detta bara om det övertagande bolaget ska ha sitt hemvist i Sverige. Ansökan enligt första stycket ska ges in inom en månad efter det att fusionsplanen har blivit gällande i samtliga bolag och, om fusionsplanen har registrerats enligt 23 kap. 14 § första stycket aktiebolagslagen (2005:551), senast två år efter det att fusionsplanen kungjorts enligt 27 kap. 3 § aktiebo- lagslagen. Finansinspektionen ska underrätta Bolagsverket och Skatteverket om ansökningar enligt första stycket. Finansinspektionen ska vidare underrätta Bolagsverket om lagakraftvunna beslut som har meddelats med anledning av sådana ansökningar",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "6 Senaste lydelse 2005:932 (PDF-sida 2)"
+    ]
    },
    "2013:455": {
     "register": true,
@@ -3707,7 +3897,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2013-07-15",
     "extract": "När fusionsplanen har blivit gällande i samtliga bolag, ska såväl över- låtande som övertagande bolag ansöka om tillstånd att verkställa planen. Vid en gränsöverskridande fusion ska ansökan göras av det eller de svenska bolag som deltar i fusionen. Ansökan ska göras hos Finansinspektionen. Vid fusion genom kombination ska bolagen dessutom ansöka om tillstånd enligt 3 kap. 2 § och godkännande av bolagsordningen enligt 3 kap. 3 § för det övertagande bolaget. Vid gränsöverskridande fusion gäller detta bara om det övertagande bolaget ska ha sitt hemvist i Sverige. Ansökan enligt första stycket ska ges in inom en månad efter det att fusionsplanen har blivit gällande i samtliga bolag och, om fusionsplanen har registrerats enligt 23 kap. 14 § första stycket aktiebolagslagen (2005:551), se- nast två år efter det att fusionsplanen kungjorts enligt 27 kap. 3 § aktiebolags- lagen. Finansinspektionen ska underrätta Bolagsverket och Skatteverket om an- sökningar enligt första stycket. Finansinspektionen ska vidare underrätta Bolagsverket om lagakraftvunna beslut som har meddelats med anledning av sådana ansökningar.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "5 Senaste lydelse 2009:711. (PDF-sida 2)"
+    ]
    },
    "2022:1649": {
     "register": true,
@@ -3723,7 +3916,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2023-01-31",
     "extract": "När fusionsplanen har blivit gällande i samtliga bolag, ska såväl det eller de överlåtande bolagen som det övertagande bolaget ansöka hos Finans- inspektionen om tillstånd att verkställa planen. Vid en gränsöverskridande fu- sion ska ansökan göras av det eller de svenska bolag som deltar i fusionen. Vid fusion genom kombination ska bolagen dessutom ansöka om tillstånd enligt 3 kap. 2 § och godkännande av bolagsordningen enligt 3 kap. 3 § för det övertagande bolaget. Vid gränsöverskridande fusion gäller detta bara om det övertagande bolaget ska ha sin hemvist i Sverige. En ansökan enligt första stycket ska ges in inom en månad efter det att fusionsplanen har blivit gällande i samtliga bolag. Om planen har registrerats enligt 23 kap. 14 § första stycket aktiebolagslagen (2005:551), gäller dess- utom att ansökan ska ges in senast två år efter det att en uppgift om att planen har registrerats har kungjorts enligt 27 kap. 3 § samma lag. Finansinspektionen ska underrätta Bolagsverket om ansökningar enligt första stycket och om beslut som har meddelats med anledning av sådana ansökningar.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "5 Senaste lydelse 2013:455. (PDF-sida 1)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -3837,6 +4033,7 @@ window.bankrattKallor.lbf = {
     "extract": "En ansökan enligt 20 § ska avslås om 1. fusionsplanen inte har godkänts i behörig ordning eller till sitt innehåll strider mot lag eller annan författning eller mot bolagsordningen, 2. fusionen har förbjudits enligt konkurrenslagen (2008:579) eller enligt rådets förordning (EG) nr 139/2004 av den 20 januari 2004 om kontroll av företagskoncentrationer eller om prövning av fusionen pågår enligt konkur- renslagen eller den nämnda förordningen, 3. vid kombination, revisorsyttrandena enligt 23 kap. 11 § aktiebolags- lagen (2005:551) inte utvisar att de överlåtande bolagens sammanlagda verkliga värde för det övertagande bolaget uppgår till minst aktiekapitalet i detta, 4. bolagens borgenärer inte har tillförsäkrats en sådan betryggande säker- het som avses i 21 § eller de fusionerande bolagens ekonomiska förhållan- den i övrigt är sådana att fusionen inte kan anses förenlig med insättares eller andra fordringsägares intressen, eller 5. det är motiverat av hänsyn till allmänintresset. Om ansökan inte kan bifallas på grund av att prövning pågår enligt kon- kurrenslagen eller rådets förordning (EG) nr 139/2004 och prövningen kan antas bli avslutad inom kort tid, får tillståndsfrågan förklaras vilande under högst sex månader.",
     "lastPage": 2,
     "footnotes": [
+     "7 Senaste lydelse 2008:601. (PDF-sida 2)",
      "8 EUT L 24, 29.1.2004, s.1. (Celex 32004R0139). (PDF-sida 2)"
     ]
    },
@@ -3854,7 +4051,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2023-01-31",
     "extract": "Finansinspektionen ska avslå en ansökan enligt 20 §, om 1. fusionsplanen inte har godkänts i behörig ordning eller till sitt innehåll strider mot lag eller annan författning eller mot bolagsordningen, 2. fusionen har förbjudits enligt konkurrenslagen (2008:579) eller enligt rå- dets förordning (EG) nr 139/2004 av den 20 januari 2004 om kontroll av före- tagskoncentrationer eller om prövning av fusionen pågår enligt konkurrens- lagen eller den nämnda förordningen, 3. vid kombination, revisorsyttrandena enligt 23 kap. 11 § aktiebolagslagen (2005:551) inte utvisar att de överlåtande bolagens sammanlagda verkliga värde för det övertagande bolaget uppgår till minst aktiekapitalet i detta, 4. bolagens borgenärer inte har tillförsäkrats en sådan betryggande säker- het som avses i 21 § eller de fusionerande bolagens ekonomiska förhållan- den i övrigt är sådana att fusionen inte kan anses förenlig med insättares eller andra fordringsägares intressen, 5. det är motiverat av hänsyn till allmänintresset, 6. det enligt 23 kap. 36 c § aktiebolagslagen finns hinder mot att ett eller flera av de svenska bolagen deltar i en gränsöverskridande fusion, 7. fusionen genomförs för otillbörliga eller bedrägliga ändamål som leder till att unionsrätten eller nationell rätt undgås eller kringgås eller som syftar till detta, eller för brottsliga ändamål, eller 8. fusionen förutsätter ett förfarande enligt lagen (2008:9) om arbetstagares medverkan vid gränsöverskridande fusioner, delningar och ombildningar men något sådant förfarande inte har inletts. Om ansökan inte kan bifallas på grund av att prövning pågår enligt kon- kurrenslagen eller rådets förordning (EG) nr 139/2004 och prövningen kan antas bli avslutad inom kort tid, får tillståndsfrågan förklaras vilande under högst sex månader.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "6 Senaste lydelse 2009:711. (PDF-sida 2)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -3915,7 +4115,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "I stället för det som föreskrivs i 23 kap. 25 § andra stycket aktiebo- lagslagen (2005:551) om tidpunkten för anmälan av fusionen för registrering ska anmälan göras senast två månader från det att Finansinspektionens till- stånd att verkställa fusionsplanen har vunnit laga kraft eller regeringen har meddelat ett sådant tillstånd.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "9 Senaste lydelse 2005:932. (PDF-sida 2)"
+    ]
    },
    "2013:455": {
     "register": true,
@@ -3931,7 +4134,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2013-07-15",
     "extract": "I stället för det som föreskrivs i 23 kap. 25 § andra stycket aktiebo- lagslagen (2005:551) om tidpunkten för anmälan av fusionen för registrering ska anmälan göras senast två månader från det att Finansinspektionens till- stånd att verkställa fusionsplanen har vunnit laga kraft.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "6 Senaste lydelse 2009:711. (PDF-sida 2)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -4034,7 +4240,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2007-07-01",
     "extract": "Vid absorption av ett helägt dotterbolag tillämpas inte 23 kap. 32 och 33 §§ aktiebolagslagen (2005:551). I stället gäller vad som sägs i denna pa- ragraf. Moderbolaget skall ansöka om tillstånd att verkställa fusionsplanen. An- sökan skall ges in inom en månad efter det att fusionsplanen har blivit gäl- lande hos moderbolaget och, om fusionsplanen har registrerats enligt 23 kap. 30 § aktiebolagslagen, senast två år efter det att uppgift om att planen har re- gistrerats har kungjorts. Frågor om sådant tillstånd prövas av Finansinspek- tionen. Ärenden som är av principiell betydelse eller av särskild vikt prövas dock av regeringen. I fråga om ett sådant ärende gäller bestämmelserna i 21 och 22 §§ i till- lämpliga delar. Vad som sägs om överlåtande bolag skall avse dotterbolag och vad som sägs om övertagande bolag skall avse moderbolag. Finansinspektionen skall underrätta Bolagsverket om ansökningar enligt andra stycket och om lagakraftvunna beslut som meddelats med anledning av sådana ansökningar. Bolagsverket skall efter en sådan underrättelse re- gistrera tillståndet enligt 23 kap. 34 § aktiebolagslagen.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    },
    "2013:455": {
     "register": true,
@@ -4050,7 +4259,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2013-07-15",
     "extract": "Vid absorption av ett helägt dotterbolag tillämpas inte 23 kap. 32 och 33 §§ aktiebolagslagen (2005:551). I stället gäller vad som sägs i denna para- graf. Moderbolaget ska ansöka om tillstånd att verkställa fusionsplanen. Ansö- kan ska ges in inom en månad efter det att fusionsplanen har blivit gällande hos moderbolaget och, om fusionsplanen har registrerats enligt 23 kap. 30 § aktiebolagslagen, senast två år efter det att uppgift om att planen har registre- rats har kungjorts. Frågor om sådant tillstånd prövas av Finansinspektionen. I fråga om ett sådant ärende gäller bestämmelserna i 21 och 22 §§ i tillämp- liga delar. Vad som sägs om överlåtande bolag ska avse dotterbolag och vad som sägs om övertagande bolag ska avse moderbolag. Finansinspektionen ska underrätta Bolagsverket om ansökningar enligt an- dra stycket och om lagakraftvunna beslut som meddelats med anledning av sådana ansökningar. Bolagsverket ska efter en sådan underrättelse registrera tillståndet enligt 23 kap. 34 § aktiebolagslagen.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "7 Senaste lydelse 2007:316. (PDF-sida 3)"
+    ]
    },
    "2022:1649": {
     "register": true,
@@ -4066,7 +4278,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2023-01-31",
     "extract": "Vid absorption av ett helägt dotterbolag tillämpas inte 23 kap. 32 och 33 §§ aktiebolagslagen (2005:551). I stället ska moderbolaget ansöka om till- stånd att verkställa fusionsplanen hos Finansinspektionen. Ansökan ska ges in inom en månad efter det att fusionsplanen har blivit gällande hos moderbola- get. Om fusionsplanen har registrerats enligt 23 kap. 30 § aktiebolagslagen, ska ansökan dessutom ges in senast två år efter det att en uppgift om att planen har registrerats har kungjorts enligt 27 kap. 3 § samma lag. I ett ärende som avser absorption av ett helägt dotterbolag gäller 21 och 22 §§ i tillämpliga delar. Det som anges om överlåtande bolag ska avse dotter- bolag och det som anges om övertagande bolag ska avse moderbolag. Finansinspektionen ska underrätta Bolagsverket om ansökningar enligt första stycket och om beslut som har meddelats med anledning av sådana an- sökningar. Bolagsverket ska efter en sådan underrättelse registrera tillståndet enligt 23 kap. 34 § aktiebolagslagen.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "7 Senaste lydelse 2013:455. (PDF-sida 2)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -4125,7 +4340,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2023-01-31",
     "extract": "När ett bankaktiebolag deltar i en inhemsk delning tillämpas 27– 30 §§. Ett bankaktiebolag får inte genom inhemsk delning överlåta verksamhet som bara får drivas efter tillstånd eller registrering till ett bolag som inte har tillstånd eller inte har registrerats.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "9 Senaste lydelse 2005:932. (PDF-sida 3)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -4353,7 +4571,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2006-01-01",
     "extract": "Vad som enligt 10 kap. gäller för bankaktiebolag skall även gälla för kreditmarknadsbolag utom bestämmelserna om fusion i 18 §, om likvidation i 31–34 §§ och om firma i  35 och 36 §§. Bestämmelserna om fusion i 10 kap. 19–25 §§ gäller bara vid fusion mel- lan ett kreditmarknadsbolag och ett annat bolag och bara om en bank inte är övertagande bolag. Ärenden som avser tillstånd enligt 20, 25 eller 40 § prö- vas av Finansinspektionen.",
-    "lastPage": 9
+    "lastPage": 9,
+    "footnotes": [
+     "7 Senaste lydelse 2004:591. (PDF-sida 9)"
+    ]
    },
    "2009:711": {
     "register": true,
@@ -4371,14 +4592,20 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "Det som enligt 10 kap. gäller för bankaktiebolag ska även gälla för kreditmarknadsbolag utom bestämmelserna om fusion i 18 §, om likvidation i 31–34 §§ och om firma i 35 och 36 §§. Bestämmelserna om fusion i 10 kap. 19–25 b §§ gäller bara vid fusion mellan ett kreditmarknadsbolag och ett annat bolag och bara om en bank inte är övertagande bolag. Ärenden som avser tillstånd enligt 20, 25 eller 40 § prövas av Finansinspektionen.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "13 Senaste lydelse 2005:932. (PDF-sida 4)"
+    ]
    },
    "2018:1680": {
     "register": true,
     "page": 1,
     "effective": "2019-01-01",
     "extract": "Det som enligt 10 kap. gäller för bankaktiebolag ska även gälla för kreditmarknadsbolag utom bestämmelserna om fusion i 18 §, om likvidation i 31–34 §§ och om företagsnamn i 35 och 36 §§. Bestämmelserna om fusion i 10 kap. 19–25 b §§ gäller bara vid fusion mellan ett kreditmarknadsbolag och ett annat bolag och bara om en bank inte är övertagande bolag. Ärenden som avser tillstånd enligt 20, 25 eller 40 § prövas av Finansinspektionen.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "5 Senaste lydelse 2009:711. (PDF-sida 1)"
+    ]
    },
    "2022:1649": {
     "register": true,
@@ -4394,7 +4621,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2023-01-31",
     "extract": "Det som enligt 10 kap. gäller för bankaktiebolag ska även gälla för kreditmarknadsbolag utom bestämmelserna om fusion i 18 §, om likvidation i 31–34 §§ och om företagsnamn i 35 och 36 §§. Bestämmelserna om fusion i 10 kap. 19–25 b §§ gäller bara vid fusion mellan ett kreditmarknadsbolag och ett annat bolag och bara om en bank inte är övertagande bolag. Ärenden som avser tillstånd enligt 20, 25, 30 b, 30 h eller 40 § prövas av Finansinspektionen.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "10 Senaste lydelse 2018:1680. (PDF-sida 5)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -4411,7 +4641,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Det som enligt 10 kap. gäller för bankaktiebolag ska även gälla för kreditmarknadsbolag utom bestämmelserna om likvidation i 31–34 §§ och om företagsnamn i 35 och 36 §§. Ärenden som avser tillstånd enligt 10 kap. 30 h eller 40 § prövas av Finansinspektionen.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "11 Senaste lydelse 2022:1649. (PDF-sida 6)"
+    ]
    }
   },
   "K11P2": {
@@ -4479,7 +4712,10 @@ window.bankrattKallor.lbf = {
     "page": 1,
     "effective": "2018-07-01",
     "extract": "För kreditmarknadsföreningar gäller föreskrifterna för ekonomiska föreningar i allmänhet, om inte något annat följer av denna lag eller är särskilt föreskrivet. Hänvisningar i lagen (2018:672) om ekonomiska för- eningar till bestämmelser i samma lag ska i förekommande fall avse de bestämmelser i denna lag som gäller i stället för eller utöver bestämmelserna i lagen om ekonomiska föreningar. Det som föreskrivs om Bolagsverket i 16 kap. 20 § lagen om ekonomiska föreningar ska, i fråga om kreditmarknadsföreningar, i stället gälla Finans- inspektionen.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2009:711. (PDF-sida 1)"
+    ]
    },
    "2022:1649": {
     "register": true,
@@ -4495,7 +4731,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2023-01-31",
     "extract": "För kreditmarknadsföreningar gäller föreskrifterna för ekonomiska föreningar i allmänhet, om inte något annat följer av denna lag eller är särskilt föreskrivet. Hänvisningar i lagen (2018:672) om ekonomiska föreningar till bestämmelser i samma lag ska i de fall de förekommer avse de bestämmelser i denna lag som gäller i stället för eller utöver bestämmelserna i lagen om ekonomiska föreningar. Det som anges om Bolagsverket i 16 kap. 41 b § lagen om ekonomiska föreningar ska i fråga om kreditmarknadsföreningar avse Finansinspektion- en.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "11 Senaste lydelse 2018:725. (PDF-sida 5)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -4512,7 +4751,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "För kreditmarknadsföreningar gäller föreskrifterna för ekonomiska föreningar i allmänhet, om inte något annat följer av denna lag eller är särskilt föreskrivet. Hänvisningar i lagen (2018:672) om ekonomiska föreningar till bestämmelser i samma lag ska i de fall de förekommer avse de bestämmelser i denna lag som gäller i stället för eller utöver bestämmelserna i lagen om ekonomiska föreningar.",
-    "lastPage": 7
+    "lastPage": 7,
+    "footnotes": [
+     "12 Senaste lydelse 2022:1649. Ändringen innebär att andra stycket tas bort. (PDF-sida 7)"
+    ]
    }
   },
   "K12P2": {
@@ -4562,7 +4804,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2021-01-01",
     "extract": "Insatserna i en kreditmarknadsförening ska alltid fullgöras i pengar.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "3 Senaste lydelse 2018:725. Ändringen innebär att andra och tredje styckena tas bort. (PDF-sida 5)"
+    ]
    }
   },
   "K12P3": {
@@ -4692,7 +4937,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-07-01",
     "extract": "Utöver det som föreskrivs om upplysningsplikt i 7 kap. 28 § lagen (1987:667) om ekonomiska föreningar gäller att upplysningar får lämnas bara om det kan göras utan nämnvärd olägenhet för någon enskild. Bestämmelserna i 7 kap. 30 och 31 §§ lagen om ekonomiska föreningar ska tillämpas också när styrelsen har funnit att en upplysning som har begärts en- ligt 7 kap. 28 och 29 §§ samma lag inte kan lämnas till en medlem utan nämn- värd olägenhet för någon enskild.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2004:444. (PDF-sida 1)"
+    ]
    },
    "2018:725": {
     "register": true,
@@ -4700,7 +4948,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-07-01",
     "extract": "Utöver det som föreskrivs om upplysningsplikt i 6 kap. 29 § lagen (2018:672) om ekonomiska föreningar gäller att upplysningar får lämnas bara om det kan göras utan nämnvärd olägenhet för någon enskild. Bestämmelserna i 6 kap. 31 och 32 §§ lagen om ekonomiska föreningar ska tillämpas också när styrelsen har funnit att en upplysning som har be- gärts enligt 6 kap. 29 och 30 §§ samma lag inte kan lämnas till en medlem utan nämnvärd olägenhet för någon enskild.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "6 Senaste lydelse 2016:117. (PDF-sida 2)"
+    ]
    }
   },
   "K12P8": {
@@ -4777,7 +5028,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2024-07-01",
     "extract": "Bara den som är auktoriserad eller godkänd revisor får vara revisor i en kreditmarknadsförening. En hållbarhetsrapport får granskas endast av en auk- toriserad revisor med särskild behörighet för granskning av hållbarhetsrap- port. Minst en revisor som stämman utsett ska vara auktoriserad revisor.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "5 Senaste lydelse 2013:231. (PDF-sida 3)"
+    ]
    }
   },
   "K12P10": {
@@ -4903,14 +5157,20 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "Vid fusion med en kreditmarknadsförening tillämpas inte 12 kap. 10–12, 14–16 och 35 §§ lagen (1987:667) om ekonomiska föreningar. I stäl- let tillämpas 14–16 §§ detta kapitel. När fusionen avser en kreditmarknads- förening och ett helägt dotteraktiebolag gäller 14–16 §§ i tillämpliga delar. Det som föreskrivs där om överlåtande förening ska i stället avse dotteraktie- bolaget.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "14 Senaste lydelse 2008:7. Ändringen innebär bl.a. att andra stycket upphävs. (PDF-sida 4)"
+    ]
    },
    "2018:725": {
     "register": true,
     "page": 3,
     "effective": "2018-07-01",
     "extract": "Vid fusion med en kreditmarknadsförening tillämpas inte 16 kap. 17–19, 21–23 och 41 §§ lagen (2018:672) om ekonomiska föreningar. I stället tillämpas 14–16 §§ i detta kapitel. När fusionen avser en kredit- marknadsförening och ett helägt dotteraktiebolag gäller 14–16 §§ i tillämpliga delar. Det som föreskrivs där om överlåtande förening ska i stället avse dotteraktiebolaget.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "13 Senaste lydelse 2009:711. (PDF-sida 3)"
+    ]
    },
    "2022:1649": {
     "register": true,
@@ -4926,7 +5186,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2023-01-31",
     "extract": "Vid fusion med en kreditmarknadsförening tillämpas inte 16 kap. 17– 19, 21–23, 41, 41 a och 41 c–41 e §§ lagen (2018:672) om ekonomiska före- ningar. I stället tillämpas 14–16 §§ i detta kapitel. När fusionen avser en kreditmarknadsförening och ett helägt dotteraktiebolag gäller 14–16 §§ i tillämpliga delar. Det som där anges om överlåtande förening ska då i stället avse dotteraktiebolaget.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "12 Senaste lydelse 2018:725. (PDF-sida 6)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -4976,7 +5239,10 @@ window.bankrattKallor.lbf = {
     "page": 3,
     "effective": "2018-07-01",
     "extract": "När fusionsplanen har blivit gällande i samtliga föreningar, ska såväl den eller de överlåtande föreningarna som den övertagande föreningen ansöka om tillstånd att verkställa planen. Vid en gränsöverskridande fusion ska ansökan göras av den eller de svenska föreningar som deltar i fusionen. Ansökan ska göras hos Finansinspektionen. Vid fusion genom kombination ska föreningarna dessutom ansöka om tillstånd enligt 3 kap. 2 § och godkännande av stadgarna enligt 3 kap. 3 § för den övertagande föreningen. Vid gränsöverskridande fusion gäller detta bara om den övertagande föreningen ska ha sin hemvist i Sverige. En ansökan enligt första stycket ska lämnas in inom en månad efter det att fusionsplanen gäller i samtliga föreningar och senast två år efter det att registreringen av planen har kungjorts enligt 19 kap. 5 § lagen (2018:672) om ekonomiska föreningar. Finansinspektionen ska underrätta Bolagsverket och Skatteverket om ansökningar enligt första stycket. Finansinspektionen ska vidare underrätta Bolagsverket om beslut som har fått laga kraft och som har meddelats med anledning av sådana ansökningar.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "14 Senaste lydelse 2009:711. (PDF-sida 3)"
+    ]
    },
    "2022:1649": {
     "register": true,
@@ -4992,7 +5258,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2023-01-31",
     "extract": "När fusionsplanen har blivit gällande i samtliga föreningar, ska såväl den eller de överlåtande föreningarna som den övertagande föreningen ansöka hos Finansinspektionen om tillstånd att verkställa planen. Vid en gränsöver- skridande fusion ska ansökan göras av den eller de svenska föreningar som deltar i fusionen. Vid fusion genom kombination ska föreningarna dessutom ansöka om till- stånd enligt 3 kap. 2 § och godkännande av stadgarna enligt 3 kap. 3 § för den övertagande föreningen. Vid gränsöverskridande fusion gäller detta bara om den övertagande föreningen ska ha sin hemvist i Sverige. En ansökan enligt första stycket ska lämnas in inom en månad efter det att fusionsplanen gäller i samtliga föreningar. Om fusionsplanen har registrerats enligt 16 kap. 12 § lagen (2018:672) om ekonomiska föreningar, gäller dess- utom att ansökan ska lämnas in senast två år efter det att en uppgift om att planen har registrerats har kungjorts enligt 19 kap. 5 § samma lag. Finansinspektionen ska underrätta Bolagsverket om ansökningar enligt första stycket och om beslut som har meddelats med anledning av sådana an- sökningar.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "13 Senaste lydelse 2018:725. (PDF-sida 6)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -5097,7 +5366,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2023-01-31",
     "extract": "Finansinspektionen ska avslå en ansökan enligt 14 §, om 1. fusionsplanen inte har godkänts i behörig ordning eller till sitt innehåll strider mot lag eller annan författning eller mot stadgarna, 2. fusionen har förbjudits enligt konkurrenslagen (2008:579) eller enligt rådets förordning (EG) nr 139/2004 av den 20 januari 2004 om kontroll av företagskoncentrationer eller om prövning av fusionen pågår enligt konkur- renslagen eller den nämnda förordningen, 3. föreningarnas borgenärer inte har tillförsäkrats en sådan betryggande säkerhet som avses i 15 § eller de fusionerande föreningarnas ekonomiska för- hållanden i övrigt är sådana att fusionen inte kan anses förenlig med insättares eller andra fordringsägares intressen, 4. det är motiverat av hänsyn till allmänintresset, 5. det enligt 16 kap. 30 b § lagen (2018:672) om ekonomiska föreningar finns hinder mot att en eller flera av de svenska föreningarna deltar i en gräns- överskridande fusion, 6. fusionen genomförs för otillbörliga eller bedrägliga ändamål som leder till att unionsrätten eller nationell rätt undgås eller kringgås eller som syftar till detta, eller för brottsliga ändamål, eller 7. fusionen förutsätter ett förfarande enligt lagen (2008:9) om arbetstagares medverkan vid gränsöverskridande fusioner, delningar och ombildningar men något sådant förfarande inte har inletts. Om ansökan inte kan bifallas på grund av att prövning pågår enligt kon- kurrenslagen eller rådets förordning (EG) nr 139/2004 och prövningen kan antas bli avslutad inom kort tid, får Finansinspektionen besluta att tillstånds- frågan ska vila under högst sex månader.",
-    "lastPage": 7
+    "lastPage": 7,
+    "footnotes": [
+     "14 Senaste lydelse 2009:711. (PDF-sida 6)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -5145,14 +5417,20 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "I stället för det som föreskrivs i 12 kap. 17 § andra stycket lagen (1987:667) om ekonomiska föreningar om tidpunkten för anmälan av fusionen för registrering ska anmälan göras senast två månader från det att Finans- inspektionens tillstånd att verkställa fusionsplanen har vunnit laga kraft.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "16 Tidigare 17 § upphävd genom 2008:7. (PDF-sida 5)"
+    ]
    },
    "2018:725": {
     "register": true,
     "page": 4,
     "effective": "2018-07-01",
     "extract": "I stället för det som föreskrivs i 16 kap. 24 § andra stycket lagen (2018:672) om ekonomiska föreningar om tidpunkten för anmälan av fusio- nen för registrering ska anmälan göras senast två månader från det att Finansinspektionens tillstånd att verkställa fusionsplanen har fått laga kraft.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "15 Senaste lydelse 2009:711. (PDF-sida 4)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -5228,14 +5506,20 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2011-01-01",
     "extract": "I stället för 12 kap. 40 § andra stycket lagen (1987:667) om ekono- miska föreningar gäller följande. Det särskilda bokslutet ska innehålla en ba- lansräkning och en resultaträkning. När dessa handlingar upprättas ska be- stämmelserna i lagen (1995:1559) om årsredovisning i kreditinstitut och vär- depappersbolag tillämpas. Det särskilda bokslutet ska dessutom innehålla vissa tilläggsupplysningar och specifikationer. Därvid gäller 6 kap. 5 och 8 §§ bokföringslagen (1999:1078) i tillämpliga delar. Bokslutet ska under- tecknas och ges in till registreringsmyndigheten inom en månad från ut- gången av den period som bokslutet omfattar.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2009:711. (PDF-sida 1)"
+    ]
    },
    "2018:725": {
     "register": true,
     "page": 4,
     "effective": "2018-07-01",
     "extract": "I stället för 16 kap. 48 § andra stycket lagen (2018:672) om eko- nomiska föreningar gäller följande. Det särskilda bokslutet ska innehålla en balansräkning och en resultaträkning. När dessa handlingar upprättas ska lagen (1995:1559) om årsredovisning i kreditinstitut och värdepappers- bolag tillämpas. Det särskilda bokslutet ska dessutom innehålla vissa tilläggsupplysningar och specifikationer. Då gäller 6 kap. 5 och 8 §§ bok- föringslagen (1999:1078) i tillämpliga delar. Bokslutet ska undertecknas och lämnas in till registreringsmyndigheten inom en månad från utgången av den period som bokslutet omfattar.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "16 Senaste lydelse 2010:1530. (PDF-sida 4)"
+    ]
    },
    "2022:1649": {
     "register": true,
@@ -5324,7 +5608,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Vad som i 13 kap. 1–3 §§ lagen (1987:667) om ekonomiska fören- ingar föreskrivs om ansvar vid överträdelse av den lagen, av tillämplig lag om årsredovisning och av stadgarna gäller beträffande kreditmarknadsföreningar även vid överträdelse av denna lag, förordning (EU) nr 575/2013, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag och lagen (2014:966) om kapitalbuffertar.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "12 Senaste lydelse 2006:1387. (PDF-sida 6)"
+    ]
    },
    "2018:725": {
     "register": true,
@@ -5332,7 +5619,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-07-01",
     "extract": "Det som föreskrivs i 21 kap. 1–3 §§ lagen (2018:672) om ekono- miska föreningar om ansvar vid överträdelse av den lagen, av tillämplig lag om årsredovisning och av stadgarna gäller beträffande kreditmarknads- föreningar även vid överträdelse av denna lag, förordning (EU) nr 575/2013, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappers- bolag och lagen (2014:966) om kapitalbuffertar.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "17 Senaste lydelse 2014:982. (PDF-sida 4)"
+    ]
    }
   },
   "K13P1": {
@@ -5372,14 +5662,20 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2008-03-01",
     "extract": "Registreringsmyndighet för banker och filialer till utländska bankfö- retag är Bolagsverket. Hos registreringsmyndigheten förs ett bankregister. I detta skrivs de uppgifter in som enligt denna lag, aktiebolagslagen (2005:551), sparbankslagen (1987:619), lagen (1995:1570) om medlems- banker, lagen (1992:160) om utländska filialer m.m. eller andra författningar ska anmälas för registrering eller i övrigt ska tas in i registret. För registrering av kreditmarknadsbolag och kreditmarknadsföreningar gäller vad som föreskrivs i aktiebolagslagen respektive lagen (1987:667) om ekonomiska föreningar. För registrering av filialer till utländska kreditföre- tag gäller lagen om utländska filialer m.m. Registreringsmyndigheten ska lämna ut uppgifter och handlingar i bank- registret i elektronisk form, om det begärs.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    },
    "2018:725": {
     "register": true,
     "page": 4,
     "effective": "2018-07-01",
     "extract": "Registreringsmyndighet för banker och filialer till utländska bank- företag är Bolagsverket. Hos registreringsmyndigheten förs ett bankregister. I detta skrivs de uppgifter in som enligt denna lag, aktiebolagslagen (2005:551), sparbankslagen (1987:619), lagen (1995:1570) om medlems- banker, lagen (1992:160) om utländska filialer m.m. eller andra författningar ska anmälas för registrering eller i övrigt ska tas in i registret. För registrering av kreditmarknadsbolag och kreditmarknadsföreningar gäller det som föreskrivs i aktiebolagslagen respektive lagen (2018:672) om ekonomiska föreningar. För registrering av filialer till utländska kredit- företag gäller lagen om utländska filialer m.m. Registreringsmyndigheten ska lämna ut uppgifter och handlingar i bank- registret i elektronisk form, om det begärs.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "19 Senaste lydelse 2007:1465. (PDF-sida 4)"
+    ]
    },
    "2020:671": {
     "register": true,
@@ -5396,7 +5692,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2021-01-01",
     "extract": "Registreringsmyndighet för banker och filialer till utländska bankföre- tag är Bolagsverket. Hos registreringsmyndigheten förs ett bankregister. I detta skrivs de uppgifter in som enligt denna lag, aktiebolagslagen (2005:551), sparbankslagen (1987:619), lagen (2018:672) om ekonomiska föreningar, lagen (1992:160) om utländska filialer m.m. eller andra författningar ska anmälas för registrering eller i övrigt ska tas in i registret. För registrering av kreditmarknadsbolag och kreditmarknadsföreningar gäller det som föreskrivs i aktiebolagslagen respektive lagen om ekono- miska föreningar. För registrering av filialer till utländska kreditföretag gäller lagen om utländska filialer m.m. Registreringsmyndigheten ska lämna ut uppgifter och handlingar i bank- registret i elektronisk form, om det begärs.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "4 Senaste lydelse 2018:725. (PDF-sida 5)"
+    ]
    }
   },
   "K13P2": {
@@ -5446,7 +5745,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Finansinspektionen har tillsyn över kreditinstitut och utländska kreditinstitut som inrättat filial enligt 4 kap. 4 §. För ett kreditinstitut omfattar tillsynen att rörelsen drivs enligt 1. denna lag, 2. andra författningar som reglerar institutets verksamhet, 3. institutets bolagsordning, stadgar eller reglemente, och 4. interna instruktioner som har sin grund i författningar som reglerar institutets verksamhet. Finansinspektionen har dessutom tillsyn över att kreditinstitutets ägare, ledning och nyckelpersonerna som avses i 3 kap. 4 b § första stycket 2 upp- fyller lämplighetskraven i denna lag. Om Finansinspektionen vid inspektion eller på annat sätt har upptäckt en omständighet som kan antas ha samband med eller utgöra penningtvätt eller finansiering av terrorism, ska inspek- tionen särskilt kontrollera att ägare, ledning och sådana nyckelpersoner uppfyller lämplighetskraven. För en filial till ett utländskt kreditinstitut som avses i 4 kap. 4 § ska inspektionen se till att institutet följer de lagar och andra författningar som gäller för institutets verksamhet här i landet.",
-    "lastPage": 7
+    "lastPage": 7,
+    "footnotes": [
+     "15 Senaste lydelse 2020:1209. (PDF-sida 7)"
+    ]
    },
    "2026:1065": {
     "register": true,
@@ -5463,7 +5765,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2027-01-11",
     "extract": "Finansinspektionen har tillsyn över kreditinstitut. För ett kreditinstitut omfattar tillsynen att rörelsen drivs enligt 1. denna lag, 2. andra författningar som reglerar institutets verksamhet, 3. institutets bolagsordning, stadgar eller reglemente, och 4. interna instruktioner som har sin grund i författningar som reglerar institutets verksamhet. Finansinspektionen har dessutom tillsyn över att kreditinstitutets ägare, ledning och nyckelpersonerna som avses i 3 kap. 4 b § första stycket 2 upp- fyller lämplighetskraven i denna lag. Om Finansinspektionen vid inspektion eller på annat sätt har upptäckt en omständighet som kan antas ha samband med eller utgöra penningtvätt eller finansiering av terrorism, ska inspektionen särskilt kontrollera att ägare, ledning och sådana nyckelpersoner uppfyller lämplighetskraven.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "6 Senaste lydelse 2026:1064. Ändringen innebär bl.a. att fjärde stycket tas bort. (PDF-sida 2)"
+    ]
    }
   },
   "K13P3": {
@@ -5616,7 +5921,10 @@ window.bankrattKallor.lbf = {
     "event": "Ikraftträdande enligt SFS 2015:558",
     "effective": "2015-10-01",
     "extract": "Efter anmälan till Finansinspektionen kan en behörig myndighet i ett annat land inom EES genomföra en undersökning hos en i Sverige inrättad filial till utländskt kreditinstitut som avses i 4 kap. 1 § och hos en filial till ett sådant företag som avses i 4 kap. 3 §.",
-    "lastPage": 7
+    "lastPage": 7,
+    "footnotes": [
+     "15 Ändringen innebär bl. a. att första stycket upphävs. (PDF-sida 7)"
+    ]
    },
    "2015:558": {
     "register": true,
@@ -5691,7 +5999,10 @@ window.bankrattKallor.lbf = {
     "page": 4,
     "effective": "2018-07-01",
     "extract": "En revisor eller en särskild granskare ska omgående rapportera till Finansinspektionen om han eller hon vid fullgörandet av sitt uppdrag i ett kreditinstitut får kännedom om förhållanden som 1. kan utgöra en väsentlig överträdelse av de författningar som reglerar institutets verksamhet, 2. kan påverka institutets fortsatta drift negativt, eller 3. kan leda till att revisorn avstyrker att balansräkningen eller resultat- räkningen fastställs eller till anmärkning enligt 9 kap. 33 eller 34 § aktie- bolagslagen (2005:551), 8 kap. 36 eller 37 § lagen (2018:672) om ekono- miska föreningar, 4 a kap. 14 eller 15 § sparbankslagen (1987:619) eller 7 a kap. 14 eller 15 § lagen (1995:1570) om medlemsbanker. Revisorn och granskaren har en motsvarande rapporteringsskyldighet om han eller hon får kännedom om förhållanden som avses i första stycket vid fullgörande av uppdrag i kreditinstitutets moderföretag eller dotterföretag eller i ett företag som har en likartad förbindelse med institutet.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "20 Senaste lydelse 2005:932. (PDF-sida 4)"
+    ]
    },
    "2020:671": {
     "register": true,
@@ -5708,7 +6019,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2021-01-01",
     "extract": "En revisor eller en särskild granskare ska omgående rapportera till Finansinspektionen om han eller hon vid fullgörandet av sitt uppdrag i ett kreditinstitut får kännedom om förhållanden som 1. kan utgöra en väsentlig överträdelse av de författningar som reglerar institutets verksamhet, 2. kan påverka institutets fortsatta drift negativt, eller 3. kan leda till att revisorn avstyrker att balansräkningen eller resultaträk- ningen fastställs eller till anmärkning enligt 9 kap. 33 eller 34 § aktiebolags- lagen (2005:551), 8 kap. 36 eller 37 § lagen (2018:672) om ekonomiska föreningar eller 4 a kap. 14 eller 15 § sparbankslagen (1987:619). Revisorn och granskaren har en motsvarande rapporteringsskyldighet om han eller hon får kännedom om förhållanden som avses i första stycket vid fullgörande av uppdrag i kreditinstitutets moderföretag eller dotterföretag eller i ett företag som har en likartad förbindelse med institutet.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "5 Senaste lydelse 2018:725. (PDF-sida 6)"
+    ]
    }
   },
   "K13P11": {
@@ -5749,7 +6063,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Styrelsen i en sparbank, en medlemsbank eller i en kreditmarknads- förening är skyldig att genast låta upprätta en särskild balansräkning, om det finns skäl att anta att institutet inte kan uppfylla kapitalbaskravet enligt 2 kap. 1 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappers- bolag. Balansräkningen ska granskas av institutets revisor. Om granskningen visar att kravet inte är uppfyllt, ska institutets styrelse genast underrätta Finans- inspektionen.",
-    "lastPage": 7
+    "lastPage": 7,
+    "footnotes": [
+     "16 Senaste lydelse 2006:1387. (PDF-sida 7)"
+    ]
    }
   },
   "K13P12": {
@@ -5871,7 +6188,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-02-01",
     "extract": "Kreditinstitut och utländska kreditinstitut med filial här i landet ska med årliga avgifter bekosta Finansinspektionens verksamhet samt Statistiska centralbyråns verksamhet enligt lagen (2014:484) om en databas för övervak- ning av och tillsyn över finansmarknaderna. Detsamma gäller sådana företag som avses i 4 kap. 3 § och som har filial här i landet. Finansinspektionen får ta ut avgifter för prövning av ansökningar, anmäl- ningar och underrättelser enligt denna lag.",
-    "lastPage": 11
+    "lastPage": 11,
+    "footnotes": [
+     "7 Senaste lydelse 2014:487. (PDF-sida 11)"
+    ]
    }
   },
   "K14P1": {
@@ -5925,7 +6245,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Ett direkt eller indirekt förvärv av aktier eller andelar i ett kredit- institut, som medför att förvärvarens sammanlagda innehav utgör ett kvali- ficerat innehav, får ske bara efter tillstånd av Finansinspektionen. Detsamma gäller förvärv som innebär att ett kvalificerat innehav ökas 1. så att det uppgår till eller överstiger 20, 30 eller 50 procent av kapitalet eller röstetalet för samtliga aktier eller andelar, eller 2. så att institutet blir dotterföretag. Tillstånd enligt första stycket ska inhämtas före förvärvet. Ansökan om tillstånd ska göras skriftligen. Om förvärvet har gjorts genom bodelning, arv, testamente, bolagsskifte eller på annat liknande sätt, krävs i stället tillstånd för att förvärvaren ska få behålla aktierna eller andelarna. Förvärvaren ska då ansöka om tillstånd inom sex månader efter förvärvet. Finansinspektionen ska så snart som möjligt, dock senast inom tio arbets- dagar från det att en fullständig ansökan kommit in till inspektionen, skicka en bekräftelse till förvärvaren om att ansökan har tagits emot.",
-    "lastPage": 8
+    "lastPage": 8,
+    "footnotes": [
+     "17 Senaste lydelse 2009:361. (PDF-sida 8)"
+    ]
    }
   },
   "K14P2": {
@@ -5979,7 +6302,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2007-02-01",
     "extract": "Tillstånd skall ges till förvärv som avses i 1 § om det finns skäl att anta att förvärvaren 1. inte kommer att motverka att rörelsen drivs på ett sätt som är förenligt med denna lag och andra författningar som reglerar institutets verksamhet, och 2. även i övrigt är lämplig att utöva ett väsentligt inflytande över led- ningen av ett kreditinstitut. Tillstånd får inte ges, om förvärvaren 1. i väsentlig utsträckning har åsidosatt sina skyldigheter i näringsverk- samhet eller i andra ekonomiska angelägenheter eller gjort sig skyldig till allvarlig brottslighet, eller 2. är ett finansiellt holdingföretag eller ett blandat finansiellt holdingföre- tag och dess ledning inte uppfyller de krav som ställs på ledningen i ett så- dant företag enligt 9 kap. 13 § lagen (2006:1371) om kapitaltäckning och stora exponeringar respektive 5 kap. 16 § lagen (2006:531) om särskild till- syn över finansiella konglomerat. Om förvärvet skulle leda till nära förbindelser mellan kreditinstitutet och någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av institutet. Finansinspektionen får besluta en viss tid inom vilken ett förvärv skall ge- nomföras. Finansinspektionen skall meddela beslut i ett ärende enligt denna paragraf inom tre månader från det att ansökan om tillstånd gjordes.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "6 Senaste lydelse 2006:543. (PDF-sida 5)"
+    ]
    },
    "2009:361": {
     "register": true,
@@ -5997,7 +6323,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-01",
     "extract": "Tillstånd ska ges till förvärv som avses i 1 §, om förvärvaren bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett kreditinstitut och det kan antas att det tilltänkta förvärvet är ekonomiskt sunt. Hänsyn ska tas till förvärvarens sannolika påverkan på verksamheten i kreditinstitutet. Vid bedömningen enligt första stycket ska förvärvarens anseende och ka- pitalstyrka beaktas. Det ska också beaktas 1. om den som till följd av förvärvet kommer att ingå i styrelsen för kre- ditinstitutet eller vara verkställande direktör i det, eller vara ersättare för nå- gon av dem, har tillräcklig insikt och erfarenhet för att delta i ledningen av ett kreditinstitut och även i övrigt är lämplig för en sådan uppgift, 2. om det finns skäl att anta att förvärvaren kommer att motverka att kre- ditinstitutets rörelse drivs på ett sätt som är förenligt med denna lag och an- dra författningar som reglerar institutets verksamhet, och 3. om det finns skäl att anta att förvärvet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 5 § 6 lagen (2009:62) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) brott enligt 2 § 2, 3 § eller 4 § lagen (2002:444) om straff för finansie- ring av särskilt allvarlig brottslighet i vissa fall, såvitt avser brott enligt 2 § lagen (2003:148) om straff för terroristbrott. Om förvärvaren är ett finansiellt holdingföretag eller ett blandat finansiellt holdingföretag ska det vid bedömningen av förvärvarens anseende särskilt beaktas om dess ledning uppfyller de krav som ställs på ledningen i ett så- dant företag enligt 9 kap. 13 § lagen (2006:1371) om kapitaltäckning och stora exponeringar respektive 5 kap. 16 § lagen (2006:531) om särskild till- syn över finansiella konglomerat. Om förvärvet skulle leda till nära förbindelser mellan kreditinstitutet och någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av institutet.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "8 Senaste lydelse 2006:1387. Ändringen innebär bl.a. att fjärde och femte styckena upphävs. (PDF-sida 4)"
+    ]
    },
    "2014:982": {
     "register": true,
@@ -6013,7 +6342,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Tillstånd ska ges till förvärv som avses i 1 §, om förvärvaren bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett kreditinstitut och det kan antas att det tilltänkta förvärvet är ekonomiskt sunt. Hänsyn ska tas till förvärvarens sannolika påverkan på verksamheten i kreditinstitutet. Vid bedömningen enligt första stycket ska förvärvarens anseende och kapi- talstyrka beaktas. Det ska också beaktas 1. om den som till följd av förvärvet kommer att ingå i styrelsen för kredit- institutet eller vara verkställande direktör i det, eller vara ersättare för någon av dem, har tillräcklig insikt och erfarenhet för att delta i ledningen av ett kre- ditinstitut och även i övrigt är lämplig för en sådan uppgift samt om styrelsen i sin helhet har tillräckliga kunskaper och erfarenheter för att leda institutet, 2. om det finns skäl att anta att förvärvaren kommer att motverka att kredit- institutets rörelse drivs på ett sätt som är förenligt med denna lag och andra författningar som reglerar institutets verksamhet, och 3. om det finns skäl att anta att förvärvet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 5 § 6 lagen (2009:62) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) brott enligt 2 § 2, 3 § eller 4 § lagen (2002:444) om straff för finansie- ring av särskilt allvarlig brottslighet i vissa fall, såvitt avser brott enligt 2 § lagen (2003:148) om straff för terroristbrott. Om förvärvaren är ett finansiellt holdingföretag eller ett blandat finansiellt holdingföretag ska det vid bedömningen av förvärvarens anseende särskilt beaktas om dess ledning uppfyller de krav som ställs på ledningen i ett sådant företag enligt 3 kap. 5 § lagen (2014:968) om särskild tillsyn över kreditinsti- tut och värdepappersbolag respektive 5 kap. 16 § lagen (2006:531) om sär- skild tillsyn över finansiella konglomerat. Om förvärvet skulle leda till nära förbindelser mellan kreditinstitutet och någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av institutet.",
-    "lastPage": 8
+    "lastPage": 8,
+    "footnotes": [
+     "17 Senaste lydelse 2009:361. (PDF-sida 7)"
+    ]
    },
    "2017:646": {
     "register": true,
@@ -6029,7 +6361,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2017-08-01",
     "extract": "Tillstånd ska ges till förvärv som avses i 1 §, om förvärvaren bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett kreditinstitut och det kan antas att det tilltänkta förvärvet är ekonomiskt sunt. Hänsyn ska tas till förvärvarens sannolika påverkan på verksamheten i kreditinstitutet. Vid bedömningen enligt första stycket ska förvärvarens anseende och kapi- talstyrka beaktas. Det ska också beaktas 1. om den som till följd av förvärvet kommer att ingå i styrelsen för kredit- institutet eller vara verkställande direktör i det, eller vara ersättare för någon av dem, har tillräcklig insikt och erfarenhet för att delta i ledningen av ett kre- ditinstitut och även i övrigt är lämplig för en sådan uppgift samt om styrelsen i sin helhet har tillräckliga kunskaper och erfarenheter för att leda institutet, 2. om det finns skäl att anta att förvärvaren kommer att motverka att kredit- institutets rörelse drivs på ett sätt som är förenligt med denna lag och andra författningar som reglerar institutets verksamhet, och 3. om det finns skäl att anta att förvärvet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 6 § lagen (2017:630) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) brott enligt 2 § 2, 3 § eller 4 § lagen (2002:444) om straff för finansie- ring av särskilt allvarlig brottslighet i vissa fall, såvitt avser brott enligt 2 § lagen (2003:148) om straff för terroristbrott. Om förvärvaren är ett finansiellt holdingföretag eller ett blandat finansiellt holdingföretag ska det vid bedömningen av förvärvarens anseende särskilt be- aktas om dess ledning uppfyller de krav som ställs på ledningen i ett sådant företag enligt 3 kap. 5 § lagen (2014:968) om särskild tillsyn över kreditinsti- tut och värdepappersbolag respektive 5 kap. 16 § lagen (2006:531) om sär- skild tillsyn över finansiella konglomerat. Om förvärvet skulle leda till nära förbindelser mellan kreditinstitutet och någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av institutet.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "3 Senaste lydelse 2014:982. (PDF-sida 1)"
+    ]
    },
    "2022:674": {
     "register": true,
@@ -6045,7 +6380,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2022-07-01",
     "extract": "Tillstånd ska ges till förvärv som avses i 1 §, om förvärvaren bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett kreditinstitut och det kan antas att det tilltänkta förvärvet är ekonomiskt sunt. Hänsyn ska tas till förvärvarens sannolika påverkan på verksamheten i kreditinstitutet. Vid bedömningen enligt första stycket ska förvärvarens anseende och kapitalstyrka beaktas. Det ska också beaktas 1. om den som till följd av förvärvet kommer att ingå i styrelsen för kredit- institutet eller vara verkställande direktör i det, eller vara ersättare för någon av dem, har tillräcklig insikt och erfarenhet för att delta i ledningen av ett kreditinstitut och även i övrigt är lämplig för en sådan uppgift samt om styrelsen i sin helhet har tillräckliga kunskaper och erfarenheter för att leda institutet, 2. om det finns skäl att anta att förvärvaren kommer att motverka att kreditinstitutets rörelse drivs på ett sätt som är förenligt med denna lag och andra författningar som reglerar institutets verksamhet, och 3. om det finns skäl att anta att förvärvet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 6 § lagen (2017:630) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) finansiering av terrorism enligt 6 § terroristbrottslagen (2022:666) eller försök till sådant brott, avseende terroristbrott enligt 4 § samma lag. Om förvärvaren är ett finansiellt holdingföretag eller ett blandat finansi- ellt holdingföretag ska det vid bedömningen av förvärvarens anseende sär- skilt beaktas om dess ledning uppfyller de krav som ställs på ledningen i ett sådant företag enligt 3 kap. 5 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglomerat. Om förvärvet skulle leda till nära förbindelser mellan kreditinstitutet och någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av institutet.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "3 Senaste lydelse 2017:646. (PDF-sida 2)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -6062,7 +6400,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Tillstånd ska ges till förvärv som avses i 1 §, om förvärvaren bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett kreditinstitut och det kan antas att det tilltänkta förvärvet är ekonomiskt sunt. Hänsyn ska tas till förvärvarens sannolika påverkan på verksamheten i kreditinstitutet. Vid bedömningen enligt första stycket ska förvärvarens anseende och kapitalstyrka beaktas. Det ska också beaktas 1. om den som till följd av förvärvet kommer att ingå i styrelsen för kreditinstitutet eller vara verkställande direktör i det, eller vara ersättare för någon av dem, har tillräcklig insikt och erfarenhet för att delta i ledningen av ett kreditinstitut och även i övrigt är lämplig för en sådan uppgift samt om styrelsen i sin helhet har tillräckliga kunskaper och erfarenheter för att leda institutet, 2. om det finns skäl att anta att förvärvaren kommer att motverka att kreditinstitutets rörelse drivs på ett sätt som är förenligt med denna lag och andra författningar som reglerar institutets verksamhet, och 3. om det finns skäl att anta att förvärvet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 6 § lagen (2017:630) om åtgärder mot penning- tvätt och finansiering av terrorism, eller b) finansiering av terrorism enligt 6 § terroristbrottslagen (2022:666) eller försök till sådant brott, avseende terroristbrott enligt 4 § samma lag. Om förvärvaren är ett finansiellt holdingföretag eller ett blandat finansiellt holdingföretag ska det vid bedömningen av förvärvarens anseende särskilt beaktas om dess ledning uppfyller de krav som ställs på ledningen i ett sådant företag enligt 1 a kap. 2 § eller 3 kap. 5 § lagen (2014:968) om sär- skild tillsyn över kreditinstitut och värdepappersbolag respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglomerat. Om förvärvet skulle leda till nära förbindelser mellan kreditinstitutet och någon annan, får tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av institutet.",
-    "lastPage": 9
+    "lastPage": 9,
+    "footnotes": [
+     "18 Senaste lydelse 2022:674. (PDF-sida 8)"
+    ]
    }
   },
   "K14P3": {
@@ -6194,7 +6535,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2007-02-01",
     "extract": "Finansinspektionen får besluta att den som har ett kvalificerat innehav av aktier eller andelar i ett kreditinstitut vid stämman inte får företräda fler aktier eller andelar än som motsvarar ett innehav som inte är kvalificerat, om innehavaren 1. motverkar eller kan antas komma att motverka att kreditinstitutets rö- relse drivs på ett sätt som är förenligt med denna lag eller andra författningar som reglerar institutets verksamhet, 2. i väsentlig utsträckning har åsidosatt sina skyldigheter i näringsverk- samhet eller i andra ekonomiska angelägenheter eller gjort sig skyldig till allvarlig brottslighet, eller 3. är ett finansiellt holdingföretag eller ett blandat finansiellt holdingföre- tag och dess ledning inte uppfyller de krav som ställs på ledningen i ett så- dant företag enligt 9 kap. 13 § lagen (2006:1371) om kapitaltäckning och stora exponeringar respektive 5 kap. 16 § lagen (2006:531) om särskild till- syn över finansiella konglomerat. Om den som har ett kvalificerat innehav av aktier eller andelar inte har an- sökt om tillstånd till ett förvärv som avses i 1 §, får Finansinspektionen be- sluta att innehavaren vid stämman inte får företräda aktierna eller andelarna till den del de omfattas av ett krav på tillstånd. Om någon i strid med ett beslut av Finansinspektionen har ett kvalificerat innehav av aktier eller andelar, får innehavaren inte företräda aktierna eller andelarna vid stämman till den del innehavet står i strid med beslutet.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "7 Senaste lydelse 2006:543. (PDF-sida 6)"
+    ]
    },
    "2009:361": {
     "register": true,
@@ -6212,7 +6556,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-01",
     "extract": "Finansinspektionen får besluta att den som har ett kvalificerat inne- hav av aktier eller andelar i ett kreditinstitut vid stämman inte får företräda fler aktier eller andelar än som motsvarar ett innehav som inte är kvalificerat 1. om innehavaren motverkar eller kan antas komma att motverka att kre- ditinstitutets verksamhet drivs på ett sätt som är förenligt med kraven i denna lag och andra författningar som reglerar institutets verksamhet, 2. om innehavaren i väsentlig utsträckning har åsidosatt sina skyldigheter i näringsverksamhet eller i andra ekonomiska angelägenheter eller gjort sig skyldig till allvarlig brottslighet, 3. om innehavaren är ett finansiellt holdingföretag eller ett blandat finan- siellt holdingföretag och dess ledning inte uppfyller de krav som ställs på ledningen i ett sådant företag enligt 9 kap. 13 § lagen (2006:1371) om kapi- taltäckning och stora exponeringar respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglomerat, eller 4. om det finns skäl att anta att innehavet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 5 § 6 lagen (2009:62) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) brott enligt 2 § 2, 3 § eller 4 § lagen (2002:444) om straff för finansie- ring av särskilt allvarlig brottslighet i vissa fall, såvitt avser brott enligt 2 § lagen (2003:148) om straff för terroristbrott. Om den som har ett kvalificerat innehav av aktier eller andelar inte har an- sökt om tillstånd till ett förvärv som avses i 1 §, får Finansinspektionen be- sluta att innehavaren vid stämman inte får företräda aktierna eller andelarna till den del de omfattas av ett krav på tillstånd. Om någon i strid med ett beslut av Finansinspektionen har ett kvalificerat innehav av aktier eller andelar, får innehavaren inte företräda aktierna eller andelarna vid stämman till den del innehavet står i strid med beslutet.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "12 Senaste lydelse 2006:1387. (PDF-sida 6)"
+    ]
    },
    "2014:982": {
     "register": true,
@@ -6228,7 +6575,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Finansinspektionen får besluta att den som har ett kvalificerat innehav av aktier eller andelar i ett kreditinstitut vid stämman inte får företräda fler aktier eller andelar än som motsvarar ett innehav som inte är kvalificerat 1. om innehavaren motverkar eller kan antas komma att motverka att kre- ditinstitutets verksamhet drivs på ett sätt som är förenligt med kraven i denna lag och andra författningar som reglerar institutets verksamhet, 2. om innehavaren i väsentlig utsträckning har åsidosatt sina skyldigheter i näringsverksamhet eller i andra ekonomiska angelägenheter eller gjort sig skyldig till allvarlig brottslighet, 3. om innehavaren är ett finansiellt holdingföretag eller ett blandat finan- siellt holdingföretag och dess ledning inte uppfyller de krav som ställs på led- ningen i ett sådant företag enligt 3 kap. 5 § lagen (2014:968) om särskild till- syn över kreditinstitut och värdepappersbolag respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglomerat, eller 4. om det finns skäl att anta att innehavet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 5 § 6 lagen (2009:62) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) brott enligt 2 § 2, 3 § eller 4 § lagen (2002:444) om straff för finansie- ring av särskilt allvarlig brottslighet i vissa fall, såvitt avser brott enligt 2 § lagen (2003:148) om straff för terroristbrott. Om den som har ett kvalificerat innehav av aktier eller andelar inte har ansökt om tillstånd till ett förvärv som avses i 1 §, får Finansinspektionen be- sluta att innehavaren vid stämman inte får företräda aktierna eller andelarna till den del de omfattas av ett krav på tillstånd. Om någon i strid med ett beslut av Finansinspektionen har ett kvalificerat innehav av aktier eller andelar, får innehavaren inte företräda aktierna eller andelarna vid stämman till den del innehavet står i strid med beslutet.",
-    "lastPage": 8
+    "lastPage": 8,
+    "footnotes": [
+     "18 Senaste lydelse 2009:361. (PDF-sida 8)"
+    ]
    },
    "2017:646": {
     "register": true,
@@ -6244,7 +6594,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2017-08-01",
     "extract": "Finansinspektionen får besluta att den som har ett kvalificerat innehav av aktier eller andelar i ett kreditinstitut vid stämman inte får företräda fler aktier eller andelar än som motsvarar ett innehav som inte är kvalificerat 1. om innehavaren motverkar eller kan antas komma att motverka att kreditinstitutets verksamhet drivs på ett sätt som är förenligt med kraven i denna lag och andra författningar som reglerar institutets verksamhet, 2. om innehavaren i väsentlig utsträckning har åsidosatt sina skyldigheter i näringsverksamhet eller i andra ekonomiska angelägenheter eller gjort sig skyldig till allvarlig brottslighet, 3. om innehavaren är ett finansiellt holdingföretag eller ett blandat finan- siellt holdingföretag och dess ledning inte uppfyller de krav som ställs på led- ningen i ett sådant företag enligt 3 kap. 5 § lagen (2014:968) om särskild till- syn över kreditinstitut och värdepappersbolag respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglomerat, eller 4. om det finns skäl att anta att innehavet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 6 § lagen (2017:630) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) brott enligt 2 § 2, 3 § eller 4 § lagen (2002:444) om straff för finansie- ring av särskilt allvarlig brottslighet i vissa fall, såvitt avser brott enligt 2 § lagen (2003:148) om straff för terroristbrott. Om den som har ett kvalificerat innehav av aktier eller andelar inte har an- sökt om tillstånd till ett förvärv som avses i 1 §, får Finansinspektionen be- sluta att innehavaren vid stämman inte får företräda aktierna eller andelarna till den del de omfattas av ett krav på tillstånd. Om någon i strid med ett beslut av Finansinspektionen har ett kvalificerat innehav av aktier eller andelar, får innehavaren inte företräda aktierna eller andelarna vid stämman till den del innehavet står i strid med beslutet.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "4 Senaste lydelse 2014:982. (PDF-sida 2)"
+    ]
    },
    "2022:674": {
     "register": true,
@@ -6260,7 +6613,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2022-07-01",
     "extract": "Finansinspektionen får besluta att den som har ett kvalificerat innehav av aktier eller andelar i ett kreditinstitut vid stämman inte får företräda fler aktier eller andelar än som motsvarar ett innehav som inte är kvalificerat 1. om innehavaren motverkar eller kan antas komma att motverka att kreditinstitutets verksamhet drivs på ett sätt som är förenligt med kraven i denna lag och andra författningar som reglerar institutets verksamhet, 2. om innehavaren i väsentlig utsträckning har åsidosatt sina skyldigheter i näringsverksamhet eller i andra ekonomiska angelägenheter eller gjort sig skyldig till allvarlig brottslighet, 3. om innehavaren är ett finansiellt holdingföretag eller ett blandat finan- siellt holdingföretag och dess ledning inte uppfyller de krav som ställs på ledningen i ett sådant företag enligt 3 kap. 5 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglomerat, eller 4. om det finns skäl att anta att innehavet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 6 § lagen (2017:630) om åtgärder mot pen- ningtvätt och finansiering av terrorism, eller b) finansiering av terrorism enligt 6 § terroristbrottslagen (2022:666) eller försök till sådant brott, avseende terroristbrott enligt 4 § samma lag. Om den som har ett kvalificerat innehav av aktier eller andelar inte har ansökt om tillstånd till ett förvärv som avses i 1 §, får Finansinspektionen besluta att innehavaren vid stämman inte får företräda aktierna eller an- delarna till den del de omfattas av ett krav på tillstånd. Om någon i strid med ett beslut av Finansinspektionen har ett kvalificerat innehav av aktier eller andelar, får innehavaren inte företräda aktierna eller andelarna vid stämman till den del innehavet står i strid med beslutet.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "4 Senaste lydelse 2017:646. (PDF-sida 2)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -6277,7 +6633,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Finansinspektionen får besluta att den som har ett kvalificerat inne- hav av aktier eller andelar i ett kreditinstitut vid stämman inte får företräda fler aktier eller andelar än som motsvarar ett innehav som inte är kvalificerat 1. om innehavaren motverkar eller kan antas komma att motverka att kreditinstitutets verksamhet drivs på ett sätt som är förenligt med kraven i denna lag och andra författningar som reglerar institutets verksamhet, 2. om innehavaren i väsentlig utsträckning har åsidosatt sina skyldigheter i näringsverksamhet eller i andra ekonomiska angelägenheter eller gjort sig skyldig till allvarlig brottslighet, 3. om innehavaren är ett finansiellt holdingföretag eller ett blandat finansiellt holdingföretag och dess ledning inte uppfyller de krav som ställs på ledningen i ett sådant företag enligt 1 a kap. 2 § eller 3 kap. 5 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglomerat, eller 4. om det finns skäl att anta att innehavet har samband med eller kan öka risken för a) penningtvätt enligt 1 kap. 6 § lagen (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism, eller b) finansiering av terrorism enligt 6 § terroristbrottslagen (2022:666) eller försök till sådant brott, avseende terroristbrott enligt 4 § samma lag. Om den som har ett kvalificerat innehav av aktier eller andelar inte har ansökt om tillstånd till ett förvärv som avses i 1 §, får Finansinspektionen besluta att innehavaren vid stämman inte får företräda aktierna eller andelarna till den del de omfattas av ett krav på tillstånd. Om någon i strid med ett beslut av Finansinspektionen har ett kvalificerat innehav av aktier eller andelar, får innehavaren inte företräda aktierna eller andelarna vid stämman till den del innehavet står i strid med beslutet.",
-    "lastPage": 10
+    "lastPage": 10,
+    "footnotes": [
+     "21 Senaste lydelse 2022:674. (PDF-sida 9)"
+    ]
    }
   },
   "K14P7": {
@@ -6406,7 +6765,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Om ett kreditinstitut har åsidosatt sina skyldigheter enligt denna lag, andra författningar som reglerar institutets verksamhet, institutets bolagsord- ning, stadgar eller reglemente eller interna instruktioner som har sin grund i författningar som reglerar institutets verksamhet, ska Finansinspektionen in- gripa. Finansinspektionen ska då utfärda ett föreläggande att inom viss tid be- gränsa eller minska riskerna i rörelsen i något avseende, begränsa eller helt underlåta utdelning eller räntebetalningar eller vidta någon annan åtgärd för att komma till rätta med situationen, meddela ett förbud att verkställa beslut eller genom att göra en anmärkning. Om överträdelsen är allvarlig ska kredit- institutets tillstånd återkallas eller, om det är tillräckligt, varning meddelas. Finansinspektionen ska även ingripa genom att utfärda ett föreläggande i enlighet med andra stycket, om det är sannolikt att ett kreditinstitut inom tolv månader inte längre kommer att uppfylla sina skyldigheter enligt denna lag eller andra författningar som reglerar institutets verksamhet.",
-    "lastPage": 9
+    "lastPage": 9,
+    "footnotes": [
+     "19 Senaste lydelse 2006:1387. (PDF-sida 8)"
+    ]
    },
    "2015:184": {
     "register": true,
@@ -6429,7 +6791,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2020-12-29",
     "extract": "Om ett kreditinstitut har åsidosatt sina skyldigheter enligt denna lag, andra författningar som reglerar institutets verksamhet, institutets bolags- ordning, stadgar eller reglemente eller interna instruktioner som har sin grund i författningar som reglerar institutets verksamhet, ska Finansinspek- tionen ingripa. Finansinspektionen ska då – utfärda ett föreläggande att inom en viss tid begränsa eller minska riskerna i rörelsen i något avseende, begränsa eller helt avstå från utdelning eller räntebetalningar eller vidta någon annan åtgärd för att komma till rätta med situationen, – meddela ett förbud att verkställa beslut, eller – göra en anmärkning. Om överträdelsen är allvarlig ska kreditinstitutets tillstånd återkallas eller, om det är tillräckligt, varning meddelas. Finansinspektionen får dock inte återkalla ett kreditinstituts tillstånd bara på den grunden att institutet inte upp- fyller kraven i artikel 92a eller 92b i tillsynsförordningen. Finansinspektionen ska även ingripa genom att utfärda ett föreläggande i enlighet med andra stycket, om det är sannolikt att ett kreditinstitut inom tolv månader inte längre kommer att uppfylla sina skyldigheter enligt denna lag eller andra författningar som reglerar institutets verksamhet.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "6 Senaste lydelse 2014:982. (PDF-sida 3)"
+    ]
    }
   },
   "K15P2": {
@@ -6513,7 +6878,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Finansinspektionen ska återkalla ett kreditinstituts tillstånd om institu- tet 1. inte har anmälts för registrering inom föreskriven tid eller anmälan har avskrivits eller avslagits genom ett beslut som har vunnit laga kraft, 2. inte inom ett år från det tillstånd beviljades har börjat driva sådan rörelse som tillståndet avser, 3. har förklarat sig avstå från tillståndet, 4. har överlåtit hela sin rörelse, 5. under en sammanhängande tid av sex månader inte har drivit sådan rörelse som tillståndet avser, 6. försatts i konkurs eller om beslut fattats om att institutet ska träda i tvångslikvidation, eller 7. har fått tillståndet genom att lämna falska uppgifter eller på något annat otillbörligt sätt. I fall som avses i första stycket 2, 5 och 7 får i stället varning meddelas, om det är tillräckligt.",
-    "lastPage": 10
+    "lastPage": 10,
+    "footnotes": [
+     "20 Senaste lydelse 2005:1055. (PDF-sida 9)"
+    ]
    }
   },
   "K15P4": {
@@ -6638,7 +7006,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Om ett kreditinstitut har meddelats beslut om anmärkning eller varning enligt 1 § eller varning enligt 3 § första stycket 7 jämfört med andra stycket, får Finansinspektionen besluta att institutet ska betala en sanktions- avgift. Avgiften tillfaller staten.",
-    "lastPage": 10
+    "lastPage": 10,
+    "footnotes": [
+     "21 Senaste lydelse 2013:455. (PDF-sida 10)"
+    ]
    }
   },
   "K15P8": {
@@ -6687,7 +7058,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2015-05-01",
     "extract": "Sanktionsavgiften för ett kreditinstitut ska fastställas till högst 1. tio procent av kreditinstitutets omsättning närmast föregående räken- skapsår, 2. två gånger den vinst som institutet erhållit till följd av regelöverträdel- sen, om beloppet går att fastställa, eller 3. två gånger de kostnader som institutet undvikit till följd av regelöverträ- delsen, om beloppet går att fastställa. Sanktionsavgiften får inte bestämmas till ett lägre belopp än 5 000 kronor. Om överträdelsen har skett under institutets första verksamhetsår eller om uppgifter om omsättningen annars saknas eller är bristfälliga, får den uppskat- tas. Avgiften får inte vara så stor att institutet därefter inte uppfyller kraven en- ligt 6 kap. 1 §.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "7 Senaste lydelse 2014:982. (PDF-sida 4)"
+    ]
    },
    "2017:646": {
     "register": true,
@@ -6703,7 +7077,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2017-08-01",
     "extract": "Sanktionsavgiften för ett kreditinstitut ska fastställas till högst 1. tio procent av kreditinstitutets omsättning närmast föregående räken- skapsår, 2. två gånger den vinst som institutet erhållit till följd av regelöverträdel- sen, om beloppet går att fastställa, 3. två gånger de kostnader som institutet undvikit till följd av regelöverträ- delsen, om beloppet går att fastställa, eller 4. ett belopp motsvarande fem miljoner euro. Sanktionsavgiften får inte bestämmas till ett lägre belopp än 5 000 kronor. Om överträdelsen har skett under institutets första verksamhetsår eller om uppgifter om omsättningen annars saknas eller är bristfälliga, får omsätt- ningen uppskattas. Avgiften får inte vara så stor att institutet därefter inte uppfyller kraven en- ligt 6 kap. 1 §.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "6 Senaste lydelse 2015:184. (PDF-sida 4)"
+    ]
    },
    "2017:691": {
     "register": true,
@@ -6719,7 +7096,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2017-08-02",
     "extract": "Sanktionsavgiften för ett kreditinstitut ska fastställas till högst det högsta av 1. tio procent av kreditinstitutets omsättning eller, i förekommande fall, motsvarande omsättning på koncernnivå närmast föregående räkenskapsår, 2. två gånger den vinst som institutet gjort till följd av regelöverträdelsen, om beloppet går att fastställa, eller 3. ett belopp motsvarande fem miljoner euro. Sanktionsavgiften får inte bestämmas till ett lägre belopp än 5 000 kronor. Om överträdelsen har skett under institutets första verksamhetsår eller om uppgifter om omsättningen annars saknas eller är bristfälliga, får omsätt- ningen uppskattas. Avgiften får inte vara så stor att institutet därefter inte uppfyller kraven en- ligt 6 kap. 1 §.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "7 Senaste lydelse 2017:646. (PDF-sida 3)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -6736,7 +7116,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Sanktionsavgiften för ett kreditinstitut ska fastställas till högst det högsta av 1. tio procent av kreditinstitutets omsättning närmast föregående räken- skapsår beräknad enligt artikel 66.3 eller 67.3 i kapitaltäckningsdirektivet eller, i förekommande fall, motsvarande omsättning på koncernnivå, 2. två gånger den vinst som institutet gjort till följd av regelöverträdelsen, om beloppet går att fastställa, eller 3. ett belopp motsvarande fem miljoner euro. Sanktionsavgiften får inte bestämmas till ett lägre belopp än 5 000 kronor. Om överträdelsen har skett under institutets första verksamhetsår eller om uppgifter om omsättningen annars saknas eller är bristfälliga, får omsätt- ningen uppskattas. Avgiften får inte vara så stor att institutet därefter inte uppfyller kraven enligt 6 kap. 1 §.",
-    "lastPage": 13
+    "lastPage": 13,
+    "footnotes": [
+     "23 Senaste lydelse 2017:691. (PDF-sida 12)"
+    ]
    }
   },
   "K15P9": {
@@ -6785,7 +7168,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2015-05-01",
     "extract": "När sanktionsavgiftens storlek fastställs, ska särskild hänsyn tas till så- dana omständigheter som anges i 1 b och 1 c §§ samt till institutets eller den fysiska personens finansiella ställning och, om det går att fastställa, den vinst som institutet eller den fysiska personen erhållit till följd av regelöverträdel- sen eller de kostnader som undvikits.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "8 Senaste lydelse 2014:982. (PDF-sida 4)"
+    ]
    },
    "2017:691": {
     "register": true,
@@ -6802,7 +7188,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2017-08-02",
     "extract": "När sanktionsavgiftens storlek fastställs, ska särskild hänsyn tas till sådana omständigheter som anges i 1 b och 1 c §§ samt till institutets eller den fysiska personens finansiella ställning och, om det går att fastställa, den vinst som institutet eller den fysiska personen gjort till följd av regelöverträdelsen.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "9 Senaste lydelse 2015:184. (PDF-sida 3)"
+    ]
    }
   },
   "K15P10": {
@@ -6852,7 +7241,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Om ett kreditinstitut underlåter att i tid lämna de upplysningar som föreskrivits med stöd av 16 kap. 1 § första stycket 7, får Finansinspektionen besluta att institutet ska betala en förseningsavgift med högst 100 000 kronor. Avgiften tillfaller staten.",
-    "lastPage": 11
+    "lastPage": 11,
+    "footnotes": [
+     "22 Senaste lydelse 2005:197. (PDF-sida 11)"
+    ]
    },
    "2017:231": {
     "register": true,
@@ -6868,7 +7260,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2017-05-01",
     "extract": "Om ett kreditinstitut underlåter att i tid lämna de upplysningar som föreskrivits med stöd av 16 kap. 1 § första stycket 12, får Finansinspektionen besluta att institutet ska betala en förseningsavgift med högst 100 000 kronor. Avgiften tillfaller staten.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2014:982. (PDF-sida 1)"
+    ]
    },
    "2017:1342": {
     "register": true,
@@ -6884,7 +7279,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-02-01",
     "extract": "Om ett kreditinstitut underlåter att i tid lämna de upplysningar som föreskrivits med stöd av 16 kap. 1 § första stycket 13, får Finansinspektionen besluta att institutet ska betala en förseningsavgift med högst 100 000 kronor. Avgiften tillfaller staten.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "4 Senaste lydelse 2017:231. (PDF-sida 3)"
+    ]
    },
    "2018:1397": {
     "register": true,
@@ -6900,7 +7298,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-08-01",
     "extract": "Om ett kreditinstitut underlåter att i tid lämna de upplysningar som föreskrivits med stöd av 16 kap. 1 § första stycket 15, får Finansinspektionen besluta att institutet ska betala en förseningsavgift med högst 100 000 kro- nor. Avgiften tillfaller staten.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "6 Senaste lydelse 2017:1342. (PDF-sida 5)"
+    ]
    },
    "2018:1791": {
     "register": true,
@@ -6916,7 +7317,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2019-09-01",
     "extract": "Om ett kreditinstitut inte i tid lämnar de upplysningar som föreskri- vits med stöd av 16 kap. 1 § första stycket 16, får Finansinspektionen besluta att institutet ska betala en förseningsavgift med högst 100 000 kronor. Avgiften tillfaller staten.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "5 Senaste lydelse 2018:1397. (PDF-sida 3)"
+    ]
    },
    "2026:227": {
     "register": true,
@@ -6933,7 +7337,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-04-01",
     "extract": "Om ett kreditinstitut inte i tid lämnar de upplysningar som före- skrivits med stöd av 16 kap. 1 § första stycket 15, får Finansinspektionen besluta att institutet ska betala en förseningsavgift med högst 100 000 kronor. Avgiften tillfaller staten.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "6 Senaste lydelse 2018:1791. (PDF-sida 4)"
+    ]
    }
   },
   "K15P11": {
@@ -6987,7 +7394,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2015-05-01",
     "extract": "Sanktionsavgiften eller förseningsavgiften ska betalas till Finansin- spektionen inom trettio dagar efter det att beslutet om den fått laga kraft eller sanktionsföreläggandet godkänts eller den längre tid som anges i beslutet eller föreläggandet.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "9  Senaste lydelse 2014:982. (PDF-sida 5)"
+    ]
    }
   },
   "K15P12": {
@@ -7117,7 +7527,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2015-05-01",
     "extract": "En sanktionsavgift eller förseningsavgift som påförts faller bort i den utsträckning verkställighet inte har skett inom fem år från det att beslutet fick laga kraft eller sanktionsföreläggandet godkändes.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "10 Senaste lydelse 2014:982. (PDF-sida 5)"
+    ]
    }
   },
   "K15P15": {
@@ -7229,7 +7642,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2013-07-15",
     "extract": "Om ett utländskt kreditinstitut driver verksamhet här enligt 4 kap. 4 §, ska 1 § och 3 § första stycket 6 tillämpas på verksamheten här i landet. Ärenden som rör ingripanden som avses i 1 § prövas av Finansinspektio- nen. Om insättningar hos filialen omfattas av garanti till följd av ett beslut enligt 3 § andra stycket lagen (1995:1571) om insättningsgaranti och tillstånd till filialetablering inte skulle ha meddelats utan ett sådant beslut, får inspektio- nen, om kreditinstitutet inte fullgör sina skyldigheter enligt lagen om insätt- ningsgaranti, förelägga institutet att göra rättelse. Föreläggandet ska innehålla en upplysning om att filialtillståndet annars kan återkallas. Om institutet inte har gjort rättelse inom ett år från föreläggandet, får tillståndet återkallas. Vid en sådan prövning tillämpas andra stycket. Om filialtillståndet återkallas tillämpas 4 §. Inspektionen ska underrätta den behöriga myndigheten i institutets hem- land om åtgärder som har vidtagits med stöd av denna paragraf.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "11 Senaste lydelse 2005:1055. (PDF-sida 4)"
+    ]
    },
    "2026:1065": {
     "register": true,
@@ -7284,7 +7700,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Om någon driver sådan rörelse som omfattas av denna lag utan att vara berättigad till det, ska Finansinspektionen förelägga denne att upphöra med rörelsen. Inspektionen får besluta hur avvecklingen av rörelsen ska ske. I ett föreläggande som ställs till ett svenskt aktiebolag eller en svensk ekonomisk förening ska Finansinspektionen upplysa om att rätten efter ansökan av inspektionen kan komma att besluta att bolaget eller föreningen ska gå i likvidation om föreläggandet inte följs. Finansinspektionen får även ingripa mot den som driver rörelsen, genom en eller båda av följande sanktioner: 1. beslut om att en fysisk person under en viss tid, lägst tre och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, 2. beslut om sanktionsavgift. Om det är osäkert om lagen är tillämplig på viss rörelse, får inspektionen förelägga den som driver rörelsen att lämna de upplysningar om rörelsen som inspektionen behöver för att bedöma om så är fallet. Vidare är den som är revisor i ett företag skyldig att på begäran av Finansinspektionen lämna sådana upplysningar om företagets rörelse som revisorn fått kännedom om vid fullgörandet av sitt uppdrag. I fråga om utländska företag får ett föreläggande enligt denna paragraf riktas mot såväl företaget som den som här i landet är verksam för företagets räkning.",
-    "lastPage": 13
+    "lastPage": 13,
+    "footnotes": [
+     "24 Senaste lydelse 2015:184. (PDF-sida 13)"
+    ]
    }
   },
   "K15P19": {
@@ -7325,7 +7744,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-07-01",
     "extract": "Om ett svenskt aktiebolag eller en svensk ekonomisk förening inte följer ett föreläggande enligt 18 § första stycket att upphöra med rörelsen, ska allmän domstol, efter ansökan av Finansinspektionen, besluta att företa- get ska gå i likvidation. I dessa fall tillämpas bestämmelserna i 25 kap. 10, 25, 28–44, 46 och 47 §§ aktiebolagslagen (2005:551) och 17 kap. 18, 19, 26–42, 44 och 45 §§ lagen (2018:672) om ekonomiska föreningar. Ett beslut om likvidation ska dock inte meddelas om det under ärendets handläggning vid tingsrätten visas att rörelsen har upphört. Beslutet om likvidation gäller omedelbart.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "21 Senaste lydelse 2005:932. (PDF-sida 5)"
+    ]
    }
   },
   "K15P20": {
@@ -7383,7 +7805,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2011-07-01",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får med- dela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 3. vilka åtgärder som ett kreditinstitut ska vidta för att uppfylla de krav på soliditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, sundhet samt riktlinjer och in- struktioner som avses i 6 kap. 1–5 §§, 4. vilka begränsningar som gäller när ett bankaktiebolag eller ett kreditmarknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant enligt 10 kap. 12 §, 5. vilka upplysningar som ett kreditinstitut och sådana utländska kreditin- stitut som har inrättat filial enligt 4 kap. 4 § ska lämna till Finansinspektio- nen för dess tillsynsverksamhet, och 6. sådana avgifter för tillsyn som avses i 13 kap. 16 §.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    },
    "2014:982": {
     "register": true,
@@ -7399,7 +7824,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får med- dela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. de krav som ska gälla för deltagande i ledningen av ett kreditinstitut enligt 3 kap. 2 § första stycket 4 och 5 och 14 kap. 2 § andra stycket 1, 3. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 4. vilka åtgärder som ett kreditinstitut ska vidta för att uppfylla de krav på soliditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, sundhet samt riktlinjer och instruktioner som avses i 6 kap. 1–5 §§, 5. kreditinstituts mångfaldspolicy vid tillsättandet av styrelse samt resurser för introduktion och utbildning av styrelseledamöter, 6. vilka begränsningar som gäller när ett bankaktiebolag eller ett kredit- marknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant enligt 10 kap. 12 §, 7. vilka upplysningar som ett kreditinstitut och sådana utländska kredit- institut som inrättat filial i Sverige ska lämna till Finansinspektionen för dess tillsynsverksamhet, och 8. sådana avgifter för tillsyn som avses i 13 kap. 16 §.",
-    "lastPage": 12
+    "lastPage": 12,
+    "footnotes": [
+     "24 Senaste lydelse 2011:830. (PDF-sida 11)"
+    ]
    },
    "2015:1029": {
     "register": true,
@@ -7415,7 +7843,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-02-01",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får med- dela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. de krav som ska gälla för deltagande i ledningen av ett kreditinstitut en- ligt 3 kap. 2 § första stycket 4 och 5 och 14 kap. 2 § andra stycket 1, 3. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 4. vilka åtgärder som ett kreditinstitut ska vidta för att uppfylla de krav på soliditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, sundhet samt riktlinjer och in- struktioner som avses i 6 kap. 1–5 §§, 5. innehållet i en återhämtningsplan enligt 6 a kap. 1 § och en koncernåter- hämtningsplan enligt 6 a kap. 2 §, när planerna ska upprättas och hur ofta de ska uppdateras, 6. innehållet i en ansökan om godkännande av avtal gällande koncernin- ternt finansiellt stöd enligt 6 b kap. 3 § första stycket, 7. vad det beslut som styrelsen i det stödgivande företaget fattar enligt 6 b kap. 8 § ska innehålla, 8. innehållet i en anmälan om givande av koncerninternt finansiellt stöd en- ligt 6 b kap. 11 §, 9. offentliggörandet av information enligt 6 b kap. 16 §, 10. kreditinstituts mångfaldspolicy vid tillsättandet av styrelse samt resur- ser för introduktion och utbildning av styrelseledamöter, 11. vilka begränsningar som gäller när ett bankaktiebolag eller ett kredit- marknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant en- ligt 10 kap. 12 §, 12. vilka upplysningar ett kreditinstitut och sådana utländska kreditinstitut som inrättat filial i Sverige ska lämna till Finansinspektionen för dess tillsyns- verksamhet, 13. vilka kreditinstitut som ska upprätta register som avses i 13 kap. 8 a §, vad registren ska innehålla och inom vilken tid kreditinstitutet ska ge in registren för olika typer av avtal, och 14. sådana avgifter för tillsyn, ansökningar, anmälningar och underrättelser som avses i 13 kap. 16 §.",
-    "lastPage": 16
+    "lastPage": 16,
+    "footnotes": [
+     "9 Senaste lydelse 2014:982. (PDF-sida 15)"
+    ]
    },
    "2016:346": {
     "register": true,
@@ -7431,7 +7862,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-05-01",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får med- dela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. de krav som ska gälla för deltagande i ledningen av ett kreditinstitut enligt 3 kap. 2 § första stycket 4 och 5 och 14 kap. 2 § andra stycket 1, 3. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 4. vilka åtgärder som ett kreditinstitut ska vidta för att uppfylla de krav på soliditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, amortering, sundhet samt rikt- linjer och instruktioner som avses i 6 kap. 1–5 §§, 5. innehållet i en återhämtningsplan enligt 6 a kap. 1 § och en koncern- återhämtningsplan enligt 6 a kap. 2 §, när planerna ska upprättas och hur ofta de ska uppdateras, 6. innehållet i en ansökan om godkännande av avtal gällande koncern- internt finansiellt stöd enligt 6 b kap. 3 § första stycket, 7. vad det beslut som styrelsen i det stödgivande företaget fattar enligt 6 b kap. 8 § ska innehålla, 8. innehållet i en anmälan om givande av koncerninternt finansiellt stöd enligt 6 b kap. 11 §, 9. offentliggörandet av information enligt 6 b kap. 16 §, 10. kreditinstituts mångfaldspolicy vid tillsättandet av styrelse samt resur- ser för introduktion och utbildning av styrelseledamöter, 11. vilka begränsningar som gäller när ett bankaktiebolag eller ett kredit- marknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant enligt 10 kap. 12 §, 12. vilka upplysningar ett kreditinstitut och sådana utländska kreditinstitut som inrättat filial i Sverige ska lämna till Finansinspektionen för dess till- synsverksamhet, 13. vilka kreditinstitut som ska upprätta register som avses i 13 kap. 8 a §, vad registren ska innehålla och inom vilken tid kreditinstitutet ska ge in registren för olika typer av avtal, och 14. sådana avgifter för tillsyn, ansökningar, anmälningar och underrättelser som avses i 13 kap. 16 §.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "2 Senaste lydelse 2015:1029. (PDF-sida 1)"
+    ]
    },
    "2017:1342": {
     "register": true,
@@ -7447,7 +7881,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-02-01",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får med- dela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. de krav som ska gälla för deltagande i ledningen av ett kreditinstitut enligt 3 kap. 2 § första stycket 4 och 5 och 14 kap. 2 § andra stycket 1, 3. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 4. vilka åtgärder som ett kreditinstitut ska vidta för att uppfylla de krav på soliditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, amortering, sundhet, att inte bidra till finansiella obalanser på kreditmarknaden samt riktlinjer och instruk- tioner som avses i 6 kap. 1–5 §§, 5. erkännande av utländska krav enligt 6 kap. 3 d §, 6. innehållet i en återhämtningsplan enligt 6 a kap. 1 § och en koncern- återhämtningsplan enligt 6 a kap. 2 §, när planerna ska upprättas och hur ofta de ska uppdateras, 7. innehållet i en ansökan om godkännande av avtal gällande koncern- internt finansiellt stöd enligt 6 b kap. 3 § första stycket, 8. vad det beslut som styrelsen i det stödgivande företaget fattar enligt 6 b kap. 8 § ska innehålla, 9. innehållet i en anmälan om givande av koncerninternt finansiellt stöd enligt 6 b kap. 11 §, 10. offentliggörandet av information enligt 6 b kap. 16 §, 11. kreditinstituts mångfaldspolicy vid tillsättandet av styrelse samt resur- ser för introduktion och utbildning av styrelseledamöter, 12. vilka begränsningar som gäller när ett bankaktiebolag eller ett kredit- marknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant enligt 10 kap. 12 §, 13. vilka upplysningar ett kreditinstitut och sådana utländska kreditinstitut som inrättat filial i Sverige ska lämna till Finansinspektionen för dess tillsyns- verksamhet, 14. vilka kreditinstitut som ska upprätta register som avses i 13 kap. 8 a §, vad registren ska innehålla och inom vilken tid kreditinstitutet ska ge in registren för olika typer av avtal, och 15. sådana avgifter för tillsyn, ansökningar, anmälningar och underrättelser som avses i 13 kap. 16 §.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "5 Senaste lydelse 2016:346. (PDF-sida 3)"
+    ]
    },
    "2018:1397": {
     "register": true,
@@ -7463,7 +7900,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-08-01",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får med- dela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. de krav som ska gälla för deltagande i ledningen av ett kreditinstitut enligt 3 kap. 2 § första stycket 4 och 5 och 14 kap. 2 § andra stycket 1, 3. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 4. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på soliditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, amortering, sundhet, att inte bidra till finansiella obalanser på kreditmarknaden samt riktlinjer och instruk- tioner som avses i 6 kap. 1–5 §§, 5. erkännande av utländska krav enligt 6 kap. 3 d §, 6. innehållet i en återhämtningsplan enligt 6 a kap. 1 § och en koncern- återhämtningsplan enligt 6 a kap. 2 §, när planerna ska upprättas och hur ofta de ska uppdateras, 7. innehållet i en ansökan om godkännande av avtal gällande koncern- internt finansiellt stöd enligt 6 b kap. 3 § första stycket, 8. vad det beslut som styrelsen i det stödgivande företaget fattar enligt 6 b kap. 8 § ska innehålla, 9. innehållet i en anmälan om givande av koncerninternt finansiellt stöd enligt 6 b kap. 11 §, 10. offentliggörandet av information enligt 6 b kap. 16 §, 11. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på kreditprövning, dokumentation och beslutsunderlag som avses i 8 kap. 1–4 §§ i fråga om – krediter till andra än konsumenter, och – sådana krediter till konsumenter som är bostadskrediter, 12. tillhandahållande av tjänster till en jävskrets som avses i 8 kap. 5 och 6 §§, 13. kreditinstituts mångfaldspolicy vid tillsättandet av styrelse samt resur- ser för introduktion och utbildning av styrelseledamöter, 14. vilka begränsningar som gäller när ett bankaktiebolag eller ett kredit- marknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant enligt 10 kap. 12 §, 15. vilka upplysningar ett kreditinstitut och sådana utländska kreditinsti- tut som inrättat filial i Sverige ska lämna till Finansinspektionen för dess tillsynsverksamhet, 16. vilka kreditinstitut som ska upprätta register som avses i 13 kap. 8 a §, vad registren ska innehålla och inom vilken tid kreditinstitutet ska ge in registren för olika typer av avtal, och 17. sådana avgifter för tillsyn, ansökningar, anmälningar och underrättel- ser som avses i 13 kap. 16 §.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "7 Senaste lydelse 2017:1342. (PDF-sida 6)"
+    ]
    },
    "2018:1791": {
     "register": true,
@@ -7479,7 +7919,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2019-09-01",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får med- dela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. hur uppgifter enligt 1 kap. 11 § ska lämnas, 3. de krav som ska gälla för deltagande i ledningen av ett kreditinstitut enligt 3 kap. 2 § första stycket 4 och 5 och 14 kap. 2 § andra stycket 1, 4. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 5. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på soli- ditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, amortering, sundhet, att inte bidra till finansiella obalanser på kreditmarknaden samt riktlinjer och instruktioner som avses i 6 kap. 1–5 §§, 6. erkännande av utländska krav enligt 6 kap. 3 d §, 7. innehållet i en återhämtningsplan enligt 6 a kap. 1 § och en koncern- återhämtningsplan enligt 6 a kap. 2 §, när planerna ska upprättas och hur ofta de ska uppdateras, 8. innehållet i en ansökan om godkännande av avtal gällande koncern- internt finansiellt stöd enligt 6 b kap. 3 § första stycket, 9. vad det beslut som styrelsen i det stödgivande företaget fattar enligt 6 b kap. 8 § ska innehålla, 10. innehållet i en anmälan om givande av koncerninternt finansiellt stöd enligt 6 b kap. 11 §, 11. offentliggörandet av information enligt 6 b kap. 16 §, 12. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på kreditprövning, dokumentation och beslutsunderlag som avses i 8 kap. 1–4 §§ i fråga om – krediter till andra än konsumenter, och – sådana krediter till konsumenter som är bostadskrediter, 13. tillhandahållande av tjänster till en jävskrets som avses i 8 kap. 5 och 6 §§, 14. kreditinstituts mångfaldspolicy vid tillsättandet av styrelse samt resurser för introduktion och utbildning av styrelseledamöter, 15. vilka begränsningar som gäller när ett bankaktiebolag eller ett kredit- marknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant enligt 10 kap. 12 §, 16. vilka upplysningar ett kreditinstitut och sådana utländska kredit- institut som inrättat filial i Sverige ska lämna till Finansinspektionen för dess tillsynsverksamhet, 17. vilka kreditinstitut som ska upprätta register som avses i 13 kap. 8 a §, vad registren ska innehålla och inom vilken tid kreditinstitutet ska ge in re- gistren för olika typer av avtal, och 18. sådana avgifter för tillsyn, ansökningar, anmälningar och underrättel- ser som avses i 13 kap. 16 §.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "6 Senaste lydelse 2018:1397. (PDF-sida 3)"
+    ]
    },
    "2024:1284": {
     "register": true,
@@ -7495,7 +7938,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2025-01-17",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får med- dela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. hur uppgifter enligt 1 kap. 11 § ska lämnas, 3. de krav som ska gälla för deltagande i ledningen av ett kreditinstitut enligt 3 kap. 2 § första stycket 4 och 5 och 14 kap. 2 § andra stycket 1, 4. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 5. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på soliditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, amortering, sundhet, att inte bidra till finansiella obalanser på kreditmarknaden samt riktlinjer och instruktioner som avses i 6 kap. 1, 2 och 2 b–5 §§, 6. erkännande av utländska krav enligt 6 kap. 3 d §, 7. innehållet i en återhämtningsplan enligt 6 a kap. 1 § och en koncern- återhämtningsplan enligt 6 a kap. 2 §, när planerna ska upprättas och hur ofta de ska uppdateras, 8. innehållet i en ansökan om godkännande av avtal gällande koncern- internt finansiellt stöd enligt 6 b kap. 3 § första stycket, 9. vad det beslut som styrelsen i det stödgivande företaget fattar enligt 6 b kap. 8 § ska innehålla, 10. innehållet i en anmälan om givande av koncerninternt finansiellt stöd enligt 6 b kap. 11 §, 11. offentliggörandet av information enligt 6 b kap. 16 §, 12. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på kreditprövning, dokumentation och beslutsunderlag som avses i 8 kap. 1–4 §§ i fråga om – krediter till andra än konsumenter, och – sådana krediter till konsumenter som är bostadskrediter, 13. tillhandahållande av tjänster till en jävskrets som avses i 8 kap. 5 och 6 §§, 14. kreditinstituts mångfaldspolicy vid tillsättandet av styrelse samt resurser för introduktion och utbildning av styrelseledamöter, 15. vilka begränsningar som gäller när ett bankaktiebolag eller ett kredit- marknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant enligt 10 kap. 12 §, 16. vilka upplysningar ett kreditinstitut och sådana utländska kredit- institut som inrättat filial i Sverige ska lämna till Finansinspektionen för dess tillsynsverksamhet, 17. vilka kreditinstitut som ska upprätta register som avses i 13 kap. 8 a §, vad registren ska innehålla och inom vilken tid kreditinstitutet ska ge in registren för olika typer av avtal, och 18. sådana avgifter för tillsyn, ansökningar, anmälningar och under- rättelser som avses i 13 kap. 16 §.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "7 Senaste lydelse 2018:1791. (PDF-sida 4)"
+    ]
    },
    "2025:176": {
     "register": true,
@@ -7511,7 +7957,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2025-04-01",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får meddela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. hur uppgifter enligt 1 kap. 10 b § första stycket och 11 § ska lämnas, 3. de krav som ska gälla för deltagande i ledningen av ett kreditinstitut enligt 3 kap. 2 § första stycket 4 och 5 och 14 kap. 2 § andra stycket 1, 4. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 5. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på soliditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, amortering, sundhet, att inte bidra till finansiella obalanser på kreditmarknaden samt riktlinjer och instruktioner som avses i 6 kap. 1, 2 och 2 b–5 §§, 6. erkännande av utländska krav enligt 6 kap. 3 d §, 7. innehållet i en återhämtningsplan enligt 6 a kap. 1 § och en koncern- återhämtningsplan enligt 6 a kap. 2 §, när planerna ska upprättas och hur ofta de ska uppdateras, 8. innehållet i en ansökan om godkännande av avtal gällande koncern- internt finansiellt stöd enligt 6 b kap. 3 § första stycket, 9. vad det beslut som styrelsen i det stödgivande företaget fattar enligt 6 b kap. 8 § ska innehålla, 10. innehållet i en anmälan om givande av koncerninternt finansiellt stöd enligt 6 b kap. 11 §, 11. offentliggörandet av information enligt 6 b kap. 16 §, 12. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på kreditprövning, dokumentation och beslutsunderlag som avses i 8 kap. 1–4 §§ i fråga om – krediter till andra än konsumenter, och – sådana krediter till konsumenter som är bostadskrediter, 13. tillhandahållande av tjänster till en jävskrets som avses i 8 kap. 5 och 6 §§, 14. kreditinstituts mångfaldspolicy vid tillsättandet av styrelse samt resurser för introduktion och utbildning av styrelseledamöter, 15. vilka begränsningar som gäller när ett bankaktiebolag eller ett kredit- marknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant enligt 10 kap. 12 §, 16. vilka upplysningar ett kreditinstitut och sådana utländska kredit- institut som inrättat filial i Sverige ska lämna till Finansinspektionen för dess tillsynsverksamhet, 17. vilka kreditinstitut som ska upprätta register som avses i 13 kap. 8 a §, vad registren ska innehålla och inom vilken tid kreditinstitutet ska ge in registren för olika typer av avtal, och 18. sådana avgifter för tillsyn, ansökningar, anmälningar och underrättelser som avses i 13 kap. 16 §.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "2 Senaste lydelse 2024:1284. (PDF-sida 1)"
+    ]
    },
    "2026:227": {
     "register": true,
@@ -7527,7 +7976,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-04-01",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får meddela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. hur uppgifter enligt 1 kap. 10 b § första stycket och 11 § ska lämnas, 3. de krav som ska gälla för deltagande i ledningen av ett kreditinstitut enligt 3 kap. 2 § första stycket 4 och 5 och 14 kap. 2 § andra stycket 1, 4. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 5. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på soliditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, sundhet, att vid kreditgivning till icke-finansiella företag inte bidra till finansiella obalanser på kreditmarknaden samt riktlinjer och instruktioner som avses i 6 kap. 1, 2 och 2 b–5 §§, 6. innehållet i en återhämtningsplan enligt 6 a kap. 1 § och en koncern- återhämtningsplan enligt 6 a kap. 2 §, när planerna ska upprättas och hur ofta de ska uppdateras, 7. innehållet i en ansökan om godkännande av avtal gällande koncern- internt finansiellt stöd enligt 6 b kap. 3 § första stycket, 8. vad det beslut som styrelsen i det stödgivande företaget fattar enligt 6 b kap. 8 § ska innehålla, 9. innehållet i en anmälan om givande av koncerninternt finansiellt stöd enligt 6 b kap. 11 §, 10. offentliggörandet av information enligt 6 b kap. 16 §, 11. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på kredit- prövning, dokumentation och beslutsunderlag som avses i 8 kap. 1-4 §§ i fråga om – krediter till andra än konsumenter, och – sådana krediter till konsumenter som är bostadskrediter, 12. tillhandahållande av tjänster till en jävskrets som avses i 8 kap. 5 och 6 §§, 13. kreditinstituts mångfaldspolicy vid tillsättandet av styrelse samt resurser för introduktion och utbildning av styrelseledamöter, 14. vilka begränsningar som gäller när ett bankaktiebolag eller ett kredit- marknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant enligt 10 kap. 12 §, 15. vilka upplysningar ett kreditinstitut och sådana utländska kreditinstitut som inrättat filial i Sverige ska lämna till Finansinspektionen för dess tillsyns- verksamhet, 16. vilka kreditinstitut som ska upprätta register som avses i 13 kap. 8 a §, vad registren ska innehålla och inom vilken tid kreditinstitutet ska ge in registren för olika typer av avtal, och 17. sådana avgifter för tillsyn, ansökningar, anmälningar och underrättelser som avses i 13 kap. 16 §.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "7 Senaste lydelse 2025:176. (PDF-sida 4)"
+    ]
    },
    "2026:630": {
     "register": true,
@@ -7545,7 +7997,10 @@ window.bankrattKallor.lbf = {
     "effective": "2030-01-10",
     "superseded": "2026:1080",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får meddela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. hur uppgifter enligt 1 kap. 10 b § första stycket och 11 § ska lämnas, 3. de krav som ska gälla för deltagande i ledningen av ett kreditinstitut enligt 3 kap. 2 § första stycket 4 och 5 och 14 kap. 2 § andra stycket 1, 4. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 5. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på soliditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, sundhet, att vid kredit- givning till icke-finansiella företag inte bidra till finansiella obalanser på kreditmarknaden samt riktlinjer och instruktioner som avses i 6 kap. 1, 2 och 2 b–5 §§, 6. innehållet i en återhämtningsplan enligt 6 a kap. 1 § och en koncern- återhämtningsplan enligt 6 a kap. 2 §, när planerna ska upprättas och hur ofta de ska uppdateras, 7. innehållet i en ansökan om godkännande av avtal gällande koncern- internt finansiellt stöd enligt 6 b kap. 3 § första stycket, 8. vad det beslut som styrelsen i det stödgivande företaget fattar enligt 6 b kap. 8 § ska innehålla, 9. innehållet i en anmälan om givande av koncerninternt finansiellt stöd enligt 6 b kap. 11 §, 10. offentliggörandet och lämnandet av information enligt 6 b kap. 16 §, 11. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på kreditprövning, dokumentation och beslutsunderlag som avses i 8 kap. 1–4 §§ i fråga om – krediter till andra än konsumenter, och – sådana krediter till konsumenter som är bostadskrediter, 12. tillhandahållande av tjänster till en jävskrets som avses i 8 kap. 5 och 6 §§, 13. kreditinstituts mångfaldspolicy vid tillsättandet av styrelse samt resurser för introduktion och utbildning av styrelseledamöter, 14. vilka begränsningar som gäller när ett bankaktiebolag eller ett kredit- marknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant enligt 10 kap. 12 §, 15. vilka upplysningar ett kreditinstitut och sådana utländska kredit- institut som inrättat filial i Sverige ska lämna till Finansinspektionen för dess tillsynsverksamhet, 16. vilka kreditinstitut som ska upprätta register som avses i 13 kap. 8 a §, vad registren ska innehålla och inom vilken tid kreditinstitutet ska ge in registren för olika typer av avtal, och 17. sådana avgifter för tillsyn, ansökningar, anmälningar och underrättelser som avses i 13 kap. 16 §.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "4 Senaste lydelse 2026:227. (PDF-sida 1)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -7562,7 +8017,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Regeringen eller den myndighet som regeringen bestämmer får med- dela föreskrifter om 1. vilken information ett kreditinstitut ska lämna till sina kunder eller till dem som institutet erbjuder sina tjänster, 2. hur uppgifter enligt 1 kap. 10 b § första stycket och 11 § ska lämnas, 3. de krav som ska gälla för deltagande i ledningen av ett kreditinstitut enligt 3 kap. 2 § första stycket 4 a och 5 och 14 kap. 2 § andra stycket 1 och de krav som ska gälla för att få utöva betydande inflytande över verksam- heten i ett kreditinstitut enligt 3 kap. 2 § första stycket 4 b, 4. vilka poster som får räknas in i startkapitalet enligt 3 kap. 5–7 §§, 5. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på soliditet och likviditet, riskhantering, genomlysning, system för hantering av uppgifter om insättare och deras insättningar, sundhet, att vid kreditgivning till icke-finansiella företag inte bidra till finansiella obalanser på kreditmark- naden samt riktlinjer och instruktioner som avses i 6 kap. 1, 2 och 2 b–5 §§, 6. innehållet i en återhämtningsplan enligt 6 a kap. 1 § och en koncern- återhämtningsplan enligt 6 a kap. 2 §, när planerna ska upprättas och hur ofta de ska uppdateras, 7. innehållet i en ansökan om godkännande av avtal gällande koncern- internt finansiellt stöd enligt 6 b kap. 3 § första stycket, 8. vad det beslut som styrelsen i det stödgivande företaget fattar enligt 6 b kap. 8 § ska innehålla, 9. innehållet i en anmälan om givande av koncerninternt finansiellt stöd enligt 6 b kap. 11 §, 10. offentliggörandet av information enligt 6 b kap. 16 §, 11. vilka åtgärder ett kreditinstitut ska vidta för att uppfylla de krav på kreditprövning, dokumentation och beslutsunderlag som avses i 8 kap. 1–4 §§ i fråga om – krediter till andra än konsumenter, och – sådana krediter till konsumenter som är bostadskrediter, 12. tillhandahållande av tjänster till en jävskrets som avses i 8 kap. 5 och 6 §§, 13. kreditinstituts mångfaldspolicy vid tillsättandet av styrelse samt resur- ser för introduktion och utbildning av styrelseledamöter, 14. vilka begränsningar som gäller när ett bankaktiebolag eller ett kredit- marknadsbolag tar emot egna aktier eller aktier i sitt moderbolag som pant enligt 10 kap. 12 §, 15. vilka upplysningar ett kreditinstitut och sådana utländska kredit- institut som inrättat filial i Sverige ska lämna till Finansinspektionen, 16. vilka kreditinstitut som ska upprätta register som avses i 13 kap. 8 a §, vad registren ska innehålla och inom vilken tid kreditinstitutet ska ge in registren för olika typer av avtal, och 17. sådana avgifter för tillsyn, ansökningar, anmälningar och underrättelser som avses i 13 kap. 16 §.",
-    "lastPage": 14
+    "lastPage": 14,
+    "footnotes": [
+     "25 Senaste lydelse 2026:227. (PDF-sida 13)"
+    ]
    },
    "2026:1080": {
     "register": true,
@@ -7621,7 +8079,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2006-07-01",
     "extract": "Finansinspektionens beslut enligt 13 kap. 12 § och 15 kap. 18 § andra stycket får inte överklagas. Detsamma gäller inspektionens beslut att över- lämna ett ärende till regeringen för prövning. Finansinspektionens beslut som avses i 10 kap. 1 § andra stycket får över- klagas hos regeringen. Andra beslut av Finansinspektionen enligt denna lag får överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som av- ses i 20 § första stycket 5 förvaltningslagen (1986:223). Prövningstillstånd krävs vid överklagande till kammarrätten. Inspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse skall gälla omedelbart.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "3 Senaste lydelse 2005:932. (PDF-sida 4)"
+    ]
    },
    "2009:711": {
     "register": true,
@@ -7639,7 +8100,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "Finansinspektionens beslut enligt 13 kap. 12 § och 15 kap. 18 § andra stycket får inte överklagas. Detsamma gäller inspektionens beslut att över- lämna ett ärende till regeringen för prövning. Finansinspektionens beslut som avses i 10 kap. 1 § andra stycket 1 får överklagas hos regeringen. Andra beslut av Finansinspektionen enligt denna lag får överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som av- ses i 20 § första stycket 5 förvaltningslagen (1986:223). Prövningstillstånd krävs vid överklagande till kammarrätten, Inspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.",
-    "lastPage": 7
+    "lastPage": 7,
+    "footnotes": [
+     "22 Senaste lydelse 2006:543. (PDF-sida 7)"
+    ]
    },
    "2013:455": {
     "register": true,
@@ -7655,7 +8119,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2013-07-15",
     "extract": "Finansinspektionens beslut enligt 13 kap. 12 § och 15 kap. 18 § andra stycket får inte överklagas. Finansinspektionens beslut som avses i 10 kap. 1 § andra stycket 1 får överklagas hos regeringen. Andra beslut av Finansinspektionen enligt denna lag får överklagas hos all- män förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223). Prövningstillstånd krävs vid överklagande till kammarrätten. Inspektionen får bestämma att ett beslut om förbud, föreläggande eller åter- kallelse ska gälla omedelbart.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "12 Senaste lydelse 2009:711. (PDF-sida 4)"
+    ]
    },
    "2015:184": {
     "register": true,
@@ -7671,7 +8138,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2015-05-01",
     "extract": "Finansinspektionens beslut enligt 13 kap. 12 § och 15 kap. 9 a § och 18 § tredje stycket får inte överklagas. Finansinspektionens beslut som avses i 10 kap. 1 § andra stycket 1 får överklagas till regeringen. Andra beslut av Finansinspektionen enligt denna lag får överklagas till all- män förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223). Prövningstillstånd krävs vid överklagande till kammarrätten. Inspektionen får bestämma att ett beslut om förbud, föreläggande eller åter- kallelse ska gälla omedelbart.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "11 Senaste lydelse 2013:455. (PDF-sida 6)"
+    ]
    },
    "2018:817": {
     "register": true,
@@ -7687,7 +8157,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-07-01",
     "extract": "Finansinspektionens beslut enligt 13 kap. 12 § och 15 kap. 9 a § och 18 § tredje stycket får inte överklagas. Finansinspektionens beslut som avses i 10 kap. 1 § andra stycket 1 får överklagas till regeringen. Andra beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol. Prövningstillstånd krävs vid överklagande till kammarrätten. Inspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2015:184. (PDF-sida 1)"
+    ]
    },
    "2024:1284": {
     "register": true,
@@ -7704,7 +8177,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2025-01-17",
     "extract": "Följande beslut av Finansinspektionen får inte överklagas: 1. beslut om sammankallande av styrelse eller stämma enligt 13 kap. 12 §, 2. beslut om sanktionsföreläggande enligt 15 kap. 9 a §, 3. beslut om föreläggande att den som driver rörelsen ska lämna de upplysningar om rörelsen som inspektionen behöver för att bedöma om lagen är tillämplig på rörelsen enligt 15 kap. 18 § tredje stycket, 4. beslut om begäran att den som är revisor i ett företag ska lämna sådana upplysningar om företagets rörelse enligt 15 kap. 18 § tredje stycket, eller 5. beslut om förordnande av sakkunnig enligt – 10 kap. 1 § andra stycket 2 denna lag och 23 kap. 45 b § aktiebolags- lagen (2005:551), – 10 kap. 1 § andra stycket 3 denna lag och 24 kap. 47 § aktiebolagslagen, eller – 10 kap. 1 § andra stycket 4 denna lag och 24 a kap. 24 § aktiebolags- lagen. Andra beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol. Prövningstillstånd krävs vid överklagande till kammarrätten. Inspektionen får bestämma att ett beslut om förbud, föreläggande eller återkallelse ska gälla omedelbart.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "8 Senaste lydelse 2018:817. Ändringen innebär bl.a. att andra stycket tas bort. (PDF-sida 5)"
+    ]
    }
   },
   "K17P2": {
@@ -7800,14 +8276,20 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2011-10-01",
     "extract": "Förutom i de fall som anges i 25 kap. 11 § aktiebolagslagen (2005:551) ska Bolagsverket besluta att ett bankaktiebolag ska gå i likvida- tion om tillståndet att driva bankrörelse har återkallats utan att bolaget i stäl- let fått tillstånd att driva annan tillståndspliktig finansiell rörelse.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    },
    "2013:165": {
     "register": true,
     "page": 1,
     "effective": "2013-04-25",
     "extract": "Förutom i de fall som anges i 25 kap. 11 § aktiebolagslagen (2005:551) ska Bolagsverket besluta att ett bankaktiebolag ska gå i likvida- tion om tillståndet att driva bankrörelse har återkallats utan att bolaget i stället fått tillstånd att driva annan tillståndspliktig finansiell rörelse. Beslutet ska fattas så snart det är praktiskt möjligt, dock senast dagen efter det att ansökan om likvidation kom in till Bolagsverket. Beslutet om likvidation gäller ome- delbart. I ärenden om likvidation av bankaktiebolag vars tillstånd att driva bank- rörelse har återkallats utan att bolaget i stället fått tillstånd att driva annan till- ståndspliktig finansiell rörelse, ska 25 kap. 24 § aktiebolagslagen inte tilläm- pas.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2011:898. (PDF-sida 1)"
+    ]
    },
    "2015:1029": {
     "register": true,
@@ -7824,7 +8306,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-02-01",
     "extract": "Förutom i de fall som anges i 25 kap. 11 § aktiebolagslagen (2005:551) ska Bolagsverket besluta att ett bankaktiebolag ska gå i likvida- tion om tillståndet att driva bankrörelse har återkallats utan att bolaget i stället fått tillstånd att driva annan tillståndspliktig finansiell rörelse. Beslutet ska fattas så snart det är praktiskt möjligt, dock senast dagen efter det att ansökan om likvidation kom in till Bolagsverket. Beslutet om likvidation gäller ome- delbart. I ärenden om likvidation av bankaktiebolag vars tillstånd att driva bankrö- relse har återkallats utan att bolaget i stället fått tillstånd att driva annan till- ståndspliktig finansiell rörelse, ska 25 kap. 24 § aktiebolagslagen inte tilläm- pas. Bestämmelserna i 25 kap. 10 a § aktiebolagslagen ska tillämpas på Bolags- verkets beslut enligt första stycket.",
-    "lastPage": 10
+    "lastPage": 10,
+    "footnotes": [
+     "5 Senaste lydelse 2013:165. (PDF-sida 10)"
+    ]
    }
   },
   "K10P32": {
@@ -7939,7 +8424,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2019-01-01",
     "extract": "Ett bankaktiebolags företagsnamn ska innehålla ordet bank.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    }
   },
   "K10P36": {
@@ -7973,7 +8461,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2019-01-01",
     "extract": "Ett bankaktiebolag som har övertagit en sparbanks rörelse vid ombildning enligt 8 kap. sparbankslagen (1987:619) får, efter tillstånd av Finansinspektionen, använda ordet sparbank i sitt företagsnamn. Detsamma gäller ett bankaktiebolag som senare har övertagit en sådan rörelse.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "4 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    }
   },
   "K1P12": {
@@ -8008,7 +8499,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2017-12-01",
     "extract": "Den undersökningsledare eller åklagare som begär uppgifter enligt 11 § får besluta att kreditinstitutet samt dess styrelseledamöter och anställda inte får röja för kunden eller för någon utomstående att uppgifter har lämnats enligt 11 § eller att det pågår en förundersökning, ett ärende om rättslig hjälp i brottmål eller ett ärende om erkännande och verkställighet av en europeisk utredningsorder. Ett sådant förbud får meddelas om det krävs för att en utredning om brott inte ska äventyras eller för att uppfylla en internationell överenskommelse som är bindande för Sverige. Förbudet ska vara tidsbegränsat, med möjlighet till förlängning, och får inte avse längre tid än vad som är motiverat med hänsyn till syftet med förbu- det. I ett ärende om rättslig hjälp i brottmål eller om erkännande och verkstäl- lighet av en europeisk utredningsorder får dock förbudet tidsbegränsas endast om den stat eller mellanfolkliga domstol som ansökt om rättslig hjälp eller den utländska myndighet som har utfärdat utredningsordern samtycker till detta. Om ett förbud inte längre är motiverat med hänsyn till syftet med förbudet, ska undersökningsledaren eller åklagaren besluta att förbudet ska upphöra.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2005:497. (PDF-sida 1)"
+    ]
    },
    "2024:845": {
     "register": true,
@@ -8025,7 +8519,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2024-11-08",
     "extract": "Den undersökningsledare eller åklagare som begär uppgifter enligt 11 § får besluta att kreditinstitutet samt dess styrelseledamöter och anställda inte får röja för kunden eller för någon utomstående att uppgifter har läm- nats enligt 11 § eller att det pågår en förundersökning, en utredning om själv- ständigt förverkande, ett ärende om rättslig hjälp i brottmål eller ett ärende om erkännande och verkställighet av en europeisk utredningsorder. Ett sådant förbud får meddelas om det krävs för att en utredning om brott eller självständigt förverkande inte ska äventyras eller för att uppfylla en internationell överenskommelse som är bindande för Sverige. Förbudet ska vara tidsbegränsat, med möjlighet till förlängning, och får inte avse längre tid än vad som är motiverat med hänsyn till syftet med förbudet. I ett ärende om rättslig hjälp i brottmål eller om erkännande och verkställighet av en europeisk utredningsorder får dock förbudet tidsbegrän- sas endast om den stat eller mellanfolkliga domstol som ansökt om rättslig hjälp eller den utländska myndighet som har utfärdat utredningsordern samtycker till detta. Om ett förbud inte längre är motiverat med hänsyn till syftet med förbudet, ska undersökningsledaren eller åklagaren besluta att förbudet ska upphöra.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2017:1008. (PDF-sida 1)"
+    ]
    }
   },
   "K1P13": {
@@ -8061,7 +8558,10 @@ window.bankrattKallor.lbf = {
     "page": 4,
     "effective": "2007-02-01",
     "extract": "Vad som i 29 kap. 1–3 §§ aktiebolagslagen (2005:551) föreskrivs om ansvar vid överträdelse av där angivna bestämmelser gäller för bank- aktiebolag även vid överträdelse av denna lag och lagen (2006:1371) om ka- pitaltäckning och stora exponeringar.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "5 Senaste lydelse 2005:932. (PDF-sida 4)"
+    ]
    },
    "2014:982": {
     "register": true,
@@ -8078,7 +8578,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Vad som i 29 kap. 1–3 §§ aktiebolagslagen (2005:551) föreskrivs om ansvar vid överträdelse av där angivna bestämmelser gäller för bankaktie- bolag även vid överträdelse av denna lag, förordning (EU) nr 575/2013, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag och lagen (2014:966) om kapitalbuffertar.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "11 Senaste lydelse 2006:1387. (PDF-sida 5)"
+    ]
    }
   },
   "K10P38": {
@@ -8120,6 +8623,7 @@ window.bankrattKallor.lbf = {
     "extract": "Bolagsverket skall utfärda ett sådant intyg som avses i artikel 25.2 i rådets förordning (EG) nr 2157/2001 av den 8 oktober 2001 om stadga för europabolag (SE-förordningen), när ett beslut har meddelats enligt 20– 22 §§ eller 25 § och beslutet har vunnit laga kraft. Intyg får dock inte utfär- das om Skatteverket eller Finansinspektionen har meddelat ett sådant beslut som avses i 5 a § lagen (2004:575) om europabolag.",
     "lastPage": 1,
     "footnotes": [
+     "3 Senaste lydelse 2005:932. (PDF-sida 1)",
      "4 EGT L 294, 10.11.2001, s. 1 (Celex 32001R2157). (PDF-sida 1)"
     ]
    },
@@ -8140,6 +8644,7 @@ window.bankrattKallor.lbf = {
     "extract": "Bolagsverket ska utfärda ett sådant intyg som avses i artikel 25.2 i rådets förordning (EG) nr 2157/2001 av den 8 oktober 2001 om stadga för europabolag (SE-förordningen), när ett beslut har meddelats enligt 20–22 §§ eller 25 § och beslutet har vunnit laga kraft. Intyg får dock inte ut- färdas om Finansinspektionen har meddelat ett sådant beslut som avses i 5 a § lagen (2004:575) om europabolag.",
     "lastPage": 1,
     "footnotes": [
+     "3 Senaste lydelse 2006:612. (PDF-sida 1)",
      "4 EGT L 294, 10.11.2001, s. 1 (Celex 32001R2157). (PDF-sida 1)"
     ]
    },
@@ -8162,6 +8667,7 @@ window.bankrattKallor.lbf = {
     "extract": "Bolagsverket ska utfärda ett sådant intyg som avses i artikel 25.2 i rådets förordning (EG) nr 2157/2001 av den 8 oktober 2001 om stadga för europabolag (SE-förordningen), när ett beslut har meddelats enligt 20– 22 §§ eller 25 § och beslutet har vunnit laga kraft.",
     "lastPage": 3,
     "footnotes": [
+     "10 Senaste lydelse 2008:7. (PDF-sida 3)",
      "11 EGT L 294, 10.11.2001, s.1 (Celex 32001R2157). (PDF-sida 3)"
     ]
    }
@@ -8222,7 +8728,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "Om bolagsstämman med stöd av artikel 8 i SE-förordningen har beslutat att bolagets säte ska flyttas till en annan stat, ska bolaget ansöka om tillstånd till flyttningen. Frågor om sådant tillstånd prövas av Finans- inspektionen. Ärenden som är av principiell betydelse eller av särskild vikt prövas dock av regeringen. Ansökan ska ges in inom en månad från bolagsstämmans beslut om flytt- ning. Till ansökan ska följande handlingar fogas: 1. en kopia av protokollet från den bolagsstämma där beslut om flyttning fattades, 2. en kopia av förslaget om flyttning, och 3. en kopia av den redogörelse som avses i artikel 8.3 i SE- förordningen. Om bolaget inte har fogat de handlingar som anges i tredje stycket till ansökan eller om det finns något annat hinder mot att ta upp ansökan till prövning, ska bolaget föreläggas att inom viss tid yttra sig eller avhjälpa bristen. Om bolaget inte gör detta, ska ansökan avvisas. Finansinspektionen ska underrätta Bolagsverket och Skatteverket om ansökningar enligt första stycket. Finansinspektionen ska också underrätta Bolagsverket om lagakraftvunna beslut som har meddelats med anledning av sådana ansökningar.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "12 Senaste lydelse 2005:932. (PDF-sida 3)"
+    ]
    },
    "2013:455": {
     "register": true,
@@ -8239,7 +8748,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2013-07-15",
     "extract": "Om bolagsstämman med stöd av artikel 8 i SE-förordningen har be- slutat att bolagets säte ska flyttas till en annan stat, ska bolaget ansöka om till- stånd till flyttningen. Frågor om sådant tillstånd prövas av Finansinspektio- nen. Ansökan ska ges in inom en månad från bolagsstämmans beslut om flytt- ning. Till ansökan ska följande handlingar fogas: 1. en kopia av protokollet från den bolagsstämma där beslut om flyttning fattades, 2. en kopia av förslaget om flyttning, och 3. en kopia av den redogörelse som avses i artikel 8.3 i SE-förordningen. Om bolaget inte har fogat de handlingar som anges i tredje stycket till ansö- kan eller om det finns något annat hinder mot att ta upp ansökan till prövning, ska bolaget föreläggas att inom viss tid yttra sig eller avhjälpa bristen. Om bo- laget inte gör detta, ska ansökan avvisas. Finansinspektionen ska underrätta Bolagsverket och Skatteverket om an- sökningar enligt första stycket. Finansinspektionen ska också underrätta Bolagsverket om lagakraftvunna beslut som har meddelats med anledning av sådana ansökningar.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "9 Senaste lydelse 2009:711. (PDF-sida 3)"
+    ]
    }
   },
   "K10P41": {
@@ -8319,7 +8831,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2006-08-18",
     "extract": "I fråga om europabolag med ett sådant förvaltningssystem som avses i artiklarna 39–42 i SE-förordningen (dualistiskt organiserade europabolag) skall vad som sägs i följande bestämmelser i denna lag om ett bankaktie- bolags styrelse eller dess ledamöter tillämpas på tillsynsorganet eller dess le- damöter: 1 kap. 12 § om meddelandeförbud, 3 kap. 2 § första stycket 4 om ledningsprövning, 8 kap. 5 § första stycket 1 om avtal om tjänster med eller till förmån för styrelseledamot, 10 kap. 4 § andra stycket om upplysningsplikt mot stämman, 10 kap. 5 § andra meningen om styrelsens sammansättning, 10 kap. 8 § om uppdrag i andra företag, 13 kap. 12 § om rätt för Finansinspektionen att sammankalla styrelsen och närvara vid sådant sammanträde och delta i överläggningarna, samt 15 kap. 2 § om återkallelse av tillstånd. Av 16 § andra stycket och 22 § lagen (2004:575) om europabolag framgår att de i första stycket angivna bestämmelserna om styrelsen eller dess leda- möter skall tillämpas också på ett europabolags lednings- eller förvaltnings- organ eller dess ledamöter.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "5 Senaste lydelse 2005:932. (PDF-sida 1)"
+    ]
    }
   },
   "K10P12a": {
@@ -8366,7 +8881,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-07-01",
     "extract": "Vid tillämpningen av 8 kap. 19 § lagen (2018:672) om ekonomiska föreningar om jäv för revisor ska kreditmarknadsföreningar anses som för- eningar som avses i 8 kap. 14, 15 eller 53 § samma lag.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "8 Senaste lydelse 2006:405. (PDF-sida 2)"
+    ]
    }
   },
   "K3P8a": {
@@ -8402,7 +8920,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2013-07-15",
     "extract": "Finansinspektionen ska innan den beslutar om tillstånd samråda med motsvarande utländska tillsynsmyndighet i ett annat land inom EES, om före- taget 1. är eller kan förväntas bli dotterföretag till ett utländskt kreditinstitut, ett försäkringsföretag eller ett värdepappersföretag med auktorisation i det lan- det, 2. är eller kan förväntas bli dotterföretag till moderföretaget till ett ut- ländskt kreditinstitut, ett företag för elektroniska pengar, ett försäkringsföre- tag eller ett värdepappersföretag med auktorisation i det landet, eller 3. kontrolleras eller kan förväntas komma att kontrolleras av samma fysiska eller juridiska personer som har ägarkontroll över ett utländskt kredit- institut, ett företag för elektroniska pengar, ett försäkringsföretag eller ett värdepappersföretag med auktorisation i det landet.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "3 Senaste lydelse 2006:543. Ändringen innebär bl.a. att andra stycket upphävs. (PDF-sida 1)"
+    ]
    }
   },
   "K14P2a": {
@@ -8440,6 +8961,7 @@ window.bankrattKallor.lbf = {
     "extract": "Frågan om tillstånd enligt 2 § får avgöras först efter samråd med be- hörig myndighet i ett annat land inom EES om förvärvaren är 1. ett i det landet auktoriserat utländskt kreditinstitut, företag för elektro- niska pengar, försäkringsföretag eller värdepappersföretag, eller ett i det lan- det hemmahörande förvaltningsbolag som där har tillstånd att driva verk- samhet enligt bestämmelserna i rådets direktiv 85/611/EEG av den 20 de- cember 1985 om samordning av lagar och andra författningar som avser fö- retag för kollektiva investeringar i överlåtbara värdepapper (fondföretag), senast ändrat genom Europaparlamentets och rådets direktiv 2008/18/EG, 2. ett moderföretag till ett sådant företag som avses i 1, eller 3. en fysisk eller juridisk person som kontrollerar ett sådant företag som avses i 1.",
     "lastPage": 5,
     "footnotes": [
+     "9  Senaste lydelse 2006:543. (PDF-sida 5)",
      "10 EGT L 375, 31.12.1985, s. 3 (Celex 31985L0611). (PDF-sida 5)",
      "11 EUT L 76, 19.3.2008, s. 42 (Celex 32008L0018). (PDF-sida 5)"
     ]
@@ -8461,6 +8983,7 @@ window.bankrattKallor.lbf = {
     "extract": "Frågan om tillstånd enligt 2 § får avgöras först efter samråd med behörig myndighet i ett annat land inom EES om förvärvaren är 1. ett i det landet auktoriserat utländskt kreditinstitut, företag för elektro- niska pengar, försäkringsföretag eller värdepappersföretag, eller ett i det landet hemmahörande förvaltningsbolag som där har tillstånd att driva verk- samhet enligt bestämmelserna i Europaparlamentets och rådets direktiv 2009/65/EG av den 13 juli 2009 om samordning av lagar och andra författ- ningar som avser företag för kollektiva investeringar i överlåtbara värde- papper (fondföretag), 2. ett moderföretag till ett sådant företag som avses i 1, eller 3. en fysisk eller juridisk person som kontrollerar ett sådant företag som avses i 1.",
     "lastPage": 1,
     "footnotes": [
+     "2 Senaste lydelse 2009:361. (PDF-sida 1)",
      "3 EUT L 302, 17.11.2009, s. 32 (Celex 32009L0065). (PDF-sida 1)"
     ]
    },
@@ -8479,7 +9002,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Frågan om tillstånd enligt 2 § får avgöras först efter samråd med behörig myndighet i ett annat land inom EES om förvärvaren är 1. ett i det landet auktoriserat utländskt kreditinstitut, företag för elektro- niska pengar, försäkringsföretag eller värdepappersföretag, eller ett i det landet hemmahörande förvaltningsbolag som där har tillstånd att driva verk- samhet enligt bestämmelserna i Europaparlamentets och rådets direktiv 2009/65/EG av den 13 juli 2009 om samordning av lagar och andra författ- ningar som avser företag för kollektiva investeringar i överlåtbara värde- papper (fondföretag), 2. ett moderföretag till ett sådant företag som avses i 1, eller 3. en fysisk eller juridisk person som kontrollerar ett sådant företag som avses i 1. Inför bedömningen enligt 2 § andra stycket 3 ska berörda utländska till- synsmyndigheter få tillfälle att inom 30 arbetsdagar lämna synpunkter. Finansinspektionen ska särskilt beakta om förvärvaren är etablerad i ett land utanför EES som av Europeiska kommissionen har identifierats som ett högrisktredjeland eller omfattas av internationella sanktioner och inspek- tionen gör bedömningen att det påverkar förvärvarens förmåga att uppfylla kraven i lagen (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism.",
-    "lastPage": 9
+    "lastPage": 9,
+    "footnotes": [
+     "19 Senaste lydelse 2011:883. (PDF-sida 9)"
+    ]
    }
   },
   "K12P21": {
@@ -8516,7 +9042,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "I fråga om skyddet för borgenärer till en kreditmarknadsförening, som deltar i bildandet av ett europakooperativ genom fusion, ska bestämmel- serna i 14–16 §§ om tillstånd att verkställa en fusionsplan tillämpas.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "17 Senaste lydelse 2006:612. (PDF-sida 6)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -8533,7 +9062,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "I fråga om skyddet för borgenärer till en kreditmarknadsförening, som deltar i bildandet av ett europakooperativ genom fusion, ska följande bestämmelser om tillstånd att verkställa en fusionsplan tillämpas: 1 a kap. 27 och 28 §§, 29 § andra stycket, 30 § första stycket 2 och 33 § första stycket 1, 2, 4 och 6–9 och andra stycket lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag.",
-    "lastPage": 7
+    "lastPage": 7,
+    "footnotes": [
+     "13 Senaste lydelse 2009:711. (PDF-sida 7)"
+    ]
    }
   },
   "K12P22": {
@@ -8575,6 +9107,7 @@ window.bankrattKallor.lbf = {
     "extract": "Bolagsverket ska utfärda ett sådant intyg som avses i artikel 29.2 i rådets förordning (EG) nr 1435/2003 av den 22 juli 2003 om stadga för euro- peiska kooperativa föreningar (SCE-föreningar) (SCE-förordningen), när ett beslut har meddelats enligt 14–16 §§ och beslutet har vunnit laga kraft.",
     "lastPage": 6,
     "footnotes": [
+     "18 Senaste lydelse 2006:612. (PDF-sida 6)",
      "19 EUT L 207, 18.8.2003, s. 1 (Celex 32003R1435). (PDF-sida 6)"
     ]
    },
@@ -8593,7 +9126,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Bolagsverket ska utfärda ett sådant intyg som avses i artikel 29.2 i rådets förordning (EG) nr 1435/2003 av den 22 juli 2003 om stadga för europeiska kooperativa föreningar (SCE-föreningar), här kallad SCE- förordningen, när ett beslut har meddelats enligt 1 a kap. 27 och 28 §§, 29 § andra stycket, 30 § första stycket 2 och 33 § första stycket 1, 2, 4 och 6–9 och andra stycket lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag och beslutet har fått laga kraft.",
-    "lastPage": 7
+    "lastPage": 7,
+    "footnotes": [
+     "14 Senaste lydelse 2009:711. (PDF-sida 7)"
+    ]
    }
   },
   "K12P23": {
@@ -8651,7 +9187,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "Om föreningsstämman med stöd av artikel 7 i SCE-förordningen har beslutat att europakooperativets säte ska flyttas till en annan stat, ska europa- kooperativet ansöka om tillstånd till flyttningen. Frågan om sådant tillstånd prövas av Finansinspektionen. Ansökan ska ges in inom en månad från föreningsstämmans beslut om flyttning. Till ansökan ska följande handlingar fogas: 1. en kopia av protokollet från den föreningsstämma där beslut om flytt- ning fattades, 2. en kopia av förslaget om flyttning, och 3. en kopia av den redogörelse som avses i artikel 7.3 i SCE-förordningen. Om europakooperativet inte har fogat de handlingar som anges i tredje stycket till ansökan eller om det finns något annat hinder mot att ta upp ansö- kan till prövning, ska europakooperativet föreläggas att inom viss tid yttra sig eller avhjälpa bristen. Om europakooperativet inte gör detta, ska ansökan avvisas. Finansinspektionen ska underrätta Bolagsverket och Skatteverket om ansök- ningar enligt första stycket. Finansinspektionen ska också underrätta Bolags- verket om lagakraftvunna beslut som har meddelats med anledning av sådana ansökningar.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "20 Senaste lydelse 2006:612. (PDF-sida 6)"
+    ]
    }
   },
   "K12P25": {
@@ -8709,7 +9248,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2009-07-15",
     "extract": "Bolagsverket ska utfärda ett sådant intyg som avses i artikel 7.8 i SCE-förordningen när beslut har meddelats enligt 25 § och beslutet har vun- nit laga kraft. Intyg får dock inte utfärdas om Finansinspektionen har medde- lat ett sådant beslut som avses i 13 § lagen (2006:595) om europakooperativ.",
-    "lastPage": 7
+    "lastPage": 7,
+    "footnotes": [
+     "21 Senaste lydelse 2006:612. (PDF-sida 7)"
+    ]
    }
   },
   "K12P27": {
@@ -8776,7 +9318,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-07-01",
     "extract": "Rätten att teckna firman för ett europakooperativ får utövas bara av två eller flera personer i förening, om inte något annat följer av 7 kap. 36 § lagen (2018:672) om ekonomiska föreningar.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "18 Senaste lydelse 2006:612. (PDF-sida 4)"
+    ]
    }
   },
   "K6P4a": {
@@ -8849,7 +9394,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2012-05-15",
     "extract": "Finansinspektionen ska i sin tillsynsverksamhet samarbeta och utbyta information med utländska behöriga myndigheter och Europeiska bankmyndigheten i den utsträckning som följer av Sveriges medlemskap i Europeiska unionen.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2006:1387. (PDF-sida 1)"
+    ]
    },
    "2014:982": {
     "register": true,
@@ -8865,7 +9413,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Finansinspektionen ska i sin tillsynsverksamhet samarbeta och ut- byta information med utländska behöriga myndigheter, Europeiska bankmyn- digheten, Europeiska systemrisknämnden och Europeiska värdepappers- och marknadsmyndigheten i den utsträckning som följer av Sveriges medlemskap i Europeiska unionen.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "13 Senaste lydelse 2012:193. (PDF-sida 6)"
+    ]
    },
    "2019:727": {
     "register": true,
@@ -8881,7 +9432,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2020-01-01",
     "extract": "Finansinspektionen ska, i den utsträckning som följer av Sveriges medlemskap i Europeiska unionen, i sin tillsynsverksamhet samarbeta och utbyta information med – andra behöriga myndigheter, – Europeiska bankmyndigheten, – Europeiska systemrisknämnden, – Europeiska värdepappers- och marknadsmyndigheten, och – Europeiska centralbanken.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2014:982. (PDF-sida 1)"
+    ]
    },
    "2020:1209": {
     "register": true,
@@ -8897,7 +9451,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2020-12-29",
     "extract": "Finansinspektionen ska, i den utsträckning som följer av Sveriges medlemskap i Europeiska unionen, i sin tillsynsverksamhet samarbeta och utbyta information med – andra behöriga myndigheter, – Europeiska bankmyndigheten, – Europeiska systemrisknämnden, – Europeiska värdepappers- och marknadsmyndigheten, – Europeiska centralbanken, och – offentliga organ inom EES som avses i artikel 56 första stycket h i kapi- taltäckningsdirektivet. Finansinspektionen får, i den utsträckning som följer av artikel 58a i kapi- taltäckningsdirektivet, i sin tillsynsverksamhet samarbeta och utbyta infor- mation med – Internationella valutafonden, – Världsbanken, – Banken för internationell betalningsutjämning, och – Rådet för finansiell stabilitet.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "5 Senaste lydelse 2019:727. (PDF-sida 3)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -8914,7 +9471,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Finansinspektionen ska, i den utsträckning som följer av Sveriges medlemskap i Europeiska unionen, i sin tillsynsverksamhet samarbeta och utbyta information med – andra behöriga myndigheter, – Europeiska bankmyndigheten, – Europeiska systemrisknämnden, – Europeiska värdepappers- och marknadsmyndigheten, – Europeiska centralbanken, – Myndigheten för bekämpning av penningtvätt och finansiering av terrorism, och – offentliga organ inom EES som avses i artikel 56 första stycket h i kapitaltäckningsdirektivet. Finansinspektionen får, i den utsträckning som följer av artikel 58a i kapitaltäckningsdirektivet, i sin tillsynsverksamhet samarbeta och utbyta information med – Internationella valutafonden, – Världsbanken, – Banken för internationell betalningsutjämning, och – Rådet för finansiell stabilitet.",
-    "lastPage": 8
+    "lastPage": 8,
+    "footnotes": [
+     "16 Senaste lydelse 2020:1209. (PDF-sida 7)"
+    ]
    }
   },
   "K1P10a": {
@@ -8968,7 +9528,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2015-05-01",
     "extract": "Vid bedömningen av om ett innehav utgör ett kvalificerat innehav en- ligt 5 § 15 ska följande bestämmelser i 4 kap. lagen (1991:980) om handel med finansiella instrument tillämpas: – 2 § första stycket 1 om depåbevis, – 4 § första stycket, andra stycket 1–8, samt tredje och femte styckena, om beräkning av innehavet, – 5 § andra stycket om beräkning av antalet aktier eller röstetal, – 12 § 1 och 2 om undantag för aktier som innehas för clearing och avveck- ling eller förvaltas för någon annans räkning, – 13 § om aktier som ingår i handelslager, – 14 § om aktier som innehas av marknadsgaranter, samt – 16 och 17 §§ om undantag för vissa moderföretag. Vid bedömningen ska också tillämpas föreskrifter – om aktier som innehas av marknadsgaranter, som har meddelats med stöd av 7 kap. 1 § 3 lagen om handel med finansiella instrument eller 23 kap. 15 § 1 lagen (2007:528) om värdepappersmarknaden, och – om undantag för vissa moderföretag, som har meddelats med stöd av 7 kap. 1 § 4 lagen om handel med finansiella instrument. Det som föreskrivs om aktier i de bestämmelser som ska tillämpas enligt första och andra styckena ska också tillämpas för andra andelar i företag. Aktier eller andelar som ett värdepappersinstitut eller ett kreditinstitut som driver finansieringsrörelse innehar till följd av verksamhet enligt 2 kap. 1 § 6 lagen om värdepappersmarknaden ska dock inte beaktas vid bedömningen, under förutsättning att 1. rösträtten inte utnyttjas eller används på annat sätt för att ingripa i emit- tentens förvaltning, samt 2. aktierna eller andelarna avyttras inom ett år från förvärvet. Det som föreskrivs i fjärde stycket ska gälla också för aktier eller andelar som innehas under motsvarande förutsättningar av ett utländskt värdepap- persföretag eller av ett utländskt kreditinstitut som driver finansieringsrörelse.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "4 Senaste lydelse 2009:361. (PDF-sida 1)"
+    ]
    },
    "2017:1186": {
     "register": true,
@@ -8984,7 +9547,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-01-01",
     "extract": "Vid bedömningen av om ett innehav utgör ett kvalificerat innehav enligt 5 § 15 ska följande bestämmelser i 4 kap. lagen (1991:980) om handel med finansiella instrument tillämpas: – 2 § första stycket 1 om depåbevis, – 4 § om beräkning av innehavet, – 5 § andra stycket om beräkning av antalet aktier eller röstetal, – 12 § 1 och 2 om undantag för aktier som innehas för clearing och avveck- ling eller förvaltas för någon annans räkning, – 13 § om aktier som ingår i handelslager, – 14 § om aktier som innehas av marknadsgaranter, samt – 16 och 17 §§ om undantag för vissa moderföretag. Vid bedömningen ska också tillämpas föreskrifter – om aktier som innehas av marknadsgaranter, som har meddelats med stöd av 7 kap. 1 § 3 lagen om handel med finansiella instrument eller 23 kap. 15 § 1 lagen (2007:528) om värdepappersmarknaden, och – om undantag för vissa moderföretag, som har meddelats med stöd av 7 kap. 1 § 4 lagen om handel med finansiella instrument. Det som föreskrivs om aktier i de bestämmelser som ska tillämpas enligt första och andra styckena ska också tillämpas för andra andelar i företag. Aktier eller andelar som ett värdepappersinstitut eller ett kreditinstitut som driver finansieringsrörelse innehar till följd av verksamhet enligt 2 kap. 1 § 6 lagen om värdepappersmarknaden ska dock inte beaktas vid bedömningen, under förutsättning att 1. rösträtten inte utnyttjas eller används på annat sätt för att ingripa i emit- tentens förvaltning, samt 2. aktierna eller andelarna avyttras inom ett år från förvärvet. Det som föreskrivs i fjärde stycket ska gälla också för aktier eller andelar som innehas under motsvarande förutsättningar av ett utländskt värdepap- persföretag eller av ett utländskt kreditinstitut som driver finansieringsrörelse.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2015:184. (PDF-sida 1)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -9001,7 +9567,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Vid bedömningen av om ett innehav utgör ett kvalificerat innehav enligt 5 § ska följande bestämmelser i 4 kap. lagen (1991:980) om handel med finansiella instrument tillämpas: – 2 § första stycket 1 om depåbevis, – 4 § om beräkning av innehavet, – 5 § andra stycket om beräkning av antalet aktier eller röstetal, – 12 § 1 och 2 om undantag för aktier som innehas för clearing och avveckling eller förvaltas för någon annans räkning, – 13 § om aktier som ingår i handelslager, – 14 § om aktier som innehas av marknadsgaranter, samt – 16 och 17 §§ om undantag för vissa moderföretag. Vid bedömningen ska också följande föreskrifter tillämpas: – föreskrifter om aktier som innehas av marknadsgaranter, som har med- delats med stöd av 7 kap. 1 § 3 lagen om handel med finansiella instrument eller 23 kap. 15 § 1 lagen (2007:528) om värdepappersmarknaden, och – föreskrifter om undantag för vissa moderföretag, som har meddelats med stöd av 7 kap. 1 § 4 lagen om handel med finansiella instrument. Det som föreskrivs om aktier i de bestämmelser som ska tillämpas enligt första och andra styckena ska också tillämpas för andra andelar i företag. Aktier eller andelar som ett värdepappersinstitut eller ett kreditinstitut som driver finansieringsrörelse innehar till följd av verksamhet enligt 2 kap. 1 § 6 lagen om värdepappersmarknaden ska dock inte beaktas vid bedöm- ningen, under förutsättning att 1. rösträtten inte utnyttjas eller används på annat sätt för att ingripa i emittentens förvaltning, samt 2. aktierna eller andelarna avyttras inom ett år från förvärvet. Det som föreskrivs i fjärde stycket ska gälla också för aktier eller andelar som innehas under motsvarande förutsättningar av ett utländskt värde- pappersföretag eller av ett utländskt kreditinstitut som driver finansierings- rörelse.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "5 Senaste lydelse 2017:1186. (PDF-sida 4)"
+    ]
    }
   },
   "K14P2b": {
@@ -9059,7 +9628,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-02-01",
     "extract": "Regeringen får meddela föreskrifter om 1. Finansinspektionens handläggning av ansökan om godkännande av avtal gällande koncerninternt finansiellt stöd enligt 6 b kap. och av anmälan om gi- vande av sådant stöd, och 2. handläggningen av tillståndsärenden enligt 14 kap. 1, 2 och 2 b §§.",
-    "lastPage": 16
+    "lastPage": 16,
+    "footnotes": [
+     "10 Senaste lydelse 2009:361. (PDF-sida 16)"
+    ]
    }
   },
   "K10P25a": {
@@ -9095,7 +9667,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2011-01-01",
     "extract": "I stället för 23 kap. 50 § andra stycket aktiebolagslagen (2005:551) gäller följande. Det särskilda bokslutet ska innehålla en balansräkning och en resultaträkning. När dessa handlingar upprättas ska bestämmelserna i la- gen (1995:1559) om årsredovisning i kreditinstitut och värdepappersbolag tillämpas. Det särskilda bokslutet ska dessutom innehålla vissa tilläggsupp- lysningar och specifikationer. Därvid gäller 6 kap. 5 och 8 §§ bokförings- lagen (1999:1078) i tillämpliga delar. Bokslutet ska undertecknas och ges in till registreringsmyndigheten inom en månad från utgången av den period som bokslutet omfattar.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2009:711. (PDF-sida 1)"
+    ]
    },
    "2022:1649": {
     "register": true,
@@ -9113,7 +9688,10 @@ window.bankrattKallor.lbf = {
     "event": "Förra paragrafen upphävd. Numret återanvänt",
     "effective": "2023-01-31",
     "extract": "Det som anges i 23 kap. 56 § tredje stycket aktiebolagslagen (2005:551) om att väcka talan tillämpas inte. I stället gäller, utöver det som anges i 7 kap. 51 § första stycket aktiebolagslagen och 23 kap. 56 § första stycket samma lag, att talan inte får väckas efter det att Finansinspektionen eller en domstol genom ett beslut som har fått laga kraft har lämnat tillstånd enligt 20–22 §§ att verkställa fusionsplanen.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "8 Senaste lydelse av tidigare 25 b § 2013:455. (PDF-sida 3)"
+    ]
    },
    "2026:1064": {
     "note": true,
@@ -9154,7 +9732,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2013-07-15",
     "extract": "I stället för föreskrifterna i 23 kap. 52 § tredje stycket aktiebolags- lagen (2005:551) om att väcka talan gäller följande. Utöver det som före- skrivs i 7 kap. 51 § första stycket aktiebolagslagen och 23 kap. 52 § första stycket samma lag får talan inte väckas efter det att Finansinspektionen ge- nom ett beslut som har vunnit laga kraft har lämnat tillstånd att verkställa fusionsplanen enligt 20–22 §§.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "8 Senaste lydelse 2009:711. (PDF-sida 3)"
+    ]
    },
    "2022:1649": {
     "register": true,
@@ -9196,7 +9777,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2013-07-15",
     "extract": "Under den tid som Finansinspektionens handläggning av en ansö- kan enligt 40 § pågår får Skatteverket besluta om att bolaget under en viss tid om högst tolv månader inte får flytta sitt säte till en annan stat. Tiden får för- längas om det finns särskilda skäl, men bara med tre månader i taget. Så länge Skatteverkets beslut gäller, ska Finansinspektionens handläggning av ansökan enligt 40 § vila. Skatteverket får besluta enligt första stycket bara om 1. det är motiverat av hänsyn till allmänintresset, 2. verket har beslutat om revision hos bolaget, och 3. det finns skäl att anta att revisionen skulle försvåras avsevärt av en flytt- ning av sätet.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "10 Senaste lydelse 2009:711. (PDF-sida 4)"
+    ]
    }
   },
   "K12P7a": {
@@ -9232,7 +9816,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-07-01",
     "extract": "I stället för det som föreskrivs i 7 kap. 44 § tredje stycket första me- ningen lagen (1987:667) om ekonomiska föreningar om att väcka talan gäller följande. Utöver det som föreskrivs i 7 kap. 44 § första stycket lagen om eko- nomiska föreningar får talan inte väckas efter det att Finansinspektionen genom ett beslut som har fått laga kraft har lämnat tillstånd att verkställa fusi- onsplanen enligt 14–16 §§ detta kapitel.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2009:711. (PDF-sida 1)"
+    ]
    },
    "2018:725": {
     "register": true,
@@ -9240,7 +9827,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-07-01",
     "extract": "I stället för det som föreskrivs i 6 kap. 48 § tredje stycket första meningen lagen (2018:672) om ekonomiska föreningar om att väcka talan gäller följande. Utöver det som föreskrivs i 6 kap. 48 § första stycket lagen om ekonomiska föreningar får talan inte väckas efter det att Finansinspek- tionen genom ett beslut som har fått laga kraft har lämnat tillstånd att verk- ställa fusionsplanen enligt 14–16 §§ i detta kapitel.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "7 Senaste lydelse 2016:117. (PDF-sida 2)"
+    ]
    }
   },
   "K12P24a": {
@@ -9335,7 +9925,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2014-08-02",
     "extract": "Finansinspektionen får hänskjuta frågor som rör ett förfarande av en annan behörig myndighet inom EES till Europeiska bankmyndigheten för tvistlösning i de fall som framgår av artiklarna 112.2, 116 och 133 i kapital- täckningsdirektivet.",
-    "lastPage": 7
+    "lastPage": 7,
+    "footnotes": [
+     "14 Senaste lydelse 2012:193. (PDF-sida 6)"
+    ]
    },
    "2015:1029": {
     "register": true,
@@ -9354,7 +9947,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-02-01",
     "extract": "Finansinspektionen får hänskjuta frågor som rör ett förfarande av en annan behörig myndighet inom EES till Europeiska bankmyndigheten för tvistlösning i de fall som framgår av 1. artiklarna 112.2, 116 och 133 i kapitaltäckningsdirektivet, och 2. artiklarna 8.3 andra stycket, 8.4 andra stycket, 20.7 och 30.5–30.7 i kris- hanteringsdirektivet.",
-    "lastPage": 11
+    "lastPage": 11,
+    "footnotes": [
+     "6 Senaste lydelse 2014:982. (PDF-sida 11)"
+    ]
    }
   },
   "K13P3a": {
@@ -9433,7 +10029,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-05-25",
     "extract": "Ett kreditinstitut ska tillhandahålla ändamålsenliga rapporteringssy- stem för anställda som vill göra anmälningar om misstänkta överträdelser av bestämmelser som gäller för kreditinstitutets verksamhet.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2014:982. Ändringen innebär att andra stycket tas bort. (PDF-sida 1)"
+    ]
    },
    "2024:1284": {
     "register": true,
@@ -9524,7 +10123,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Vid tillämpningen av 8 a § andra stycket ska 1. uppdrag inom samma grupp eller i företag där bankaktiebolaget har ett kvalificerat innehav räknas som ett enda uppdrag, och 2. uppdrag i verksamheter och organisationer som inte huvudsakligen har ett kommersiellt syfte inte beaktas. Om styrelseledamoten representerar svenska staten gäller inte 8 a § andra stycket. En styrelseledamot eller verkställande direktör i ett bankaktiebolag som är betydande får, efter tillstånd av Finansinspektionen, ha ytterligare ett uppdrag som styrelseledamot utöver de som anges i 8 a § andra stycket 1 eller 2.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "9 Senaste lydelse 2014:982. (PDF-sida 6)"
+    ]
    }
   },
   "K10P8c": {
@@ -9677,7 +10279,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2016-02-01",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kreditinsti- tuts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller an- delar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1–4 a, 4 c eller 5 § eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 4, 5. låter bli att lämna information till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om efterlevnaden av skyldigheten att upp- fylla kapitalbaskraven enligt artikel 92 i tillsynsförordningen, i strid med arti- kel 99.1 i den förordningen, 6. låter bli att rapportera eller lämnar ofullständig eller felaktig information till Finansinspektionen när det gäller data som avses i artikel 101 i tillsynsför- ordningen, 7. låter bli att lämna information till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om en stor exponering i strid med artikel 394.1 i tillsynsförordningen, 8. låter bli att lämna information till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om likviditet i strid med artikel 415.1 och 415.2 i tillsynsförordningen, 9. låter bli att lämna uppgifter till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om sin bruttosoliditet i strid med artikel 430.1 i tillsynsförordningen, 10. vid upprepade tillfällen eller systematiskt låter bli att hålla likvida till- gångar i strid med artikel 412 i tillsynsförordningen, 11. utsätter sig för en exponering som överskrider gränserna enligt artikel 395 i tillsynsförordningen, 12. är exponerat för kreditrisken i en värdepapperiseringsposition utan att uppfylla villkoren i artikel 405 i tillsynsförordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig in- formation i strid med någon av artiklarna 431.1–431.3 och 451.1 i tillsynsför- ordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets ka- pitalbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig överträdelse av lagen (2009:62) om åtgärder mot penningtvätt och finansiering av terrorism, 16. har tillåtit en styrelseledamot, verkställande direktören eller ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i insti- tutet trots att kraven i 3 kap. 2 § första stycket 4 eller 5, 10 kap. 8 a–8 c §§, 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 2 inte är uppfyllda, 17. i strid med 6 a kap. 2 § låter bli att upprätta eller lämna in en koncern- återhämtningsplan, 18. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finan- siellt stöd ska lämnas, 19. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finansinspek- tionen om institutet fallerar eller sannolikt kommer att fallera, eller 20. i strid med 28 kap. 1 § lagen (2015:1016) om resolution låter bli att lämna begärda upplysningar till Riksgäldskontoret. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den per- sonen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske endast om institutets överträ- delse är allvarlig och personen i fråga uppsåtligen eller av grov oaktsamhet orsakat överträdelsen. Ingripande sker genom 1. beslut att personen i fråga under en viss tid, lägst tre år och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 13
+    "lastPage": 13,
+    "footnotes": [
+     "8 Senaste lydelse 2015:184. (PDF-sida 11)"
+    ]
    },
    "2017:646": {
     "register": true,
@@ -9694,7 +10299,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2017-08-01",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kredit- instituts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller an- delar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1–4 a, 4 c eller 5 § eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 4, 5. låter bli att lämna information till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om efterlevnaden av skyldigheten att upp- fylla kapitalbaskraven enligt artikel 92 i tillsynsförordningen, i strid med artikel 99.1 i den förordningen, 6. låter bli att rapportera eller lämnar ofullständig eller felaktig information till Finansinspektionen när det gäller data som avses i artikel 101 i tillsynsför- ordningen, 7. låter bli att lämna information till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om en stor exponering i strid med artikel 394.1 i tillsynsförordningen, 8. låter bli att lämna information till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om likviditet i strid med artikel 415.1 och 415.2 i tillsynsförordningen, 9. låter bli att lämna uppgifter till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om sin bruttosoliditet i strid med artikel 430.1 i tillsynsförordningen, 10. vid upprepade tillfällen eller systematiskt låter bli att hålla likvida till- gångar i strid med artikel 412 i tillsynsförordningen, 11. utsätter sig för en exponering som överskrider gränserna enligt artikel 395 i tillsynsförordningen, 12. är exponerat för kreditrisken i en värdepapperiseringsposition utan att uppfylla villkoren i artikel 405 i tillsynsförordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig in- formation i strid med någon av artiklarna 431.1–431.3 och 451.1 i tillsynsför- ordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets ka- pitalbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av lagen (2017:630) om åtgärder mot penningtvätt och finansie- ring av terrorism eller föreskrifter som har meddelats med stöd av den lagen, 16. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av Europaparlamentets och rådets förordning (EU) 2015/847 av den 20 maj 2015 om uppgifter som ska åtfölja överföringar av medel och om upphävande av förordning (EG) nr 1781/2006, 17. har tillåtit en styrelseledamot, verkställande direktören eller ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i insti- tutet trots att kraven i 3 kap. 2 § första stycket 4 eller 5, 10 kap. 8 a–8 c §§, 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 2 inte är uppfyllda, 18. i strid med 6 a kap. 2 § låter bli att upprätta eller lämna in en kon- cernåterhämtningsplan, 19. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finansi- ellt stöd ska lämnas, 20. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finansinspek- tionen om institutet fallerar eller sannolikt kommer att fallera, eller 21. i strid med 28 kap. 1 § lagen (2015:1016) om resolution låter bli att lämna begärda upplysningar till Riksgäldskontoret. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den per- sonen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske endast om institutets överträ- delse är allvarlig och personen i fråga uppsåtligen eller av grov oaktsamhet orsakat överträdelsen. Ingripande sker genom 1. beslut att personen i fråga under en viss tid, lägst tre år och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller er- sättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "5 Senaste lydelse 2015:1029. (PDF-sida 2)"
+    ]
    },
    "2017:1342": {
     "register": true,
@@ -9710,7 +10318,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-02-01",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kredit- instituts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller andelar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1–3 c, 4, 4 a, 4 c eller 5 § eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 4, 5. låter bli att lämna information till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om efterlevnaden av skyldigheten att upp- fylla kapitalbaskraven enligt artikel 92 i tillsynsförordningen, i strid med arti- kel 99.1 i den förordningen, 6. låter bli att rapportera eller lämnar ofullständig eller felaktig information till Finansinspektionen när det gäller data som avses i artikel 101 i tillsynsför- ordningen, 7. låter bli att lämna information till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om en stor exponering i strid med artikel 394.1 i tillsynsförordningen, 8. låter bli att lämna information till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om likviditet i strid med artikel 415.1 och 415.2 i tillsynsförordningen, 9. låter bli att lämna uppgifter till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om sin bruttosoliditet i strid med artikel 430.1 i tillsynsförordningen, 10. vid upprepade tillfällen eller systematiskt låter bli att hålla likvida till- gångar i strid med artikel 412 i tillsynsförordningen, 11. utsätter sig för en exponering som överskrider gränserna enligt artikel 395 i tillsynsförordningen, 12. är exponerat för kreditrisken i en värdepapperiseringsposition utan att uppfylla villkoren i artikel 405 i tillsynsförordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med någon av artiklarna 431.1–431.3 och 451.1 i tillsyns- förordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets kapitalbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av lagen (2017:630) om åtgärder mot penningtvätt och finansie- ring av terrorism eller föreskrifter som har meddelats med stöd av den lagen, 16. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av Europaparlamentets och rådets förordning (EU) 2015/847 av den 20 maj 2015 om uppgifter som ska åtfölja överföringar av medel och om upphävande av förordning (EG) nr 1781/2006, 17. har tillåtit en styrelseledamot, verkställande direktören eller ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i insti- tutet trots att kraven i 3 kap. 2 § första stycket 4 eller 5, 10 kap. 8 a–8 c §§, 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 2 inte är uppfyllda, 18. i strid med 6 a kap. 2 § låter bli att upprätta eller lämna in en kon- cernåterhämtningsplan, 19. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finansi- ellt stöd ska lämnas, 20. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finansinspek- tionen om institutet fallerar eller sannolikt kommer att fallera, eller 21. i strid med 28 kap. 1 § lagen (2015:1016) om resolution låter bli att lämna begärda upplysningar till Riksgäldskontoret. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den per- sonen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske endast om institutets överträ- delse är allvarlig och personen i fråga uppsåtligen eller av grov oaktsamhet orsakat överträdelsen. Ingripande sker genom 1. beslut att personen i fråga under en viss tid, lägst tre år och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "3 Senaste lydelse 2017:646. (PDF-sida 2)"
+    ]
    },
    "2018:1397": {
     "register": true,
@@ -9726,7 +10337,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-08-01",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kredit- instituts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller andelar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1–3 c, 4, 4 a, 4 c eller 5 § eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 4, 5. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om efterlevnaden av skyldigheten att uppfylla kapitalbaskraven enligt artikel 92 i tillsynsförordningen, i strid med artikel 99.1 i den förordningen, 6. låter bli att rapportera eller lämnar ofullständig eller felaktig informa- tion till Finansinspektionen när det gäller data som avses i artikel 101 i tillsynsförordningen, 7. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om en stor exponering i strid med artikel 394.1 i tillsynsförordningen, 8. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om likviditet i strid med artikel 415.1 och 415.2 i tillsynsförordningen, 9. låter bli att lämna uppgifter till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om sin bruttosoliditet i strid med artikel 430.1 i tillsynsförordningen, 10. vid upprepade tillfällen eller systematiskt låter bli att hålla likvida till- gångar i strid med artikel 412 i tillsynsförordningen, 11. utsätter sig för en exponering som överskrider gränserna enligt artikel 395 i tillsynsförordningen, 12. är exponerat för kreditrisken i en värdepapperiseringsposition utan att uppfylla villkoren i artikel 405 i tillsynsförordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med någon av artiklarna 431.1–431.3 och 451.1 i tillsyns- förordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets kapitalbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk över- trädelse av lagen (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism eller föreskrifter som har meddelats med stöd av den lagen, 16. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av Europaparlamentets och rådets förordning (EU) 2015/847 av den 20 maj 2015 om uppgifter som ska åtfölja överföringar av medel och om upphävande av förordning (EG) nr 1781/2006, 17. har tillåtit en styrelseledamot, verkställande direktören eller ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i institutet trots att kraven i 3 kap. 2 § första stycket 4 eller 5, 10 kap. 8 a–8 c §§, 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 2 inte är uppfyllda, 18. i strid med 6 a kap. 1 eller 2 § låter bli att upprätta eller lämna in en återhämtningsplan eller en koncernåterhämtningsplan, 19. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finan- siellt stöd ska lämnas, 20. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finansin- spektionen om institutet fallerar eller sannolikt kommer att fallera, eller 21. i strid med 28 kap. 1 § lagen (2015:1016) om resolution låter bli att lämna begärda upplysningar till Riksgäldskontoret. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den personen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske endast om institutets överträ- delse är allvarlig och personen i fråga uppsåtligen eller av grov oaktsamhet orsakat överträdelsen. Ingripande sker genom 1. beslut att personen i fråga under en viss tid, lägst tre år och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "5 Senaste lydelse 2017:1342. (PDF-sida 4)"
+    ]
    },
    "2018:1791": {
     "register": true,
@@ -9742,7 +10356,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2019-09-01",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kredit- instituts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller andelar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1–3 c, 4, 4 a, 4 c eller 5 § eller i föreskrif- ter som har meddelats med stöd av 16 kap. 1 § 5, 5. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om efterlevnaden av skyldigheten att uppfylla kapitalbaskraven enligt artikel 92 i tillsynsförordningen, i strid med artikel 99.1 i den förordningen, 6. låter bli att rapportera eller lämnar ofullständig eller felaktig infor- mation till Finansinspektionen när det gäller data som avses i artikel 101 i tillsynsförordningen, 7. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om en stor exponering i strid med artikel 394.1 i tillsynsförordningen, 8. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om likviditet i strid med artikel 415.1 och 415.2 i tillsynsförordningen, 9. låter bli att lämna uppgifter till Finansinspektionen eller lämnar ofullständig eller felaktig information om sin bruttosoliditet i strid med artikel 430.1 i tillsynsförordningen, 10. vid upprepade tillfällen eller systematiskt låter bli att hålla likvida tillgångar i strid med artikel 412 i tillsynsförordningen, 11. utsätter sig för en exponering som överskrider gränserna enligt artikel 395 i tillsynsförordningen, 12. är exponerat för kreditrisken i en värdepapperiseringsposition utan att uppfylla villkoren i artikel 405 i tillsynsförordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med någon av artiklarna 431.1–431.3 och 451.1 i till- synsförordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets kapitalbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av lagen (2017:630) om åtgärder mot penningtvätt och finan- siering av terrorism eller föreskrifter som har meddelats med stöd av den lagen, 16. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av Europaparlamentets och rådets förordning (EU) 2015/847 av den 20 maj 2015 om uppgifter som ska åtfölja överföringar av medel och om upphävande av förordning (EG) nr 1781/2006, 17. har tillåtit en styrelseledamot, verkställande direktören eller ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i institutet trots att kraven i 3 kap. 2 § första stycket 4 eller 5, 10 kap. 8 a–8 c §§, 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 3 inte är uppfyllda, 18. i strid med 6 a kap. 1 eller 2 § låter bli att upprätta eller lämna in en återhämtningsplan eller en koncernåterhämtningsplan, 19. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finansi- ellt stöd ska lämnas, 20. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finansinspek- tionen om institutet fallerar eller sannolikt kommer att fallera, eller 21. i strid med 28 kap. 1 § lagen (2015:1016) om resolution låter bli att lämna begärda upplysningar till Riksgäldskontoret. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den personen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske endast om institutets överträ- delse är allvarlig och personen i fråga uppsåtligen eller av grov oaktsamhet orsakat överträdelsen. Ingripande sker genom 1. beslut att personen i fråga under en viss tid, lägst tre år och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "4 Senaste lydelse 2018:1397. (PDF-sida 2)"
+    ]
    },
    "2020:1209": {
     "register": true,
@@ -9758,7 +10375,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2020-12-29",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kredit- instituts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller andelar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1–3 c, 4, 4 a, 4 c eller 5 § eller i före- skrifter som har meddelats med stöd av 16 kap. 1 § 5, 5. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om efterlevnaden av skyldigheten att uppfylla kapitalbaskraven enligt artikel 92 i tillsynsförordningen, i strid med artikel 430.1 i den förordningen, 6. låter bli att rapportera eller lämnar ofullständig eller felaktig informa- tion till Finansinspektionen när det gäller data som avses i artikel 430a i till- synsförordningen, 7. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om en stor exponering i strid med artikel 394.1 i tillsynsförordningen, 8. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om likviditet i strid med artikel 415.1 och 415.2 i tillsynsförordningen, 9. låter bli att lämna uppgifter till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om sin bruttosoliditet i strid med arti- kel 430.1 och 430.2 i tillsynsförordningen, 10. vid upprepade tillfällen eller systematiskt låter bli att hålla likvida tillgångar i strid med artikel 412 i tillsynsförordningen, 11. utsätter sig för en exponering som överskrider gränserna enligt arti- kel 395 i tillsynsförordningen, 12. är exponerat för kreditrisken i en värdepapperiseringsposition utan att uppfylla villkoren i artikel 405 i tillsynsförordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med någon av artiklarna 431.1–431.3 och 451.1 i tillsyns- förordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets kapi- talbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av lagen (2017:630) om åtgärder mot penningtvätt och finan- siering av terrorism eller föreskrifter som har meddelats med stöd av den lagen, 16. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av Europaparlamentets och rådets förordning (EU) 2015/847 av den 20 maj 2015 om uppgifter som ska åtfölja överföringar av medel och om upphävande av förordning (EG) nr 1781/2006, 17. har tillåtit en styrelseledamot, verkställande direktören eller ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i institutet trots att kraven i 3 kap. 2 § första stycket 4 eller 5, 10 kap. 8 a–8 c §§, 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 3 inte är uppfyllda, 18. i strid med 6 a kap. 1 eller 2 § låter bli att upprätta eller lämna in en återhämtningsplan eller en koncernåterhämtningsplan, 19. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finansi- ellt stöd ska lämnas, 20. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finansinspek- tionen om institutet fallerar eller sannolikt kommer att fallera, 21. i strid med 28 kap. 1 § lagen (2015:1016) om resolution låter bli att lämna begärda upplysningar till Riksgäldskontoret, eller 22. är ett moderföretag enligt artikel 4.1.15 i tillsynsförordningen och inte uppfyller kraven i del tre, fyra, sex eller sju i den förordningen eller 2 kap. 1 eller 2 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värde- pappersbolag på grupp- eller undergruppsnivå. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den personen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske endast om institutets överträ- delse är allvarlig och personen i fråga uppsåtligen eller av grov oaktsamhet orsakat överträdelsen. Ingripande sker genom 1. beslut att personen i fråga under en viss tid, lägst tre år och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 5
+    "lastPage": 5,
+    "footnotes": [
+     "7 Senaste lydelse 2018:1791. (PDF-sida 4)"
+    ]
    },
    "2021:470": {
     "register": true,
@@ -9774,7 +10394,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2021-07-01",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kredit- instituts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller andelar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1–3 c, 4, 4 a, 4 c eller 5 § eller i före- skrifter som har meddelats med stöd av 16 kap. 1 § 5, 5. låter blir att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om efterlevnaden av skyldigheten att uppfylla kapitalbaskraven enligt artikel 92 i tillsynsförordningen, i strid med artikel 430.1 i den förordningen, 6. låter bli att rapportera eller lämnar ofullständig eller felaktig informa- tion till Finansinspektionen när det gäller data som avses i artikel 430a i tillsynsförordningen, 7. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om en stor exponering i strid med artikel 394.1 i tillsynsförordningen, 8. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om likviditet i strid med artikel 415.1 och 415.2 i tillsynsförordningen, 9. låter blir att lämna uppgifter till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om sin bruttosoliditet i strid med arti- kel 430.1 och 430.2 i tillsynsförordningen, 10. vid upprepade tillfällen eller systematiskt låter bli att hålla likvida till- gångar i strid med artikel 412 i tillsynsförordningen, 11. utsätter sig för en exponering som överskrider gränserna enligt artikel 395 i tillsynsförordningen, 12. är exponerat för kreditrisken i en värdepapperiseringsposition utan att uppfylla villkoren i artikel 405 i tillsynsförordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med någon av artiklarna 431.1–431.3 och 451.1 i tillsyns- förordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets kapitalbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av lagen (2017:630) om åtgärder mot penningtvätt och finansie- ring av terrorism eller föreskrifter som har meddelats med stöd av den lagen, 16. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av Europaparlamentets och rådets förordning (EU) 2015/847 av den 20 maj 2015 om uppgifter som ska åtfölja överföringar av medel och om upphävande av förordning (EG) nr 1781/2006, 17. har tillåtit en styrelseledamot, verkställande direktören eller ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i institutet trots att kraven i 3 kap. 2 § första stycket 4 eller 5, 10 kap. 8 a–8 c §§, 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 3 inte är uppfyllda, 18. i strid med 6 a kap. 1 eller 2 § låter bli att upprätta eller lämna in en återhämtningsplan eller en koncernåterhämtningsplan, 19. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finan- siellt stöd ska lämnas, 20. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finans- inspektionen om institutet fallerar eller sannolikt kommer att fallera, 21. inte uppfyller kravet på kapitalbas och kvalificerade skulder enligt 4 kap. lagen (2015:1016) om resolution eller i strid med 28 kap. 1 § samma lag låter bli att lämna begärda upplysningar till Riksgäldskontoret, eller 22. är ett moderföretag enligt artikel 4.1.15 i tillsynsförordningen och inte uppfyller kraven i del tre, fyra, sex eller sju i den förordningen eller 2 kap. 1 eller 2 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag på grupp- eller undergruppsnivå. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den personen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske endast om institutets överträ- delse är allvarlig och personen i fråga uppsåtligen eller av grov oaktsamhet orsakat överträdelsen. Ingripande sker genom 1. beslut att personen i fråga under en viss tid, lägst tre år och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "3 Senaste lydelse 2020:1209. (PDF-sida 1)"
+    ]
    },
    "2022:804": {
     "register": true,
@@ -9790,7 +10413,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2022-07-08",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kredit- instituts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller andelar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1–3 c, 4, 4 a, 4 c eller 5 § eller i föreskrif- ter som har meddelats med stöd av 16 kap. 1 § 5, 5. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om efterlevnaden av skyldigheten att uppfylla kapitalbaskraven enligt artikel 92 i tillsynsförordningen, i strid med artikel 430.1 i den förordningen, 6. låter bli att rapportera eller lämnar ofullständig eller felaktig informa- tion till Finansinspektionen när det gäller data som avses i artikel 430a i till- synsförordningen, 7. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om en stor exponering i strid med artikel 394.1 i tillsynsförordningen, 8. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om likviditet i strid med artikel 415.1 och 415.2 i tillsynsförordningen, 9. låter bli att lämna uppgifter till Finansinspektionen eller lämnar ofull- ständig eller felaktig information om sin bruttosoliditet i strid med arti- kel 430.1 och 430.2 i tillsynsförordningen, 10. vid upprepade tillfällen eller systematiskt låter bli att hålla likvida till- gångar i strid med artikel 412 i tillsynsförordningen, 11. utsätter sig för en exponering som överskrider gränserna enligt arti- kel 395 i tillsynsförordningen, 12. är exponerat för kreditrisken i en värdepapperiseringsposition utan att uppfylla villkoren i artikel 405 i tillsynsförordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med någon av artiklarna 431.1–431.3 och 451.1 i tillsyns- förordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets kapitalbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av lagen (2017:630) om åtgärder mot penningtvätt och finan- siering av terrorism eller föreskrifter som har meddelats med stöd av den lagen, 16. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av Europaparlamentets och rådets förordning (EU) 2015/847 av den 20 maj 2015 om uppgifter som ska åtfölja överföringar av medel och om upphävande av förordning (EG) nr 1781/2006, 17. har tillåtit en styrelseledamot, verkställande direktören eller ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i institutet trots att kraven i 3 kap. 2 § första stycket 4 eller 5, 10 kap. 8 a–8 c §§ eller 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 3 inte är uppfyllda, 18. i strid med 6 a kap. 1 eller 2 § låter bli att upprätta eller lämna in en återhämtningsplan eller en koncernåterhämtningsplan, 19. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finan- siellt stöd ska lämnas, 20. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finansinspek- tionen om institutet fallerar eller sannolikt kommer att fallera, 21. inte uppfyller kravet på kapitalbas och kvalificerade skulder enligt 4 kap. lagen (2015:1016) om resolution eller i strid med 28 kap. 1 § samma lag låter bli att lämna begärda upplysningar till Riksgäldskontoret, 22. är ett moderföretag enligt artikel 4.1.15 i tillsynsförordningen och inte uppfyller kraven i del tre, fyra, sex eller sju i den förordningen eller 2 kap. 1 eller 2 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag på grupp- eller undergruppsnivå, 23. omfattas av tillståndsplikt enligt lagen (2003:1223) om utgivning av säkerställda obligationer och a) har fått tillstånd att ge ut säkerställda obligationer genom att lämna falska uppgifter eller på något annat otillbörligt sätt, b) driver verksamhet med säkerställda obligationer utan tillstånd, c) ger ut säkerställda obligationer som inte uppfyller 3 kap. 1, 2, 3, 4, 5, 6, 7, 10, 11 eller 15 § eller 16 § andra stycket lagen om utgivning av säker- ställda obligationer, d) låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med 3 kap. 16 § första stycket lagen om utgivning av säkerställda obligationer, eller e) vid upprepade tillfällen eller systematiskt låter bli att hålla likvida till- gångar i en sådan likviditetsbuffert som avses i 3 kap. 9 a § lagen om utgiv- ning av säkerställda obligationer, eller 24. låter bli att lämna uppgifter om sin verksamhet med säkerställda obligationer till Finansinspektionen eller lämnar ofullständiga eller felaktiga uppgifter i strid med 13 kap. 3 §. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den personen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske endast om institutets över- trädelse är allvarlig och personen i fråga uppsåtligen eller av grov oaktsam- het orsakat överträdelsen. Ingripande sker genom 1. beslut att personen i fråga under en viss tid, lägst tre år och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "2 Senaste lydelse 2021:470. (PDF-sida 1)"
+    ]
    },
    "2024:1162": {
     "register": true,
@@ -9806,7 +10432,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2024-12-30",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kreditinstituts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller andelar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1–3 c, 4, 4 a, 4 c eller 5 § eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 5, 5. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om efterlevnaden av skyldigheten att uppfylla kapitalbaskraven enligt artikel 92 i tillsynsförordningen, i strid med artikel 430.1 i den förordningen, 6. låter bli att rapportera eller lämnar ofullständig eller felaktig information till Finansinspektionen när det gäller data som avses i artikel 430a i tillsynsförordningen, 7. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om en stor exponering i strid med artikel 394.1 i tillsynsförordningen, 8. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om likviditet i strid med artikel 415.1 och 415.2 i tillsynsförordningen, 9. låter bli att lämna uppgifter till Finansinspektionen eller lämnar ofullständig eller felaktig information om sin bruttosoliditet i strid med artikel 430.1 och 430.2 i tillsynsförordningen, 10. vid upprepade tillfällen eller systematiskt låter bli att hålla likvida tillgångar i strid med artikel 412 i tillsynsförordningen, 11. utsätter sig för en exponering som överskrider gränserna enligt artikel 395 i tillsynsförordningen, 12. är exponerat för kreditrisken i en värdepapperiseringsposition utan att uppfylla villkoren i artikel 405 i tillsynsförordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med någon av artiklarna 431.1–431.3 och 451.1 i tillsyns- förordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets kapitalbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av lagen (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism eller föreskrifter som har meddelats med stöd av den lagen, 16. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av Europaparlamentets och rådets förordning (EU) 2023/1113 av den 31 maj 2023 om uppgifter som ska åtfölja överföringar av medel och vissa kryptotillgångar och ändring av direktiv (EU) 2015/849, 17. har tillåtit en styrelseledamot, verkställande direktören eller ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i institutet trots att kraven i 3 kap. 2 § första stycket 4 eller 5, 10 kap. 8 a–8 c §§ eller 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 3 inte är uppfyllda, 18. i strid med 6 a kap. 1 eller 2 § låter bli att upprätta eller lämna in en återhämtningsplan eller en koncernåterhämtningsplan, 19. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finansiellt stöd ska lämnas, 20. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finans- inspektionen om institutet fallerar eller sannolikt kommer att fallera, 21. inte uppfyller kravet på kapitalbas och kvalificerade skulder enligt 4 kap. lagen (2015:1016) om resolution eller i strid med 28 kap. 1 § samma lag låter bli att lämna begärda upplysningar till Riksgäldskontoret, 22. är ett moderföretag enligt artikel 4.1.15 i tillsynsförordningen och inte uppfyller kraven i del tre, fyra, sex eller sju i den förordningen eller 2 kap. 1 eller 2 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag på grupp- eller undergruppsnivå, 23. omfattas av tillståndsplikt enligt lagen (2003:1223) om utgivning av säkerställda obligationer och a) har fått tillstånd att ge ut säkerställda obligationer genom att lämna falska uppgifter eller på något annat otillbörligt sätt, b) driver verksamhet med säkerställda obligationer utan tillstånd, c) ger ut säkerställda obligationer som inte uppfyller 3 kap. 1, 2, 3, 4, 5, 6, 7, 10, 11 eller 15 § eller 16 § andra stycket lagen om utgivning av säkerställda obligationer, d) låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med 3 kap. 16 § första stycket lagen om utgivning av säkerställda obligationer, eller e) vid upprepade tillfällen eller systematiskt låter bli att hålla likvida tillgångar i en sådan likviditetsbuffert som avses i 3 kap. 9 a § lagen om utgivning av säkerställda obligationer, eller 24. låter bli att lämna uppgifter om sin verksamhet med säkerställda obligationer till Finansinspektionen eller lämnar ofullständiga eller felaktiga uppgifter i strid med 13 kap. 3 §. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den personen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske endast om institutets över- trädelse är allvarlig och personen i fråga uppsåtligen eller av grov oakt- samhet orsakat överträdelsen. Ingripande sker genom 1. beslut att personen i fråga under en viss tid, lägst tre år och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "2 Senaste lydelse 2022:804. (PDF-sida 1)"
+    ]
    },
    "2024:1284": {
     "register": true,
@@ -9822,7 +10451,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2025-01-17",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kredit- instituts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller andelar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1, 2, 2 b–3 c, 4, 4 a, 4 c eller 5 § eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 5, 5. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om efterlevnaden av skyldigheten att uppfylla kapitalbaskraven enligt artikel 92 i tillsynsförordningen, i strid med artikel 430.1 i den förordningen, 6. låter bli att rapportera eller lämnar ofullständig eller felaktig information till Finansinspektionen när det gäller data som avses i artikel 430a i tillsyns- förordningen, 7. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om en stor exponering i strid med artikel 394.1 i tillsynsförordningen, 8. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om likviditet i strid med artikel 415.1 och 415.2 i tillsynsförordningen, 9. låter bli att lämna uppgifter till Finansinspektionen eller lämnar ofullständig eller felaktig information om sin bruttosoliditet i strid med artikel 430.1 och 430.2 i tillsynsförordningen, 10. vid upprepade tillfällen eller systematiskt låter bli att hålla likvida tillgångar i strid med artikel 412 i tillsynsförordningen, 11. utsätter sig för en exponering som överskrider gränserna enligt artikel 395 i tillsynsförordningen, 12. är exponerat för kreditrisken i en värdepapperiseringsposition utan att uppfylla villkoren i artikel 405 i tillsynsförordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med någon av artiklarna 431.1–431.3 och 451.1 i tillsyns- förordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets kapitalbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av lagen (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism eller föreskrifter som har meddelats med stöd av den lagen, 16. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av Europaparlamentets och rådets förordning (EU) 2023/1113 av den 31 maj 2023 om uppgifter som ska åtfölja överföringar av medel och vissa kryptotillgångar och om ändring av direktiv (EU) 2015/849, 17. har tillåtit en styrelseledamot, verkställande direktören eller ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i institutet trots att kraven i 3 kap. 2 § första stycket 4 eller 5, 10 kap. 8 a–8 c §§ eller 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 3 inte är uppfyllda, 18. i strid med 6 a kap. 1 eller 2 § låter bli att upprätta eller lämna in en återhämtningsplan eller en koncernåterhämtningsplan, 19. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finansiellt stöd ska lämnas, 20. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finans- inspektionen om institutet fallerar eller sannolikt kommer att fallera, 21. inte uppfyller kravet på kapitalbas och kvalificerade skulder enligt 4 kap. lagen (2015:1016) om resolution eller i strid med 28 kap. 1 § samma lag låter bli att lämna begärda upplysningar till Riksgäldskontoret, 22. är ett moderföretag enligt artikel 4.1.15 i tillsynsförordningen och inte uppfyller kraven i del tre, fyra, sex eller sju i den förordningen eller 2 kap. 1 eller 2 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag på grupp- eller undergruppsnivå, 23. omfattas av tillståndsplikt enligt lagen (2003:1223) om utgivning av säkerställda obligationer och a) har fått tillstånd att ge ut säkerställda obligationer genom att lämna falska uppgifter eller på något annat otillbörligt sätt, b) driver verksamhet med säkerställda obligationer utan tillstånd, c) ger ut säkerställda obligationer som inte uppfyller 3 kap. 1, 2, 3, 4, 5, 6, 7, 10, 11 eller 15 § eller 16 § andra stycket lagen om utgivning av säker- ställda obligationer, d) låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med 3 kap. 16 § första stycket lagen om utgivning av säkerställda obligationer, eller e) vid upprepade tillfällen eller systematiskt låter bli att hålla likvida tillgångar i en sådan likviditetsbuffert som avses i 3 kap. 9 a § lagen om utgivning av säkerställda obligationer, 24. låter bli att lämna uppgifter om sin verksamhet med säkerställda obligationer till Finansinspektionen eller lämnar ofullständiga eller felaktiga uppgifter i strid med 13 kap. 3 §, eller 25. har åsidosatt sina skyldigheter enligt någon av artiklarna 5–10, 11.1–11.10, 12–14, 16.1, 16.2, 17, 18.1, 18.2, 19.1, 19.3, 19.4, 23–25, 26.1–26.8, 27, 28.1–28.8, 29, 30.1–30.4, 31.12 eller 45 i Europa- parlamentets och rådets förordning (EU) 2022/2554. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den personen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske bara om institutets överträdelse är allvarlig och den fysiska personen i fråga uppsåtligen eller av grov oaktsamhet orsakat överträdelsen. Ingripande får ske genom en eller båda av följande sanktioner: 1. beslut att personen i fråga under en viss tid, lägst tre och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "6 Senaste lydelse 2024:1162. (PDF-sida 2)"
+    ]
    },
    "2026:227": {
     "register": true,
@@ -9838,7 +10470,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-04-01",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kredit- instituts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller andelar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1, 2, 2 b–3 b, 4, 4 a, 4 c eller 5 § eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 5, eller kraven som ställs upp i lagen (2026:226) om begränsning av bostadskrediter, 5. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om efterlevnaden av skyldigheten att uppfylla kapitalbaskraven enligt artikel 92 i tillsynsförordningen, i strid med artikel 430.1 i den förordningen, 6. låter bli att rapportera eller lämnar ofullständig eller felaktig information till Finansinspektionen när det gäller data som avses i artikel 430a i tillsyns- förordningen, 7. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om en stor exponering i strid med artikel 394.1 i tillsynsförordningen, 8. låter bli att lämna information till Finansinspektionen eller lämnar ofullständig eller felaktig information om likviditet i strid med artikel 415.1 och 415.2 i tillsynsförordningen, 9. låter bli att lämna uppgifter till Finansinspektionen eller lämnar ofullständig eller felaktig information om sin bruttosoliditet i strid med artikel 430.1 och 430.2 i tillsynsförordningen, 10. vid upprepade tillfällen eller systematiskt låter bli att hålla likvida till- gångar i strid med artikel 412 i tillsynsförordningen, 11. utsätter sig för en exponering som överskrider gränserna enligt artikel 395 i tillsynsförordningen, 12. är exponerat för kreditrisken i en värdepapperiseringsposition utan att uppfylla villkoren i artikel 405 i tillsynsförordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med någon av artiklarna 431.1–431.3 och 451.1 i tillsyns- förordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets kapitalbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av lagen (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism eller föreskrifter som har meddelats med stöd av den lagen, 16. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av Europaparlamentets och rådets förordning (EU) 2023/1113 av den 31 maj 2023 om uppgifter som ska åtfölja överföringar av medel och vissa kryptotillgångar och om ändring av direktiv (EU) 2015/849, 17. har tillåtit en styrelseledamot, verkställande direktören eller ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i institutet trots att kraven i 3 kap. 2 § första stycket 4 eller 5, 10 kap. 8 a–8 c §§ eller 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 3 inte är uppfyllda, 18. i strid med 6 a kap. 1 eller 2 § låter bli att upprätta eller lämna in en åter- hämtningsplan eller en koncernåterhämtningsplan, 19. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finansiellt stöd ska lämnas, 20. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finans- inspektionen om institutet fallerar eller sannolikt kommer att fallera, 21. inte uppfyller kravet på kapitalbas och kvalificerade skulder enligt 4 kap. lagen (2015:1016) om resolution eller i strid med 28 kap. 1 § samma lag låter bli att lämna begärda upplysningar till Riksgäldskontoret, 22. är ett moderföretag enligt artikel 4.1.15 i tillsynsförordningen och inte uppfyller kraven i del tre, fyra, sex eller sju i den förordningen eller 2 kap. 1 eller 2 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag på grupp- eller undergruppsnivå, 23. omfattas av tillståndsplikt enligt lagen (2003:1223) om utgivning av säkerställda obligationer och a) har fått tillstånd att ge ut säkerställda obligationer genom att lämna falska uppgifter eller på något annat otillbörligt sätt, b) driver verksamhet med säkerställda obligationer utan tillstånd, c) ger ut säkerställda obligationer som inte uppfyller 3 kap. 1, 2, 3, 4, 5, 6, 7, 10, 11 eller 15 § eller 16 § andra stycket lagen om utgivning av säker- ställda obligationer, d) låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med 3 kap. 16 § första stycket lagen om utgivning av säkerställda obligationer, eller e) vid upprepade tillfällen eller systematiskt låter bli att hålla likvida tillgångar i en sådan likviditetsbuffert som avses i 3 kap. 9 a § lagen om utgivning av säkerställda obligationer, 24. låter bli att lämna uppgifter om sin verksamhet med säkerställda obligationer till Finansinspektionen eller lämnar ofullständiga eller felaktiga uppgifter i strid med 13 kap. 3 §, eller 25. har åsidosatt sina skyldigheter enligt någon av artiklarna 5–10, 11.1–11.10, 12–14, 16.1, 16.2, 17, 18.1, 18.2, 19.1, 19.3, 19.4, 23–25, 26.1–26.8, 27, 28.1–28.8, 29, 30.1–30.4, 31.12 eller 45 i Europaparlamentets och rådets förordning (EU) 2022/2554. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den personen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske bara om institutets överträdelse är allvarlig och den fysiska personen i fråga uppsåtligen eller av grov oaktsamhet orsakat överträdelsen. Ingripande får ske genom en eller båda av följande sanktioner: 1. beslut att personen i fråga under en viss tid, lägst tre och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "5 Senaste lydelse 2024:1284. (PDF-sida 2)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -9855,7 +10490,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Finansinspektionen ska ingripa mot någon som ingår i ett kredit- instituts styrelse eller är dess verkställande direktör, eller ersättare för någon av dem, om kreditinstitutet 1. har fått tillstånd att driva bank- eller finansieringsrörelse genom att lämna falska uppgifter eller på annat otillbörligt sätt, 2. i strid med 14 kap. 4 § första stycket låter bli att till Finansinspektionen anmäla sådana förvärv och avyttringar som avses där, 3. i strid med 14 kap. 4 § tredje stycket låter bli att till Finansinspektionen anmäla namnen på de ägare som har ett kvalificerat innehav av aktier eller andelar i institutet samt storleken på innehaven, 4. inte uppfyller kraven i 6 kap. 1, 2, 2 b–3 b, 4, 4 a, 4 c eller 5 § eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 5, eller kraven som ställs upp i lagen (2026:226) om begränsning av bostadskrediter, 5. vidtar en åtgärd som kräver tillstånd av Finansinspektionen enligt denna lag eller tillsynsförordningen a) utan att ha ett sådant tillstånd, b) med stöd av ett tillstånd som kreditinstitutet har fått genom att lämna falska uppgifter, eller c) där åtgärden inte uppfyller kraven för tillståndet, 6. inte uppfyller kraven på a) sammansättning, villkor, justeringar och avdrag för kapitalbas enligt del två i tillsynsförordningen, eller b) kapitalbas enligt artikel 92.1 i tillsynsförordningen, 7. inte uppfyller kraven för datainsamling och styrning i del tre, avdel- ning III, kapitel 2 i tillsynsförordningen, 8. inte uppfyller kraven för riskvägda exponeringsbelopp, kapitalbaskrav och styrformer i del tre, avdelningarna II–VI i tillsynsförordningen, 9. låter bli att lämna uppgifter till Finansinspektionen eller lämnar ofull- ständig eller felaktig information i strid med någon av artiklarna 430.1–430.3 och 430a i tillsynsförordningen, 10. i strid med a) artikel 412 i tillsynsförordningen vid upprepade tillfällen eller syste- matiskt låter bli att hålla likvida tillgångar, eller b) artikel 413 eller 428b i tillsynsförordningen låter bli att hålla en stabil nettofinansieringskvot, 11. inte uppfyller kraven för stora exponeringar mot en kund eller en grupp av kunder med inbördes anknytning enligt bestämmelserna i del fyra i tillsynsförordningen, 12. inte uppfyller kraven för beräkning av likviditetstäckningskvoten och den stabila nettofinansieringskvoten i del sex, avdelningarna I och IV i till- synsförordningen och delegerade akter som antagits med stöd av artikel 460.1 i den förordningen, 13. låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med någon av artiklarna 431.1–431.3 och 451.1 i tillsyns- förordningen, 14. gör betalningar till innehavare av instrument som ingår i institutets kapitalbas i strid med 8 kap. 3 och 4 §§ lagen (2014:966) om kapitalbuffertar eller artikel 28, 51 eller 63 i tillsynsförordningen, när dessa artiklar förbjuder sådana betalningar till innehavare av instrument som ingår i kapitalbasen, 15. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av lagen (2017:630) om åtgärder mot penningtvätt och finansi- ering av terrorism eller föreskrifter som har meddelats med stöd av den lagen, 16. har befunnits ansvarigt för en allvarlig, upprepad eller systematisk överträdelse av Europaparlamentets och rådets förordning (EU) 2023/1113 av den 31 maj 2023 om uppgifter som ska åtfölja överföringar av medel och vissa kryptotillgångar och om ändring av direktiv (EU) 2015/849, 17. har tillåtit en styrelseledamot, verkställande direktören eller en ersättare för någon av dem att åta sig ett sådant uppdrag i institutet eller kvarstå i institutet trots att kraven i 3 kap. 2 § första stycket 4 a eller 5, 10 kap. 8 a–8 c §§ eller 12 kap. 6 a–6 c §§ eller i föreskrifter som har meddelats med stöd av 16 kap. 1 § 3 inte är uppfyllda, 18. i strid med 6 a kap. 1 eller 2 § låter bli att upprätta eller lämna in en återhämtningsplan eller en koncernåterhämtningsplan, 19. i strid med 6 b kap. 11 § låter bli att anmäla att koncerninternt finan- siellt stöd ska lämnas, 20. i strid med 13 kap. 4 a och 5 a §§ låter bli att underrätta Finans- inspektionen om institutet fallerar eller sannolikt kommer att fallera, 21. inte uppfyller kravet på kapitalbas och kvalificerade skulder enligt 4 kap. lagen (2015:1016) om resolution eller i strid med 28 kap. 1 § samma lag låter bli att lämna begärda upplysningar till Riksgäldskontoret, 22. är ett moderföretag enligt artikel 4.1.15 i tillsynsförordningen och inte uppfyller kraven i del tre, fyra, sex eller sju i den förordningen eller 2 kap. 1 eller 2 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag på grupp- eller undergruppsnivå, 23. omfattas av tillståndsplikt enligt lagen (2003:1223) om utgivning av säkerställda obligationer och a) har fått tillstånd att ge ut säkerställda obligationer genom att lämna falska uppgifter eller på något annat otillbörligt sätt, b) driver verksamhet med säkerställda obligationer utan tillstånd, c) ger ut säkerställda obligationer som inte uppfyller 3 kap. 1, 2, 3, 4, 5, 6, 7, 10, 11 eller 15 § eller 16 § andra stycket lagen om utgivning av säker- ställda obligationer, d) låter bli att lämna information eller lämnar ofullständig eller felaktig information i strid med 3 kap. 16 § första stycket lagen om utgivning av säkerställda obligationer, eller e) vid upprepade tillfällen eller systematiskt låter bli att hålla likvida till- gångar i en sådan likviditetsbuffert som avses i 3 kap. 9 a § lagen om utgiv- ning av säkerställda obligationer, 24. låter bli att lämna uppgifter om sin verksamhet med säkerställda obliga- tioner till Finansinspektionen eller lämnar ofullständiga eller felaktiga upp- gifter i strid med 13 kap. 3 §, 25. har åsidosatt sina skyldigheter enligt någon av artiklarna 5–10, 11.1– 11.10, 12–14, 16.1, 16.2, 17, 18.1, 18.2, 19.1, 19.3, 19.4, 23–25, 26.1–26.8, 27, 28.1–28.8, 29, 30.1–30.4, 31.12 eller 45 i Europaparlamentets och rådets förordning (EU) 2022/2554, 26. inte uppfyller kraven för beräkning av bruttosoliditetsgraden i del sju i tillsynsförordningen, eller 27. låter bli att ansöka om tillstånd för eller att underrätta om något av följande enligt 1 a kap. 8, 20, 21, 27, 36, 38 eller 47 § lagen om särskild till- syn över kreditinstitut och värdepappersbolag: a) tillstånd för förvärv av väsentligt innehav eller underrättelse om avytt- ring av väsentligt innehav, b) tillstånd för väsentlig överföring av tillgångar eller skulder, c) tillstånd för verkställande av fusions- eller delningsplan. Om en sådan person som anges i första stycket omfattas av tillstånds- eller underrättelseskyldighet enligt 14 kap. 1 eller 3 § för förvärv eller avyttring av aktier eller andelar i institutet, ska första stycket 2 och 3 inte gälla för den personen i fråga om dessa aktier eller andelar. Ett ingripande enligt första stycket får ske bara om institutets överträdelse är allvarlig och den fysiska personen i fråga uppsåtligen eller av grov oaktsamhet orsakat överträdelsen. Ingripande får ske genom en eller båda av följande sanktioner: 1. beslut att personen i fråga under en viss tid, lägst tre och högst tio år, inte får vara styrelseledamot eller verkställande direktör i ett kreditinstitut, eller ersättare för någon av dem, eller 2. beslut om sanktionsavgift.",
-    "lastPage": 12
+    "lastPage": 12,
+    "footnotes": [
+     "22 Senaste lydelse 2026:227. (PDF-sida 10)"
+    ]
    }
   },
   "K15P1b": {
@@ -9892,7 +10530,10 @@ window.bankrattKallor.lbf = {
     "to": "K15P1c",
     "effective": "2015-05-01",
     "extract": "Vid valet av sanktion ska Finansinspektionen ta hänsyn till hur all- varlig överträdelsen är och hur länge den pågått. Särskild hänsyn ska tas till överträdelsens art, överträdelsens konkreta och potentiella effekter på det finansiella systemet, skador som uppstått och graden av ansvar. Finansinspektionen får avstå från ingripande om en överträdelse är ringa eller ursäktlig, om kreditinstitutet gör rättelse eller om den fysiska personen verkat för att institutet gör rättelse eller om någon annan myndighet har vidta- git åtgärder mot institutet eller den fysiska personen och dessa åtgärder be- döms tillräckliga.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "5 Senaste lydelse av tidigare 1 a § 2014:982. (PDF-sida 3)"
+    ]
    }
   },
   "K15P1c": {
@@ -9929,7 +10570,10 @@ window.bankrattKallor.lbf = {
     "to": "K15P1d",
     "effective": "2015-05-01",
     "extract": "Utöver det som anges i 1 b § ska i försvårande riktning beaktas om kreditinstitutet eller den fysiska personen tidigare har begått en överträdelse. Vid denna bedömning bör särskild vikt fästas vid om överträdelserna är lik- artade och den tid som har gått mellan de olika överträdelserna. I förmildrande riktning ska beaktas om 1. institutet eller den fysiska personen i väsentlig mån genom ett aktivt samarbete har underlättat Finansinspektionens utredning, och 2. institutet snabbt upphört med överträdelsen eller den fysiska personen snabbt verkat för att överträdelsen ska upphöra, sedan den anmälts till eller påtalats av Finansinspektionen.",
-    "lastPage": 4
+    "lastPage": 4,
+    "footnotes": [
+     "6 Senaste lydelse av tidigare 1 b § 2014:982. (PDF-sida 3)"
+    ]
    }
   },
   "K15P1d": {
@@ -9991,7 +10635,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2017-08-02",
     "extract": "Sanktionsavgiften för en fysisk person ska fastställas till högst det högsta av 1. ett belopp som per den 17 juli 2013 i svenska kronor motsvarade fem miljoner euro, eller 2. två gånger den vinst som den fysiska personen gjort till följd av regel- överträdelsen, om beloppet går att fastställa. Avgiften tillfaller staten.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "8 Senaste lydelse 2015:184. (PDF-sida 3)"
+    ]
    }
   },
   "K15P9a": {
@@ -10083,7 +10730,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2024-01-01",
     "extract": "Ett sanktionsföreläggande enligt 9 a § är utan verkan, om föreläg- gandet inte har delgetts den som det riktas mot inom två år från den tidpunkt då överträdelsen ägde rum. I ett sådant fall får inte heller någon sanktion enligt 9 c § första stycket beslutas.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2015:184. (PDF-sida 1)"
+    ]
    }
   },
   "K13P4a": {
@@ -10287,7 +10937,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2018-02-01",
     "extract": "Av innehållet i en återhämtningsplan och en koncernåterhämtningsplan ska det framgå att 1. de åtgärder som identifieras rimligen kan förväntas leda till att kredit- institutet eller koncernen kan bevara eller återställa sin finansiella ställning och livskraft, och 2. planen och de åtgärder som identifieras i den rimligen kan förväntas bli genomförda snabbt och effektivt vid finansiell stress och utan att leda till en allvarlig störning i det finansiella systemet. En återhämtningsplan och en koncernåterhämtningsplan ska innehålla de ytterligare uppgifter som framgår av föreskrifter som meddelats med stöd av 16 kap. 1 § 6 eller tekniska standarder beslutade av Europeiska kommis- sionen enligt artikel 5.10 i krishanteringsdirektivet. De åtgärder som identifieras i en återhämtningsplan och en koncernåter- hämtningsplan får inte leda till att det uppkommer väsentliga hinder mot att rekonstruera eller avveckla ett kreditinstitut eller, i förekommande fall, ett annat koncernföretag som omfattas av planen.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "2 Senaste lydelse 2015:1029. (PDF-sida 1)"
+    ]
    },
    "2018:1791": {
     "register": true,
@@ -10303,7 +10956,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2019-09-01",
     "extract": "Av innehållet i en återhämtningsplan och en koncernåterhämtnings- plan ska det framgå att 1. de åtgärder som identifieras rimligen kan förväntas leda till att kredit- institutet eller koncernen kan bevara eller återställa sin finansiella ställning och livskraft, och 2. planen och de åtgärder som identifieras i den rimligen kan förväntas bli genomförda snabbt och effektivt vid finansiell stress och utan att leda till en allvarlig störning i det finansiella systemet. En återhämtningsplan och en koncernåterhämtningsplan ska innehålla de ytterligare uppgifter som framgår av föreskrifter som meddelats med stöd av 16 kap. 1 § 7 eller tekniska standarder beslutade av Europeiska kommissio- nen enligt artikel 5.10 i krishanteringsdirektivet. De åtgärder som identifieras i en återhämtningsplan och en koncernåter- hämtningsplan får inte leda till att det uppkommer väsentliga hinder mot att rekonstruera eller avveckla ett kreditinstitut eller, i förekommande fall, ett annat koncernföretag som omfattas av planen.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2017:1342. (PDF-sida 1)"
+    ]
    },
    "2026:227": {
     "register": true,
@@ -10320,7 +10976,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-04-01",
     "extract": "Av innehållet i en återhämtningsplan och en koncernåterhämtnings- plan ska det framgå att 1. de åtgärder som identifieras rimligen kan förväntas leda till att kredit- institutet eller koncernen kan bevara eller återställa sin finansiella ställning och livskraft, och 2. planen och de åtgärder som identifieras i den rimligen kan förväntas bli genomförda snabbt och effektivt vid finansiell stress och utan att leda till en allvarlig störning i det finansiella systemet. En återhämtningsplan och en koncernåterhämtningsplan ska innehålla de ytterligare uppgifter som framgår av föreskrifter som meddelats med stöd av 16 kap. 1 § 6 eller tekniska standarder beslutade av Europeiska kommis- sionen enligt artikel 5.10 i krishanteringsdirektivet. De åtgärder som identifieras i en återhämtningsplan och en koncern- återhämtningsplan får inte leda till att det uppkommer väsentliga hinder mot att rekonstruera eller avveckla ett kreditinstitut eller, i förekommande fall, ett annat koncernföretag som omfattas av planen.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "4 Senaste lydelse 2018:1791. (PDF-sida 1)"
+    ]
    }
   },
   "K6aP4": {
@@ -10552,7 +11211,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2020-12-29",
     "extract": "Finansinspektionen ska godkänna ett avtal om koncerninternt finansi- ellt stöd, om stödet 1. i betydande grad avhjälper de finansiella svårigheterna i det företag som tar emot det, 2. syftar till att bevara eller återställa den finansiella stabiliteten i koncernen som helhet eller i något av företagen inom koncernen, och 3. inte äventyrar den finansiella stabiliteten i ett eller flera länder inom EES, i synnerhet inte i det land där det stödgivande företaget finns. Dessutom ska följande krav vara uppfyllda med avseende på det stöd- givande företaget: 1. Det kan antas att ersättningen för stödet kommer att betalas och, om det avser ett lån, även kapitalbeloppet återbetalas. Om stödet ges i form av en garanti eller annan slags säkerhet, tillämpas samma villkor på den skuld som uppkommer ifall garantin eller säkerheten utlöses. 2. Det finansiella stödet ges på sådana villkor att det stödgivande före- tagets intressen gynnas. 3. Likviditeten eller solvensen i det stödgivande företaget äventyras inte till följd av tillhandahållandet av det finansiella stödet. 4. Det stödgivande företaget uppfyller de krav som gäller avseende kapi- talbas och likviditet i kapitaltäckningsdirektivet samt de övriga krav som gäller enligt artikel 104a i samma direktiv vid tidpunkten för det finansiella stödet. 5. Det stödgivande företaget uppfyller de krav som gäller för stora expo- neringar. 6. Det finansiella stödet leder inte till att de krav som anges i 4 eller 5 inte uppfylls. 7. Möjligheten till resolution av det stödgivande företaget äventyras inte till följd av det finansiella stödet. Finansinspektionen får bevilja undantag från kraven i andra stycket 4 och 5.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "4 Senaste lydelse 2015:1029. (PDF-sida 1)"
+    ]
    }
   },
   "K6bP5": {
@@ -10785,7 +11447,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2030-01-10",
     "extract": "Styrelsen i varje företag som ingått ett avtal om koncerninternt finansiellt stöd ska offentliggöra att företaget ingått ett sådant avtal och vilka som är parter i avtalet. Styrelsen ska även offentliggöra en översiktlig beskrivning av avtalsinnehållet. Den information som offentliggörs ska samtidigt lämnas till Finansinspektionen. Styrelsen ska minst en gång om året uppdatera den information som offentliggörs.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2015:1029. (PDF-sida 1)"
+    ]
    }
   },
   "K15aP1": {
@@ -11012,7 +11677,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-07-01",
     "extract": "Bestämmelserna om investerande medlemmar i lagen (2018:672) om ekonomiska föreningar gäller inte för kreditmarknadsföreningar.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "4 Senaste lydelse 2016:117. (PDF-sida 1)"
+    ]
    }
   },
   "K6P3b": {
@@ -11049,7 +11717,10 @@ window.bankrattKallor.lbf = {
     "event": "Förra paragrafen upphävd. Numret återanvänt",
     "effective": "2026-04-01",
     "extract": "Ett kreditinstituts rörelse ska drivas på ett sådant sätt att institutet vid kreditgivning till icke-finansiella företag inte bidrar till finansiella obalanser på kreditmarknaden.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse av tidigare 6 kap. 3 c § 2017:1342. (PDF-sida 1)"
+    ]
    }
   },
   "K10P8d": {
@@ -11150,7 +11821,10 @@ window.bankrattKallor.lbf = {
     "page": 2,
     "effective": "2018-07-01",
     "extract": "I fråga om revisionsutskott ska en kreditmarknadsförening anses som en sådan ekonomisk förening som avses i 7 kap. 47 § lagen (2018:672) om ekonomiska föreningar.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "5 Senaste lydelse 2016:437. (PDF-sida 2)"
+    ]
    },
    "2024:356": {
     "register": true,
@@ -11167,7 +11841,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2024-07-01",
     "extract": "I fråga om revisionsutskott ska en kreditmarknadsförening anses som en sådan ekonomisk förening som avses i 7 kap. 47 § lagen (2018:672) om ekonomiska föreningar. Vid tillämpningen av bestämmelsen om revisionsutskottets uppgifter i 7 kap. 48 § lagen om ekonomiska föreningar ska det som sägs om finansiell rappor- tering och revision även omfatta hållbarhetsrapportering och granskning av en hållbarhetsrapport.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "4 Senaste lydelse 2018:725. (PDF-sida 1)"
+    ]
    }
   },
   "K12P9b": {
@@ -11193,7 +11870,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-07-01",
     "extract": "I fråga om uppdragstid för revisorn ska en kreditmarknadsförening anses som en sådan ekonomisk förening som avses i 8 kap. 54 § lagen (2018:672) om ekonomiska föreningar. Möjligheten enligt den paragrafen att förlänga revisionsuppdraget till högst tjugo eller tjugofyra år gäller dock inte uppdrag i en kreditmarknadsförening.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "9 Senaste lydelse 2016:437. (PDF-sida 2)"
+    ]
    }
   },
   "K12P9c": {
@@ -11219,7 +11899,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-07-01",
     "extract": "I fråga om revisionsberättelsens innehåll ska en kreditmarknads- förening anses som en sådan ekonomisk förening som avses i 8 kap. 56– 59 §§ lagen (2018:672) om ekonomiska föreningar.",
-    "lastPage": 2
+    "lastPage": 2,
+    "footnotes": [
+     "10 Senaste lydelse 2016:437. (PDF-sida 2)"
+    ]
    }
   },
   "K12P9d": {
@@ -11245,7 +11928,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-07-01",
     "extract": "I fråga om koncernrevision ska en kreditmarknadsförening anses som en sådan ekonomisk förening som avses i 8 kap. 60 § lagen (2018:672) om ekonomiska föreningar.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "11 Senaste lydelse 2016:437. (PDF-sida 3)"
+    ]
    }
   },
   "K12P11a": {
@@ -11271,7 +11957,10 @@ window.bankrattKallor.lbf = {
     "note": true,
     "effective": "2018-07-01",
     "extract": "I fråga om en domstols entledigande av revisorn ska en kredit- marknadsförening anses som en sådan ekonomisk förening som avses i 8 kap. 55 § lagen (2018:672) om ekonomiska föreningar.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "12 Senaste lydelse 2016:437. (PDF-sida 3)"
+    ]
    }
   },
   "K12P11b": {
@@ -11398,7 +12087,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2024-07-01",
     "extract": "Vid tillämpningen av 17 kap. 11 § lagen (2018:672) om ekonomiska föreningar ska det som där sägs i första stycket 2 och 3 om 8 kap. 3 och 16 §§ årsredovisningslagen (1995:1554) i stället avse 8 kap. 5 och 8 §§ lagen (1995:1559) om årsredovisning i kreditinstitut och värdepappersbolag. Det som föreskrivs om likvidation i 17 kap. 11 § lagen om ekonomiska föreningar ska också gälla när kreditmarknadsföreningen inte har kommit in med en granskningsberättelse eller en granskningsberättelse för koncernen. Vad som sägs i 17 kap. 29 § samma lag om att redovisningen och revisions- berättelsen ska läggas fram på en föreningsstämma så snart som möjligt ska även gälla granskningsberättelsen.",
-    "lastPage": 3
+    "lastPage": 3,
+    "footnotes": [
+     "6 Senaste lydelse 2018:725. (PDF-sida 3)"
+    ]
    }
   },
   "K12P12b": {
@@ -11488,7 +12180,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2024-07-01",
     "extract": "Det som enligt 12 kap. 1–4 och 6–20 a §§ gäller för kreditmarknads- föreningar ska även gälla för medlemsbanker. Det som föreskrivs om Bolagsverket i 7 kap. 8, 30 och 38 §§ lagen (2018:672) om ekonomiska föreningar ska, i fråga om medlemsbanker, i stället gälla Finansinspektionen. När den lagen tillämpas på medlemsbanker ska hänvisningar till förenings- registret i stället avse bankregistret.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "3 Senaste lydelse 2020:671. (PDF-sida 1)"
+    ]
    },
    "2026:1064": {
     "register": true,
@@ -11505,7 +12200,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Det som enligt 12 kap. 1–4, 6–12 b, 20 och 20 a §§ gäller för kredit- marknadsföreningar ska även gälla för medlemsbanker. Det som föreskrivs om Bolagsverket i 7 kap. 8, 30 och 38 §§ lagen (2018:672) om ekonomiska föreningar ska, i fråga om medlemsbanker, i stället gälla Finansinspektionen. När den lagen tillämpas på medlemsbanker ska hänvisningar till förenings- registret i stället avse bankregistret.",
-    "lastPage": 6
+    "lastPage": 6,
+    "footnotes": [
+     "10 Senaste lydelse 2024:356. (PDF-sida 6)"
+    ]
    }
   },
   "K10aP2": {
@@ -11739,7 +12437,10 @@ window.bankrattKallor.lbf = {
     ],
     "effective": "2026-07-01",
     "extract": "Bedömningsperioden enligt 2 b § ska förlängas om det samtidigt med en prövning av om ett kreditinstituts ägare uppfyller lämplighetskraven enligt detta kapitel pågår en prövning av en ansökan om godkännande av eller undantag från kravet på godkännande för ett finansiellt holdingföretag eller ett blandat finansiellt holdingföretag enligt 1 a kap. 2–7 §§ lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag. Bedömningsperioden löper då till dess att ett beslut i ärendet om godkännande eller undantag från kravet på godkännande har meddelats.",
-    "lastPage": 9
+    "lastPage": 9,
+    "footnotes": [
+     "20 Senaste lydelse 2020:1209. (PDF-sida 9)"
+    ]
    }
   },
   "K10P30a": {
@@ -12207,7 +12908,10 @@ window.bankrattKallor.lbf = {
     "from": "K6P2b",
     "effective": "2025-01-17",
     "extract": "En anställd hos ett kreditinstitut som har gjort en anmälan till Finans- inspektionen eller Europeiska värdepappers- och marknadsmyndigheten om misstänkta överträdelser av bestämmelser som gäller för verksamheten får inte göras ansvarig för att ha åsidosatt någon tystnadsplikt, om anmälaren hade anledning att anta att en överträdelse hade skett. Detsamma gäller om en anställd har gjort en anmälan via det rapporterings- system som avses i 2 b §.",
-    "lastPage": 1
+    "lastPage": 1,
+    "footnotes": [
+     "4 Senaste lydelse av tidigare 2 b § 2016:893. (PDF-sida 1)"
+    ]
    }
   },
   "K1P10b": {
@@ -12317,7 +13021,8 @@ window.bankrattKallor.lbf = {
   "skrivelser": 85,
   "unika": 537,
   "utdrag": 693,
-  "propositioner": 76
+  "propositioner": 76,
+  "noter": 262
  },
  "related": {
   "2004:297": [

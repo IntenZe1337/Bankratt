@@ -8,6 +8,9 @@ window.bankrattLagar = {
   "checked": "2026-12-18",
   "version": "2026:1080",
   "example": "13:3",
+  "historyOnly": [
+   "K10P25b"
+  ],
   "acts": [
    "2004:297",
    "2004:444",

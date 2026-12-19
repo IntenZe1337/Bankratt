@@ -1,6 +1,7 @@
 {
   "slug": "lbf",
   "example": "13:3",
+  "historyOnly": ["K10P25b"],
   "name": "Lag (2004:297) om bank- och finansieringsrörelse",
   "abbr": "LBF",
   "sfs": "2004:297",

@@ -12,7 +12,7 @@ from datetime import date
 import requests
 from bs4 import BeautifulSoup
 
-__version__ = "2026.12.19"
+__version__ = "2026.12.19.post1"
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "lagar"
@@ -314,6 +314,14 @@ def build(cfg, cache):
         k: cfg[k]
         for k in ("slug", "name", "abbr", "url", "sfs", "checked", "version", "example")
     }
+    if "historyOnly" in cfg:
+        legacy = cfg["historyOnly"]
+        if not isinstance(legacy, list) or any(
+            not re.fullmatch(r"K\d+[a-z]?P\d+[a-z]?", item) or item in ids
+            for item in legacy
+        ):
+            raise ValueError("Granska äldre paragrafnummer")
+        meta["historyOnly"] = legacy
     meta["acts"] = list(records)
     meta["terms"] = term_index
     meta["forms"] = cfg.get("forms", {})
