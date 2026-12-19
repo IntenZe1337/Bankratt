@@ -1169,8 +1169,10 @@ window.bankrattFFFS = {
    "series": "FFFS",
    "title": "Föreskrifter och allmänna råd om verksamhet med bostadskrediter",
    "url": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/2016/201629/",
-   "status": "active",
-   "type": "Grundförfattning"
+   "status": "repealed",
+   "type": "Grundförfattning",
+   "repealedOn": "2026-11-20",
+   "repealedBy": "2026:31"
   },
   {
    "id": "2016:25",
@@ -1639,7 +1641,9 @@ window.bankrattFFFS = {
    "title": "Föreskrifter och allmänna råd om årsredovisning i kreditinstitut och värdepappersbolag",
    "url": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/2008/200825/",
    "status": "active",
-   "type": "Grundförfattning"
+   "type": "Grundförfattning",
+   "repealedOn": "2027-01-01",
+   "repealedBy": "2026:38"
   },
   {
    "id": "2007:26",
@@ -3394,6 +3398,39 @@ window.bankrattFFFS = {
    "url": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/198722/",
    "status": "repealed",
    "type": "Grundförfattning"
+  },
+  {
+   "id": "2026:31",
+   "series": "FFFS",
+   "type": "Grundförfattning",
+   "url": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/2026/202631/",
+   "title": "Finansinspektionens föreskrifter och allmänna råd om verksamhet med bostadskrediter och vissa andra konsumentkrediter",
+   "status": "active",
+   "effective": "2026-11-20",
+   "original": "https://www.fi.se/contentassets/a68a09ad9a074ede81a5483e6e759999/fs2631.pdf#page=21",
+   "replaces": "2016:29"
+  },
+  {
+   "id": "2026:36",
+   "series": "FFFS",
+   "type": "Grundförfattning",
+   "url": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/2026/202636/",
+   "title": "Finansinspektionens föreskrifter om företags rapportering av krediter",
+   "status": "upcoming",
+   "effective": "2027-12-01",
+   "original": "https://www.fi.se/contentassets/e4b9d24ad14243c69bebacc2e0dfeabd/fs2636.pdf#page=1",
+   "registerDate": "2026-12-01"
+  },
+  {
+   "id": "2026:38",
+   "series": "FFFS",
+   "type": "Grundförfattning",
+   "url": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/2026/202638/",
+   "title": "Föreskrifter och allmänna råd om årsredovisning i kreditinstitut och värdepappersbolag",
+   "status": "upcoming",
+   "effective": "2027-01-01",
+   "original": "https://www.fi.se/contentassets/6d0e58a2a6d64a0d954c1ef50d96bb45/fs2638.pdf#page=29",
+   "replaces": "2008:25"
   }
  ]
 };

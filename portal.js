@@ -278,7 +278,7 @@
       return (window.bankrattFFFS?.rows||[])
         .filter(row=>(row.series+row.id).toLowerCase()===code)
         .map(row=>[row.series+' '+row.id+' · '+row.title,
-          'Finansinspektionen · '+(row.status==='active'?'Gällande':'Upphävd'),row.url]);
+          'Finansinspektionen · '+(window.bankrattFFFS.statusText?.(row)||'Se FI:s register'),row.url]);
     }
     if (q==='forvaltningslagen' || q==='forvaltningslag') return byEnd('#fl');
     if (q === 'tillsynslagen' || q === '2014 968') return links.filter(x => x[2] === law);

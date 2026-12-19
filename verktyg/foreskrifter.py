@@ -2,6 +2,7 @@
 
 import argparse
 from datetime import date
+from hashlib import sha256
 import json
 from pathlib import Path
 import re
@@ -12,7 +13,7 @@ from uuid import uuid4
 import requests
 from bs4 import BeautifulSoup
 
-__version__ = "2026.12.19"
+__version__ = "2026.12.19.post1"
 
 OUT = Path(__file__).resolve().parents[1] / "foreskrifter-data.js"
 HOST = "https://www.fi.se"
@@ -28,6 +29,29 @@ SOURCES = {
 # FI:s söklista saknar serie. Dessa två originaltryck är utgivna i BFFS.
 BFFS = {"1991/b199116/": "1991:16", "198722/": "1987:22"}
 PREFIX = "window.bankrattFFFS = "
+# Bankrelevanta grundförfattningar som saknades i FI:s kategori 2026-12-19.
+# Ikraftträdande, sida och upphävande kontrollerade i respektive originaltryck.
+# För 2026:36 anges fel årtal i registerraden. Stoppa om ett tryck byts ut.
+EXTRA = {
+    "2026:31": (
+        "2026-11-20",
+        21,
+        "2016:29",
+        "42d79fa65fe4e46b68eac8c1dac85dd58e361af0b4f45c32bd051202c9779e27",
+    ),
+    "2026:36": (
+        "2027-12-01",
+        1,
+        None,
+        "30eb20ecf3f8ba1771168c1c90bd6e542d338d1cf4d39bb88cab68257aa6bc71",
+    ),
+    "2026:38": (
+        "2027-01-01",
+        29,
+        "2008:25",
+        "b9dc6af18155687b8b65ba702a6278a5fdede309e5684b05045c4fad2983b284",
+    ),
+}
 
 
 def fetch(url):
@@ -125,7 +149,68 @@ def save(path, raw):
         temp.unlink(missing_ok=True)
 
 
-def collect(cache):
+def supplement(rows, cache, day):
+    bases = {r["id"]: r for r in rows if r["series"] == "FFFS"}
+    for key, (start, page, old, digest) in EXTRA.items():
+        number = key.replace(":", "")
+        url = f"{HOST}{SEARCH}{key[:4]}/{number}/"
+        path = cache / (key.replace(":", "-") + ".html")
+        raw = path.read_bytes() if path.exists() else fetch(url)
+        doc = BeautifulSoup(raw.decode("utf-8-sig"), "html.parser")
+        heading, title = doc.select_one("main h1"), doc.select_one("main h2")
+        link = doc.select_one(f'main a[href$="/fs{number[2:]}.pdf"]')
+        if (
+            not heading
+            or heading.get_text(strip=True) != "FFFS " + key
+            or not title
+            or not title.get_text(strip=True)
+            or not link
+            or not link["href"].startswith("/contentassets/")
+        ):
+            raise ValueError(f"Granska FI:s detaljsida för {key}")
+        lead = title.find_next_sibling().get_text(" ", strip=True)
+        if lead != "Gäller från " + start and not (
+            key == "2026:36" and lead == "Gäller från 2026-12-01"
+        ):
+            raise ValueError(f"Kontrollera status för {key} hos FI, {lead}")
+        save(path, raw)
+        pdf = HOST + link["href"]
+        path = path.with_suffix(".pdf")
+        raw = path.read_bytes() if path.exists() else fetch(pdf)
+        if sha256(raw).hexdigest() != digest:
+            raise ValueError(f"Ändrat originaltryck för {key}, granska datum och sida")
+        save(path, raw)
+        # Om FI senare lägger till posten i bankfiltret används samma rad.
+        row = bases.get(key)
+        if row is None:
+            row = dict(id=key, series="FFFS", type="Grundförfattning", url=url)
+            rows.append(row)
+        if (
+            row["type"] != "Grundförfattning"
+            or row["url"] != url
+            or row.get("status") == "repealed"
+        ):
+            raise ValueError(f"Kontrollera ändrad registerpost för {key}")
+        row.update(
+            title=" ".join(title.text.split()),
+            status="active" if day >= start else "upcoming",
+            effective=start,
+            original=f"{pdf}#page={page}",
+        )
+        if lead != "Gäller från " + start:
+            row["registerDate"] = lead.split()[-1]
+        if old:
+            prior = bases.get(old)
+            if not prior or prior["type"] != "Grundförfattning":
+                raise ValueError(f"Kontrollera grundförfattning {old}")
+            row["replaces"] = old
+            prior.update(repealedOn=start, repealedBy=key)
+            if day >= start:
+                prior["status"] = "repealed"
+        print(f"FFFS {key}, ikraftträdande {start} enligt originaltryck s. {page}")
+
+
+def collect(cache, day):
     rows = []
     for status, url in SOURCES.items():
         page = cache / f"{status}.html"
@@ -134,6 +219,7 @@ def collect(cache):
         save(page, raw)
         print(f"Bank och kredit ({status}), {len(result)} bekräftade träffar")
         rows.extend(result)
+    supplement(rows, cache, day.isoformat())
     keys = {(row["series"], row["id"]) for row in rows}
     links = {row["url"] for row in rows}
     if len(keys) != len(rows) or len(links) != len(rows):
@@ -156,6 +242,11 @@ def main():
     print(f"Källsidor i {cache.resolve()}", flush=True)
     stamp = cache / "datum.txt"
     pages = [cache / f"{status}.html" for status in SOURCES]
+    pages.extend(
+        cache / (key.replace(":", "-") + suffix)
+        for key in EXTRA
+        for suffix in (".html", ".pdf")
+    )
     if not stamp.exists():
         if any(page.exists() for page in pages):
             parser.error("Källsidor saknar uttagsdatum. Välj en ny katalog.")
@@ -163,7 +254,7 @@ def main():
     day = date.fromisoformat(stamp.read_text().strip())
     if day != date.today() and not all(page.exists() for page in pages):
         parser.error("Ofullständigt äldre uttag. Välj en ny katalog.")
-    rows = collect(cache)
+    rows = collect(cache, day)
     if args.check:
         # Jämför innehållet även när kontrollen görs efter publiceringsdagen.
         old = OUT.read_text("utf8")

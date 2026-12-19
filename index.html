@@ -11,16 +11,16 @@
 <link rel="icon" href="symbol.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="manrope.css">
 <link rel="stylesheet" href="portal.css?v=20261219182020">
-<link rel="stylesheet" href="foreskrifter.css?v=20261219192049">
+<link rel="stylesheet" href="foreskrifter.css?v=20261219213129">
 <script src="tema.js?v=20261219062400" defer></script>
 <script src="lagar/register.js?v=20261219192049" defer></script>
 <script src="lagar/uppslag.js?v=20261219192049" defer></script>
 <script src="lagar/eut.js?v=202612190307" defer></script>
 <script src="lagar/moduler.js?v=202612190307" defer></script>
 <script src="lagar/moduluppslag.js?v=202612190307" defer></script>
-<script src="foreskrifter-data.js?v=20261219192049" defer></script>
-<script src="foreskrifter.js?v=20261219192049" defer></script>
-<script src="portal.js?v=20261219192049" defer></script>
+<script src="foreskrifter-data.js?v=20261219213129" defer></script>
+<script src="foreskrifter.js?v=20261219213129" defer></script>
+<script src="portal.js?v=20261219213129" defer></script>
 </head>
 <body id="start">
 <a class="skip" href="#innehall">Till innehållet</a>
@@ -126,12 +126,13 @@
     <h3>Finansinspektionen · Bank och kredit</h3>
     <p id="fi-checked"></p>
    </div>
-   <p class="fi-note">Urval och status följer FI:s register. Även allmänna råd och regler som gäller flera områden ingår. Länkarna öppnar FI:s webbplats i en ny flik.</p>
+   <p class="fi-note">FI:s kategori Bank och kredit kompletteras med föreskrifter som saknas i filtret. Även allmänna råd ingår. Länkarna öppnar FI:s webbplats i en ny flik.</p>
    <p id="fi-fallback">Öppna FI:s register för <a href="https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/index?grundforfattning=true&amp;andringsforfattning=true&amp;active=true&amp;categoryId=94">gällande</a> eller <a href="https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/index?grundforfattning=true&amp;andringsforfattning=true&amp;canceled=true&amp;categoryId=94">upphävda föreskrifter</a>.</p>
    <div id="fi-catalog" hidden>
     <div class="fi-filters">
      <div class="fi-status" role="radiogroup" aria-label="Status för föreskrifter">
       <label><input type="radio" name="fi-status" value="active" checked><span>Gällande</span></label>
+      <label><input type="radio" name="fi-status" value="upcoming"><span>Kommande</span></label>
       <label><input type="radio" name="fi-status" value="repealed"><span>Upphävda</span></label>
       <label><input type="radio" name="fi-status" value="all"><span>Alla</span></label>
      </div>
@@ -144,6 +145,7 @@
     </div>
     <div class="fi-summary">
      <p role="status" id="fi-count" tabindex="-1"></p>
+     <button id="fi-other" type="button" hidden></button>
      <button id="fi-reset" type="button" hidden>Återställ filter</button>
     </div>
     <ul id="fi-list"></ul>
@@ -664,5 +666,5 @@
   </div>
  </section>
 </main>
-<footer class="wrap"><span>Bankrätt · Byggversion: 2026-12-19 19:20:49</span><span>Rättskällor och fördjupning</span></footer>
+<footer class="wrap"><span>Bankrätt · Byggversion: 2026-12-19 21:31:29</span><span>Rättskällor och fördjupning</span></footer>
 </body></html>

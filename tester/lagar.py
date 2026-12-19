@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post7"
+__version__ = "2026.12.19.post8"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -578,14 +578,42 @@ def bank_rules(browser, url):
     loc('.quick a[href="#foreskrifter"]').tap()
     expect(loc("#fi-count")).to_be_in_viewport()
     rows = page.evaluate("window.bankrattFFFS.rows")
-    assert len(rows) == len({row["url"] for row in rows}) == 398
+    assert len(rows) == len({row["url"] for row in rows}) == 401
     assert all(row["url"].startswith("https://www.fi.se/") for row in rows)
-    expect(loc("#fi-count")).to_have_text("1–10 av 215 träffar")
+    today = page.evaluate(
+        "new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'})"
+    )
+    active = sum(row["status"] == "active" for row in rows)
+    expect(loc("#fi-count")).to_have_text(f"1–10 av {active} träffar")
+    assert loc('input[value="active"]').is_checked()
+    for key, start in [
+        ("2026:31", "2026-11-20"),
+        ("2026:36", "2027-12-01"),
+        ("2026:38", "2027-01-01"),
+    ]:
+        (row,) = [row for row in rows if row["id"] == key]
+        assert row["effective"] == start
+        assert row["status"] == ("upcoming" if today < start else "active")
+        loc("#fi-search").fill(key)
+        if today < start:
+            expect(loc("#fi-other")).to_have_text("Visa under Kommande")
+            loc("#fi-other").tap()
+        expect(loc("#fi-list strong")).to_have_text("FFFS " + key)
+        expect(loc("#fi-list small")).to_contain_text(start)
+        expect(loc("#fi-list .fi-original")).to_have_attribute("href", row["original"])
+        loc("#fi-reset").tap()
+        loc("#q").fill("FFFS " + key)
+        expect(loc("#hits a")).to_have_attribute("href", row["url"])
+        expect(loc("#hits small")).to_contain_text(start)
+        loc("#q").fill("")
+    for key, day in [("2016:29", "2026-11-20"), ("2008:25", "2027-01-01")]:
+        (row,) = [row for row in rows if row["id"] == key]
+        assert row["status"] == ("active" if today < day else "repealed")
     loc("#fi-next").tap()
-    expect(loc("#fi-count")).to_have_text("11–20 av 215 träffar")
+    expect(loc("#fi-count")).to_have_text(f"11–20 av {active} träffar")
     loc("#fi-prev").tap()
     expect(loc("#fi-prev")).to_be_disabled()
-    for i, status in enumerate(["active", "repealed", "all"]):
+    for i, status in enumerate(["active", "upcoming", "repealed", "all"]):
         loc(".fi-status label").nth(i).tap()
         for kind in ["", "Grundförfattning", "Ändringsförfattning"]:
             loc("#fi-type").select_option(kind)
@@ -595,15 +623,17 @@ def bank_rules(browser, url):
                 if (status == "all" or row["status"] == status)
                 and (not kind or row["type"] == kind)
             }
-            loc("#fi-expand").tap()
-            links = loc("#fi-list a")
+            if len(expected) > 10:
+                loc("#fi-expand").tap()
+            links = loc("#fi-list li > a:first-child")
             expect(links).to_have_count(len(expected))
             actual = links.evaluate_all(
                 "aa=>aa.map(a=>[a.href,a.querySelector('span').textContent])"
             )
             assert dict(actual) == expected
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            loc("#fi-expand").tap()
+            if len(expected) > 10:
+                loc("#fi-expand").tap()
     loc("#fi-type").select_option("")
     loc("#fi-search").fill("1991:16")
     assert sorted(loc("#fi-list strong").all_text_contents()) == [
@@ -611,13 +641,13 @@ def bank_rules(browser, url):
         "FFFS 1991:16",
     ]
     loc("#fi-search").fill("FFFS 2024:11")
-    expect(loc("#fi-list small")).to_contain_text("2014:5 som upphävd")
+    expect(loc("#fi-list small")).to_contain_text("2014:5 är upphävd")
     loc("#fi-search").fill("kapitalbuffertar")
     assert loc("#fi-list a").count() > 0
     loc("#fi-search").fill("FFFS 2026:39")
     expect(loc("#fi-count")).to_contain_text("Inga träffar")
     loc("#fi-reset").tap()
-    expect(loc("#fi-count")).to_have_text("1–10 av 215 träffar")
+    expect(loc("#fi-count")).to_have_text(f"1–10 av {active} träffar")
     loc("#q").fill("FFFS 2014:1")
     expect(loc("#hits a")).to_have_attribute(
         "href", next(row["url"] for row in rows if row["id"] == "2014:1")
