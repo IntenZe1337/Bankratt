@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- 2026-12-19. Paragrafsök och fritext har egna fält i lagläsaren. Fritext ger även träffar i författningskommentarer med markering i den kronologiska läsvyn.
 - 2026-12-19. I LBF visar **Alla författningskommentarer** paragrafens kommentarutdrag i tidsordning, med datumknappar, SFS-utdrag och länkar till propositionerna. Omnumrerade bestämmelser går att följa även under äldre beteckningar.
 - Nya direkta uppslag på strecksatser, handbokens listor och samma punktnummer i skilda delar av EU-bilagor.
 - 2026-12-19. Startsidan använder ett genererat målindex från IRK, ÖUP och tillsynslagen. Det omfattar även led och bilagor.
@@ -14,6 +15,7 @@
 
 ### Ändrat
 
+- 2026-12-19. Lagarnas visningsnamn står i bestämd form i lagläsaren och i portalens sökträffar.
 - Bankrätts startsida och LBF öppnas i ljust läge även när datorn använder mörkt läge. Startsidan och lagläsaren minns dina färgval var för sig. Jämförelsevyn följer startsidan.
 - LBF har samma typsnitt, textstorlek, radavstånd, radlängd och bakgrundsfärger som tillsynslagen i ljust och mörkt läge. Det gäller även när två lydelser visas intill varandra.
 

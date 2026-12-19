@@ -183,6 +183,7 @@
     active=index;
     if (narrow.matches) tocVisible=false;
     $('result').hidden=true;
+    $('suggestions').hidden=true;
     const dest=hash(next);
     if (location.hash!==dest) {
       try {
@@ -246,6 +247,8 @@
       if (structureChanged) {
         editions=states.map(edition);
         $('filter').value='';
+        $('jumpbox').value='';
+        $('suggestions').hidden=true;
         if (query) clearSearch();
       }
       for (const [i,s] of states.entries()) {
@@ -345,7 +348,15 @@
     $('series').textContent='Svenska författningar · '+ed.meta.abbr;
     $('review').textContent='Svenska · Kontrollerad '+dayText(ed.meta.checked)+' · Ändrad t.o.m. SFS '+ed.meta.version;
 
-    $('query').placeholder=states.length>1 ? ($('both').checked?'Sök i båda rutorna':'Sök i ruta '+(i+1)) : 'Sök i '+ed.meta.abbr+' · '+ed.meta.example;
+    const example=ed.meta.example;
+    $('jumpbox').placeholder='t.ex. '+example;
+    $('jumpbox').title='Skriv '+example+' eller '+example.replace(':',' kap. ')+' §';
+    $('suggestions').hidden=true;
+    const withComments=!!ed.archive||($('both').checked && editions.some(e=>e.archive));
+    $('querylabel').textContent=withComments?'Fritext i lag och kommentarer':'Fritext i lagen';
+    $('scope').querySelector('[value=comment]').disabled=!withComments;
+    if (!withComments && $('scope').value==='comment') $('scope').value='all';
+    $('query').placeholder=states.length>1 ? ($('both').checked?'Båda rutorna':'Ruta '+(i+1)) : 'Sök ord eller fras';
     $('tocname').textContent=states.length===2?'Innehåll · Ruta '+(i+1):'Innehåll';
     [...$('panes').children].forEach((el,n)=>{
       el.classList.toggle('active',n===i);
@@ -497,7 +508,6 @@
           if (/^(\d+\.|[a-z]\)|[–-]) /.test(line)) lineNode.classList.add('point');
           if (ed.doc.definitions.includes(r.id) && /^[\p{L} -]+:/u.test(line)) {
             const t=line.indexOf(':')+1;
-            lineNode.append(tag('strong',line.slice(0,t)));
             fillLine(lineNode,line,r,i,lineNumber,t);
           } else fillLine(lineNode,line,r,i,lineNumber);
           lineNumber++;
@@ -544,10 +554,20 @@
     el.append(links);
     return el;
   }
-  function marked(parent,text) {
-    if (!filters.length) { parent.append(text); return; }
-    const pattern=new RegExp('('+filters.map(t=>t.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&')).join('|')+')','ig');
-    text.split(pattern).forEach((value,k)=>parent.append(k%2?tag('mark',value):value));
+  function matchRanges(text) {
+    if (!filters.length) return [];
+    const pattern=new RegExp('('+filters.map(t=>t.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+')).join('|')+')','ig');
+    return Array.from(text.matchAll(pattern),m=>[m.index,m.index+m[0].length]);
+  }
+  function marked(parent,text,ranges=matchRanges(text),offset=0) {
+    let from=0;
+    for (const [a,b] of ranges) {
+      if (b<=offset || a>=offset+text.length) continue;
+      const start=Math.max(0,a-offset),end=Math.min(text.length,b-offset);
+      parent.append(text.slice(from,start),tag('mark',text.slice(start,end)));
+      from=end;
+    }
+    parent.append(text.slice(from));
   }
   const tip=tag('aside',null,'peek');
   tip.id='quickpeek';tip.hidden=true;tip.setAttribute('role','tooltip');
@@ -644,11 +664,19 @@
       preview(b,def.name+' · '+label(ed.byId.get(def.id))+' · '+states[i].date,def.lines.join('\n'));
       tokens.push({pos:match.index,text:match[0],b});
     }
+    // Matcha hela raden innan den delas upp i definitioner och hänvisningar.
+    const ranges=matchRanges(line);
+    if (start) {
+      const term=tag('strong');
+      marked(term,line.slice(0,start),ranges);
+      parent.append(term);
+    }
     let from=start;
     for(const {pos,text,b} of tokens.sort((a,b)=>a.pos-b.pos)){
-      marked(parent,line.slice(from,pos));marked(b,text);parent.append(b);from=pos+text.length;
+      marked(parent,line.slice(from,pos),ranges,from);
+      marked(b,text,ranges,pos);parent.append(b);from=pos+text.length;
     }
-    marked(parent,line.slice(from));
+    marked(parent,line.slice(from),ranges,from);
   }
   function definition(def,i) {
     const ed=editions[i],r=ed.byId.get(def.id);
@@ -852,7 +880,7 @@
     }
     return {rows,groups,current};
   }
-  function commentReading(r,i,act) {
+  function commentReading(r,i,act,hit) {
     const ed=editions[i],{rows,groups,current}=commentTimeline(ed,r.id,act);
     const pane=tag('div',null,'reading-history'),intro=tag('div',null,'reading-intro');
     const rail=tag('div',null,'reading-rail'),scroller=tag('div',null,'reading-scroll');
@@ -871,6 +899,7 @@
       return b;
     }
     const shown=new Map();
+    let match;
     rows.forEach(({row,sfs,info,date},n)=>{
       const source=ed.archive.sources[sfs],earlier=new Set(),fresh=[];
       for (const [idx,c] of (info.comments||[]).entries()) {
@@ -913,6 +942,7 @@
       for (const [idx,c] of fresh) {
         const quote=tag('div',null,'reading-quote');
         appendComment(quote,ed,row,sfs,c,idx);
+        if (hit && row.id===r.id && sfs===act && idx===hit.idx) match=quote.querySelector('.archiveText');
         entry.append(quote);
       }
       if (earlier.size) {
@@ -933,6 +963,14 @@
     }
     pane.append(intro,rail,scroller);
     open(label(r)+' · alla författningskommentarer',pane);
+    if (match) {
+      match.replaceChildren();
+      marked(match,hit.text);
+      const first=match.querySelector('mark')||match;
+      scroller.scrollTop+=first.getBoundingClientRect().top-scroller.getBoundingClientRect().top-50;
+      pane.classList.add('search-hit');
+      intro.append(button('Till träfflistan',()=>{modal.close();$('repeat').click();}));
+    }
   }
   function timeline(r,i,act,onDate='') {
     const ed=editions[i], archive=ed.archive, records=ed.doc.records;
@@ -1178,27 +1216,80 @@
     $('repeat').hidden=true; $('result').hidden=true; $('query').value='';
     for (const mark of $('panes').querySelectorAll('mark')) mark.replaceWith(mark.textContent);
   }
+  function lookup(q,i) {
+    const ed=editions[i],short=q.match(/^(\d+\s*[a-z]?)\s*§$/);
+    if (short) {
+      const ch=ed.byId.get(states[i].id).chapter;
+      const r=ed.byId.get(ch+'P'+short[1].replace(/\s/g,''));
+      return r && {i,r};
+    }
+    const direct=window.bankrattUppslag(q,states[i].slug,ed.byId)[0];
+    if (direct) return {i,r:ed.byId.get(direct[3]),level:direct[4]};
+  }
+  function hitTitle({i,r,level}) {
+    return [label(r),window.bankrattDel(level,r),editions[i].meta.abbr].filter(Boolean).join(' ')+
+      (states.length===2?' · Ruta '+(i+1):'');
+  }
+  const jumpbox=$('jumpbox'),suggestions=$('suggestions');
+  function suggest(submit=false) {
+    const q=plain(jumpbox.value);
+    $('result').hidden=true;
+    suggestions.replaceChildren();
+    const hits=[];
+    if (q) states.forEach((s,i)=>{
+      if (i!==active && !$('both').checked) return;
+      const hit=lookup(q,i);
+      if (hit) hits.push(hit);
+    });
+    const openHit=({r,i,level})=>go(r.id,i,level);
+    if (submit && hits.length===1) return openHit(hits[0]);
+    for (const hit of hits) {
+      const b=button(hitTitle(hit),()=>openHit(hit));
+      b.append(tag('span','Gå till ↵'));
+      suggestions.append(b);
+    }
+    if (submit && !hits.length) suggestions.append(tag('p','Ingen paragraf hittades. Prova '+editions[active].meta.example+'.'));
+    suggestions.hidden=!suggestions.childElementCount;
+    if (submit) suggestions.querySelector('button')?.focus();
+  }
+  jumpbox.oninput=jumpbox.onfocus=()=>suggest();
+  $('jump').onsubmit=e=>{e.preventDefault();suggest(true);};
+  function commentIndex(ed) {
+    if (!ed.commentIndex) {
+      ed.commentIndex=[];
+      for (const [id,chain] of Object.entries(ed.archive.history)) {
+        const r=archivedRow(ed,id);
+        for (const [act,info] of Object.entries(chain)) {
+          for (const [idx,c] of (info.comments||[]).entries()) {
+            ed.commentIndex.push({r,act,idx,text:c.text,body:plain(c.text),prop:c.prop});
+          }
+        }
+      }
+    }
+    return ed.commentIndex;
+  }
   function search() {
+    suggestions.hidden=true;
     query=plain($('query').value);
     if (!query) {clearSearch();return;}
     hitIndex=-1;results=[];
     filters=Array.from(query.matchAll(/"([^"]+)"|([^\s"]+)/g),m=>m[1]||m[2]);
+    const scope=$('scope').value,comments=[];
     for (let i=0;i<states.length;i++) {
       if (i!==active && !$('both').checked) continue;
       const ed=editions[i];
-      const direct=window.bankrattUppslag(query,states[i].slug,ed.byId)[0];
-      const short=query.match(/^(\d+\s*[a-z]?)\s*§$/);
-      if (short) {
-        const ch=ed.byId.get(states[i].id).chapter;
-        const id=ch+'P'+short[1].replace(/\s/g,'');
-        if (ed.byId.has(id)) results.push({i,r:ed.byId.get(id)});
-        continue;
-      }
-      if (direct) {results.push({i,r:ed.byId.get(direct[3]),level:direct[4]}); continue;}
+      const direct=lookup(query,i);
+      if (direct) {results.push(direct);continue;}
       if (/\d+\s*(?:st\.|stycket)|§|^övergång.*\d/.test(query) && !query.startsWith('"')) continue;
       if (!filters.length || /^(?:[a-z]+ *)?\d+ *[a-z]? *(?:kap\.?|:|\.) *\d+ *[a-z]? *§?(?: *[a-z]+)?$/.test(query) && !/^\d{4}:/.test(query)) continue;
+      if (ed.archive && ['all','chapter','comment'].includes(scope)) {
+        for (const hit of commentIndex(ed)) {
+          if (scope==='chapter' && ed.byId.get(states[i].id).chapter!==hit.r.chapter) continue;
+          if (filters.every(t=>hit.body.includes(t))) comments.push({...hit,i});
+        }
+      }
+      if (scope==='comment') continue;
       for (const r of ed.rows) {
-        const scope=$('scope').value;
         if (scope==='chapter' && ed.byId.get(states[i].id).chapter!==r.chapter) continue;
         if (scope==='transition' && r.chapter!=='overgang') continue;
         if (scope==='text' && (r.status || r.chapter==='overgang')) continue;
@@ -1207,34 +1298,48 @@
         if (filters.every(t=>hay.includes(t))) results.push({i,r});
       }
     }
+    results.push(...comments);
     const list=$('list');
     list.replaceChildren();
     $('count').textContent=results.length ? results.length+(results.length===1?' träff':' träffar')+' · F3 för nästa' : 'Ingen träff';
-    results.forEach(({i,r,level},n)=>{
-      const b=button('',()=>jump(n));
-      const extra=states.length===2?' · Ruta '+(i+1):'';
-      b.append(tag('strong',label(r)+' '+window.bankrattDel(level,r)+' '+editions[i].meta.abbr+extra));
-      const start=Math.max(0,plain(r.text).indexOf(filters[0])-42);
+    results.forEach((hit,n)=>{
+      const b=button('',()=>jumpHit(n));
+      b.append(tag('strong',hitTitle(hit)+(hit.prop?' · Kommentar · Prop. '+hit.prop+' · SFS '+hit.act:'')));
+      const text=hit.text||hit.r.status||hit.r.text;
+      const start=Math.max(0,plain(text).indexOf(filters[0])-42);
       const desc=tag('span');
-      marked(desc,(start?'…':'')+(r.status||r.text.slice(start,start+135)));
+      marked(desc,(start?'…':'')+text.slice(start,start+135));
       b.append(desc);list.append(b);
     });
     $('repeat').hidden=!results.length; $('repeat').textContent='Träffar ('+results.length+')';
     $('result').hidden=false; list.scrollTop=0;
   }
-  function jump(n) {
+  function jumpHit(n) {
     if (!results.length) return;
     hitIndex=(n+results.length)%results.length;
-    const {i,r,level}=results[hitIndex];
+    const hit=results[hitIndex],{i,r,level}=hit;
     $('repeat').textContent=(hitIndex+1)+' av '+results.length;
+    if (hit.act) {
+      $('result').hidden=true;
+      return commentReading(r,i,hit.act,hit);
+    }
     go(r.id,i,level);
   }
   $('scope').onchange=search;
   $('query').oninput=search;
-  $('query').form.onsubmit=e=>{e.preventDefault();search();if(results.length===1) jump(0);else $('list').firstElementChild?.focus();};
-  $('repeat').onclick=()=>{$('result').hidden=false; ($('list').children[hitIndex]||$('list').firstElementChild)?.focus();};
-  $('result').querySelector('button').onclick=()=>{$('result').hidden=true;$('query').focus();};
-  document.addEventListener('pointerdown',e=>{if (!e.target.closest('.finder,#repeat')) $('result').hidden=true;});
+  $('query').form.onsubmit=e=>{e.preventDefault();search();if(results.length===1) jumpHit(0);else $('list').firstElementChild?.focus();};
+  $('repeat').onclick=()=>{
+    suggestions.hidden=true;
+    $('result').hidden=false;
+    ($('list').children[hitIndex]||$('list').firstElementChild)?.focus();
+  };
+  $('result').querySelector('button').onclick=()=>{$('query').focus();$('result').hidden=true;};
+  function dismissSearch(e) {
+    if (!e.target.closest('.finder,#repeat')) $('result').hidden=true;
+    if (!e.target.closest('.jumpfield')) suggestions.hidden=true;
+  }
+  document.addEventListener('pointerdown',dismissSearch);
+  document.addEventListener('focusin',dismissSearch);
   $('query').onfocus=()=>{if(query) search();};
 
   // Spara bara uttryckligen valda uppgifter, med lag och version i nyckeln.
@@ -1465,24 +1570,29 @@
     controls.append(button('Lästa vyer i fliken',trail,'list'),button('Bokmärken och anteckningar',saved,'pin'),
       button('Källor och versioner',$('info').onclick,'book'),
       button('Skriv ut kapitlet',()=>{modal.close();window.print();}));
-    open('Läsmeny',controls,tag('p',$('build').textContent),tag('p','Tryck / för att söka. Skriv kapitel och paragraf eller ange en exakt fras inom citattecken. F3 och Skift+F3 bläddrar mellan träffarna. Understrukna ord med prickad linje visar lagens definition.'));
+    open('Läsmeny',controls,tag('p',$('build').textContent),tag('p','Skriv kapitel och paragraf i Paragrafsök. Tryck / för fritextsökning. Sätt en exakt fras inom citattecken. F3 och Skift+F3 bläddrar mellan träffarna. Understrukna ord med prickad linje visar lagens definition.'));
   };
   document.addEventListener('keydown',e=>{
-    if (modal.open || !states.length) return;
+    if (!states.length) return;
+    if (e.key==='F3' && results.length && (!modal.open || detail.querySelector('.search-hit'))) {
+      e.preventDefault();jumpHit(e.shiftKey?(hitIndex<0?-1:hitIndex-1):hitIndex+1);return;
+    }
+    if (modal.open) return;
     if (e.key==='Escape') {
-      if (!$('result').hidden) {$('query').focus();$('result').hidden=true;}
+      if (!suggestions.hidden) {e.preventDefault();jumpbox.focus();suggestions.hidden=true;}
+      else if (!$('result').hidden) {$('query').focus();$('result').hidden=true;}
       else if (tocVisible&&narrow.matches) $('hide').click();
       else if (focused) readingMode();
     }
-    if (e.key==='F3' && results.length) {e.preventDefault();jump(e.shiftKey?(hitIndex<0?-1:hitIndex-1):hitIndex+1);}
     if (e.altKey && e.key.toLowerCase()==='l') {e.preventDefault();readingMode();}
     if (e.key==='/' && !e.target.closest('input,textarea,select') && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();$('query').focus();$('query').select();
     }
-    if (['ArrowDown','ArrowUp'].includes(e.key) && e.target.closest('.finder') && !$('result').hidden) {
+    const field=e.target.closest('.finder,.jumpfield');
+    if (['ArrowDown','ArrowUp'].includes(e.key) && field && !field.querySelector('#result,#suggestions').hidden && !e.target.closest('select')) {
       e.preventDefault();
-      const items=Array.from($('list').children),idx=items.indexOf(e.target);
-      (items[idx+(e.key==='ArrowDown'?1:-1)]||$('query')).focus();
+      const items=Array.from(field.querySelectorAll('#list button,#suggestions button')),idx=items.indexOf(e.target);
+      (items[idx+(e.key==='ArrowDown'?1:-1)]||field.querySelector('input')).focus();
     }
   });
   document.querySelector('.skip').onclick=e=>{e.preventDefault();$('lagtext')?.focus();};

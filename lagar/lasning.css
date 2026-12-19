@@ -22,7 +22,7 @@ header{flex:none}
 #reader button:disabled{opacity:.35;cursor:default}
 button[aria-pressed=true] svg{fill:var(--accent);fill-opacity:.16}
 :where(summary,select,input,textarea,.scroll):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-#query:focus-visible{outline:none}
+#query:focus-visible,#jumpbox:focus-visible{outline:none}
 select,textarea,#filter,#detail input{border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;padding:8px 10px;max-width:100%}
 .mast,.actions,.tools,.resultbar,.versions,.tochead,.panehead,.arthead,.mini,.citations,.dateflag,#foot,.modalhead,#comparebar,.switches{display:flex;align-items:center}
 .mast,.resultbar,.tochead,.panehead,.arthead,#foot,.modalhead{justify-content:space-between}
@@ -34,15 +34,20 @@ select,textarea,#filter,#detail input{border:1px solid var(--border);border-radi
 #reader .actions button{min-height:41px;padding:8px 13px}
 #reader #compare{color:var(--accent);border-color:var(--border)}
 #reader #compare[aria-pressed=true]{color:var(--on);background:var(--accent)}
-.tools{gap:9px;margin-bottom:14px}
+.tools{gap:9px;margin-bottom:14px;align-items:end}
 #reader .tools>button{min-height:46px;padding-inline:15px}
-.finder{position:relative;min-width:0;flex:1}
-.finder form{height:46px;box-shadow:none;border-radius:10px;padding:4px 5px 4px 13px;gap:10px}
-.finder form span{color:var(--muted)}
-#query{font-size:1rem}
-#reader form button{min-height:34px;padding:4px 19px}
+.jumpfield,.finder{position:relative;min-width:0;flex:1}
+.finder{flex:1.35}
+.tools label{display:block;color:var(--muted);font-size:.88rem;font-weight:650;margin-bottom:.23rem}
+.tools form{height:46px;box-shadow:none;border-radius:10px;padding:4px 5px 4px 13px;gap:8px}
+.tools input{font-size:1rem;width:0}
+#reader form button{min-height:34px;padding:4px 15px;white-space:nowrap}
 #reader form button:hover{background:var(--accent);color:var(--on)}
-#result{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:5;border:1px solid var(--border);border-radius:12px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+#result,#suggestions{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:5;border:1px solid var(--border);border-radius:12px;background:var(--panel);box-shadow:var(--shadow);overflow:hidden}
+#reader #suggestions button,#suggestions p{width:100%;display:flex;justify-content:space-between;text-align:left;gap:6px;padding:10px;font-size:.88rem}
+#suggestions span{flex:none;color:var(--accent)}
+#suggestions button+button{border-top:1px solid var(--line)}
+#reader :is(#suggestions,#list) button:focus-visible{outline-offset:-3px}
 .resultbar{padding:4px 8px 4px 15px;font-size:.92rem}
 #list{max-height:46dvh;overflow:auto;overscroll-behavior:contain}
 #reader #list button{display:flex;flex-direction:column;align-items:start;text-align:left;width:100%;border-radius:0;border-top:1px solid var(--line);padding:12px 15px}
@@ -151,6 +156,10 @@ dialog::backdrop{background:#031a1d75}
  .dual .versions button{display:none!important}
  .dual .captionline{flex-basis:100%}
 }
+@media(max-width:1080px){
+ #reader .tools #works,#reader .tools #changes{display:none}
+ .tools kbd{display:none}
+}
 @media(max-width:880px){
  #desk.toc{grid-template-columns:minmax(0,1fr)}
  #contents{position:absolute;inset:0 auto 0 0;width:min(385px,100%);box-shadow:var(--shadow);z-index:3;border-color:var(--border)}
@@ -159,7 +168,6 @@ dialog::backdrop{background:#031a1d75}
  .mast h1{font-size:1.15rem}
  .mast .actions{gap:4px}
  #reader .actions button{font-size:.82rem;gap:4px}
- #reader .tools #works,#reader .tools #changes{display:none}
  .tools{margin-bottom:9px}
  .panehead{padding:8px 12px}
  #comparebar{gap:6px}
@@ -182,12 +190,15 @@ dialog::backdrop{background:#031a1d75}
  #reader .mast button{flex:1;min-height:36px;border-color:var(--line)}
  #reader .actions button{font-size:.84rem}
  #reader .tools>button{min-height:44px;gap:5px;font-size:.83rem}
- .tools{position:relative}
- .finder{position:static}
- .finder form{padding:4px 4px 4px 10px;height:44px;gap:4px}
- .finder form span{display:none}
+ .tools{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 8px}
+ .tools label{font-size:.8rem;margin-bottom:1px}
+ .jumpfield{grid-area:1/2}
+ .finder{grid-area:2/1/3/-1}
+ #repeat{grid-area:2/1}
+ .tools:has(#repeat:not([hidden])) .finder{grid-column:2}
+ .tools form{padding:4px 4px 4px 10px;height:44px;gap:4px}
+ .finder #result,.jumpfield #suggestions{left:auto;width:calc(100vw - 24px)}
  #reader form button{padding-inline:10px}
- #query{width:0}
  .panehead h2{font-size:.98rem}
  .panehead{flex-wrap:wrap;gap:4px}
  .captionline{flex-basis:120px}
@@ -228,7 +239,7 @@ dialog::backdrop{background:#031a1d75}
  .mast{padding:4px 0;justify-content:end}
  .actions{margin:0}
  .tools{margin-bottom:5px}
- #list{max-height:38vh}
+ #list{max-height:32dvh}
 }
 @media print{
  body{height:auto;overflow:visible}
@@ -269,8 +280,13 @@ dialog.wide{width:min(1120px,96vw)}
 .peek p{font:1.04rem/1.48 var(--serif);margin:6px 0}
 .peek small{color:var(--muted)}
 
-#scope{width:min(42%,14rem);margin-inline:auto 6px;padding:5px;font-size:.8rem}
+#scope{width:min(100%,14rem);margin-inline:auto 6px;padding:5px;font-size:.8rem}
 .resultbar{gap:4px;flex-wrap:wrap}
+@media(max-width:745px){
+ .resultbar{padding:4px 10px 8px}
+ #scope{order:1;width:100%;margin:0}
+ #list{max-height:min(42dvh,max(100px,calc(100dvh - 26rem)))}
+}
 
 .archivedate {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
 .archivedate select,.archivedate input {width:auto;max-width:100%;margin:0}

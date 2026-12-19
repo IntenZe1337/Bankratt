@@ -1,7 +1,7 @@
 window.bankrattLagar = {
  "lbf": {
   "slug": "lbf",
-  "name": "Lag (2004:297) om bank- och finansieringsrörelse",
+  "name": "Lagen (2004:297) om bank- och finansieringsrörelse",
   "abbr": "LBF",
   "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2004297-om-bank-och-finansieringsrorelse_sfs-2004-297/",
   "sfs": "2004:297",

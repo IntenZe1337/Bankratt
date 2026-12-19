@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post3"
+__version__ = "2026.12.19.post4"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -179,6 +179,31 @@ def run(browser, url, width):
     chosen("K13P3")
     build = loc("#build").text_content()
     assert build.startswith("Byggversion: ") and page.title().endswith(build)
+    expect(loc("#lawname")).to_have_text(
+        "Lagen (2004:297) om bank- och finansieringsrörelse"
+    )
+    expect(loc("#jumpbox")).to_have_accessible_name("Paragrafsök")
+    expect(loc("#query")).to_have_accessible_name("Fritext i lag och kommentarer")
+    page.fill("#jumpbox", "13:999")
+    page.press("#jumpbox", "Enter")
+    expect(loc("#suggestions")).to_contain_text("Ingen paragraf")
+    page.fill("#jumpbox", "3 kap. 4 b § första stycket 2 led b")
+    expect(loc("#suggestions button")).to_have_count(1)
+    click("#suggestions button")
+    expect(loc(".selected")).to_have_attribute("data-id", "K3P4b")
+    expect(loc(".selected .targetPart").first).to_be_in_viewport()
+    assert "K3P4b!s1p2lb" in page.url
+    page.fill("#jumpbox", "13:3")
+    click("#jump button")
+    chosen("K13P3")
+    page.fill("#query", '"Paragrafen motsvarar närmast"')
+    loc("#scope").select_option("comment")
+    click('#list button:has-text("13 kap. 3 §")')
+    expect(loc(".reading-quote mark").first).to_be_in_viewport()
+    click('dialog button:text-is("Till träfflistan")')
+    expect(loc("#result")).to_be_visible()
+    loc("#scope").select_option("all")
+    page.fill("#query", "")
 
     layout()
     assert "om sin verksamhet" in loc(".selected .lawtext").inner_text()
@@ -235,6 +260,10 @@ def run(browser, url, width):
     assert loc("#list button").count() >= 2
     page.keyboard.press("F3")
     page.wait_for_timeout(130)
+    expect(loc(".selected .term mark").first).to_be_visible()
+    assert "".join(loc(".selected mark").all_text_contents()).startswith(
+        "den samordnande tillsynsmyndigheten"
+    )
     first_url = page.url
     page.keyboard.press("F3")
     page.wait_for_timeout(130)
