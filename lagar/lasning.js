@@ -56,8 +56,9 @@
   const pressed = (b,flag) => b.setAttribute('aria-pressed',String(flag));
   const dayText = d => new Date(d+'T12:00:00Z').toLocaleDateString('sv-SE',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
   const plain = s => s.toLocaleLowerCase('sv').replace(/\s+/g,' ').trim();
-  const chLabel = ch => ch === 'overgang' ? 'Övergångsbestämmelser' : ch.slice(1).replace(/(\d)([a-z])/,'$1 $2')+' kap.';
-  const label = r => r.chapter === 'overgang' ? 'SFS '+r.number : chLabel(r.chapter)+' '+r.number;
+  const chLabel = ch => ch.startsWith('K') ? ch.slice(1).replace(/(\d)([a-z])/,'$1 $2')+' kap.' : '';
+  const label = r => r.chapter==='overgang' ? 'SFS '+r.number : [chLabel(r.chapter),r.number].filter(Boolean).join(' ');
+  const shortLabel = id => id.startsWith('P') ? id.slice(1)+' §' : id.replace(/^K/,'').replace('P',':');
   const modal = $('modal'), detail = $('detail');
   function open(title,...nodes) {
     hidePeek();modal.classList.remove('wide');
@@ -117,7 +118,9 @@
     return {slug,level,id:!id || id==='forarbeten' ? meta.ids[0] : id,date:day||meta.checked};
   }
   function edition(s) {
-    const doc = data[s.slug], rows=[], byId=new Map(), sections=new Map(), defs=new Map();
+    const source=data[s.slug], doc={...source,chapters:{...source.chapters}};
+    const rows=[], byId=new Map(), sections=new Map(), defs=new Map();
+    let section='lag';
     const headings=new Map();
     for (const row of doc.rows) {
       if (row.headings && !row.headings.some(t=>t.startsWith('/'))) headings.set(row.id,row.headings);
@@ -126,9 +129,18 @@
         (!other.from||other.from<row.from)))) continue;
       const expired = row.until && row.until<=s.date;
       if (expired && !row.repeal) continue;
-      const r = pending ? {...row,status:'Ännu inte i kraft',pending:true,text:'',headings:[]} :
+      let r = pending ? {...row,status:'Ännu inte i kraft',pending:true,text:'',headings:[]} :
         expired ? {...row,act:row.repeal,status:'Upphävd',text:'',expired:true,headings:[]} :
         row.from && !row.headings && headings.has(row.id) ? {...row,headings:headings.get(row.id)} : row;
+      // I en lag utan kapitel inleder en överrubrik och en underrubrik ett avsnitt.
+      // Använd rubriken i navigeringen, behåll paragrafens SFS-ankare och nummer.
+      if (r.chapter==='lag') {
+        if (r.headings?.length===2) {
+          section='lag-'+r.id;
+          doc.chapters[section]=r.headings[0];
+        }
+        r={...r,chapter:section};
+      }
       if (!sections.has(r.chapter)) sections.set(r.chapter,[]);
       sections.get(r.chapter).push(r);
       rows.push(r); byId.set(r.id,r);
@@ -224,7 +236,7 @@
       const event=arch?arch[1]+':'+arch[2]:'';
       const till=dest.match(/:D(\d{4}-\d\d-\d\d)$/);
       const route=arch||till?dest.slice(0,(arch||till).index):dest;
-      const historic=(arch||till) && route.match(/^([a-z][a-z0-9]*)\/forarbeten:(K\d+[a-z]?P\d+[a-z]?)$/);
+      const historic=(arch||till) && route.match(/^([a-z][a-z0-9]*)\/forarbeten:((?:K\d+[a-z]?)?P\d+[a-z]?)$/);
       if (till) {
         const day=till[1];
         if (!historic || day.startsWith('0000') || Number.isNaN(Date.parse(day)) || new Date(day).toISOString().slice(0,10)!==day)
@@ -351,7 +363,10 @@
 
     const example=ed.meta.example;
     $('jumpbox').placeholder='t.ex. '+example;
-    $('jumpbox').title='Skriv '+example+' eller '+example.replace(':',' kap. ')+' §';
+    const flat=!!ed.doc.chapters.lag;
+    $('jumpbox').title='Skriv '+example+' eller '+(flat?ed.meta.abbr+' '+example:example.replace(':',' kap. ')+' §');
+    $('filter').placeholder=flat?'Filtrera avsnitt och rubriker':'Filtrera kapitel och rubriker';
+    $('scope').querySelector('[value=chapter]').textContent=flat?'Aktuellt avsnitt':'Aktuellt kapitel';
     $('suggestions').hidden=true;
     const withComments=!!ed.archive||($('both').checked && editions.some(e=>e.archive));
     $('querylabel').textContent=withComments?'Fritext i lag och kommentarer':'Fritext i lagen';
@@ -389,7 +404,7 @@
       const group=tag('details'), summary=tag('summary');
       group.open=ch===visible || !!filter;
       if (ch===visible) group.className='here';
-      if (ch==='overgang') summary.append(title);
+      if (!cap) summary.append(title);
       else summary.append(tag('b',cap),tag('span',title.slice(cap.length).trim()));
       const links=tag('div',null,'numbers');
       for (const r of items) {
@@ -435,16 +450,19 @@
     const caption=tag('div',null,'captionline');
     if (states.length===2) caption.append(tag('span','Ruta '+(i+1)+' · '+ed.meta.abbr));
     caption.append(tag('h2',title));
-    const version=choice('Lydelse i ruta '+(i+1),ed.meta.dates.map(day=>[day,dayText(day)]),s.date,date=>{
+    const version=ed.meta.dates.length===1 ? tag('small',dayText(s.date)) :
+      choice('Lydelse i ruta '+(i+1),ed.meta.dates.map(day=>[day,dayText(day)]),s.date,date=>{
       if (s.level) notify('Ny lydelse. Kontrollera stycke och led i den nya texten.');
       update(i,{date});
     });
-    const prev=button('',()=>adjacent(-1),'left','Föregående kapitel');
-    const next=button('',()=>adjacent(1),'right','Nästa kapitel');
+    const unit=ed.doc.chapters.lag?'avsnitt':'kapitel';
+    const prev=button('',()=>adjacent(-1),'left','Föregående '+unit);
+    const next=button('',()=>adjacent(1),'right','Nästa '+unit);
     const chapters=[...ed.sections.keys()], idx=chapters.indexOf(r.chapter);
     function adjacent(step) { go(ed.sections.get(chapters[idx+step])[0].id,i); }
     prev.disabled=idx===0; next.disabled=idx===chapters.length-1;
     const group=tag('div',null,'versions');
+    if (ed.meta.dates.length===1) version.title='Kontrollerad lydelse. Se Historik och kommentar för äldre lydelser.';
     group.append(version,prev,next);
     bar.append(caption,group);
     const box=tag('div',null,'scroll');
@@ -700,7 +718,7 @@
   }
   function archivedRow(ed,id) {
     return ed.byId.get(id)||{
-      id,chapter:id.split('P')[0],number:id.split('P')[1].replace(/(\d)([a-z])/,'$1 $2')+' §',
+      id,chapter:id.split('P')[0]||'lag',number:id.split('P')[1].replace(/(\d)([a-z])/,'$1 $2')+' §',
       status:'Historisk beteckning'
     };
   }
@@ -783,7 +801,7 @@
     open(label(r)+' '+ed.meta.abbr,info);
   }
   function archiveKey(id) {
-    const m=/^([a-z][a-z0-9]*)\/forarbeten:(K\d+[a-z]?P\d+[a-z]?):S(\d{4})-(\d+)!(sfs|c\d+)$/.exec(id);
+    const m=/^([a-z][a-z0-9]*)\/forarbeten:((?:K\d+[a-z]?)?P\d+[a-z]?):S(\d{4})-(\d+)!(sfs|c\d+)$/.exec(id);
     if (!m || !Object.hasOwn(laws,m[1])) return;
     return {slug:m[1],id:m[2],date:laws[m[1]].checked,act:m[3]+':'+m[4],part:m[5],archive:id};
   }
@@ -1264,6 +1282,22 @@
   }
   function changes() {
     const ed=editions[active], s=current(), list=tag('div',null,'options');
+    if (ed.meta.dates.length===1) {
+      for (const [act,record] of Object.entries(ed.doc.records).reverse()) {
+        if (act===ed.meta.sfs) continue;
+        list.append(tag('h3','SFS '+act+' · '+record.start));
+        list.append(tag('p',record.scope));
+        for (const [id,chain] of Object.entries(ed.archive?.history||{})) {
+          if (chain[act]) {
+            const row=archivedRow(ed,id);
+            list.append(button(label(row)+' · Historik och kommentar',()=>timeline(row,active,act),'date'));
+          }
+        }
+      }
+      if (!list.children.length) list.append(tag('p','Inga ändringar i underlaget.'));
+      open('Ändringar · '+ed.meta.abbr,list,anchor('Ändringsregistret ↗',ed.doc.register));
+      return;
+    }
     for (const day of ed.meta.dates.slice(1)) {
       list.append(tag('h3',dayText(day)));
       for (const row of ed.doc.rows.filter(r=>r.until===day ||
@@ -1297,7 +1331,7 @@
   }
   function lookup(q,i) {
     const ed=editions[i],short=q.match(/^(\d+\s*[a-z]?)\s*§$/);
-    if (short) {
+    if (short && !ed.doc.chapters.lag) {
       const ch=ed.byId.get(states[i].id).chapter;
       const r=ed.byId.get(ch+'P'+short[1].replace(/\s/g,''));
       return r && {i,r};
@@ -1569,7 +1603,7 @@
           const archived=archiveKey(id);
           if (archived) {
             const suffix=archived.part==='sfs'?'SFS-utdrag':'Kommentar '+(Number(archived.part.slice(1))+1);
-            const ref=archived.id.slice(1).replace('P',':');
+            const ref=shortLabel(archived.id);
             list.append(button(laws[archived.slug].abbr+' '+ref+' · '+suffix+' · '+archived.act,()=>{
               const dest='#'+id.split('!')[0];
               if (location.hash===dest) render();
@@ -1577,7 +1611,7 @@
             },item.star?'pin':'note'));
           } else {
             const s=parse(id);
-            const title=s.id[0]==='T'?'SFS '+s.id.slice(1).replace('-',':'):s.id.replace(/^K(\d+[a-z]?)P(\d+[a-z]?)$/,'$1 kap. $2 §').replace(/(\d)([a-z])/g,'$1 $2');
+            const title=s.id[0]==='T'?'SFS '+s.id.slice(1).replace('-',':'):s.id.replace(/^K(\d+[a-z]?)P(\d+[a-z]?)$/,'$1 kap. $2 §').replace(/^P(\d+[a-z]?)$/,'$1 §').replace(/(\d)([a-z])/g,'$1 $2');
             const line=button(title+' '+window.bankrattDel(s.level)+' '+laws[s.slug].abbr+' · '+dayText(s.date),()=>navigate([s],0),item.star?'pin':'note');
             list.append(line);
           }
@@ -1621,7 +1655,7 @@
     try {
       for (const view of JSON.parse(sessionStorage.getItem('fmr:lagar:historik')||'[]')) {
         const next=view.slice(1).split('~').map(parse);
-        list.append(button(next.map(s=>s.slug.toUpperCase()+' '+s.id.replace(/^K/,'').replace('P',':')+
+        list.append(button(next.map(s=>s.slug.toUpperCase()+' '+shortLabel(s.id)+
           ' '+window.bankrattDel(s.level)+' · '+s.date).join(' / '),()=>navigate(next,0)));
       }
     } catch {list.append(tag('p','Historiken kan inte läsas i denna flik.'));}
@@ -1647,8 +1681,8 @@
     if (ed.sections.has('overgang')) controls.append(button('Övergångsbestämmelser',()=>go(ed.sections.get('overgang')[0].id),'list'));
     controls.append(button('Lästa vyer i fliken',trail,'list'),button('Bokmärken och anteckningar',saved,'pin'),
       button('Källor och versioner',$('info').onclick,'book'),
-      button('Skriv ut kapitlet',()=>{modal.close();window.print();}));
-    open('Läsmeny',controls,tag('p',$('build').textContent),tag('p','Skriv kapitel och paragraf i Paragrafsök. Tryck / för fritextsökning. Sätt en exakt fras inom citattecken. F3 och Skift+F3 bläddrar mellan träffarna. Understrukna ord med prickad linje visar lagens definition.'));
+      button(ed.doc.chapters.lag?'Skriv ut avsnittet':'Skriv ut kapitlet',()=>{modal.close();window.print();}));
+    open('Läsmeny',controls,tag('p',$('build').textContent),tag('p','Skriv exempelvis '+ed.meta.example+' i Paragrafsök. Tryck / för fritextsökning. Sätt en exakt fras inom citattecken. F3 och Skift+F3 bläddrar mellan träffarna.'+(ed.defs.size?' Understrukna ord med prickad linje visar lagens definition.':'')));
   };
   document.addEventListener('keydown',e=>{
     if (!states.length) return;

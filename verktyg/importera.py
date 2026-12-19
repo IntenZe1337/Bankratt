@@ -12,7 +12,7 @@ from datetime import date
 import requests
 from bs4 import BeautifulSoup
 
-__version__ = "2026.12.19.post1"
+__version__ = "2026.12.19.post2"
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "lagar"
@@ -76,6 +76,10 @@ def parse(body, official, cfg, records):
     raw = iter(re.sub(r"\s", "", official))
     chapters, rows, headings = {}, [], []
     current, chapter = None, None
+    # En lag utan kapitel har P-ankare. Gruppnamnet är inte del av SFS-texten.
+    if "sectionStarts" in cfg:
+        chapter = "lag"
+        chapters[chapter] = cfg["name"].split(" (")[0]
     original = []
     for el in body.children:
         text = "".join(c if c.isspace() else next(raw) for c in el.text)
@@ -87,13 +91,18 @@ def parse(body, official, cfg, records):
             original.append(text)
             if chapter == "overgang":
                 current = {"text": ""}
-        elif el.name == "h4" or text.startswith("/Rubriken "):
+        elif (
+            el.name == "h4"
+            or text.startswith("/Rubriken ")
+            or compact(text) in cfg.get("unmarkedHeadings", [])
+        ):
             headings.append(compact(text))
             original.append(text)
             current = None
         elif el.name == "a":
             key = el["name"]
-            require(key == chapter + "P" + re.sub(r"[\s§]", "", text), key)
+            prefix = "" if chapter == "lag" else chapter
+            require(key == prefix + "P" + re.sub(r"[\s§]", "", text), key)
             current = {
                 "id": key,
                 "chapter": chapter,
@@ -161,7 +170,7 @@ def parse(body, official, cfg, records):
                 require(repeal in records, repeal)
         require(block and not re.search(r"/(?:Upphör|Träder|Rubriken)", block), key)
         row["text"] = block
-        if key.startswith("K"):
+        if key.startswith(("K", "P")):
             amended = re.search(r"[Ll]ag \((\d{4}:\d+)\)\.?$", block)
             if amended:
                 row["act"] = amended[1]
@@ -188,6 +197,10 @@ def parse(body, official, cfg, records):
                 ),
                 (key, day),
             )
+    if "sectionStarts" in cfg:
+        starts = [r["id"] for r in rows if len(r.get("headings", [])) == 2]
+        require(all(len(r.get("headings", [])) <= 2 for r in rows), "Extra rubrik")
+        require(starts == cfg["sectionStarts"], "Granska avsnittsrubrikerna")
     for key in cfg.get("definitions", []):
         require(key in groups, key)
     for key, targets in cfg.get("references", {}).items():
@@ -197,7 +210,7 @@ def parse(body, official, cfg, records):
                 (key, phrase),
             )
     complete = "".join(
-        title
+        ("" if ch == "lag" else title)
         + "".join(
             "".join(r.get("headings", []))
             + r["number"]
@@ -254,12 +267,23 @@ def build(cfg, cache):
     require(list(records)[-1] == cfg["version"], "Kontrollera ändringsregistret")
     body = rd.select_one(".sfstoc").find_next_sibling("div")
     official = govt.select_one(".body-text").text
+    # Samma fras kan avse ett helt intervall i en lag utan kapitel.
+    references = dict(cfg.get("references", {}))
+    for key, ranges in cfg.get("referenceRanges", {}).items():
+        require(key not in references, key)
+        references[key] = []
+        for phrase, first, last in ranges:
+            numbers = [int(n) for n in re.findall(r"\d+", phrase)]
+            require(numbers == ([first] if first == last else [first, last]), phrase)
+            require(1 <= first <= last <= cfg["rows"], phrase)
+            references[key].extend((phrase, f"P{n}") for n in range(first, last + 1))
+    cfg = dict(cfg, references=references)
     chapters, rows, dates, ids = parse(body, official, cfg, records)
     targets = {a.get("name") for a in site.select("a[name]")} | {
         a["id"] for a in site.select("[id]")
     }
     require(
-        all(i in targets for i in ids if i.startswith("K")),
+        all(i in targets for i in ids if i.startswith(("K", "P"))),
         "Ankare saknas hos riksdagen",
     )
     require(
@@ -404,7 +428,9 @@ if __name__ == "__main__":
     cli.add_argument("--check", action="store_true", help="Kontrollera utan att skriva")
     args = cli.parse_args()
     catalog, files = {}, {}
-    for path in sorted((ROOT / "verktyg").glob("*.lag.json")):
+    paths = (ROOT / "verktyg").glob("*.lag.json")
+    # Behåll LBF först som läsarens förval.
+    for path in sorted(paths, key=lambda p: (p.name != "lbf.lag.json", p.name)):
         config = json.loads(path.read_text(encoding="utf-8"))
         slug = config["slug"]
         require(re.fullmatch("[a-z][a-z0-9]*", slug) and slug not in catalog, slug)

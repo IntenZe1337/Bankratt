@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-19. **Föreskrifter** visar FI:s kategori Bank och kredit med gällande poster som förval. Filtrera på status, typ, nummer eller rubrik och öppna författningen hos FI.
+- 2026-12-19. **Förvaltningslagen (2017:900)** ingår i lagläsaren med avsnitt, paragrafsökning, hänvisningar, förarbeten och författningskommentarer. Lydelserna av 2 och 33 §§ går att jämföra i historiken.
 - 2026-12-19. **Övriga förarbeten** samlar länkar till propositioner, utskottsbetänkanden och riksdagsskrivelser per lydelse i LBF. Där en separat kommentar saknas visar kommentarvyn även tillgängliga bakgrundslänkar.
 - 2026-12-19. Paragrafsök och fritext har egna fält i lagläsaren. Fritext ger även träffar i författningskommentarer med markering i den kronologiska läsvyn.
 - 2026-12-19. I LBF visar **Alla författningskommentarer** paragrafens kommentarutdrag i tidsordning, med datumknappar, SFS-utdrag och länkar till propositionerna. Omnumrerade bestämmelser går att följa även under äldre beteckningar.

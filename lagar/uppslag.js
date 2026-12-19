@@ -54,7 +54,8 @@ window.bankrattUppslag = function (value, within, byId, date) {
   const found = [];
   for (const law of Object.values(window.bankrattLagar)) {
     if (within && within !== law.slug) continue;
-    let stripped = input.replace(new RegExp('^' + law.slug + '\\s*|\\s*(?:i\\s+)?' + law.slug + '$'), '').trim();
+    const name=law.slug==='fl'?'(?:fl|förvaltningslagen)':law.slug;
+    let stripped = input.replace(new RegExp('^' + name + '\\s*|\\s*(?:i\\s+)?' + name + '$'), '').trim();
     if ((stripped!==input && !/^\d/.test(stripped)) || /^(definition|uttrycket) /.test(input)) {
       const term=stripped.replace(/^(?:definition(?: av)?|uttrycket)\s+/,'');
       for (const [name,[target,code]] of Object.entries(law.terms||{})) {
@@ -84,14 +85,18 @@ window.bankrattUppslag = function (value, within, byId, date) {
     }
     const ref = stripped.match(/^(\d+\s*[a-z]?)\s*(?:kap\.?|:|\.)\s*(\d+\s*[a-z]?)\s*§?$/);
     const chapter = stripped.match(/^(\d+\s*[a-z]?)\s*kap\.?$/);
-    if (!ref && !chapter) continue;
-    const prefix = 'K' + (ref || chapter)[1].replace(/\s/g, '') + 'P';
-    const id = ref ? prefix + ref[2].replace(/\s/g, '') : law.ids.find(id => id.startsWith(prefix));
+    // Ett ensamt tal i portalens sökfält kan också vara en punkt i en riktlinje.
+    const single = (within || stripped!==input || stripped.endsWith('§')) && stripped.match(/^(\d+\s*[a-z]?)\s*§?$/);
+    if (!ref && !chapter && !single) continue;
+    const prefix = single ? 'P' : 'K' + (ref || chapter)[1].replace(/\s/g, '') + 'P';
+    const id = single ? 'P'+single[1].trim().replace(/\s/g,'') :
+      ref ? prefix + ref[2].replace(/\s/g, '') : law.ids.find(id => id.startsWith(prefix));
     if (!law.ids.includes(id)) continue;
-    if (level && (!ref || !(byId ? window.bankrattNivaer(byId.get(id)).some(p=>p.id===level) : (law.changedParts?.[date]?.[id] || law.parts?.[id])?.includes(level)))) continue;
+    if (level && (chapter || !(byId ? window.bankrattNivaer(byId.get(id)).some(p=>p.id===level) : (law.changedParts?.[date]?.[id] || law.parts?.[id])?.includes(level)))) continue;
     const display = text => text.replace(/(\d)([a-z])/, '$1 $2');
     const [ch, nr] = id.slice(1).split('P');
-    const label = display(ch) + ' kap.' + (ref ? ' ' + display(nr) + ' §' : '') + (level?' '+window.bankrattDel(level):'') + ' ' + law.abbr;
+    const provision = single ? display(id.slice(1))+' §' : display(ch) + ' kap.' + (ref ? ' ' + display(nr) + ' §' : '');
+    const label = provision + (level?' '+window.bankrattDel(level):'') + ' ' + law.abbr;
     found.push([label, law.name, 'lagar.html#' + law.slug + '/' + id + (level?'!'+level:''), id, level]);
   }
   return found;

@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post6"
+__version__ = "2026.12.19.post7"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -168,6 +168,8 @@ def run(browser, url, width):
             "ÖUP",
             "LBF",
             "Tillsynslagen",
+            "FL",
+            "FFFS",
             "CRR",
             "CRD",
         ]
@@ -176,6 +178,16 @@ def run(browser, url, width):
     assert loc(".book li a").count() == 23
     checked = {
         "LBF": ["#lbf"],
+        "FL": ["#fl"],
+        "Förvaltningslagen": ["#fl"],
+        "SFS 2017:900": ["#fl"],
+        "FL förarbeten": ["#fl/forarbeten"],
+        "FL 25": ["#fl/P25"],
+        "25 § i förvaltningslagen": ["#fl/P25"],
+        "5 § andra stycket FL": ["#fl/P5!s2"],
+        "FL 50 §": [],
+        "FL 1:1": [],
+        "FFFS": ["#foreskrifter"],
         "LBF 13:3": ["#lbf/K13P3"],
         "3 kap. 4 b § LBF": ["#lbf/K3P4b"],
         "LBF 6 b:16": ["#lbf/K6bP16"],
@@ -292,6 +304,7 @@ def run(browser, url, width):
     click(".prep-related summary")
     expect(loc(".prep-entry[open] a").first).to_be_visible()
     page.keyboard.press("Escape")
+    expect(loc("dialog")).to_be_hidden()
     page.fill("#jumpbox", "13:3")
     page.press("#jumpbox", "Enter")
     chosen("K13P3")
@@ -558,6 +571,136 @@ def second_law(browser, url):
     print("Två separata lagar, gemensam läsare OK", flush=True)
 
 
+def bank_rules(browser, url):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True)
+    loc = page.locator
+    page.goto(url)
+    loc('.quick a[href="#foreskrifter"]').tap()
+    expect(loc("#fi-count")).to_be_in_viewport()
+    rows = page.evaluate("window.bankrattFFFS.rows")
+    assert len(rows) == len({row["url"] for row in rows}) == 398
+    assert all(row["url"].startswith("https://www.fi.se/") for row in rows)
+    expect(loc("#fi-count")).to_have_text("1–10 av 215 träffar")
+    loc("#fi-next").tap()
+    expect(loc("#fi-count")).to_have_text("11–20 av 215 träffar")
+    loc("#fi-prev").tap()
+    expect(loc("#fi-prev")).to_be_disabled()
+    for i, status in enumerate(["active", "repealed", "all"]):
+        loc(".fi-status label").nth(i).tap()
+        for kind in ["", "Grundförfattning", "Ändringsförfattning"]:
+            loc("#fi-type").select_option(kind)
+            expected = {
+                row["url"]: row["title"]
+                for row in rows
+                if (status == "all" or row["status"] == status)
+                and (not kind or row["type"] == kind)
+            }
+            loc("#fi-expand").tap()
+            links = loc("#fi-list a")
+            expect(links).to_have_count(len(expected))
+            actual = links.evaluate_all(
+                "aa=>aa.map(a=>[a.href,a.querySelector('span').textContent])"
+            )
+            assert dict(actual) == expected
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            loc("#fi-expand").tap()
+    loc("#fi-type").select_option("")
+    loc("#fi-search").fill("1991:16")
+    assert sorted(loc("#fi-list strong").all_text_contents()) == [
+        "BFFS 1991:16",
+        "FFFS 1991:16",
+    ]
+    loc("#fi-search").fill("FFFS 2024:11")
+    expect(loc("#fi-list small")).to_contain_text("2014:5 som upphävd")
+    loc("#fi-search").fill("kapitalbuffertar")
+    assert loc("#fi-list a").count() > 0
+    loc("#fi-search").fill("FFFS 2026:39")
+    expect(loc("#fi-count")).to_contain_text("Inga träffar")
+    loc("#fi-reset").tap()
+    expect(loc("#fi-count")).to_have_text("1–10 av 215 träffar")
+    loc("#q").fill("FFFS 2014:1")
+    expect(loc("#hits a")).to_have_attribute(
+        "href", next(row["url"] for row in rows if row["id"] == "2014:1")
+    )
+    page.close()
+    page = browser.new_page(java_script_enabled=False)
+    page.goto(url)
+    expect(page.locator("#fi-fallback a")).to_have_count(2)
+    expect(page.locator('#svenska-forfattningar a[href$="#fl"]')).to_be_visible()
+    page.close()
+    print("Bank och kredit, alla status- och typval OK", browser.browser_type.name)
+
+
+def administration(browser, url):
+    page = browser.new_page(viewport={"width": 1390, "height": 900})
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    loc = page.locator
+    page.goto(url)
+    loc('#svenska-forfattningar a[href="lagar.html#fl"]').click()
+    expect(loc(".selected")).to_have_attribute("data-id", "P1")
+    expect(loc(".selected .all-comments")).to_be_visible()
+    expect(loc("#chapters details")).to_have_count(9)
+    expect(loc("#chapters a")).to_have_count(50)
+    expect(loc(".selected .cross")).to_have_text("5–8 §§")
+    loc(".selected .cross").click()
+    expect(loc("#detail h3")).to_have_count(4)
+    loc("#dismiss").click()
+    assert page.evaluate("""() => {
+      const doc=bankrattData.fl, archive=bankrattKallor.fl;
+      return doc.checksum===archive.checksum && doc.rows.length===50 &&
+        doc.rows.slice(0,49).every((r,i)=>{
+          const history=archive.history[r.id], act=r.act||'2017:900';
+          return r.id==='P'+(i+1) && history[act].comments[0].text &&
+            bankrattUppslag('FL '+r.number)[0]?.[3]===r.id;
+        });
+    }""")
+    seen = []
+    for nr in [1, 5, 9, 19, 23, 28, 36, 40]:
+        page.goto(url + "lagar.html#fl/P" + str(nr))
+        expect(loc(".selected")).to_have_attribute("data-id", "P" + str(nr))
+        seen.extend(loc(".reading article").evaluate_all(r"""articles=>{
+          const compact = s=>s.replace(/\s+/g,'');
+          return articles.map(a=>{
+            const r=bankrattData.fl.rows.find(r=>r.id===a.dataset.id);
+            return compact(a.querySelector('.lawtext').textContent)===compact(r.text)
+              && a.getAttribute('aria-label')===r.number+' FL' ? r.id : null;
+          });
+        }"""))
+    assert seen == [f"P{i}" for i in range(1, 50)]
+    loc("#jumpbox").fill("25 § första stycket 2 p.")
+    loc("#jumpbox").press("Enter")
+    expect(loc(".selected .targetPart")).to_contain_text("svårare")
+    loc("#jumpbox").fill("33 §")
+    loc("#jumpbox").press("Enter")
+    expect(loc(".selected")).to_have_attribute("data-id", "P33")
+    loc(".selected .all-comments").click()
+    expect(loc(".reading-entry")).to_have_count(2)
+    expect(loc(".reading-entry").last).to_contain_text("2024/25:141")
+    loc("#dismiss").click()
+    loc("#changes").click()
+    loc('#detail button:has-text("33 §")').click()
+    loc('#detail button:has-text("Jämför med SFS 2017:900")').click()
+    expect(loc(".historyGrid section").last).to_contain_text("SFS 2017:900")
+    loc("#dismiss").click()
+    loc("#compare").click()
+    loc('select[aria-label="Lag i ruta 2"]').select_option("lbf")
+    expect(loc(".pane").nth(1)).to_have_attribute("aria-label", "Ruta 2 · LBF")
+    expect(loc(".pane").first.locator(".selected")).to_have_attribute("data-id", "P33")
+    page.goto(url + "lagar.html#fl/forarbeten:P2:D2019-01-01")
+    expect(loc(".steps [aria-pressed=true]")).to_contain_text("2017:900")
+    expect(loc(".historyGrid section").first).to_contain_text("landsting")
+    page.goto(url + "lagar.html#fl/forarbeten")
+    expect(loc(".sourceblock")).to_have_count(3)
+    page.goto(url + "lagar.html#fl/T2017-900")
+    expect(loc(".selected .lawtext")).to_contain_text("den 1 juli 2018")
+    page.goto(url + "lagar.html#fl/P50")
+    expect(loc("#panes")).to_contain_text("Lagrum saknas")
+    assert not errors, errors
+    page.close()
+    print("FL, 49 §§, arkiv och jämförelse OK", browser.browser_type.name)
+
+
 if __name__ == "__main__":
     server = None
     if len(sys.argv) > 1:
@@ -579,6 +722,8 @@ if __name__ == "__main__":
                 else pw.webkit.launch()
             )
             check_theme(b, root)
+            bank_rules(b, root)
+            administration(b, root)
             delayed_law(b, root)
             if engine == "chrome":
                 all_chapters(b, root)

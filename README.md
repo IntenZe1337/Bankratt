@@ -36,6 +36,18 @@ Sökningen i portal.js omfattar publicerade källor, utvalda bestämmelser, lär
 
 Sökningen körs lokalt. Ljust läge är förvalt oavsett systemtema. Startsidan och jämförelsevyn delar färgval via `fmr:v1:theme`. Lagläsarens eget färgval sparas i `fmr:v1:lagar:theme`. I jämförelsevyn styr det gemensamma temat båda rutorna. Lagläsaren sparar valda bokmärken, citat och anteckningar lokalt med lag, nivå och datum eller SFS-nummer och utdragstyp. Flikens läshistorik använder sessionStorage. Lagtext och sökfrågor lämnar inte webbläsaren vid sökning. När en modul öppnas från en ämnesöversikt bevaras utfällda förklaringar, val i exemplen och länkens position i webbläsarens historikpost för sidan. Manrope levereras lokalt under licensen i OFL.txt.
 
+## Föreskrifter och förvaltningslagen · 2026-12-19
+
+[Föreskrifter](index.html#foreskrifter) visar Finansinspektionens kategori **Bank och kredit**. Rättskällornas sökfält tar också ett exakt nummer som `FFFS 2014:1`. I listan söker du på nummer eller ord i rubriken. Välj mellan gällande, upphävda och alla poster samt mellan grund- och ändringsförfattningar.
+
+Urval och status avser träffarna i [FI:s register](https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/). Kategorin kan omfatta flera verksamhetsområden och utelämna andra regler som berör banker. Den omfattar även allmänna råd och två äldre BFFS-tryck. FI kan lista en ändringsförfattning som gällande trots att grundförfattningen är upphävd. När registret visar detta för en kopplad grundförfattning visas en upplysning på raden.
+
+Registret är en daterad kopia. Kontrollera båda uttagen med `python verktyg/foreskrifter.py --check`. Kör utan `--check` för att uppdatera, granska förändringarna och höj versionsnumret för `foreskrifter-data.js` i startsidan. Källsidor sparas utanför projektet. Med `--cache <katalog>` kan ett sparat uttag kontrolleras igen. Vid denna kontroll fanns 215 gällande poster (72 grundförfattningar och 143 ändringsförfattningar) och 183 upphävda (119 respektive 64). Kontrollera även testernas förväntade antal mot FI vid ändringar.
+
+[Förvaltningslagen (2017:900)](lagar.html#fl) omfattar 49 paragrafer och övergångsbestämmelser i [riksdagens lydelse](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forvaltningslag-2017900_sfs-2017-900/) till och med SFS 2025:582. Sök exempelvis `25 § FL` eller `FL 25 § första stycket 2 p.`. Innehållet följer lagens åtta avsnitt. För jämförelse med tidigare lydelser av [2 §](lagar.html#fl/P2) och [33 §](lagar.html#fl/P33) finns **Historik och kommentar**. Grundvyn är daterad 2026-12-19. Äldre texter visas som utdrag ur SFS-trycken.
+
+Det separata arkivet `lagar/fl.kallor.js` innehåller 51 författningskommentarer ur prop. 2016/17:180, 2018/19:162 och 2024/25:141. Kontrollera utdrag, sidnummer och kopplingar mot originalen vid en ny import. [Förarbetsförteckningen](lagar.html#fl/forarbeten) länkar även till betänkanden och riksdagsskrivelser.
+
 ## Uppslag och källunderlag 2026-12-19
 
 - Sök efter `LBF 2027-01-11 2:3 1 st.`, `tillsynslagen 2027-01-11 6:1 1 st. 6 p.`, `CRR 2024-07-09 181.1`, `CRD 2027-01-11 104a.1` eller `EBA/GL/2026/05 EN s. 25`. Fysisk PDF-sida är en separat ingång. Samma sidnummer i två dokument garanterar ingen språkparning.
@@ -77,7 +89,7 @@ Nya svenska lagar ska kunna läggas till direkt i Bankrätt. Samma sida, söknin
 ### Lägga till en lag
 
 1. Kontrollera ansvarig utgivares fulltext, ändringsregister, kommande lydelser och ankare. Skapa en fil med suffixet `.lag.json` i `verktyg` med samma fält som för LBF. Ange en stabil unik nyckel, en verifierad grunddag, källa, antal kapitel och antal textposter inklusive dubbla lydelser och övergångsbestämmelser. Granska ord som delats vid radslut. Lägg bara in kontrollerade länkar.
-2. Kör `python verktyg/importera.py` från projektroten med Python 3, requests och beautifulsoup4. Skriptet hämtar källorna och skriver det gemensamma registret och lagfilerna. Importen är gjord för kapitelindelade lagar med motsvarande källstruktur. Utöka och testa importen om en lag avviker. Granska ändringarna och kontrollera att tidigare data inte försvinner.
+2. Kör `python verktyg/importera.py` från projektroten med Python 3, requests och beautifulsoup4. Skriptet hämtar källorna och skriver det gemensamma registret och lagfilerna. För lagar utan kapitel anger `sectionStarts` de paragrafer där två rubriknivåer inleder ett avsnitt. Se `fl.lag.json` för en källrubrik utan egen HTML-tagg vid 40 § samt kontrollerade hänvisningar till paragrafintervall. Granska ändringarna och kontrollera att tidigare data inte försvinner.
 3. En ny registerpost ger automatiskt en ingång under Rättskällor, paragrafuppslag, lagval i båda läsrutorna och förarbetsförteckning. Lägg till motsvarande namnlänkar i index.html för besökare utan JavaScript. Höj versionsnumren på ändrade resurser i båda HTML-filerna.
 4. Kör `python verktyg/importera.py --check` för att jämföra källorna med de sparade filerna utan att skriva om dem. Kör sedan `python tester/lagar.py` med Playwright, Chrome och WebKit. Testet startar en tillfällig lokal webbserver, jämför alla LBF-kapitel och prövar även en syntetisk andra lag i minnet. För kontroll på nätet anges portalens fullständiga rotadress med avslutande snedstreck som argument.
 5. För en fristående läskopia kan `python verktyg/offline.py ../Bankratt-LBF.html` bygga en ny fil utanför kodförrådet. Den innehåller lagdata och läsfunktioner. Portalen, originalkällorna och propositionerna nås via nätet. Inga sparade uppgifter följer med.

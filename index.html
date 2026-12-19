@@ -4,20 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rättskällor · Bankrätt</title>
-<meta name="description" content="Öppna lagar, EU-rättsakter och riktlinjer i Bankrätts interaktiva läsare. Sök i texten, jämför lydelser och läs förarbeten.">
+<meta name="description" content="Sök lagar, Finansinspektionens föreskrifter inom bank och kredit, EU-rättsakter och riktlinjer. Jämför lydelser och läs förarbeten.">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="symbol.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="manrope.css">
 <link rel="stylesheet" href="portal.css?v=20261219182020">
+<link rel="stylesheet" href="foreskrifter.css?v=20261219192049">
 <script src="tema.js?v=20261219062400" defer></script>
-<script src="lagar/register.js?v=20261219160151" defer></script>
-<script src="lagar/uppslag.js?v=202612190307" defer></script>
+<script src="lagar/register.js?v=20261219192049" defer></script>
+<script src="lagar/uppslag.js?v=20261219192049" defer></script>
 <script src="lagar/eut.js?v=202612190307" defer></script>
 <script src="lagar/moduler.js?v=202612190307" defer></script>
 <script src="lagar/moduluppslag.js?v=202612190307" defer></script>
-<script src="portal.js?v=202612190307" defer></script>
+<script src="foreskrifter-data.js?v=20261219192049" defer></script>
+<script src="foreskrifter.js?v=20261219192049" defer></script>
+<script src="portal.js?v=20261219192049" defer></script>
 </head>
 <body id="start">
 <a class="skip" href="#innehall">Till innehållet</a>
@@ -44,7 +47,7 @@
      <div id="hits"></div>
      <div id="amendments" class="caption" hidden></div>
      <div id="versions" class="caption" aria-live="polite" hidden></div>
-     <p class="caption">Sök ämnen, rättskällor och läroboksavsnitt. Prova LBF 13:3, 2:1 c, CRR 92 eller ÖUP 22 b. Skriv CRR för ändringsakter, CRR 2020-12-28 178 för en äldre utgåva eller EBA/GL/2026/05 EN s. 25 för en PDF-sida.</p>
+     <p class="caption">Sök ämnen, rättskällor och läroboksavsnitt. Prova LBF 13:3, FL 25 §, FFFS 2014:1, CRR 92 eller ÖUP 22 b. Skriv CRR för ändringsakter, CRR 2020-12-28 178 för en äldre utgåva eller EBA/GL/2026/05 EN s. 25 för en PDF-sida.</p>
     </div>
    </div>
    <div class="quick" role="group" aria-label="Genvägar">
@@ -53,6 +56,8 @@
     <a data-module="oup" href="https://intenze1337.github.io/oup-lasare/">ÖUP</a>
     <a href="lagar.html#lbf">LBF</a>
     <a data-module="law" href="https://intenze1337.github.io/tillsynslagen-lasare/">Tillsynslagen</a>
+    <a href="lagar.html#fl" title="Förvaltningslagen">FL</a>
+    <a href="#foreskrifter" title="Finansinspektionens föreskrifter">FFFS</a>
     <a href="https://intenze1337.github.io/crr-rts-lasare/#crr-top">CRR</a>
     <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-top">CRD</a>
    </div>
@@ -62,7 +67,7 @@
  <section class="view" id="rattskallor" aria-label="Rättskällor">
   <h2 class="fallback">Rättskällor</h2>
   <div class="source-intro">
-   <p>Länkarna leder till interaktiva rättsakter och riktlinjer. Sök direkt efter enskilda bestämmelser och förhandsvisa legaldefinitioner och hänvisningar inom och mellan rättsakter genom att hålla muspekaren över dem.</p>
+   <p>Öppna lagar, EU-rättsakter och riktlinjer i läsarna eller sök bland <a href="#foreskrifter">Finansinspektionens föreskrifter</a>. Sök direkt efter enskilda bestämmelser och förhandsvisa legaldefinitioner och hänvisningar genom att hålla muspekaren över dem.</p>
    <p>Följ hur en bestämmelse har ändrats över tid genom att växla mellan olika lydelser. Läs lagtexten och tillhörande författningskommentarer i ett sammanhang. För svenska lagar finns även förteckningar över relevanta förarbeten.</p>
    <small>Funktionerna varierar mellan rättsakterna. Förarbetsförteckningarna är ännu inte fullständiga.</small>
   </div>
@@ -73,6 +78,7 @@
      <div class="entries">
       <a class="source" href="lagar.html#lbf" data-keywords="lag lagen om bank- och finansieringsrörelse" data-ref="2004:297"><strong>Lagen om bank- och finansieringsrörelse (LBF)</strong></a>
       <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/" data-keywords="lag om särskild tillsyn över kreditinstitut och värdepappersbolag" data-ref="2014:968"><strong>Tillsynslagen</strong></a>
+      <a class="source" href="lagar.html#fl" data-keywords="förvaltningslag handläggning jäv kommunikation motivering överklagande" data-ref="2017:900"><strong>Förvaltningslagen (FL)</strong></a>
      </div>
     </section>
     <section class="shelf" id="forarbeten" aria-labelledby="heading-forarbeten">
@@ -80,6 +86,7 @@
      <div class="entries">
       <a class="source" href="lagar.html#lbf/forarbeten" data-keywords="propositioner ändringsregister" data-ref="Förarbetsförteckning"><strong>Förarbeten till LBF</strong></a>
       <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/#forarbetsforteckning" data-keywords="propositioner" data-ref="Förarbetsförteckning"><strong>Förarbeten till tillsynslagen</strong></a>
+      <a class="source" href="lagar.html#fl/forarbeten" data-keywords="propositioner ändringsregister FL" data-ref="Förarbetsförteckning"><strong>Förarbeten till förvaltningslagen</strong></a>
      </div>
     </section>
     <section class="shelf" id="eu-direktiv" aria-labelledby="heading-eu-direktiv">
@@ -113,7 +120,42 @@
     </section>
    </div>
   </div>
-  <div class="upcoming"><p class="status">Under uppbyggnad</p><p>Förvaltningslagen, myndighetsföreskrifter, rättspraxis och tillsynspraxis.</p></div>
+  <section class="shelf" id="foreskrifter" aria-labelledby="heading-foreskrifter" tabindex="-1">
+   <h2 id="heading-foreskrifter">Föreskrifter</h2>
+   <div class="fi-intro">
+    <h3>Finansinspektionen · Bank och kredit</h3>
+    <p id="fi-checked"></p>
+   </div>
+   <p class="fi-note">Urval och status följer FI:s register. Även allmänna råd och regler som gäller flera områden ingår. Länkarna öppnar FI:s webbplats i en ny flik.</p>
+   <p id="fi-fallback">Öppna FI:s register för <a href="https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/index?grundforfattning=true&amp;andringsforfattning=true&amp;active=true&amp;categoryId=94">gällande</a> eller <a href="https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/index?grundforfattning=true&amp;andringsforfattning=true&amp;canceled=true&amp;categoryId=94">upphävda föreskrifter</a>.</p>
+   <div id="fi-catalog" hidden>
+    <div class="fi-filters">
+     <div class="fi-status" role="radiogroup" aria-label="Status för föreskrifter">
+      <label><input type="radio" name="fi-status" value="active" checked><span>Gällande</span></label>
+      <label><input type="radio" name="fi-status" value="repealed"><span>Upphävda</span></label>
+      <label><input type="radio" name="fi-status" value="all"><span>Alla</span></label>
+     </div>
+     <select id="fi-type" aria-label="Typ av författning">
+      <option value="">Alla typer</option>
+      <option value="Grundförfattning">Grundförfattningar</option>
+      <option value="Ändringsförfattning">Ändringsförfattningar</option>
+     </select>
+     <input id="fi-search" type="search" aria-label="Sök föreskrifter" placeholder="Sök på nummer eller rubrik" maxlength="160" autocomplete="off">
+    </div>
+    <div class="fi-summary">
+     <p role="status" id="fi-count" tabindex="-1"></p>
+     <button id="fi-reset" type="button" hidden>Återställ filter</button>
+    </div>
+    <ul id="fi-list"></ul>
+    <div id="fi-pages" role="group" aria-label="Bläddra bland föreskrifterna">
+     <button type="button" id="fi-prev">← Föregående</button>
+     <button type="button" id="fi-expand">Visa alla</button>
+     <button type="button" id="fi-next">Nästa →</button>
+    </div>
+    <p class="fi-note">Kontrollera ikraftträdande och ändringar i <a href="https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/">FI:s författningssamling ↗</a>.</p>
+   </div>
+  </section>
+  <div class="upcoming"><p class="status">Under uppbyggnad</p><p>Rättspraxis och tillsynspraxis.</p></div>
  </section>
  <section class="view" id="amnesomraden" aria-label="Ämnesområden">
   <h2 class="fallback">Ämnesområden</h2>
@@ -156,9 +198,10 @@
      <div class="summary"><p>Förelägganden, anmärkningar, varningar, sanktionsavgifter och återkallelse av tillstånd.</p>
       <div class="related"><a href="lagar.html#lbf/K15P1">Ingripanden i 15 kap. LBF</a><a href="lagar.html#lbf/K17P1">Överklagande</a></div></div>
     </section>
-    <section class="pending mod3" id="forvaltningsratt" aria-labelledby="heading-forvaltningsratt">
+    <section class="available mod3" id="forvaltningsratt" aria-labelledby="heading-forvaltningsratt">
      <div class="art"><h2 id="heading-forvaltningsratt">Förvaltningsrätt</h2><svg class="print" viewBox="0 0 192 144" aria-hidden="true"><path d="M6 144v-72l39-43v72z" fill="#7f67a8"/><path d="M6 144v-29l39-43v29z" fill="#58417c" opacity=".55"/><path d="M43 144v-72l39-43v72z" fill="#997cbe"/><path d="M43 144v-29l39-43v29z" fill="#58417c" opacity=".55"/><path d="M80 144v-72l39-43v72z" fill="#af95d2"/><path d="M80 144v-29l39-43v29z" fill="#58417c" opacity=".55"/><path d="M117 144v-72l39-43v72z" fill="#876aae"/><path d="M117 144v-29l39-43v29z" fill="#58417c" opacity=".55"/><path d="M154 144v-72l39-43v72z" fill="#a78dcb"/><path d="M154 144v-29l39-43v29z" fill="#58417c" opacity=".55"/></svg></div>
-     <div class="summary"><p class="status">Under uppbyggnad</p><p>Handläggning, kommunikation med parter, motivering och ändring av beslut samt överklagande.</p></div>
+     <div class="summary"><p>Handläggning, kommunikation med parter, motivering och ändring av beslut samt överklagande.</p>
+      <div class="related"><a href="lagar.html#fl">Förvaltningslagen</a><a href="lagar.html#fl/P25">Kommunikation</a><a href="lagar.html#fl/P32">Motivering av beslut</a><a href="lagar.html#fl/P40">Överklagande</a></div></div>
     </section>
    </div>
   </div>
@@ -621,5 +664,5 @@
   </div>
  </section>
 </main>
-<footer class="wrap"><span>Bankrätt · Byggversion: 2026-12-19 18:20:20</span><span>Rättskällor och fördjupning</span></footer>
+<footer class="wrap"><span>Bankrätt · Byggversion: 2026-12-19 19:20:49</span><span>Rättskällor och fördjupning</span></footer>
 </body></html>

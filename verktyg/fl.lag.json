@@ -1,0 +1,57 @@
+{
+  "slug": "fl",
+  "example": "25 §",
+  "historyOnly": [],
+  "name": "Förvaltningslagen (2017:900)",
+  "abbr": "FL",
+  "sfs": "2017:900",
+  "version": "2025:582",
+  "checked": "2026-12-19",
+  "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forvaltningslag-2017900_sfs-2017-900/",
+  "chapters": 2,
+  "rows": 50,
+  "sectionStarts": ["P1", "P5", "P9", "P19", "P23", "P28", "P36", "P40"],
+  "unmarkedHeadings": ["Till vilken myndighet överklagas beslut?"],
+  "related": {
+    "P2": [
+      ["13 kap. kommunallagen", "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/kommunallag-2017725_sfs-2017-725/#K13"]
+    ],
+    "P7": [
+      ["2 kap. tryckfrihetsförordningen", "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/tryckfrihetsforordning-1949105_sfs-1949-105/#K2"]
+    ],
+    "P10": [
+      ["10 kap. 3 § OSL", "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/offentlighets-och-sekretesslag-2009400_sfs-2009-400/#K10P3"]
+    ],
+    "P25": [
+      ["10 kap. 3 § OSL", "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/offentlighets-och-sekretesslag-2009400_sfs-2009-400/#K10P3"]
+    ],
+    "P43": [
+      ["3 och 4 §§ förvaltningsprocesslagen", "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forvaltningsprocesslag-1971291_sfs-1971-291/#P3"]
+    ]
+  },
+  "links": {
+    "2016/17:180": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-modern-och-rattssaker-forvaltning-ny_h403180/",
+    "2018/19:162": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-ny-beteckning-for-kommuner-pa-regional-niva-och_h603162/",
+    "2024/25:141": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/ett-starkare-skydd-for-offentliganstallda-mot-vald_hc03141/",
+    "2019:981": "https://svenskforfattningssamling.se/doc/2019981.html",
+    "2025:582": "https://svenskforfattningssamling.se/doc/2025582.html"
+  },
+  "referenceRanges": {
+    "P1": [["5–8 §§", 5, 8]],
+    "P2": [
+      ["9 § andra stycket", 9, 9],
+      ["10-12", 10, 12],
+      ["16-20", 16, 20],
+      ["23-49 §§", 23, 49]
+    ],
+    "P3": [["9 § andra stycket", 9, 9], ["10–49 §§", 10, 49]]
+  },
+  "references": {
+    "P20": [["6 § andra stycket", "P6"]],
+    "P26": [["23 §", "P23"]],
+    "P33": [["30 §", "P30"], ["31 §", "P31"]],
+    "P34": [["33 §", "P33"]],
+    "P39": [["38 §", "P38"]],
+    "P49": [["12 § andra stycket", "P12"]]
+  }
+}

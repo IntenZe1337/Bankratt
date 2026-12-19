@@ -203,6 +203,7 @@
     ['IRK', 'Interna riskklassificeringsmetoden för kreditrisk', irk + '#start'],
     ['ÖUP', 'Översyns- och utvärderingsprocessen', oup, 'EBA/GL/2026/06 EBA:s riktlinjer om ÖUP SREP'],
     ...navigation,
+    ['Förvaltningsrätt', 'Förvaltningslagen', '#forvaltningsratt'],
     ['Ingripanden och sanktioner', '15 kap. LBF', 'lagar.html#lbf/K15P1', 'sanktionsavgift förelägganden varning'],
     ['Rörelsetillstånd', 'Bank- och finansieringsrörelse', '#rorelsetillstand', 'banktillstånd starta bank tillståndsplikt'],
     ['Bankrörelse', 'Tillstånd', '#bankrorelse', 'betalningsförmedling betalsystem'],
@@ -271,6 +272,15 @@
     const q = normalize(value);
     if (!literal) return ['#K5P2~comment', '#sv-p22-b', '#crr-178', '#K2P3~comment'].flatMap(byEnd);
     if (!q) return [];
+    if (q==='fffs' || q==='fi' || q==='finansinspektionen' || q==='bank och kredit') return byEnd('#foreskrifter');
+    if (/^(?:fffs|bffs)\s*\d/.test(literal)) {
+      const code=literal.replace(/\s/g,'');
+      return (window.bankrattFFFS?.rows||[])
+        .filter(row=>(row.series+row.id).toLowerCase()===code)
+        .map(row=>[row.series+' '+row.id+' · '+row.title,
+          'Finansinspektionen · '+(row.status==='active'?'Gällande':'Upphävd'),row.url]);
+    }
+    if (q==='forvaltningslagen' || q==='forvaltningslag') return byEnd('#fl');
     if (q === 'tillsynslagen' || q === '2014 968') return links.filter(x => x[2] === law);
     if (q === 'crr' || q === 'crd') return byEnd(q === 'crr' ? '#crr-top' : '#dcrd-top');
     if (['p2r', 'p2g'].includes(q)) return byEnd('#' + q);
@@ -353,7 +363,7 @@
       const meta=window.bankrattLagar[national[1]];
       if (meta.dates?.includes(national[2]) && national[3]) return;
       versions.hidden=false;
-      select('#count').textContent=meta.dates?.includes(national[2])?'Ange kapitel och paragraf':'Utgåvan saknas';
+      select('#count').textContent=meta.dates?.includes(national[2])?(meta.ids[0].startsWith('P')?'Ange paragraf':'Ange kapitel och paragraf'):'Utgåvan saknas';
       const link=document.createElement('a');
       link.href='lagar.html#'+meta.slug+'/forarbeten';
       link.textContent='Ändringsförfattningar och original';
@@ -361,8 +371,9 @@
       const valid=day.slice(0,4)!=='0000' && !Number.isNaN(Date.parse(day)) && new Date(day).toISOString().slice(0,10)===day;
       if (!valid) select('#count').textContent='Ogiltigt datum';
       const ref=lookup.match(/^(\d+\s*[a-z]?)\s*(?:kap\.?|:|\.)\s*(\d+\s*[a-z]?)\s*§?$/);
-      if (valid && ref && meta.historyOnly) {
-        const id=('K'+ref[1]+'P'+ref[2]).replace(/\s/g,'');
+      const single=lookup.match(/^(\d+\s*[a-z]?)\s*§?$/);
+      if (valid && (ref || single) && meta.historyOnly) {
+        const id=(ref?'K'+ref[1]+'P'+ref[2]:'P'+single[1]).replace(/\s/g,'');
         if (meta.ids.includes(id) || meta.historyOnly.includes(id)) {
           const past=document.createElement('a');
           past.href='lagar.html#'+meta.slug+'/forarbeten:'+id+':D'+day;
@@ -464,7 +475,7 @@
   };
   select('.close').onclick = () => { close(); field.focus(); };
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && e.target !== field && !e.altKey && !e.ctrlKey && !e.metaKey) {
+    if (e.key === '/' && !e.target.matches('input,select,textarea') && !e.altKey && !e.ctrlKey && !e.metaKey) {
       e.preventDefault(); field.focus(); field.select(); render(); return;
     }
     if (!e.target.closest('.lookup')) return;
