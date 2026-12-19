@@ -10,13 +10,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="symbol.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="manrope.css">
-<link rel="stylesheet" href="portal.css?v=8">
+<link rel="stylesheet" href="portal.css?v=202612190215">
 <script src="tema.js?v=6" defer></script>
-<script src="lagar/register.js?v=6" defer></script>
-<script src="lagar/uppslag.js?v=6" defer></script>
-<script src="lagar/moduler.js?v=1" defer></script>
-<script src="lagar/moduluppslag.js?v=1" defer></script>
-<script src="portal.js?v=9" defer></script>
+<script src="lagar/register.js?v=202612190215" defer></script>
+<script src="lagar/uppslag.js?v=202612190215" defer></script>
+<script src="lagar/eut.js?v=202612190215" defer></script>
+<script src="lagar/moduler.js?v=202612190215" defer></script>
+<script src="lagar/moduluppslag.js?v=202612190215" defer></script>
+<script src="portal.js?v=202612190215" defer></script>
 </head>
 <body id="start">
 <a class="skip" href="#innehall">Till innehållet</a>
@@ -41,7 +42,9 @@
     <div id="results" hidden>
      <div class="resulthead"><strong role="status" id="count"></strong><button type="button" aria-label="Stäng sökresultat" class="close"><svg class="icon close" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
      <div id="hits"></div>
-     <p class="caption">Sök ämnen, rättskällor och läroboksavsnitt. Prova LBF 13:3, 2:1 c, CRR 92 eller ÖUP 22 b.</p>
+     <div id="amendments" class="caption" hidden></div>
+     <div id="versions" class="caption" aria-live="polite" hidden></div>
+     <p class="caption">Sök ämnen, rättskällor och läroboksavsnitt. Prova LBF 13:3, 2:1 c, CRR 92 eller ÖUP 22 b. Skriv CRR för ändringsakter, CRR 2020-12-28 178 för en äldre utgåva eller EBA/GL/2026/05 EN s. 25 för en PDF-sida.</p>
     </div>
    </div>
    <div class="quick" role="group" aria-label="Genvägar">
@@ -53,6 +56,7 @@
     <a href="https://intenze1337.github.io/crr-rts-lasare/#crr-top">CRR</a>
     <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-top">CRD</a>
    </div>
+   <a class="parallel" href="jamfor.html">Jämför två rättskällor</a>
   </div>
  </div>
  <section class="view" id="rattskallor" aria-label="Rättskällor">
@@ -613,5 +617,5 @@
   </div>
  </section>
 </main>
-<footer class="wrap"><span>Bankrätt · Byggversion: 2026-12-19 00:37:35</span><span>Rättskällor och fördjupning</span></footer>
+<footer class="wrap"><span>Bankrätt · Byggversion: 2026-12-19 02:15:06</span><span>Rättskällor och fördjupning</span></footer>
 </body></html>

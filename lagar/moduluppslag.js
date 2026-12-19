@@ -14,9 +14,12 @@
   for (const [id,label] of Object.entries(data?.irk || {})) {
     add(eu,norm(label),[label,id]);
   }
-  for (const [id,[point,section]] of Object.entries(data?.oup || {})) {
+  for (const [id,[point,section,aliases=[]]] of Object.entries(data?.oup || {})) {
     const lang=id.slice(0,2);
-    add(points,lang+' '+norm(point),['ÖUP '+point,lang.toUpperCase()+' · '+section.replace(/^t/,'Avdelning '),id]);
+    const item=['ÖUP '+point,lang.toUpperCase()+' · '+section.replace(/^t/,'Avdelning '),id];
+    add(points,lang+' '+norm(point),item);
+    for (const alias of aliases) add(points,lang+' '+norm(alias),item);
+    if (id.includes('-h-p') && point.includes(' · ')) add(points,lang+' '+norm(point.split(' · ')[0]),item);
   }
   const ids = new Set(data?.law);
   const euName = /^(crr|crd|575\/2013|2013\/36\/eu|529\/2014|2022\/439|2018\/171|2021\/930|eba\/(?:gl|rep)\/\d{4}\/\d+)(?:\s+|$)/;
@@ -29,11 +32,77 @@
     if (!m) return;
     const source=({'575/2013':'crr','2013/36/eu':'crd'})[m[1]]||m[1];
     const rest=q.slice(m[0].length).replace(/^(?:artikel|art\.?|punkt|p\.?)\s*/,'');
-    return norm(source+' '+rest);
+    const precise=rest.replace(/(\d[a-z]?)\s*\((\d+)\)/g,'$1.$2')
+      .replace(/(\d+)\s*\(([a-z])\)/g,'$1 $2')
+      .replace(/(\d)\s+(?:punkt|p\.)\s*(\d+)/,'$1.$2').replace(/ led /,' ');
+    return norm(source+' '+precise);
+  }
+  const same=new Set(data?.same);
+  const datedCrr=new Map();
+  function crrEdition(date,query,irk) {
+    const code=date.replaceAll('-','');
+    if(code!=='20260626' && !data?.crr?.[code]) return [];
+    if (!datedCrr.has(code)) {
+      const byName=new Map(), [removed,extra]=data.crr[code]||[[],{}];
+      const skip=new Set([...removed,...Object.keys(extra)]);
+      for (const [id,label] of Object.entries(data.irk)) {
+        if(id.startsWith('crr-')&&!skip.has(id)) add(byName,norm(label),[label,id]);
+      }
+      for(const [id,label] of Object.entries(extra)) add(byName,norm(label),[label,id]);
+      datedCrr.set(code,byName);
+    }
+    const names=datedCrr.get(code);
+    const key=names.has(norm(query)) ? norm(query) : euro(query);
+    return (names.get(key)||[]).map(([label,id])=>[label,'CRR · '+date,irk+'?v='+code+'#'+id]);
+  }
+  function supervision(input,law) {
+    const split=input.match(/^(?:(\d{4}-\d\d-\d\d) )?(\d+\s*[a-z]?)\s*(?:kap\.?|:|\.)\s*(\d+(?:\s*[a-z](?!\w))?)\s*§?(?:\s+(.+))?$/);
+    if(!split || (!split[1]&&!split[4])) return;
+    const day=split[1]||'2026-12-18';
+    if (Number.isNaN(Date.parse(day)) || new Date(day).toISOString().slice(0,10)!==day) return [];
+    const key=('K'+split[2]+'P'+split[3]).replace(/\s/g,'');
+    const versions=data?.units?.[key]||[];
+    const chosen=versions.find(([start,end])=>start<=day && (!end||day<end));
+    if(!chosen) return [];
+    const title=split[2]+' kap. '+split[3]+' §';
+    const target=law+'?lydelse='+day;
+    const sub='Tillsynslagen · '+day;
+    if(!split[4]) return [[title,sub,target+'#'+key]];
+    const words=['första','andra','tredje','fjärde','femte','sjätte','sjunde','åttonde','nionde','tionde'];
+    const raw=split[4].replace(/,\s*/g,' ').replace(/^(\S+) stycket/, (s,w)=>words.includes(w)?(words.indexOf(w)+1)+' st.':s);
+    const level=raw.match(/^(?:(\d+) (?:st\.?|stycket)\s*)?(?:(?:punkt(?:en)? |p\.? )?(\d+[a-z]?)(?: p\.?)?\s*)?(?:(?:led(?:et)? )?([a-z])\)?)?$/);
+    if (!level) return [];
+    const rows=[];
+    for (const [id,line] of Object.entries(chosen[2])) {
+      const [,st,num,led]=id.match(/^s(\d+)(?:p(\d+[a-z]?))?(?:l([a-z]))?$/);
+      if ((level[1] && level[1]!==st) || (level[2]||'')!==(num||'') || (level[3]||'')!==(led||'')) continue;
+      rows.push([title+' '+window.bankrattDel(id),sub,target+'&rad='+line+'#'+key]);
+    }
+    return rows;
   }
   function lookup(value,{irk,oup,law}) {
     const q=value.trim().toLowerCase().replace(/\s+/g,' ');
+    const pdf=q.match(/^(eba\/(?:gl|rep)\/\d{4}\/\d+)(?: (sv|en|svenska|engelska))? (?:s\.?|sid\.?|sida|page|pdf)\s*(\d+)$/);
+    if(pdf) {
+      const [,doc,lang,page]=pdf;
+      const matches=Object.entries(data?.pdf||{}).filter(([,v])=>v[0]===doc);
+      if(matches.length) return matches.filter(([,v])=>
+        (!lang || v[1]===lang.slice(0,2)) && v[2]<=Number(page) && Number(page)<=v[3])
+        .map(([code,v])=>[doc.toUpperCase()+' · '+v[1].toUpperCase()+' · s. '+Number(page),
+          'PDF-sida · textutdrag',irk+'#ebapdf-'+code+'-'+Number(page)]);
+    }
+    const date=q.match(/^(\w+) (\d{4}-\d\d-\d\d) (.+)$/);
+    if (date?.[1]==='crr') return crrEdition(date[2],'crr '+date[3],irk);
+    if (date && Object.hasOwn(window.bankrattLagar,date[1])) {
+      const meta=window.bankrattLagar[date[1]];
+      if (!meta.dates.includes(date[2])) return [];
+      return window.bankrattUppslag(date[3],meta.slug,null,date[2]).map(([a,b,c])=>[a,b+' · '+date[2],c+'@'+date[2]]);
+    }
     const sw=q.replace(/^tillsynslagen\s*|\s*(?:i )?tillsynslagen$/,'');
+    if(sw!==q) {
+      const precise=supervision(sw,law);
+      if(precise) return precise;
+    }
     if (/^(?:sfs\s*)?2014:\s*968$/.test(q)) return [['Tillsynslagen','2014:968',law]];
     const p=sw.match(/^(\d+\s*[a-z]?)\s*(?:kap\.?|:|\.)\s*(\d+\s*[a-z]?)\s*§?$/);
     if (p && !/^\d{4}:/.test(sw)) {
@@ -47,14 +116,25 @@
     if (q==='eba/gl/2026/06') return [['ÖUP','EBA/GL/2026/06',oup]];
     if (asked!==q || language || /^(?:paragraph|punkt|p\.?) \d/.test(q) || /^(?:73|22 ?b|21 ?b|10|37|292|333|337|342)$/.test(q)) {
       const lang=language?.[1].slice(0,2)||(/^(?:paragraph |21 ?b$)/.test(q)?'en':'sv');
-      const key=norm(asked.replace(/^(?:en|sv|engelska|svenska) /,'').replace(/^(?:paragraph|punkt|p\.?)\s*/, ''));
-      if (/^\d/.test(key)) return (points.get(lang+' '+key)||[]).map(([label,section,id])=>[label,section,oup+'#'+id]);
+      const key=norm(asked.replace(/^(?:en|sv|engelska|svenska) /,'').replace(/^(?:paragraph|punkt|p\.?)\s*(?=\d)/, ''));
+      const key2=lang+' '+key.replace(/^diagram /,'figur ');
+      if (/^\d/.test(key)||points.has(key2)) return [...new Set(points.get(key2)||[])].map(([label,section,id])=>[label,section,oup+'#'+id]);
     }
-    const key=eu.has(norm(q)) ? norm(q) : euro(q);
+    const dated=q.match(/^crd (2027-01-11|2026-07-11) (.+)$/);
+    const plain=dated?'crd '+dated[2]:q;
+    const key=eu.has(norm(plain)) ? norm(plain) : euro(plain);
     if (key && (eu.has(key) || /\d/.test(key))) {
       const items=eu.get(key);
       if (!items && !/\d/.test(key.split(' ').slice(1).join(' ')) && !euName.test(key)) return;
-      return (items||[]).map(([label,id])=>[label,'IRK · '+id.split('-')[0].toUpperCase(),
+      // En oförändrad artikel ligger bara en gång i indexet. Behåll källdatumet.
+      const selected=(items||[]).map(([label,id])=>{
+        if (dated?.[1]==='2027-01-11' && id.startsWith('dcrd-') && same.has(id.split('-')[1]))
+          return [label,'crd2027-'+id.slice(5)];
+        return [label,id];
+      });
+      return selected.filter(([,id])=>!dated||id.startsWith('crd2027-')===(dated[1]==='2027-01-11'))
+        .map(([label,id])=>[label,id.startsWith('crd2027-')?'CRD 2027-01-11':
+        id.startsWith('dcrd-')?'CRD 2026-07-11':'IRK · '+id.split('-')[0].toUpperCase(),
         irk+(id.startsWith('crr-')&&!id.endsWith('-top')?'?v=20260626':'')+'#'+id]);
     }
   }

@@ -281,6 +281,10 @@
       if (q === meta.slug || q === normalize(meta.sfs) || q === 'sfs ' + normalize(meta.sfs)) {
         return [[meta.abbr, meta.name, 'lagar.html#' + meta.slug]];
       }
+      const act=literal.match(/^(?:sfs\s+)?(\d{4}:\d+)$/i)?.[1];
+      if (act && meta.acts?.includes(act)) {
+        return [['SFS '+act,meta.abbr+' · Förarbeten','lagar.html#'+meta.slug+'/forarbeten:S'+act.replace(':','-')]];
+      }
       if (q === meta.slug + ' forarbeten' || q === 'forarbeten ' + meta.slug) return byEnd('#' + meta.slug + '/forarbeten');
     }
     const matches = window.bankrattUppslag?.(literal) || [];
@@ -300,6 +304,130 @@
     });
   }
 
+  const versions=select('#versions');
+  let originalIndex;
+  function showActs(value) {
+    const box=select('#amendments');
+    box.replaceChildren();box.hidden=true;
+    const input=value.toLowerCase().trim().replace(/\s+/g,' ');
+    const key=({'575/2013':'crr','2013/36/eu':'crd','529/2014':'d529','2022/439':'d439',
+      '2018/171':'d171','2021/930':'d930','crd':'crd','crr':'crr'})[input];
+    if (!key || !Object.hasOwn(window.bankrattEut||{},key)) return;
+    const acts=window.bankrattEut[key];
+    const details=document.createElement('details'),head=document.createElement('summary');
+    const changes=acts.filter(([code])=>!code.includes('(')).length;
+    head.textContent='EUT · ändringsakter ('+changes+') och rättelser ('+(acts.length-changes)+')';
+    details.append(head);
+    const note=document.createElement('p');
+    note.textContent='Relationer hos EU:s publikationsbyrå 2026-12-19. Datum avser publicering i EUT. Kontrollera ikraftträdande och tillämpning i varje akt.';
+    details.append(note);
+    for(const [code,day,urls,languages] of acts) {
+      const row=document.createElement('p');
+      row.dataset.celex=code;
+      const title=code.includes('(')?'Rättelse':(code[5]==='R'?'Förordning':'Direktiv')+' '+code.slice(1,5)+'/'+Number(code.slice(6));
+      const heading=document.createElement('strong');
+      heading.textContent=title+(day?' · '+day:'');
+      row.append(heading,document.createElement('br'),code+' ');
+      for(const [lang,url] of Object.entries(urls)) {
+        const a=document.createElement('a');
+        a.href=url;
+        a.textContent=lang.toUpperCase()+' ↗';
+        a.setAttribute('aria-label',code+' · '+lang.toUpperCase()+' · EUT');
+        row.append(a,' ');
+      }
+      if (!urls.sv || !urls.en) {
+        const a=document.createElement('a');
+        a.href='https://eur-lex.europa.eu/legal-content/SV/ALL/?uri=CELEX:'+code;
+        a.textContent='Registrerade språk · '+languages.join(', ')+' ↗';
+        row.append(a);
+      }
+      details.append(row);
+    }
+    box.append(details);box.hidden=false;
+  }
+  function showVersions(value,matched) {
+    versions.replaceChildren();
+    versions.hidden=true;
+    const national=value.trim().toLowerCase().match(/^(\w+)\s+(\d{4}-\d\d-\d\d)(?:\s+(.+))?$/);
+    if (!matched && national && Object.hasOwn(window.bankrattLagar,national[1])) {
+      const meta=window.bankrattLagar[national[1]];
+      if (meta.dates?.includes(national[2]) && national[3]) return;
+      versions.hidden=false;
+      select('#count').textContent=meta.dates?.includes(national[2])?'Ange kapitel och paragraf':'Utgåvan saknas';
+      const link=document.createElement('a');
+      link.href='lagar.html#'+meta.slug+'/forarbeten';
+      link.textContent='Ändringsförfattningar och original';
+      const day=national[2], lookup=national[3]||'';
+      const valid=day.slice(0,4)!=='0000' && !Number.isNaN(Date.parse(day)) && new Date(day).toISOString().slice(0,10)===day;
+      if (!valid) select('#count').textContent='Ogiltigt datum';
+      const ref=lookup.match(/^(\d+\s*[a-z]?)\s*(?:kap\.?|:|\.)\s*(\d+\s*[a-z]?)\s*§?$/);
+      if (valid && ref && meta.historyOnly) {
+        const id=('K'+ref[1]+'P'+ref[2]).replace(/\s/g,'');
+        if (meta.ids.includes(id) || meta.historyOnly.includes(id)) {
+          const past=document.createElement('a');
+          past.href='lagar.html#'+meta.slug+'/forarbeten:'+id+':D'+day;
+          past.textContent='Sök ändring av '+lookup+' till och med '+day;
+          versions.append(past,document.createElement('br'));
+        }
+      }
+      versions.append('Datum i läsaren · '+(meta.dates||[]).join(', ')+'. ',link);
+      return;
+    }
+    const m=value.trim().toLowerCase().match(/^(crr|crd)(?:\s+(\d{4}-\d\d-\d\d)(?:\s+(?:artikel\s+)?(.*))?)?$/);
+    if(!m || (matched && m[2])) return;
+    if(!window.bankrattOriginal) {
+      if(originalIndex) return;
+      originalIndex=document.createElement('script');
+      originalIndex.src='lagar/euoriginal.js?v=20261219';
+      originalIndex.onload=()=>{if (!results.hidden) render();};
+      originalIndex.onerror=()=>{
+        versions.hidden=false;
+        versions.textContent='Originalregistret kunde inte hämtas.';
+        originalIndex=null;
+      };
+      document.head.append(originalIndex);
+      return;
+    }
+    const [,doc,day,point]=m;
+    const earlier=window.bankrattOriginal[doc];
+    const current=doc==='crd'?['2026-07-11','2027-01-11']:
+      ['20260626',...Object.keys(window.bankrattModuler.crr)].sort().map(x=>x.slice(0,4)+'-'+x.slice(4,6)+'-'+x.slice(6));
+    if(current.includes(day) && point) return;
+    versions.hidden=false;
+    const showLink=(name,url)=>{
+      const a=document.createElement('a');
+      a.href=url;
+      a.textContent=name;
+      versions.append(a,' ');
+    };
+    if(day && earlier[day]){
+      const [sv,en,articles]=earlier[day];
+      const number=point?.match(/^(\d+[a-z]*)(?:[. (]|$)/)?.[1];
+      const links=articles[number];
+      const exact=number && point===number;
+      select('#count').textContent='Äldre utgåva hos EU';
+      versions.append(doc.toUpperCase()+' '+day+' finns utanför läsaren. ');
+      if (number && !links) versions.append('Artikelnumret saknas i den utgåvans rubrikförteckning. ');
+      if (point && !exact && links) versions.append('Kontrollera undernivån i originalet. ');
+      if (links && !links.length) versions.append('Sök efter artikel '+number+' i dokumentet. ');
+      [sv,en].forEach((url,i)=>showLink((i?'EN':'SV')+(links?.[i]?' · artikel '+number:' · dokument'),url+(links?.[i]?'#'+links[i]:'')));
+      versions.append('Konsolideringsdatum. Kontrollera tillämpningsregler och rättelser i EUT.');
+      return;
+    }
+    if(day && !current.includes(day)) select('#count').textContent='Utgåvan saknas';
+    versions.append('I läsaren · '+current.join(', ')+'. ');
+    const label=document.createElement('label'),list=document.createElement('select');
+    label.textContent='Äldre original ';
+    list.add(new Option('Välj konsolidering',''));
+    for (const date of Object.keys(earlier).sort().reverse()) list.add(new Option(date,date));
+    list.onchange=()=>{
+      if (!list.value) return;
+      field.value=doc.toUpperCase()+' '+list.value+(point?' '+point:'');
+      field.focus(); render();
+    };
+    label.append(list);versions.append(label,' ');
+    showLink('EUR-Lex ↗','https://eur-lex.europa.eu/legal-content/SV/ALL/?uri=CELEX:'+(doc==='crr'?'32013R0575':'32013L0036'));
+  }
   function render() {
     const found = find(field.value);
     hits.replaceChildren();
@@ -315,6 +443,8 @@
       a.append(name,detail);
       hits.append(a);
     }
+    showActs(field.value);
+    showVersions(field.value,found.length);
     results.hidden = false;
     results.scrollTop = 0;
     return found;

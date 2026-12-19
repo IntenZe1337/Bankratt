@@ -34,7 +34,27 @@ Genvägarna till [LBF](lagar.html#lbf), [IRK](https://intenze1337.github.io/crr-
 
 Sökningen i portal.js omfattar publicerade källor, utvalda bestämmelser, läroboksavsnitt samt paragrafnummer i tillsynslagen och lagregistret. Uppslag utan lagnamn, exempelvis 2:3, visar samtliga matchande lagar med tillsynslagen först. Skriv LBF 2:3 eller tillsynslagen 2:3 för att gå direkt till en lag. Se över registret vid lagändringar. Använd samma måladress för samma bestämmelse i ämnesvyn, rättskällevyn och sökningen.
 
-Sökningen körs lokalt. Färgvalet delas via fmr:v1:theme. Lagläsaren sparar endast aktivt valda bokmärken och anteckningar under egna nycklar för lag, paragraf och datum. Lagtext och sökfrågor lämnar inte webbläsaren vid sökning. När en modul öppnas från en ämnesöversikt bevaras utfällda förklaringar, val i exemplen och länkens position i webbläsarens historikpost för sidan. Manrope levereras lokalt under licensen i OFL.txt.
+Sökningen körs lokalt. Färgvalet delas via fmr:v1:theme. Lagläsaren sparar valda bokmärken, citat och anteckningar lokalt med lag, nivå och datum eller SFS-nummer och utdragstyp. Flikens läshistorik använder sessionStorage. Lagtext och sökfrågor lämnar inte webbläsaren vid sökning. När en modul öppnas från en ämnesöversikt bevaras utfällda förklaringar, val i exemplen och länkens position i webbläsarens historikpost för sidan. Manrope levereras lokalt under licensen i OFL.txt.
+
+## Uppslag och källunderlag 2026-12-19
+
+- Sök efter `LBF 2027-01-11 2:3 1 st.`, `tillsynslagen 2027-01-11 6:1 1 st. 6 p.`, `CRR 2024-07-09 181.1`, `CRD 2027-01-11 104a.1` eller `EBA/GL/2026/05 EN s. 25`. Fysisk PDF-sida är en separat ingång. Samma sidnummer i två dokument garanterar ingen språkparning.
+- Skriv `CRR`, `CRD` eller `529/2014` för att öppna EUT-förteckningen. Där framgår publiceringsdag när ett svenskt eller engelskt original finns. Kontrollera tillämpningsbestämmelser, rättelser och undantag i varje akt. Äldre utgåvor som `CRR 2020-12-28 178` öppnas hos Publikationsbyrån. Tio äldre originalpar saknar beständiga artikelankare.
+- Jämför två rättskällor på startsidan. Den gemensamma lagläsaren jämför även två datum och lagrum, exempelvis [led b i 3 kap. 4 b §](lagar.html#lbf/K3P4b!s1p2lb@2026-12-18). Välj Historik och kommentar för att jämföra utfärdade texter, eller sök `LBF 2009-07-01 2:3` och välj den senaste belagda ändringen. Tre fullständiga datumvyer kompletteras med historiska utdrag. De äldre utdragen är inte en konsolidering. Kontrollera alltid omnumreringar och övergångsregler.
+- Förarbetena kan filtreras på nummer och sökas med ord eller fras inom citationstecken i kommentaren eller SFS-utdraget. Kommentarer till förslag hålls åtskilda från antagen rätt. Vid saknad koppling ger förteckningen vägen till hela dokumentet. Noter i SFS-utdrag hör till trycket. Källskillnader visas utanför lagcitatet.
+- Spara citat och anteckningar via respektive lagrum eller utdrag. Sparat har Word-export samt säkerhetskopia i JSON. Vid spärrad lokal filåtkomst går det att klistra in säkerhetskopian. Exporten av citat tar inte med egna anteckningar. Spara inga skyddade uppgifter.
+
+### Byggkontroll av index
+
+Följande kommandon från portalroten använder granskade källpaket utanför den publika katalogen. Utelämna `--check` endast när indexet ska skrivas om. För modulindexet ska alla sju daterade IRK-index ligga i samma mapp och `eba-sidor.json` bredvid CRD-jämförelsen.
+
+```text
+python verktyg/moduler.py ../irk-bevis/index-20260626.json ../oup-lasare/index.html ../tillsynslagen-lasare/data.js ../crr-rts-lasare/data/crd-2027-01-11.json --check
+python verktyg/euoriginal.py ../kallor/eur --check
+python verktyg/eut.py ../kallor/eur --check
+```
+
+`lagar/lbf.kallor.js` är ett separat underlag som kontrolleras mot lagens kontrollsumma. Efter ny import ska SFS-tryck, hänvisningar, utdrag och motivkopplingar stämmas av igen. `historyOnly` anger historiska paragrafnummer utanför aktuell förteckning. Utelämna fältet på lagar som saknar ett eget kontrollerat arkiv.
 
 ## Gemensam lagläsare · 18 december 2026
 
