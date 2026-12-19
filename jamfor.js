@@ -40,8 +40,9 @@
     }
     function syncTheme() {
       for (const pane of panes) {
-        const doc=pane.contentDocument;
-        if(doc) doc.documentElement.dataset.theme=document.documentElement.dataset.theme;
+        // Den andra rutan kan ha ett dokument men ännu inget rotelement.
+        const root=pane.contentDocument?.documentElement;
+        if(root) root.dataset.theme=document.documentElement.dataset.theme;
       }
     }
     choices.forEach((select,i)=>{
