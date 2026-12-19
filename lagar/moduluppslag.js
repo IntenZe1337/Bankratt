@@ -3,6 +3,7 @@
 (() => {
   const data = window.bankrattModuler;
   const norm = s => s.trim().toLowerCase().replace(/\s+/g,' ')
+    .replace(/\b([ivx]+)\)?\.(?=\d)/g,'$1 ').replace(/\b([ivx]+)\)(?=\s|$)/g,'$1')
     .replace(/, /g,' ').replace(/(\d)\s*\.\s*(?=\d)/g,'$1.')
     .replace(/\s*\(\s*([a-z]+|\d+)\s*\)/g,' $1')
     .replace(/(\d)\s+([a-z])(?=\.|$)/g,'$1$2');

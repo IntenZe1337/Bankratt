@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- Nya direkta uppslag på strecksatser, handbokens listor och samma punktnummer i skilda delar av EU-bilagor.
 - 2026-12-19. Startsidan använder ett genererat målindex från IRK, ÖUP och tillsynslagen. Det omfattar även led och bilagor.
 - Lagläsaren visar undernivåer, kapitelspecifika definitioner och förhandsvisningar. Två läsare kan öppnas intill varandra via jämförelsevyn.
 - LBF har ändringskedjor, daterade SFS-utdrag med noter, kommentarer till lagförslag och sökning i båda utdragstyperna.
@@ -12,6 +13,7 @@
 
 ### Rättat
 
+- Sidtitel och menyer hämtar nu samma byggtid som lagläsarens sidfot.
 - Precisa uppslag som CRR 4.1.1 och artikel 2 i 529/2014 kan inte längre ge fritextförslag till andra artiklar.
 - Läspositionen bevaras vid rutbyte och omladdning. Återläsningen lämnar befintliga poster orörda och avvisar felaktiga citat och noter.
 - Lagimporten validerar före byte och återställer filer om installationen avbryts. Provservern tar emot samtidiga anrop från webbläsare.

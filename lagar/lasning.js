@@ -340,7 +340,7 @@
     }
     active=i;
     const s=current(), ed=editions[i], r=ed.byId.get(s.id);
-    document.title=label(r)+' '+ed.meta.abbr+' · Bankrätt · Byggversion: 2026-12-19 02:20:04';
+    document.title=label(r)+' '+ed.meta.abbr+' · Bankrätt · '+$('build').textContent;
     $('lawname').textContent=ed.meta.name;
     $('series').textContent='Svenska författningar · '+ed.meta.abbr;
     $('review').textContent='Svenska · Kontrollerad '+dayText(ed.meta.checked)+' · Ändrad t.o.m. SFS '+ed.meta.version;
@@ -1030,7 +1030,7 @@
   $('works').onclick=works;
   $('info').onclick=()=>{
     const ed=editions[active];
-    open('Om källorna',tag('h3',ed.meta.name),tag('p','Byggversion: 2026-12-19 02:20:04'),tag('p',$('review').textContent),
+    open('Om källorna',tag('h3',ed.meta.name),tag('p',$('build').textContent),tag('p',$('review').textContent),
       tag('p','Bankrätt är en fristående lästjänst. Lagtexten bygger på Regeringskansliets och riksdagens konsoliderade text. Radbrytningar och avstavningar har anpassats för skärm.'),
       tag('p','Datumvalen visar den kontrollerade texten samt beslutade ändringar i samma underlag. Senare lagstiftning kan ändra utfallet. Övergångsbestämmelser kan göra äldre regler tillämpliga.'),
       anchor('Riksdagens lagtext ↗',ed.meta.url),anchor('Regeringskansliets fulltext ↗',ed.doc.full),
@@ -1330,7 +1330,7 @@
     controls.append(button('Lästa vyer i fliken',trail,'list'),button('Bokmärken och anteckningar',saved,'pin'),
       button('Källor och versioner',$('info').onclick,'book'),
       button('Skriv ut kapitlet',()=>{modal.close();window.print();}));
-    open('Läsmeny',controls,tag('p','Byggversion: 2026-12-19 02:20:04'),tag('p','Tryck / för att söka. Skriv kapitel och paragraf eller ange en exakt fras inom citattecken. F3 och Skift+F3 bläddrar mellan träffarna. Understrukna ord med prickad linje visar lagens definition.'));
+    open('Läsmeny',controls,tag('p',$('build').textContent),tag('p','Tryck / för att söka. Skriv kapitel och paragraf eller ange en exakt fras inom citattecken. F3 och Skift+F3 bläddrar mellan träffarna. Understrukna ord med prickad linje visar lagens definition.'));
   };
   document.addEventListener('keydown',e=>{
     if (modal.open || !states.length) return;

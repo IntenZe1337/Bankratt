@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19"
+__version__ = "2026.12.19.post1"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -145,6 +145,9 @@ def run(browser, url, width):
     page.fill("#q", "LBF 13:3")
     page.press("#q", "Enter")
     chosen("K13P3")
+    build = loc("#build").text_content()
+    assert build.startswith("Byggversion: ") and page.title().endswith(build)
+
     layout()
     assert "om sin verksamhet" in loc(".selected .lawtext").inner_text()
     click(".selected .term")
