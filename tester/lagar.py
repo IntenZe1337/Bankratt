@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post8"
+__version__ = "2026.12.19.post9"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -95,6 +95,45 @@ def check_quotes(page, click):
     expect(loc("#detail")).to_contain_text("1 återlästa")
     assert stored() == current
     click("#dismiss")
+
+
+def check_columns(page, click, width):
+    """Laglydelsen får aldrig trycka ned nästa kommentar."""
+    entry = page.locator(".reading-entry").first
+    law = entry.locator(".law-frame")
+    comment = entry.locator(".reading-comments")
+    expect(comment.locator("h4")).to_have_text("Författningskommentar")
+    expect(law.locator("h4")).to_have_text("Laglydelse")
+    if width < 600:
+        expect(law).to_be_hidden()
+    else:
+        left, right = law.bounding_box(), comment.bounding_box()
+        assert left["x"] + left["width"] < right["x"]
+        assert abs(left["y"] - right["y"]) < 2
+        # Även en mycket längre lagtext ska bara rulla i den egna spalten.
+        assert entry.evaluate("""e=>{
+          const box=e.querySelector('.law-frame'), text=box.querySelector('.quote');
+          const before=e.offsetHeight, original=text.textContent;
+          text.textContent=original.repeat(40);
+          const fits=box.scrollHeight>box.clientHeight && e.offsetHeight===before;
+          text.textContent=original;
+          return fits;
+        }""")
+    scroll = page.locator(".reading-scroll")
+    assert scroll.evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+    before = scroll.evaluate("el=>el.scrollTop")
+    click(".reading-entry .show-law")
+    expanded = page.locator("dialog.law-preview")
+    expect(expanded).to_be_visible()
+    expect(expanded.locator(".reading-source")).to_contain_text("SFS 2004:297")
+    expect(expanded.locator(".quote")).to_contain_text("Ett kreditinstitut")
+    if width < 600:
+        click(".law-preview button")
+    else:
+        page.keyboard.press("Escape")
+    expect(expanded).to_have_count(0)
+    expect(entry.locator(".show-law")).to_be_focused()
+    assert abs(scroll.evaluate("el=>el.scrollTop") - before) <= 1
 
 
 def run(browser, url, width):
@@ -278,6 +317,7 @@ def run(browser, url, width):
     expect(loc(".reading-intro")).to_contain_text("2 kommentarer · äldst först")
     entries = loc(".reading-entry")
     expect(entries).to_have_count(2)
+    check_columns(page, click, width)
     sources = [("2004", "2002/03:139"), ("2014", "2013/14:228")]
     for n, (year, prop) in enumerate(sources):
         expect(entries.nth(n).locator("h3")).to_contain_text(year)

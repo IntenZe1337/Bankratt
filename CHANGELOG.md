@@ -19,6 +19,7 @@
 
 ### Ändrat
 
+- 2026-12-19. **Alla författningskommentarer** i LBF och förvaltningslagen visar laglydelsen till vänster och kommentaren till höger. Kommentaren styr radens höjd. På smala skärmar öppnas laglydelsen vid behov utan att läspositionen går förlorad.
 - 2026-12-19. På startsidan har **Riktlinjer och vägledning** fått underrubriker för ÖUP och IRK med ämnenas fullständiga namn.
 - 2026-12-19. Lagarnas visningsnamn står i bestämd form i lagläsaren och i portalens sökträffar.
 - Bankrätts startsida och LBF öppnas i ljust läge även när datorn använder mörkt läge. Startsidan och lagläsaren minns dina färgval var för sig. Jämförelsevyn följer startsidan.

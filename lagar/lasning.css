@@ -322,7 +322,6 @@ dialog:has(.reading-history) .modalhead h2{font-size:clamp(1.35rem,3.8vw,1.9rem)
 #detail .reading-entry h3{margin:0;color:var(--accent);font-size:clamp(1.13rem,3.6vw,1.45rem)}
 .reading-history :focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .reading-source,.reading-entry .source-note,.reading-entry details,.reading-quote>a{color:var(--muted);font-size:.86rem}
-.reading-quote{padding:.32rem 0}
 .reading-entry .quote{max-width:73ch}
 .reading-entry summary{cursor:pointer;color:var(--accent);font-weight:620}
 .prep-related .reading-entry:first-of-type{padding-top:.25rem}
@@ -331,13 +330,54 @@ dialog:has(.reading-history) .modalhead h2{font-size:clamp(1.35rem,3.8vw,1.9rem)
 .prep-entry summary:hover{background:var(--soft)}
 .prep-entry-body{padding:.45rem .8rem;background:var(--soft);border-inline-start:3px solid var(--accent)}
 .prep-entry-body p{white-space:pre-line;color:var(--ink);font:1.04rem/1.5 var(--serif)}
-.law-frame{margin:.65rem 0 .85rem;padding:.7rem .85rem .82rem;border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:.5rem;background:var(--soft)}
-.law-frame strong{font:.8rem/1.45 system-ui,sans-serif;font-weight:750;color:var(--accent)}
+/* Kommentarerna styr radhöjden. Lagtexten kan rullas och öppnas separat. */
+dialog[open]:has(.comment-history){width:min(96vw,72rem)}
+.comment-history{--law:#164d40;--law-bg:#edf5ef;--law-line:#b9d1c5;--prop:#234f7b;--prop-bg:#eff5fc;--prop-line:#bfd0e4}
+:root[data-theme=dark] .comment-history{--law:#a7e4c6;--law-bg:#213e34;--law-line:#466b5e;--prop:#b2d8ff;--prop-bg:#1d3448;--prop-line:#4d708b}
+.comment-history .reading-entry{padding:.75rem .14rem .95rem}
+.entry-top{display:flex;align-items:center;gap:.24rem .85rem;flex-wrap:wrap}
+.entry-top span{color:var(--muted);font-size:.87rem;font-weight:600;padding-left:.85rem;border-left:1px solid var(--line)}
+#detail .show-law{margin-left:auto;border:1px solid var(--law-line);background:var(--law-bg);color:var(--law);min-height:34px;padding:.3rem .66rem;font-size:.84rem}
+#detail .show-law:hover{border-color:var(--law)}
+.show-law::before,.law-frame h4::before{content:'§';font:1.28rem/1 var(--serif)}
+.reading-pair:has(.reading-comments){display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:1rem;margin-top:.7rem}
+.law-column{contain:size;min-height:0}
+.law-column:only-child{display:none}
+.law-frame,.reading-comments{padding:1rem 1.12rem;background:var(--wash);border:1px solid var(--edge);border-top:4px solid var(--key);border-radius:.65rem;overflow-wrap:anywhere}
+.law-frame{--key:var(--law);--wash:var(--law-bg);--edge:var(--law-line);overflow:auto}
+.law-column .law-frame{
+ position:sticky;top:0;height:100%;max-height:55dvh;
+ /* Skuggan försvinner när slutet av utdraget är synligt. */
+ background:linear-gradient(transparent,var(--wash) 85%) bottom/100% 34px no-repeat local,
+            linear-gradient(transparent,#164d4033) bottom/100% 14px no-repeat scroll var(--wash);
+}
+.reading-comments{--key:var(--prop);--wash:var(--prop-bg);--edge:var(--prop-line)}
+.reading-comments:only-child{grid-column:1/-1}
+.reading-pair h4,.law-preview h4{display:flex;align-items:center;gap:.65rem;margin:0 0 .48rem;color:var(--key);font:bold 1.3rem/1.2 var(--serif);letter-spacing:-.025em}
+.law-frame h4::before,.reading-comments h4 svg{display:grid;flex:none;place-items:center;box-sizing:border-box;width:2.1rem;height:2.1rem;color:var(--panel);background:var(--key);border-radius:50%}
+.reading-comments h4 svg{padding:.45rem}
+#detail .law-frame .reading-source,#detail .reading-quote>a{margin:0 0 .8rem;padding:0 0 .75rem;border-bottom:1px solid var(--edge)}
+#detail .reading-quote>a,#detail .law-frame a,.comment-history summary{color:var(--key)}
+.reading-quote+.reading-quote{margin-top:1rem;border-top:1px solid var(--edge);padding-top:1rem}
+.law-preview[open]{display:flex;flex-direction:column;width:min(94vw,48rem);max-height:92dvh}
+.law-preview .modalhead{gap:.65rem;padding:.55rem 1rem}
+.law-preview button{flex:none}
+.law-preview .law-frame{border-radius:0;border:0;overscroll-behavior:contain}
+@media(min-width:881px){
+ .comment-history{display:grid;grid-template:auto minmax(0,1fr)/auto minmax(0,1fr);column-gap:1rem}
+ .comment-history .reading-scroll{grid-column:1/-1}
+}
+@media(max-width:880px){
+ .reading-pair:has(.reading-comments){grid-template-columns:1fr}
+ .law-column,.entry-top span{display:none}
+ .reading-pair h4,.law-preview h4{font-size:1.15rem;gap:.5rem}
+ .reading-comments,.law-frame{padding:.8rem}
+ .law-preview .modalhead{font-size:.86rem;padding:.4rem .8rem}
+}
 @media(max-width:470px),(max-height:500px){
  dialog:has(.reading-history) .modalhead{padding:8px 12px}
  dialog:has(.reading-history) .modalhead h2{font-size:clamp(1rem,5.6vw,1.35rem)}
  #detail:has(.reading-history){padding:6px 12px 12px}
- .law-frame{padding:.53rem .65rem .65rem}
  .reading-scroll{padding-right:.2rem}
 }
 

@@ -8,6 +8,7 @@
   const narrow = matchMedia('(max-width: 880px)');
   const small = matchMedia('(max-width: 745px)');
   const icons = {
+    comment:'M7 18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7l-5 4zM7 8h10M7 12h7',
     split:'M3 4h18v16H3z M12 4v16', pin:'M6 3h12v18l-6-4-6 4z',
     menu:'M3 6h18M3 12h18M3 18h18', list:'M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11',
     x:'M5 5l14 14M19 5L5 19', find:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',
@@ -855,10 +856,12 @@
     for (const note of info.footnotes||[]) node.append(tag('p','Not '+note,'source-note'));
     node.append(excerptActions(ed,r,act,'sfs'));
   }
-  function appendComment(node,ed,r,act,c,idx) {
+  function appendComment(node,ed,r,act,c,idx,textFirst=false) {
+    const text=tag('p',c.text,'quote archiveText');
+    const note=tag('p',scopeText(c)+'Utdrag ur kommentaren till förslaget. '+(c.anchor?'Kontrollerat textställe i äldre eller avvikande tryck.':'Maskinellt kopplat via rubriker i SFS och proposition.'),'source-note');
     node.append(anchor('Prop. '+c.prop+' · '+c.section+' · PDF-sida '+c.page+' ↗',c.url),
-      tag('p',scopeText(c)+'Utdrag ur kommentaren till förslaget. '+(c.anchor?'Kontrollerat textställe i äldre eller avvikande tryck.':'Maskinellt kopplat via rubriker i SFS och proposition.'),'source-note'),
-      tag('p',c.text,'quote archiveText'),excerptActions(ed,r,act,'c'+idx));
+      ...(textFirst?[text,note]:[note,text]),excerptActions(ed,r,act,'c'+idx));
+    return text;
   }
   function allComments(r,i,act=r.act) {
     const b=button('Alla författningskommentarer',()=>commentReading(r,i,act),'book');
@@ -989,9 +992,26 @@
     pane.append(intro,scroller);
     open(label(r)+' · övriga förarbeten',pane);
   }
+  // Flytta samma utdrag för närläsning. Citat, noter och läsläge finns kvar vid återgång.
+  function showLaw(frame,title,trigger) {
+    const home=frame.parentElement,top=frame.scrollTop;
+    const preview=tag('dialog',null,'law-preview'),head=tag('div',null,'modalhead');
+    preview.setAttribute('aria-label','Laglydelse · '+title);
+    head.append(tag('strong',title),button('Tillbaka',()=>preview.close(),'left'));
+    preview.onclose=()=>{
+      home.append(frame);
+      preview.remove();
+      frame.scrollTop=top;
+      trigger.focus({preventScroll:true});
+    };
+    home.closest('.reading-entry').append(preview);
+    preview.append(head,frame);
+    preview.showModal();
+    frame.scrollTop=0;
+  }
   function commentReading(r,i,act,hit) {
     const ed=editions[i],{rows,groups,current}=commentTimeline(ed,r.id,act);
-    const pane=tag('div',null,'reading-history'),intro=tag('div',null,'reading-intro');
+    const pane=tag('div',null,'reading-history comment-history'),intro=tag('div',null,'reading-intro');
     const rail=tag('div',null,'reading-rail'),scroller=tag('div',null,'reading-scroll');
     rail.setAttribute('role','navigation');
     rail.setAttribute('aria-label','Hoppa till ändringsdatum');
@@ -1027,23 +1047,43 @@
       rail.append(jump(n,short,heading+' · SFS '+sfs+(fresh.length?'':' · ingen ny kommentar')));
       const entry=tag('section',null,'reading-entry'),h=tag('h3',heading);
       h.tabIndex=-1;
-      entry.append(h,historySource(sfs,info,source));
+      const top=tag('div',null,'entry-top'),pair=tag('div',null,'reading-pair');
+      const ref=label(row)+' '+ed.meta.abbr,meta=historySource(sfs,info,source);
+      top.append(h,tag('span',ref));
+      entry.append(top);
       if (info.extract) {
-        const frame=tag('div',null,'law-frame');
-        frame.append(tag('strong',label(row)+' · Utdrag ur SFS '+sfs));
-        appendLaw(frame,ed,row,sfs,info);
-        if (fresh.length) entry.append(frame);
+        const column=tag('div',null,'law-column'),frame=tag('div',null,'law-frame');
+        frame.tabIndex=0;
+        frame.setAttribute('role','region');
+        frame.setAttribute('aria-label','Laglydelse · '+ref+' · SFS '+sfs);
+        frame.append(tag('h4','Laglydelse'));
+        if (fresh.length) frame.append(meta);
         else {
-          const law=tag('details',null,'reading-law');
-          law.append(tag('summary','Visa laglydelsen'),frame);
-          entry.append(law);
+          entry.append(meta);
+          frame.append(meta.querySelector('a').cloneNode(true));
         }
+        appendLaw(frame,ed,row,sfs,info);
+        column.append(frame);
+        pair.append(column);
+        const show=button('Visa laglydelse',()=>showLaw(frame,ref+' · '+heading,show));
+        show.className='show-law';
+        show.setAttribute('aria-haspopup','dialog');
+        show.setAttribute('aria-label','Visa laglydelse · SFS '+sfs);
+        top.append(show);
+      } else entry.append(meta);
+      const comments=tag('div',null,'reading-comments');
+      if (fresh.length) {
+        const title=tag('h4','Författningskommentar');
+        title.prepend(icon('comment'));
+        comments.append(title);
+        pair.append(comments);
       }
+      if (pair.childElementCount) entry.append(pair);
       for (const [idx,c] of fresh) {
         const quote=tag('div',null,'reading-quote');
-        appendComment(quote,ed,row,sfs,c,idx);
-        if (hit && row.id===r.id && sfs===act && idx===hit.idx) match=quote.querySelector('.archiveText');
-        entry.append(quote);
+        const text=appendComment(quote,ed,row,sfs,c,idx,true);
+        if (hit && row.id===r.id && sfs===act && idx===hit.idx) match=text;
+        comments.append(quote);
       }
       if (earlier.size) {
         const old=tag('p','Redan visad vid ','source-note');
