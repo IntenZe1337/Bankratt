@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-19. Tre sökbara läroböcker om styrning, kapitaltäckning och tillstånd följer den fiktiva Åbanken i 30 kapitel med källhänvisningar, nio experiment, övningar och kunskapstest med omprov. Minneskort kan repeteras per bok eller blandat. Läsaren sparar framsteg och läsläge lokalt.
+
 - 2026-12-19. Bankregistret kompletteras med FFFS 2026:31, 2026:36 och 2026:38. **Kommande** visar beslutade föreskrifter före ikraftträdandet. De tre originaltrycken styr datum och upphävanden för 2016:29 och 2008:25.
 - 2026-12-19. **Föreskrifter** visar FI:s kategori Bank och kredit med gällande poster som förval. Filtrera på status, typ, nummer eller rubrik och öppna författningen hos FI.
 - 2026-12-19. **Förvaltningslagen (2017:900)** ingår i lagläsaren med avsnitt, paragrafsökning, hänvisningar, förarbeten och författningskommentarer. Lydelserna av 2 och 33 §§ går att jämföra i historiken.
@@ -18,6 +20,8 @@
 - Daterade uppslag i EU-texter och svensk lag, EUT:s ändringsakter och rättelser, äldre konsolideringar och EBA:s PDF-sidor kan nås från startsidan.
 
 ### Ändrat
+
+- 2026-12-19. Kapitalöversikten preciserar vilka aspekter av en risk som får omfattas av pelare 2-vägledningen när ett särskilt krav redan gäller enligt artikel 104b.4 i CRD.
 
 - 2026-12-19. **Alla författningskommentarer** i LBF och förvaltningslagen visar laglydelsen till vänster och kommentaren till höger. Kommentaren styr radens höjd. På smala skärmar öppnas laglydelsen vid behov utan att läspositionen går förlorad.
 - 2026-12-19. På startsidan har **Riktlinjer och vägledning** fått underrubriker för ÖUP och IRK med ämnenas fullständiga namn.

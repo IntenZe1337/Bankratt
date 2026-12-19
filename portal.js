@@ -189,6 +189,35 @@
     ]);
     return [[title, cover.lastChild.textContent, cover.href, chapters[0][0] + ' ' + chapters[0][3]], ...chapters.slice(1)];
   }).flat();
+  // Visa återvägen och repetitionsbehovet utan att lägga dubbletter i sökindexet.
+  function showReadingProgress() {
+    for (const book of document.querySelectorAll('.manuals .book')) {
+      const code = book.querySelector('h2').id.slice(5);
+      const review = book.querySelector('.rehearse');
+      book.querySelector('.resume')?.remove();
+      try {
+        const last = localStorage.getItem('fmr:v1:laslage:' + code);
+        let due = 0;
+        for (const chapter of book.querySelectorAll('li a')) {
+          const key = chapter.hash.slice(1);
+          let row;
+          try { row = JSON.parse(localStorage.getItem('fmr:v1:studier:' + key)); }
+          catch { continue; }
+          if (Number.isFinite(row?.due) && row.due <= Date.now()) due++;
+          if (last && key === code + '/' + last) {
+            const a = document.createElement('a');
+            a.className = 'resume';
+            a.textContent = 'Fortsätt i kapitel ' + chapter.querySelector('span').textContent + ' →';
+            a.href = chapter.href;
+            book.querySelector('.art').after(a);
+          }
+        }
+        review.textContent = due ? 'Repetera nu · ' + due + ' kort →' : 'Repetera med minneskort →';
+      } catch { /* Vanliga kapitellänkar fungerar även utan lagring. */ }
+    }
+  }
+  window.addEventListener('pageshow',showReadingProgress);
+  window.addEventListener('storage',showReadingProgress);
   const articles = [...new Set(Array.from(document.querySelectorAll('.guide a[href]'), a => a.href)
     .filter(href => href.startsWith(irk) && /#(?:crr|dcrd)-[0-9]+[a-z]?$/.test(href) && !href.endsWith('#crr-143')))]
     .map(href => {

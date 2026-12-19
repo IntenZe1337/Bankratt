@@ -404,3 +404,23 @@ footer span:first-child{font-weight:750}
 #amendments summary{padding:9px 0;color:var(--ink);cursor:pointer}
 #amendments p{margin:0 0 .45rem;overflow-wrap:anywhere}
 #amendments a{display:inline-block;padding:6px 3px;text-decoration:underline}
+.manuals{margin-bottom:22px;align-items:stretch}
+.manuals .book{display:flex;flex-direction:column}
+.manuals ol{flex:1}
+.manuals .art h2{max-width:calc(100% - 96px)}
+.manuals .print{width:93px}
+.manuals .resume{display:block;color:var(--accent);background:var(--soft);font-size:.92rem;padding:10px 20px;font-weight:720}
+.manuals .rehearse{padding:14px 20px;font-size:.92rem;font-weight:720;color:var(--accent);border-top:1px solid var(--line)}
+@media(min-width:1051px){
+ .manuals{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .manuals .art{min-height:144px}
+ .manuals .art h2{font-size:1.28rem;padding:16px 0 16px 20px}
+ .manuals ol{padding-inline:20px}
+ .manuals li a{gap:12px}
+}
+@media(min-width:746px) and (max-width:1050px){
+ .manuals .book:last-child{grid-column:1/-1}
+ .manuals .book:last-child ol{columns:2;column-gap:28px}
+ .manuals li{break-inside:avoid}
+}
+@media(max-width:390px){.manuals .art h2{max-width:calc(100% - 71px)}.manuals .print{width:68px}}

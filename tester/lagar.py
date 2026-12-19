@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post9"
+__version__ = "2026.12.19.post10"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -214,7 +214,8 @@ def run(browser, url, width):
         ]
         layout()
     assert not loc(".pending a,.upcoming a,.pending button,.upcoming button").count()
-    assert loc(".book li a").count() == 23
+    assert loc(".books:not(.manuals) .book li a").count() == 23
+    assert loc(".manuals .book li a").count() == 33
     checked = {
         "LBF": ["#lbf"],
         "FL": ["#fl"],
@@ -250,6 +251,9 @@ def run(browser, url, width):
         "P2G": ["#p2g"],
         "73": ["#sv-p73", "#sv-p73-2"],
         "CRD 27a": ["#dcrd-27a"],
+        "Riskaptit och limiter": ["#styrning/riskaptit"],
+        "Kapitalgolvet år för år": ["#kapital/golv"],
+        "En affär, två prövningar": ["#tillstand/forvarv"],
         "Kalibrering": ["#larobok-irk-1-kalibrering"],
         "99:94": [],
         "LBF förarbeten": ["#lbf/forarbeten"],

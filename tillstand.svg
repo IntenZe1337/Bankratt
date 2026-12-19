@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 182 144">
+<g stroke="#c9643d" stroke-width="10" fill="none">
+ <path d="M14 148V84a72 72 0 0 1 144 0v64" opacity=".35"/>
+ <path d="M30 148V84a56 56 0 0 1 112 0v64" opacity=".6"/>
+ <path d="M46 148V84a40 40 0 0 1 80 0v64" opacity=".85"/>
+</g>
+<path d="M65 148V84a21 21 0 0 1 42 0v64z" fill="#ac4829"/>
+<path d="M86 63v85h21V84a21 21 0 0 0-21-21" fill="#833927"/>
+</svg>

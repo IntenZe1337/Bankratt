@@ -8,9 +8,25 @@ Den 13 december 2026 fick Bankrätt tre ingångar till samma publicerade innehå
 
 - Ämnesområden samlar material efter ämne. Kapitaltäckning samlar IRK och ÖUP samt ett urval ur tillsynslagen. Tillstånd samlar frågor om rörelsen, personer och företagsstruktur.
 - Rättskällor är startsidan för både rotadressen och `#rattskallor`. Introduktionen beskriver ett urval av funktioner i de olika läsarna. Rättskällorna ordnas efter källtyp. Varje post visar bara namnet som länk. Nummer finns kvar i sökindexet. Lägg inga ämnes- eller paragrafgenvägar under namnen. Tillsynslagen är gemensam för flera ämnen. CRR och CRD öppnas direkt i IRK.
-- Läroböcker leder till de 10 avsnitten om IRK och de 13 avsnitten om ÖUP. Innehåll och rättskällor förvaltas i respektive modul.
+- Läroböcker samlar fem böcker. IRK (10 avsnitt) och ÖUP (13 avsnitt) förvaltas i sina moduler. De tre böckerna om Åbanken har var sin innehållsförteckning i portalen och en gemensam läsare.
 
 Ingripanden och sanktioner leder till 15 och 17 kap. LBF. Förvaltningsrätt är fortfarande märkt ”Under uppbyggnad”. Sådana avsnitt innehåller enbart text. Behåll tidigare avsnittsadresser, men skapa inga genvägar, sökträffar eller externa ersättningslänkar till delar som saknar eget innehåll. Publicera en ingång när innehållet finns och länken har kontrollerats.
+
+## Tre läroböcker om Åbanken · 2026-12-19
+
+- [Styrning, riskhantering och intern kontroll](https://intenze1337.github.io/Bankratt/larobok.html#styrning/ansvar) följer företagsutlåningen från ett lokalt kreditbeslut till styrelsens uppföljning. Pröva gemensamma beroenden, en intern limit och kontrollfunktionernas ansvar.
+- [Så fungerar kapitaltäckning](https://intenze1337.github.io/Bankratt/larobok.html#kapital/forlust) går från bankens balansräkning till samtidiga kapitalkrav. Experimenten visar hur uttag, förluster, infasningen av kapitalgolvet och olika exponeringsmått påverkar banken.
+- [Tillstånd och ägarprövning](https://intenze1337.github.io/Bankratt/larobok.html#tillstand/rorelse) följer en bank från starten till förändringar i ägande och koncern. Undersök definitionen av bankrörelse, ökningar och minskningar av ägandet samt ett köp med två separata tillståndsfrågor.
+
+Varje bok har tio kapitel. Läs först fallet och formulera ett svar. Jämför med förklaringen och exemplet, lös övningen och försök sedan återge regeln med egna ord innan du visar modellsvaret. Kunskapstestet blandar tio andra frågor och räknar första svaret på varje fråga. Efteråt går det att göra om missade frågor. I innehållsförteckningen visas senaste utfallet per fråga, inklusive omprov.
+
+Fel lägger kortet i repetitionskön direkt. Rätt svar på en ny fråga schemalägger kortet till nästa dag. Fortsatt lyckad återkallning ger 3, 7 och sedan 21 dagars intervall. Intervallen är redaktionella val. På repetitionssidan går det också att öva hela boken eller blanda tre kort från varje bok. Åbanken, parterna och övningsbeloppen är fiktiva. Kontrollera tillämplig lydelse, beräkningsnivå och undantag i de länkade källorna.
+
+Läsaren kräver JavaScript. Läge, lösta övningar, testutfall och repetitionsdatum sparas bara i webbläsaren under `fmr:v1:laslage:` och `fmr:v1:studier:`. Om lagring blockeras fungerar övningarna i minnet tills dokumentet lämnas eller laddas om. Ingen inloggning behövs.
+
+Manusen i `styrning.js`, `kapital.js` och `tillstand.js` använder stabila avsnitts-id. Behåll id vid redigering och synka rubrikerna i `index.html`. I manusets `quiz` och `exam` ligger det korrekta svaret först. Läsaren blandar ordningen. Källor med prefixen `lbf`, `tl`, `crr` och `crd` öppnas i befintliga lagläsare. Övriga länkar går till utgivaren. Kontrollera även antagandena i `ovningar.js` när en regel ändras.
+
+Kör `python tester/bocker.py` från roten med Playwright för Chromium och WebKit. Ange vid behov den publicerade rotadressen med avslutande snedstreck som argument. Provet kontrollerar bland annat kapitellänkar, källmål mot registren, övningar, gränsvärden, omprov, repetition och nekad webbläsarlagring.
 
 ## Kapitaltäckning
 
