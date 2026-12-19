@@ -37,6 +37,62 @@ window.bankBooks.kapital = [
     ]
   },
   {
+    id: 'uppbyggnad',
+    title: 'Kapitalkravens uppbyggnad',
+    question: 'Hur kan 14 miljarder både räcka och vara för lite?',
+    scene: 'Åbankens styrelse får två besked. Banken uppfyller kapitalkraven men ligger en miljard under den nivå som Finansinspektionen bedömer lämplig. En ledamot undrar om banken har brutit mot en regel. Vad behöver du veta för att kunna svara?',
+    history: {
+      title: '1988–2021 · När en stark kvot dolde en växande skuld',
+      text: [
+        'Baselkommittén ville 1988 att internationella banker skulle möta ett gemensamt golv för kapitalet. En krona i en riskfylld fordran skulle väga tyngre än en krona i en säkrare. Men tänk dig en bank som lånar upp allt mer pengar för att köpa tillgångar med låg riskvikt. Balansräkningen kan växa snabbt medan den riskvägda kvoten knappt rör sig.',
+        'Inför finanskrisen 2007–2009 byggde många banker upp stora exponeringar trots till synes goda riskbaserade kapitalrelationer. När de tvingades minska sina skulder genom att sälja tillgångar pressades priserna. Det skadade även andra banker som ägde liknande tillgångar.',
+        'Basel III kompletterade därför riskvägningen med ett mått på bankens primärkapital i förhållande till de totala exponeringarna. I EU började minimikravet på 3 procent i bruttosoliditet tillämpas den 28 juni 2021. Ett krav som bara tog hänsyn till storleken skulle å andra sidan behandla många olika risker lika. Därför används båda måtten.',
+        'En annan fråga återstod. Om banken klarar kraven i dag men kan få problem under en kris, ska hela den extra marginalen då vara bindande? EU förtydligade 2019 skillnaden mellan särskilda krav och vägledning. När Sverige genomförde reglerna 2020–2021 fick FI ange en lämplig marginal för vart och ett av de två måtten.'
+      ],
+      review: [
+        'Hur kunde en bank växa snabbt före finanskrisen utan att den riskvägda kapitalrelationen avslöjade det?',
+        'Banken kunde låna för att köpa tillgångar med låg riskvikt. Då växte det riskvägda beloppet långsamt medan de totala exponeringarna ökade snabbt. Ett separat bruttosoliditetsmått gör den utvecklingen synlig.'
+      ],
+      purpose: 'Riskvägningen skiljer mellan risker. Bruttosoliditeten begränsar även exponeringar med låg riskvikt. Vägledningen hjälper banken planera för en nedgång i båda måtten.',
+      links: [
+        ['Baselkommittén · 1988 års överenskommelse', 'https://www.bis.org/committees/bcbs/history'],
+        ['BIS · Skuldsättningen före finanskrisen och Basel III', 'https://www.bis.org/publications/fsi-summary-basel-iii-leverage-ratio-framework-executive-summary'],
+        ['Prop. 2020/21:36, avsnitt 11.2.4 · Varför vägledning infördes', 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/andringar-i-regelverket-om-kapitaltackning_h80336/html/'],
+        ['FI · Kapitalkrav andra kvartalet 2021, s. 3', 'https://www.fi.se/contentassets/41d3e2773cbb4fc2a5883cacd198b378/svenska-bankerns-kapitalkrav-2021-kv2n2.pdf#page=3']
+      ]
+    },
+    body: [
+      'Börja med två frågor. Vilket mått gäller? Har Finansinspektionen (FI) beslutat om ett bindande krav eller underrättat banken om vägledning? Båda frågorna uppkommer i översyns- och utvärderingsprocessen (ÖUP), där FI prövar hur väl de gemensamma reglerna fångar just den här bankens risker.',
+      'I pelare 1 finns gemensamma minimikrav. I pelare 2 kan FI besluta om ett särskilt kapitalbaskrav för andra risker än alltför låg bruttosoliditet (P2R) och ett separat krav för risken för alltför låg bruttosoliditet (P2R-LR). LR kommer från engelskans leverage ratio, bruttosoliditetsgrad. Kraven är bindande.',
+      'Buffertarna skapar marginal för förluster. Att gå in i en buffert kan bland annat begränsa utdelningar. Därutöver kan FI ange hur mycket extra kapital banken bör hålla för att möta påfrestningar. Den riskbaserade vägledningen kallas P2G och vägledningen för bruttosoliditet P2G-LR. Det är tillsynsförväntningar. En avvikelse behöver följas upp men innebär i sig ingen överträdelse av ett särskilt krav.',
+      'En tredje fråga är om banken kan betala i tid. FI kan besluta om ett särskilt likviditetskrav. Det prövas för sig, i stället för att läggas ovanpå kapitalkraven.'
+    ],
+    example: 'Åbanken har 14 miljarder kronor, allt i kärnprimärkapital (CET1), den del av kapitalet som först bär förluster. Dela 14 med bankens totala riskvägda exponeringsbelopp (TREA) på 100 och du får 14 procent. Dela samma 14 med bruttosoliditetens exponeringsmått 400 och du får 3,5 procent. De båda beloppen är antaganden. Exponeringsmåttet kan även omfatta åtaganden utanför balansräkningen. Banken prövar samma kapital mot två gränser. Inom varje beräkning måste varje nytt lager täckas av ytterligare kapital.',
+    takeaway: 'Pröva båda måtten var för sig. Skilj minimikrav, särskilt krav, buffert och vägledning innan du bedömer vad en avvikelse betyder.',
+    sources: [
+      ['CRR art. 92 · Minimikrav och bruttosoliditetsbuffert','crr:92'],
+      ['CRD art. 104a · Särskilda krav','crd:104a'],
+      ['CRD art. 104b · Vägledning','crd:104b'],
+      ['2 kap. 1–1 d §§ tillsynslagen · Kapital','tl:2:1'],
+      ['2 kap. 2–3 §§ tillsynslagen · Likviditet och ingripande','tl:2:2'],
+      ['FI · De två beräkningarna','https://www.fi.se/sv/regler/hitta-regler/bank/kapitalkrav/'],
+      ['FI · Vägledning, metod 2023, tabell 1 och 2','https://www.fi.se/contentassets/f0c66baa139849afbf41953d0eca752b/beslutspm-uppdaterad-p2g-metod.pdf#page=13']
+    ],
+    recall: ['Varför kan en bank med hög riskbaserad kapitalrelation ändå behöva mer kapital?', 'Exponeringar med låga riskvikter kan bli stora i förhållande till primärkapitalet. Då kan bruttosoliditetskravet bli avgörande. Kontrollera också om FI:s besked gäller ett beslutat krav eller vägledning.'],
+    quiz: [
+      'Åbanken har 14 miljarder. Riskbaserade krav inklusive buffert är 13,5 och nivån med vägledning 15. Bruttosoliditeten kräver 12. Hur tolkar du styrelsens två besked?',
+      ['Båda stämmer. Det fattas 1 till vägledningsnivån.', '14 räcker både till 13,5 och till 12. Underskottet uppstår först vid jämförelsen med 15.'],
+      ['Banken behöver minst 25,5 för att uppfylla kraven.', 'Du har adderat två parallella beräkningar. Pröva samma 14 i båda.'],
+      ['Banken har tagit 1 av bufferten i anspråk.', 'Hela bufferten ryms redan vid 13,5. Avståndet till 15 gäller vägledningen.']
+    ],
+    exam: [
+      'Kapitalet och det riskvägda beloppet är oförändrade. Bruttosoliditetens exponeringsmått stiger från 400 till 500 miljarder. Varför behövs en ny kontroll?',
+      ['Bruttosoliditeten sjunker trots oförändrad riskbaserad kvot.', 'Med 14 i primärkapital blir graden 14/500 = 2,8 procent. Banken klarar inte längre 3 procent.'],
+      ['Det riskvägda beloppet stiger med exakt 100 miljarder.', 'Det riskvägda beloppet är oförändrat i frågan. Måtten har olika nämnare.'],
+      ['P2G omvandlas till ett bindande krav när banken växer.', 'Bankens storlek ändrar inte i sig rättsverkan av FI:s underrättelse.']
+    ]
+  },
+  {
     id: 'kapitalbas',
     title: 'Kapitalets kvalitet',
     question: 'Vilka pengar får Åbanken räkna som kapital?',
@@ -264,14 +320,16 @@ window.bankBooks.kapital = [
       'Läs först vad FI faktiskt har gjort. Ett beslut om särskilt kapitalbaskrav (P2R) binder banken. En underrättelse om pelare 2-vägledning (P2G) uttrycker FI:s bedömning av vilket ytterligare kapital som är lämpligt. Vägledningen är en tillsynsförväntan.',
       'FI använder stresstester för att uppskatta hur bankens kapitalrelationer kan försämras vid svåra påfrestningar. Den riskbaserade vägledningen avser CET1 ovanför de bindande kraven inklusive buffertar. För risker som redan omfattas av P2R får vägledningen bara täcka aspekter som kravet lämnar öppna.',
       'Så länge övriga relevanta krav är uppfyllda utlöser en avvikelse från vägledningen i sig inga utdelningsrestriktioner enligt buffertreglerna. En planerad utdelning behöver ändå prövas utifrån vad som skulle finnas kvar efteråt och vilka andra regler som gäller.',
+      'Håll isär bindande verkan och möjligheten att få saken prövad. Förvaltningsrätten i Stockholm prövade 2026 tre bolags invändningar mot FI:s vägledningar från 2024. Att domstolen prövade just dessa fall gör inte en underrättelse till ett bindande kapitalbaskrav.',
       'En upprepad underlåtenhet att följa underrättelsen kan få betydelse för ett senare beslut om särskilt kapitalbaskrav enligt tillsynslagen. Styrelsen bör därför undersöka orsaken, bedöma kommande förluster och ta ställning till hur mycket kapital banken behöver behålla.'
     ],
-    example: 'Vid TREA på 100 miljarder behöver Åbanken 8 i pelare 1, 2 i P2R och 3,5 i buffert. Med 14 i CET1 har den 0,5 i marginal till kravet på 13,5. Anta P2G på 1,5. Då blir nivån 15 och avståndet dit 1 miljard. Båda meningarna stämmer.',
+    example: 'Vid TREA på 100 miljarder behöver Åbanken 8 i pelare 1, 2 i P2R och 3,5 i buffert. Med 14 i CET1 har den 0,5 i marginal till kravet på 13,5. Anta P2G på 1,5 som i kapitel 2. Den fiktiva nivån är inget standardsteg i FI:s metodtabell från 2023. Då blir nivån 15 och avståndet dit 1 miljard. Styrelsen kan alltså få två korrekta besked om olika marginaler.',
     takeaway: 'Ange två avstånd i styrelseunderlaget. Hur långt är det till kraven inklusive buffert och hur långt till nivån med vägledning?',
     sources: [
       ['2 kap. 1 c–1 d §§ tillsynslagen · Underrättelsen', 'tl:2:1c'],
       ['2 kap. 1 § andra stycket 4 tillsynslagen · Upprepade avvikelser', 'tl:2:1'],
       ['CRD art. 104b.3–6 · Vägledning och följder', 'crd:104b'],
+      ['Förvaltningsrätten i Stockholm · mål 25279-24, 6315-24 och 18005-24', 'https://www.domstol.se/nyheter/2026/06/finansinspektionen-har-haft-fog-for-sina-pelare-2-vagledningar/'],
       ['FI · Pelare 2-vägledning och stresstest', 'https://www.fi.se/sv/regler/hitta-regler/bank/kapitalkrav/']
     ],
     recall: [

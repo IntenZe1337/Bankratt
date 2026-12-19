@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post11"
+__version__ = "2026.12.19.post12"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -263,8 +263,8 @@ def run(browser, url, width):
         ]
         layout()
     assert not loc(".pending a,.upcoming a,.pending button,.upcoming button").count()
-    assert loc(".books:not(.manuals) .book li a").count() == 23
-    assert loc(".manuals .book li a").count() == 33
+    assert loc(".books:not(.manuals) .book li a").count() == 31
+    assert loc(".manuals .book li a").count() == 34
     checked = {
         "LBF": ["#lbf"],
         "FL": ["#fl"],
@@ -296,11 +296,14 @@ def run(browser, url, width):
         "CRR 92": ["#crr-92"],
         "CRD 104a": ["#dcrd-104a"],
         "ÖUP 37": ["#sv-p37"],
-        "P2R": ["#p2r"],
-        "P2G": ["#p2g"],
+        "P2R": ["#p2r", "#larobok-oup-1-p2r", "#kapital/uppbyggnad"],
+        "P2G": ["#p2g", "#larobok-oup-1-p2g", "#kapital/uppbyggnad"],
+        "P2R-LR": ["#larobok-oup-1-p2r-lr", "#kapital/uppbyggnad"],
+        "P2G LR": ["#larobok-oup-1-p2g-lr", "#kapital/uppbyggnad"],
         "73": ["#sv-p73", "#sv-p73-2"],
         "CRD 27a": ["#dcrd-27a"],
         "Riskaptit och limiter": ["#styrning/riskaptit"],
+        "Kapitalkravens uppbyggnad": ["#kapital/uppbyggnad"],
         "Kapitalgolvet år för år": ["#kapital/golv"],
         "En affär, två prövningar": ["#tillstand/forvarv"],
         "Kalibrering": ["#larobok-irk-1-kalibrering"],

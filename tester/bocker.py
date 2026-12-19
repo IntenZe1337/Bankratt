@@ -9,7 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from lagar import Handler, TestServer
 
-__version__ = "2026.12.19"
+__version__ = "2026.12.19.post1"
 
 
 def width_ok(page):
@@ -33,7 +33,7 @@ def catalog(page, url):
         lbf:window.bankrattLagar.lbf.ids, tl:window.bankrattModuler.law,
         irk:Object.keys(window.bankrattModuler.irk)
     })""")
-    assert len(set(t for t, _ in targets)) == 33
+    assert len(set(t for t, _ in targets)) == 34
     loc(".manuals h2 a").first.click()
     expect(loc("h1")).to_have_count(1)
     assert page.url == targets[0][0]
@@ -55,6 +55,15 @@ def chapters(page, targets, registry):
             return window.bankBooks[k].find(l=>l.id===id);
         }""")
         assert title == data["title"]
+        if "#kapital/" in target:
+            expect(loc(".history h2")).to_be_visible()
+            assert len(loc(".history .reason").inner_text()) > 40
+            loc(".history summary").click()
+            assert loc('.history a[href^="https://"]').count() >= 2
+            loc(".past-question summary").click()
+            expect(loc(".past-question p")).to_be_visible()
+            assert len(loc(".past-question p").inner_text()) > 60
+            width_ok(page)
         expect(loc("h1")).to_have_text(data["question"])
         assert len(data["body"]) >= 2 and len(data["recall"]) == 2
         assert data["quiz"][0] != data["exam"][0]
@@ -90,7 +99,7 @@ def chapters(page, targets, registry):
         loc(".recall summary").click()
         expect(loc(".recall p")).to_have_text(data["recall"][1])
         width_ok(page)
-    print("30 kapitel, övningar, minneskort, källmål och 3 prov OK")
+    print("31 kapitel, övningar, minneskort, källmål och 3 prov OK")
 
 
 def labs(page, base):
@@ -141,6 +150,40 @@ def labs(page, base):
     expect(loc(".readout")).to_contain_text("Ett av")
     inputs(10, 150, "Båda")
     inputs(10, 145, "Ett av")
+    go("kapital/uppbyggnad")
+    assert loc(".capital-overview b").all_text_contents() == [
+        "P2R", "P2R-LR", "P2G", "P2G-LR"
+    ]
+    verdict = loc(".level-conclusion")
+    slider = loc(".levels input[type=range]")
+    extra = loc(".levels input[type=checkbox]")
+    steps = loc(".level-controls").first.locator("button")
+    views = loc(".level-controls").last.locator("button")
+    expect(verdict.first).to_contain_text("Enbart vägledningsnivån")
+    expect(verdict.last).to_contain_text("Alla krav")
+    extra.check()
+    expect(verdict.last).to_contain_text("Enbart vägledningsnivån")
+    slider.fill("12.5")
+    expect(verdict.first).to_contain_text("i bufferten")
+    expect(verdict.last).to_contain_text("särskilda kravet")
+    views.nth(2).click()
+    expect(loc(".level-result")).to_have_count(1)
+    expect(loc(".level-result h3")).to_contain_text("Bruttosoliditet")
+    for step, amount in enumerate([12, 13, 13, 15]):
+        steps.nth(step).click()
+        expect(loc(".level-result li")).to_have_count(step + 1)
+        expect(loc(".level-result")).to_contain_text(f"= {amount} mdkr")
+    views.nth(1).click()
+    expect(loc(".level-result h3")).to_contain_text("Riskbaserat")
+    slider.fill("13.5")
+    expect(verdict).to_contain_text("Enbart vägledningsnivån")
+    slider.fill("15")
+    expect(verdict).to_contain_text("når även vägledningen")
+    loc(".levels .under").click()
+    expect(slider).to_have_value("14")
+    expect(extra).not_to_be_checked()
+    expect(verdict).to_have_count(2)
+    width_ok(page)
     go("kapital/golv")
     for year, rate in enumerate(["50", "55", "60", "65", "70", "72,5"], 2025):
         inputs(year, 40, rate + " % av")
@@ -154,7 +197,7 @@ def labs(page, base):
     inputs(2, 500, "Det fattas 3")
     inputs(5, 400, "underskrider 10 %")
     inputs(7, 400, "underskrider pelare 1")
-    print("9 experiment inklusive gränsfall OK")
+    print("10 experiment inklusive gränsfall OK")
 
 
 def tests_and_review(page, base):
@@ -162,7 +205,8 @@ def tests_and_review(page, base):
     for book in ("styrning", "kapital", "tillstand"):
         page.goto(base + book + "/test")
         expect(loc("h1")).to_have_text("Kunskapstest")
-        for i in range(11):
+        count = 11 if book == "kapital" else 10
+        for i in range(count + 1):
             expect(loc(".choice")).to_have_count(3)
             question = loc(".challenge h2").inner_text()
             q = page.evaluate(
@@ -175,8 +219,8 @@ def tests_and_review(page, base):
             expect(loc(".feedback")).to_contain_text(reason)
             expect(loc(".choice[aria-disabled=true]")).to_have_count(3)
             loc(".challenge .primary").click()
-            if i == 9:
-                expect(loc("h1")).to_have_text("9 av 10 rätt")
+            if i == count - 1:
+                expect(loc("h1")).to_have_text(f"{count - 1} av {count} rätt")
                 loc(".errors + button").click()
         expect(loc("h1")).to_have_text("1 av 1 rätt")
     page.goto(base + "tillstand/repetition")
@@ -185,7 +229,7 @@ def tests_and_review(page, base):
     loc(".recall summary").click()
     loc(".actions .primary").click()
     page.reload()
-    expect(loc("#lektion > .primary")).to_contain_text("29 kort")
+    expect(loc("#lektion > .primary")).to_contain_text("30 kort")
     loc("#lektion > .secondary").last.click()
     expect(loc(".eyebrow").first).to_contain_text("1 av 9")
     loc(".recall summary").click()

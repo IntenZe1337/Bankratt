@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-19. Kapitaltäckningsboken får ett nytt andra kapitel med två parallella kapitalberäkningar och en jämförelse mellan krav och vägledning. Alla elva kapitel får historiska exempel, syfte, källor och återblicksfrågor. Portalens innehållsförteckning leder till alla 21 avsnitt i ÖUP-boken.
+
 - 2026-12-19. I LBF och förvaltningslagen kan avsnittshänvisningar i författningskommentarerna fällas ut med rubriker, korta utdrag och direktlänkar till propositionernas överväganden. Funktionen finns även vid sökning och i läskopian. Hänvisningar utan belagt mål markeras.
 - 2026-12-19. Tre sökbara läroböcker om styrning, kapitaltäckning och tillstånd följer den fiktiva Åbanken i 30 kapitel med källhänvisningar, nio experiment, övningar och kunskapstest med omprov. Minneskort kan repeteras per bok eller blandat. Läsaren sparar framsteg och läsläge lokalt.
 

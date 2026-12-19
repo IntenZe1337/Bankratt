@@ -312,7 +312,10 @@
     if (q==='forvaltningslagen' || q==='forvaltningslag') return byEnd('#fl');
     if (q === 'tillsynslagen' || q === '2014 968') return links.filter(x => x[2] === law);
     if (q === 'crr' || q === 'crd') return byEnd(q === 'crr' ? '#crr-top' : '#dcrd-top');
-    if (['p2r', 'p2g'].includes(q)) return byEnd('#' + q);
+    if (/^p2[rg]( lr)?$/.test(q)) {
+      const chapter = '#larobok-oup-1-' + q.replace(' ', '-');
+      return [...byEnd('#' + q), ...byEnd(chapter), ...byEnd('#kapital/uppbyggnad')];
+    }
     const direct=window.bankrattModuluppslag(literal,{irk,oup,law});
     if (direct) return direct;
     if (q === 'forarbeten') return [...byEnd('#forarbetsforteckning'), ...byEnd('/forarbeten')];

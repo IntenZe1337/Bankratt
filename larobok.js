@@ -114,7 +114,7 @@
     });
     const results = local.map(s => read(s).test);
     shelf.querySelector('.test-link small').textContent = results.every(v => typeof v === 'boolean')
-      ? results.filter(Boolean).length + '/' + results.length : '10 frågor';
+      ? results.filter(Boolean).length + '/' + results.length : local.length + ' frågor';
     const count = sections.filter(due).length;
     shelf.querySelector('.repeat-link small').textContent = count ? count + ' att öva' : 'Alla böcker';
     shelf.querySelector('.storage').textContent = temporary
@@ -205,20 +205,64 @@
     scene.append(el('div','eyebrow','Fallet Åbanken'),el('p','',item.scene));
     page.append(el('p','eyebrow', 'Kapitel ' + number(index+1) + ' / ' + local.length + '   ·   ' + item.title),
       el('h1','',item.question),scene);
+    const origin = item.history || (item.code === 'kapital' && window.capitalHistory?.[item.id]);
+    if (origin) {
+      const past = el('section','history');
+      past.append(el('div','eyebrow','Hur regeln växte fram'),el('h2','',origin.title));
+      for (const p of origin.text) past.append(el('p','',p));
+      const purpose = el('p','reason');
+      purpose.append(el('strong','','Syftet. '),origin.purpose);
+      const notes = el('details');
+      notes.append(el('summary','','Källor till bakgrunden'));
+      for (const [label,url] of origin.links) {
+        const a = link(label + ' ↗',url,'under');
+        a.target = '_blank';
+        a.rel = 'noopener';
+        notes.append(a);
+      }
+      past.append(purpose,notes);
+      page.append(past,el('h2','apply','Tillbaka till Åbanken'));
+    }
     const prose = el('div','prose');
     for (const p of item.body) prose.append(el('p','',p));
-    page.append(prose,example);
-    const lab = window.bankLab(item.key);
+    page.append(prose);
+    const overview = item.code === 'kapital' && item.id === 'uppbyggnad';
+    if (overview) {
+      page.append(window.capitalOverview(), el('p','','Läs varje kolumn för sig. De tre riskbaserade minimikraven gäller samtidigt. Kärnprimärkapital ingår i primärkapitalet som i sin tur ingår i kapitalbasen. Därför ska du aldrig summera 4,5, 6 och 8 procent.'));
+    }
+    page.append(example);
+    const lab = overview ? window.capitalLab() : window.bankLab(item.key);
     if (lab) page.append(lab);
     page.append(sources(item), challenge(item,'quiz'));
     const recap = el('section','recap');
     recap.append(el('div','eyebrow','Förklara med egna ord'),el('h2','',item.recall[0]),recall(item));
+    if (origin?.review) {
+      const review = el('div','past-question');
+      const answer = el('details');
+      answer.append(el('summary','','Visa förklaringen'),el('p','',origin.review[1]));
+      review.append(el('div','eyebrow','Tillbaka till historien'),el('h2','',origin.review[0]),answer);
+      recap.append(review);
+    }
     const note = el('p','takeaway');
     note.append(el('strong','','Kom ihåg. '),item.takeaway);
     const nav = el('div','next');
     if (index) nav.append(link('← Föregående',href(local[index-1])));
     nav.append(link(next ? next.title + ' →' : 'Till kunskapstestet →',next ? href(next) : '#' + code + '/test','primary'));
-    page.append(recap,note,nav);
+    page.append(recap,note);
+    const deeper = {
+      uppbyggnad:['utfall','Vad kan FI göra efter en ÖUP?'],
+      pelare:['p2r','Så bedöms en banks särskilda risker'],
+      vagledning:['p2g','Från stresstest till vägledning'],
+      buffert:['underskridanden','Vad händer vid ett underskridande?'],
+      bruttosoliditet:['p2r-lr','När behöver FI ställa ett särskilt krav på bruttosoliditet?'],
+      helhet:['beslut','Beslut och underrättelser från FI']
+    };
+    if (item.code === 'kapital' && deeper[item.id]) {
+      const [id,label] = deeper[item.id];
+      page.append(link('I ÖUP-boken · ' + label + ' ↗',
+        'https://intenze1337.github.io/oup-lasare/#larobok-oup-1-' + id,'under deeper'));
+    }
+    page.append(nav);
   }
 
   function test(items = local) {
@@ -309,7 +353,7 @@
         : 'Gör en kapitelövning för att starta ditt repetitionsschema.'));
     }
     page.append(el('h2','minor','Öva när du vill'),
-      button('Den här boken · 10 kort','secondary',() => start(local)),
+      button('Den här boken · ' + local.length + ' kort','secondary',() => start(local)),
       button('Blanda alla tre böcker · 9 kort','secondary',
         () => start(Object.keys(books).flatMap(k => shuffle(sections.filter(s => s.code === k)).slice(0,3)))));
   }
