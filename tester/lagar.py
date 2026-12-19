@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post4"
+__version__ = "2026.12.19.post5"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -350,6 +350,25 @@ def run(browser, url, width):
     print("OK", browser.browser_type.name, width, flush=True)
 
 
+def delayed_law(browser, url):
+    """Håll lagtexten i vänteläge tills sökfältens startläge kontrollerats."""
+    page = browser.new_page(viewport=dict(width=390, height=847))
+    pending = []
+    page.route("**/lagar/lbf.js?*", lambda route: pending.append(route))
+    page.goto(url + "lagar.html#lbf", wait_until="domcontentloaded")
+    expect(page.locator("#panes")).to_contain_text("Hämtar lagtexten")
+    for selector in ("#jumpbox", "#query", "#jump button", "#search button"):
+        expect(page.locator(selector)).to_be_disabled()
+    assert len(pending) == 1
+    pending[0].continue_()
+    expect(page.locator("#query")).to_be_enabled()
+    page.fill("#jumpbox", "6b:16")
+    page.press("#jumpbox", "Enter")
+    expect(page.locator(".selected")).to_have_attribute("data-id", "K6bP16")
+    page.close()
+    print(browser.browser_type.name, "fördröjd inläsning OK", flush=True)
+
+
 def all_chapters(browser, url):
     page = browser.new_page(viewport=dict(width=1160, height=810))
     page.goto(url + "lagar.html#lbf")
@@ -497,6 +516,7 @@ if __name__ == "__main__":
                 else pw.webkit.launch()
             )
             check_theme(b, root)
+            delayed_law(b, root)
             if engine == "chrome":
                 all_chapters(b, root)
                 second_law(b, root)

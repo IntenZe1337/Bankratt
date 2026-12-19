@@ -14,7 +14,7 @@
 <script src="lagar/register.js?v=20261219160151" defer></script>
 <script src="lagar/uppslag.js?v=202612190307" defer></script>
 <script src="lagar/word.js?v=202612190307" defer></script>
-<script src="lagar/lasning.js?v=20261219160151" defer></script>
+<script src="lagar/lasning.js?v=20261219160847" defer></script>
 </head>
 <body>
 <a class="skip" href="#lagtext">Till lagtexten</a>
@@ -42,16 +42,16 @@
   <div class="jumpfield">
    <label id="jumplabel" for="jumpbox">Paragrafsök</label>
    <form id="jump" role="search" aria-labelledby="jumplabel" autocomplete="off">
-    <input id="jumpbox" type="search" maxlength="160" spellcheck="false" aria-controls="suggestions" placeholder="t.ex. 13:3 eller 13 kap. 3 §">
-    <button>Gå till</button>
+    <input id="jumpbox" type="search" maxlength="160" spellcheck="false" aria-controls="suggestions" placeholder="Hämtar lagen …" disabled>
+    <button disabled>Gå till</button>
    </form>
    <div id="suggestions" aria-live="polite" hidden></div>
   </div>
   <div class="finder">
    <label id="querylabel" for="query">Fritext i lag och kommentarer</label>
    <form id="search" role="search" aria-labelledby="querylabel" autocomplete="off">
-    <input id="query" type="search" maxlength="160" spellcheck="false" aria-controls="result" placeholder="Sök ord eller fras"><kbd>/</kbd>
-    <button>Sök</button>
+    <input id="query" type="search" maxlength="160" spellcheck="false" aria-controls="result" placeholder="Hämtar lagen …" disabled><kbd>/</kbd>
+    <button disabled>Sök</button>
    </form>
    <div id="result" hidden><div class="resultbar"><strong id="count" role="status"></strong><select id="scope" aria-label="Sökfilter"><option value="all">Alla träffar</option><option value="chapter">Aktuellt kapitel</option><option value="text">Lagtext</option><option value="comment">Författningskommentarer</option><option value="transition">Övergångsbestämmelser</option><option value="heading">Rubriker</option></select><button data-icon="x" aria-label="Stäng träfflista"></button></div><div id="list"></div></div>
   </div>
@@ -74,7 +74,7 @@
   </aside>
   <div id="panes"><p role="status">Hämtar lagtexten …</p></div>
  </div>
- <div id="foot"><button id="info">Om källorna</button><small id="build">Byggversion: 2026-12-19 16:01:51</small><span id="review"></span></div>
+ <div id="foot"><button id="info">Om källorna</button><small id="build">Byggversion: 2026-12-19 16:08:47</small><span id="review"></span></div>
 </main>
 <dialog id="modal" aria-labelledby="modalHeading"><div class="modalhead"><h2 id="modalHeading"></h2><button aria-label="Stäng" data-icon="x" id="dismiss"></button></div><div id="detail"></div></dialog>
 <div id="toast" role="status"></div>

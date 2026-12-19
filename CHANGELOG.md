@@ -21,6 +21,7 @@
 
 ### Rättat
 
+- 2026-12-19. Båda sökfälten aktiveras när lagen är inläst så att ett tidigt uppslag inte försvinner under hämtningen.
 - Jämförelsevyn kan synkronisera färgtemat även när den andra läsrutan fortfarande väntar på sitt första HTML-element.
 - Sidtitel och menyer hämtar nu samma byggtid som lagläsarens sidfot.
 - Precisa uppslag som CRR 4.1.1 och artikel 2 i 529/2014 kan inte längre ge fritextförslag till andra artiklar.

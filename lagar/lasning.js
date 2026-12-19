@@ -270,6 +270,7 @@
       const keep=states.map(makePane);
       $('panes').replaceChildren(...keep);
       activate(active);
+      for (const control of document.querySelectorAll('.tools form :disabled')) control.disabled=false;
       states.forEach((s,i)=>{
         const box=keep[i].querySelector('.scroll');
         if (offsets[i]!==undefined) box.dataset.restore=offsets[i];
