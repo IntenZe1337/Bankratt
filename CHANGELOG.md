@@ -11,6 +11,10 @@
 - Citat med källuppgift kan samlas, sparas, återläsas och exporteras till Word. Flikens historik och fäst text är åtskilda från sparade anteckningar.
 - Daterade uppslag i EU-texter och svensk lag, EUT:s ändringsakter och rättelser, äldre konsolideringar och EBA:s PDF-sidor kan nås från startsidan.
 
+### Ändrat
+
+- LBF har samma typsnitt, textstorlek, radavstånd, radlängd och bakgrundsfärger som tillsynslagen i ljust och mörkt läge. Det gäller även när två lydelser visas intill varandra.
+
 ### Rättat
 
 - Jämförelsevyn kan synkronisera färgtemat även när den andra läsrutan fortfarande väntar på sitt första HTML-element.
