@@ -537,7 +537,8 @@
     const links=tag('div',null,'citations');
     links.append(button('Källor och förarbeten',()=>sources(r,i),'book'));
     if (r.chapter!=='overgang' && ed.archive) links.append(button('Historik och kommentar',()=>timeline(r,i),'date'));
-    if (r.chapter!=='overgang' && ed.archive?.history[r.id]) links.append(allComments(r,i));
+    if (r.chapter!=='overgang' && ed.archive?.history[r.id])
+      links.append(allComments(r,i),otherPrep(r,i));
     if (r.text && !r.status) links.append(button('Citera',()=>cite(key,r,ed,i),'copy'),button('Fäst',()=>pinText(key,r,ed),'pin'));
     for (const [name,url] of ed.doc.related[r.id]||[]) links.append(anchor(name,url));
     const targets=ed.doc.references[r.id]?.filter(([phrase])=>r.text.includes(phrase))||[];
@@ -816,10 +817,18 @@
       button('Lägg i citatsamling',()=>collect(key,item)),star,note);
     return group;
   }
+  function sameQuote(key,quote,item) {
+    if (quote?.text!==item.text || quote?.title!==item.title ||
+        JSON.stringify(quote?.footnotes)!==JSON.stringify(item.footnotes)) return false;
+    if (quote.source===item.source) return true;
+    // Äldre LBF-exporter använde obestämd form. Resten av källraden måste vara identisk.
+    return key.slug==='lbf' && !key.archive &&
+      item.source.startsWith('Lagen (2004:297) om bank- och finansieringsrörelse · ') &&
+      quote.source===item.source.replace(/^Lagen /,'Lag ');
+  }
   function collect(pin,item) {
     const entry=read(pin);
-    if (entry.quote && (entry.quote.text!==item.text || entry.quote.title!==item.title ||
-        entry.quote.source!==item.source || JSON.stringify(entry.quote.footnotes)!==JSON.stringify(item.footnotes)))
+    if (entry.quote && !sameQuote(pin,entry.quote,item))
       return open('Textkonflikt',tag('p','Ett annat citat är sparat på adressen. Det sparade citatet ligger kvar.'));
     if (store(pin,{...entry,quote:item})) saved();
   }
@@ -837,6 +846,12 @@
     const b=button('Alla författningskommentarer',()=>commentReading(r,i,act),'book');
     b.className='all-comments';
     b.title='Läs alla författningskommentarer';
+    b.setAttribute('aria-haspopup','dialog');
+    return b;
+  }
+  function otherPrep(r,i,act=r.act||editions[i].meta.sfs) {
+    const b=button('Övriga förarbeten',()=>otherPrepDialog(r,i,act),'book');
+    b.className='other-prep';
     b.setAttribute('aria-haspopup','dialog');
     return b;
   }
@@ -881,6 +896,81 @@
     }
     return {rows,groups,current};
   }
+  function historyChoice(intro,groups,current,change) {
+    if (groups.length<2) return;
+    const first=g=>g.entries[0];
+    intro.append(choice('Olika bestämmelser med samma paragrafnummer',groups.map(g=>
+      [first(g).sfs,'Numret från '+dayText(first(g).date)]),first(current).sfs,change));
+  }
+  function historyHeading(r,row,date,info,source) {
+    let heading=info.effective?dayText(date):'Publicerad '+source.public+' · ikraftträdande ej fastställt';
+    if (info.superseded) heading='Avsett datum '+heading+' · trädde aldrig i kraft';
+    else if (info.repeal) heading+=' · upphävd';
+    else if (info.from) heading+=' · omnumrerad';
+    if (row.id!==r.id) heading+=' · då '+label(row);
+    return heading;
+  }
+  function historySource(sfs,info,source) {
+    const meta=tag('p',null,'reading-source');
+    meta.append(anchor('SFS '+sfs+(info.page?' · PDF-sida '+pageSpan(info)+'\u00a0↗':' ↗'),
+      source.url+(info.page?'#page='+info.page:'')));
+    if (info.superseded) meta.append(' · Ersatt genom SFS '+info.superseded);
+    if (info.event) meta.append(' · '+info.event);
+    return meta;
+  }
+  function prepEntries(group,ed,sfs) {
+    const {archive,doc}=ed, prep=archive.preparation?.[sfs], link=archive.background?.[sfs];
+    function entry(heading,name,url,note) {
+      const details=tag('details',null,'prep-entry'),body=tag('div',null,'prep-entry-body');
+      if (note) body.append(tag('p',note));
+      body.append(anchor(name+'\u00a0↗',url));
+      details.append(tag('summary',heading),body);
+      group.append(details);
+    }
+    if (link) entry('Bakgrund till ändringslagen · '+link[0].split(' · ')[0],link[0],link[1]);
+    // Läs bara propositionsdelen. Ett betänkande eller en riksdagsskrivelse
+    // kan ha samma år och nummer som en proposition.
+    const works=doc.records[sfs].works||'';
+    const bills=works.split(/,\s*bet\./i)[0];
+    if (/^Prop\./i.test(bills)) {
+      for (const id of bills.match(/\d{4}\/\d{2}:\d+/g)||[]) {
+        if (doc.links[id]) entry('Proposition · Prop. '+id,'Öppna hela prop. '+id,doc.links[id]);
+      }
+    }
+    for (const [kind,url,title] of archive.related?.[sfs]||[]) {
+      if (kind.startsWith('Bet.')) {
+        const detail=prep?.[2]===url?prep:null;
+        entry('Utskottsbetänkande · '+kind,detail?.[1]||kind,url,[title,detail?.[0]].filter(Boolean).join('\n'));
+      } else entry('Riksdagsskrivelse · '+kind,kind,url);
+    }
+    if (!group.querySelector('.prep-entry'))
+      group.append(tag('p',works||'Inga separata förarbeten i läsaren för denna händelse.','source-note'));
+  }
+  function otherPrepDialog(r,i,act) {
+    const ed=editions[i],{rows,groups,current}=commentTimeline(ed,r.id,act);
+    const pane=tag('div',null,'reading-history prep-related'),intro=tag('div',null,'reading-intro');
+    const scroller=tag('div',null,'reading-scroll');
+    scroller.tabIndex=0;
+    scroller.setAttribute('role','region');
+    scroller.setAttribute('aria-label','Förarbeten efter lydelse');
+    historyChoice(intro,groups,current,k=>otherPrepDialog(r,i,k));
+    scroller.append(tag('p','Dokumenten gäller författningen som helhet och kan sakna särskilda uttalanden om paragrafen.','source-note'));
+    // Vid en ren flytt finns materialet på målnumret.
+    const selected=rows.find(e=>e.sfs===act && e.row.id===r.id)||rows.find(e=>e.sfs===act)||rows.at(-1);
+    const index=rows.indexOf(selected);
+    for (const e of [selected,...rows.slice(0,index).reverse(),...rows.slice(index+1)]) {
+      const {sfs,row,info,date}=e,source=ed.archive.sources[sfs];
+      const when=e===selected?'Vald':date===selected.date?'Samtidig':date<selected.date?'Tidigare':'Senare';
+      const type=info.notice||info.superseded||info.repeal?'händelse':'lydelse';
+      const group=tag('section',null,'reading-entry'),meta=historySource(sfs,info,source);
+      meta.prepend(historyHeading(r,row,date,info,source)+' · ');
+      group.append(tag('h3',when+' '+type+' · SFS '+sfs),meta);
+      prepEntries(group,ed,sfs);
+      scroller.append(group);
+    }
+    pane.append(intro,scroller);
+    open(label(r)+' · övriga förarbeten',pane);
+  }
   function commentReading(r,i,act,hit) {
     const ed=editions[i],{rows,groups,current}=commentTimeline(ed,r.id,act);
     const pane=tag('div',null,'reading-history'),intro=tag('div',null,'reading-intro');
@@ -913,22 +1003,13 @@
       const sameDay=rows.some((v,j)=>j!==n && v.date===date);
       let short=info.effective?(repeated?dayText(date):year):'Publ. '+source.public;
       if (sameDay) short+=' · SFS '+sfs;
-      let heading=info.effective?dayText(date):'Publicerad '+source.public+' · ikraftträdande ej fastställt';
-      if (info.superseded) {
-        heading='Avsett datum '+heading+' · trädde aldrig i kraft';
-        short+=' · ej i kraft';
-      } else if (info.repeal) {heading+=' · upphävd';short+=' · upphävd';}
-      else if (info.from) heading+=' · omnumrerad';
-      if (row.id!==r.id) heading+=' · då '+label(row);
+      const heading=historyHeading(r,row,date,info,source);
+      if (info.superseded) short+=' · ej i kraft';
+      else if (info.repeal) short+=' · upphävd';
       rail.append(jump(n,short,heading+' · SFS '+sfs+(fresh.length?'':' · ingen ny kommentar')));
       const entry=tag('section',null,'reading-entry'),h=tag('h3',heading);
       h.tabIndex=-1;
-      const meta=tag('p',null,'reading-source');
-      meta.append(anchor('SFS '+sfs+(info.page?' · PDF-sida '+pageSpan(info):'')+' ↗',
-        source.url+(info.page?'#page='+info.page:'')));
-      if (info.superseded) meta.append(' · Ersatt genom SFS '+info.superseded);
-      if (info.event) meta.append(' · '+info.event);
-      entry.append(h,meta);
+      entry.append(h,historySource(sfs,info,source));
       if (info.extract) {
         const frame=tag('div',null,'law-frame');
         frame.append(tag('strong',label(row)+' · Utdrag ur SFS '+sfs));
@@ -952,16 +1033,12 @@
         entry.append(old);
       } else if (!fresh.length && !info.repeal) {
         entry.append(tag('p','Ingen separat författningskommentar i läsaren.','source-note'));
+        background(entry,ed.archive,sfs);
       }
       scroller.append(entry);
     });
     intro.append(shown.size+(shown.size===1?' kommentar':' kommentarer')+' · äldst först');
-    if (groups.length>1) {
-      const first=g=>g.entries[0];
-      intro.append(choice('Olika bestämmelser med samma paragrafnummer',groups.map(g=>
-        [first(g).sfs,'Numret från '+dayText(first(g).date)]),
-        first(current).sfs,k=>commentReading(r,i,k)));
-    }
+    historyChoice(intro,groups,current,k=>commentReading(r,i,k));
     pane.append(intro,rail,scroller);
     open(label(r)+' · alla författningskommentarer',pane);
     if (match) {
@@ -1087,7 +1164,8 @@
       [['','Jämför med …'],...ordered.filter(k=>k!==currentAct).map(k=>[k,name(k)])],'',together));
     grid.append(law,commentary);
     open(label(r)+' · '+ed.meta.abbr,tag('p','Originalutdrag per paragrafnummer. Kontrollera numrering och övergångsregler.','source-note'),
-      search,evidence,steps,grid,allComments(r,i,currentAct),button('Till förarbetena för hela författningen',()=>sources(r,i),'book'));
+      search,evidence,steps,grid,allComments(r,i,currentAct),otherPrep(r,i,currentAct),
+      button('Till förarbetena för hela författningen',()=>sources(r,i),'book'));
     modal.classList.add('wide');
     if (onDate && !dated) { select(); return; }
     const selected=steps.querySelector('[aria-pressed=true]');
@@ -1457,8 +1535,7 @@
         const entry={star,note};
         if (quote!==undefined) {
           const item=special||excerpt(key,r,ed);
-          if (quote?.text!==item.text || quote?.source!==item.source || quote?.title!==item.title ||
-              JSON.stringify(quote?.footnotes)!==JSON.stringify(item.footnotes))
+          if (!sameQuote(key,quote,item))
             throw Error('Citat och vald utgåva stämmer inte överens.');
           entry.quote=item;
         }

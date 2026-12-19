@@ -62,6 +62,10 @@ Skriv exempelvis `13:3` eller `13 kap. 3 §` i **Paragrafsök**. **Fritext i lag
 
 Välj **Alla författningskommentarer** under exempelvis [13 kap. 3 § LBF](lagar.html#lbf/K13P3). Läs från den äldsta kommentaren eller hoppa med datumknapparna. Utdragen länkar till originalen. Där en ny bestämmelse har fått ett äldre nummer går det att växla mellan bestämmelserna i läsvyn. Saknade kommentarer markeras.
 
+Välj **Övriga förarbeten** under [3 kap. 9 § LBF](lagar.html#lbf/K3P9) för att öppna propositionerna, utskottsbetänkandena och riksdagsskrivelserna för varje lydelse. Vald lydelse visas först. Från **Historik och kommentar** kan du utgå från en tidigare ändring. Länkarna gäller hela författningen. Där arkivet anger ett bakgrundsavsnitt finns en direktlänk till det.
+
+Säkerhetskopior av LBF-citat med den tidigare namnformen ”Lag (2004:297) …” går att läsa in via **Sparat**. Befintliga poster behålls. När samma citat sparas på nytt får det lagens nuvarande visningsnamn och behåller bokmärket och anteckningen.
+
 Nya svenska lagar ska kunna läggas till direkt i Bankrätt. Samma sida, sökning, innehållsförteckning och jämförelse används för alla lagar. De tre fristående läsarna behåller sina adresser. Inga ändringar behövs i IRK för att lägga till en svensk författning.
 
 - [13 kap. 3 § LBF](lagar.html#lbf/K13P3) öppnar den kontrollerade grundvyn. [Jämför 4 kap. 4 §](lagar.html#lbf/K4P4@2026-12-18~lbf/K4P4@2027-01-11). [Förarbetsförteckningen](lagar.html#lbf/forarbeten) bygger på SFS-registret.

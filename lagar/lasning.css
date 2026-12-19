@@ -325,6 +325,12 @@ dialog:has(.reading-history) .modalhead h2{font-size:clamp(1.35rem,3.8vw,1.9rem)
 .reading-quote{padding:.32rem 0}
 .reading-entry .quote{max-width:73ch}
 .reading-entry summary{cursor:pointer;color:var(--accent);font-weight:620}
+.prep-related .reading-entry:first-of-type{padding-top:.25rem}
+.prep-entry{border-top:1px solid var(--line)}
+.prep-entry summary{padding:.68rem .25rem;font-size:.94rem}
+.prep-entry summary:hover{background:var(--soft)}
+.prep-entry-body{padding:.45rem .8rem;background:var(--soft);border-inline-start:3px solid var(--accent)}
+.prep-entry-body p{white-space:pre-line;color:var(--ink);font:1.04rem/1.5 var(--serif)}
 .law-frame{margin:.65rem 0 .85rem;padding:.7rem .85rem .82rem;border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:.5rem;background:var(--soft)}
 .law-frame strong{font:.8rem/1.45 system-ui,sans-serif;font-weight:750;color:var(--accent)}
 @media(max-width:470px),(max-height:500px){

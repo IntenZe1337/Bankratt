@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post5"
+__version__ = "2026.12.19.post6"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -52,6 +52,49 @@ def check_theme(browser, url):
         expect(html).to_have_attribute("data-theme", "light")
         page.close()
         print("Separat ljust förval OK", browser.browser_type.name, scheme, flush=True)
+
+
+def check_quotes(page, click):
+    """En tidigare namnform ska fungera utan att försvaga källkontrollen."""
+    loc = page.locator
+    identity = "lbf/K13P3@2026-12-18"
+    key = "fmr:lagar:v1:" + identity
+
+    def collect():
+        click('.selected button:text-is("Citera")')
+        click('#detail button:text-is("Lägg i citatsamling")')
+        expect(loc("#modalHeading")).to_have_text("Sparat i webbläsaren")
+        click("#dismiss")
+
+    def restore(row):
+        click("#saved")
+        click("#detail summary")
+        page.fill("#detail textarea", json.dumps([row]))
+        click('#detail button:text-is("Läs in från text")')
+
+    def stored():
+        return page.evaluate("k=>JSON.parse(localStorage.getItem(k))", key)
+
+    collect()
+    current = stored()
+    assert current["star"] and current["note"]
+    old = stored()
+    source = old["quote"]["source"]
+    assert source.startswith("Lagen (2004:297)")
+    old["quote"]["source"] = source.replace("Lagen (", "Lag (", 1)
+    page.evaluate("([k,v])=>localStorage.setItem(k,JSON.stringify(v))", [key, old])
+    collect()
+    assert stored() == current
+    page.evaluate("k=>localStorage.removeItem(k)", key)
+    quote = dict(old["quote"], source=old["quote"]["source"] + "x")
+    restore(dict(old, id=identity, quote=quote))
+    expect(loc("#modalHeading")).to_have_text("Återläsning avbruten")
+    assert stored() is None
+    click("#dismiss")
+    restore(dict(old, id=identity))
+    expect(loc("#detail")).to_contain_text("1 återlästa")
+    assert stored() == current
+    click("#dismiss")
 
 
 def run(browser, url, width):
@@ -233,6 +276,25 @@ def run(browser, url, width):
     page.keyboard.press("Escape")
     expect(loc("dialog")).to_be_hidden()
     expect(loc(".selected")).to_have_attribute("data-id", "K13P3")
+    page.fill("#jumpbox", "3:9")
+    page.press("#jumpbox", "Enter")
+    chosen("K3P9")
+    click('.selected button:text-is("Övriga förarbeten")')
+    groups = loc(".prep-related section")
+    expect(groups).to_have_count(5)
+    expect(groups.first.locator("h3")).to_have_text("Vald lydelse · SFS 2018:725")
+    expect(groups.first).to_contain_text("Bet. 2017/18:CU25")
+    expect(groups.first).to_contain_text("Rskr. 2017/18:306")
+    older = groups.filter(has_text="SFS 2005:932")
+    expect(older).to_contain_text("Prop. 2004/05:158")
+    expect(older).to_contain_text("Prop. 2005/06:25")
+    expect(older.locator('a[href$="#page=88"]')).to_contain_text("Avsnitt 7.13")
+    click(".prep-related summary")
+    expect(loc(".prep-entry[open] a").first).to_be_visible()
+    page.keyboard.press("Escape")
+    page.fill("#jumpbox", "13:3")
+    page.press("#jumpbox", "Enter")
+    chosen("K13P3")
     click(".theme")
     assert page.get_attribute("html", "data-theme") == "dark"
     click('.selected button[aria-label^="Bokmärke"]')
@@ -244,6 +306,7 @@ def run(browser, url, width):
     click("#saved")
     expect(loc("dialog")).to_contain_text("Syntetisk anteckning / test")
     click("#dismiss")
+    check_quotes(page, click)
     assert page.get_attribute("html", "data-theme") == "dark"
     assert page.evaluate("localStorage.getItem('irk-test')") == "test"
     loc(".versions select").select_option("2027-01-11")

@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- 2026-12-19. **Övriga förarbeten** samlar länkar till propositioner, utskottsbetänkanden och riksdagsskrivelser per lydelse i LBF. Där en separat kommentar saknas visar kommentarvyn även tillgängliga bakgrundslänkar.
 - 2026-12-19. Paragrafsök och fritext har egna fält i lagläsaren. Fritext ger även träffar i författningskommentarer med markering i den kronologiska läsvyn.
 - 2026-12-19. I LBF visar **Alla författningskommentarer** paragrafens kommentarutdrag i tidsordning, med datumknappar, SFS-utdrag och länkar till propositionerna. Omnumrerade bestämmelser går att följa även under äldre beteckningar.
 - Nya direkta uppslag på strecksatser, handbokens listor och samma punktnummer i skilda delar av EU-bilagor.
@@ -21,6 +22,7 @@
 
 ### Rättat
 
+- 2026-12-19. LBF-citat med det tidigare lagnamnet i källraden kan återläsas och sparas igen. Text, titel, noter och övriga källuppgifter måste fortfarande stämma med utgåvan.
 - 2026-12-19. Båda sökfälten aktiveras när lagen är inläst så att ett tidigt uppslag inte försvinner under hämtningen.
 - Jämförelsevyn kan synkronisera färgtemat även när den andra läsrutan fortfarande väntar på sitt första HTML-element.
 - Sidtitel och menyer hämtar nu samma byggtid som lagläsarens sidfot.
