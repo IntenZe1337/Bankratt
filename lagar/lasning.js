@@ -328,7 +328,7 @@
     }
     active=i;
     const s=current(), ed=editions[i], r=ed.byId.get(s.id);
-    document.title=label(r)+' '+ed.meta.abbr+' · Bankrätt · Byggversion: 2026-12-19 02:03:27';
+    document.title=label(r)+' '+ed.meta.abbr+' · Bankrätt · Byggversion: 2026-12-19 02:15:06';
     $('lawname').textContent=ed.meta.name;
     $('series').textContent='Svenska författningar · '+ed.meta.abbr;
     $('review').textContent='Svenska · Kontrollerad '+dayText(ed.meta.checked)+' · Ändrad t.o.m. SFS '+ed.meta.version;
@@ -735,6 +735,48 @@
     info.append(anchor('Regeringskansliets ändringsregister ↗',ed.doc.register));
     open(label(r)+' '+ed.meta.abbr,info);
   }
+  function archiveKey(id) {
+    const m=/^([a-z][a-z0-9]*)\/forarbeten:(K\d+[a-z]?P\d+[a-z]?):S(\d{4})-(\d+)!(sfs|c\d+)$/.exec(id);
+    if (!m || !Object.hasOwn(laws,m[1])) return;
+    return {slug:m[1],id:m[2],date:laws[m[1]].checked,act:m[3]+':'+m[4],part:m[5],archive:id};
+  }
+  const pageSpan=info=>info.page+(info.lastPage>info.page?'–'+info.lastPage:'');
+  const scopeText=c=>c.group?'Gemensam kommentar · '+c.group+' · ':'';
+  function archivedExcerpt(key,ed) {
+    const rec=ed.archive?.history[key.id]?.[key.act], row=archivedRow(ed,key.id);
+    if (!rec) throw Error('Arkivposten saknas i denna utgåva.');
+    const title=label(row)+' '+ed.meta.abbr+' · ';
+    const suffix='#'+key.archive.split('!')[0];
+    const link=location.protocol==='file:'?suffix:location.origin+location.pathname+suffix;
+    if (key.part==='sfs' && rec.extract) return {
+      title:title+'Utdrag ur SFS '+key.act,text:rec.extract,link,footnotes:rec.footnotes,
+      source:['Svenska · PDF-sida '+pageSpan(rec),rec.superseded?'Ersatt före ikraftträdandet genom SFS '+rec.superseded:
+        rec.effective?'Ikraftträdande '+rec.effective:'Kontrollera ikraftträdande i SFS',
+        ed.archive.sources[key.act].url+'#page='+rec.page].join(' · ')
+    };
+    const c=key.part.startsWith('c') && rec.comments?.[key.part.slice(1)];
+    if (!c) throw Error('Utdrag saknas i arkivet.');
+    return {title:title+'Utdrag ur författningskommentaren till förslaget',text:c.text,link,
+      source:scopeText(c)+'Prop. '+c.prop+' · '+c.section+' · PDF-sida '+c.page+' · Svenska · SFS '+key.act+' · '+c.url};
+  }
+  function excerptActions(ed,r,act,part) {
+    const key=archiveKey(ed.meta.slug+'/forarbeten:'+r.id+':S'+act.replace(':','-')+'!'+part);
+    const item=archivedExcerpt(key,ed);
+    const group=tag('details'), star=button('Bokmärke',()=>bookmark(key,star),'pin');
+    const note=button('Anteckna',()=>edit(key,r,note),'note');
+    pressed(star,!!read(key).star);pressed(note,!!read(key).note);
+    group.append(tag('summary',part==='sfs'?'Citera eller spara SFS-utdrag':'Citera eller spara kommentar'),
+      button('Kopiera citat med källa',()=>copy(formatQuote(item))),
+      button('Lägg i citatsamling',()=>collect(key,item)),star,note);
+    return group;
+  }
+  function collect(pin,item) {
+    const entry=read(pin);
+    if (entry.quote && (entry.quote.text!==item.text || entry.quote.title!==item.title ||
+        entry.quote.source!==item.source || JSON.stringify(entry.quote.footnotes)!==JSON.stringify(item.footnotes)))
+      return open('Textkonflikt',tag('p','Ett annat citat är sparat på adressen. Det sparade citatet ligger kvar.'));
+    if (store(pin,{...entry,quote:item})) saved();
+  }
   function timeline(r,i,act,onDate='') {
     const ed=editions[i], archive=ed.archive, records=ed.doc.records;
     const sequence=archive.history[r.id]||{};
@@ -776,7 +818,7 @@
     }
     const grid=tag('div',null,'historyGrid');
     const law=tag('section'), commentary=tag('section'), rec=sequence[currentAct];
-    const pages=info=>info.page+(info.lastPage>info.page?'–'+info.lastPage:'');
+    const pages=pageSpan;
     const base=ed.byId.has(r.id)?viewLink([{...states[i],id:r.id,level:''}]):
       (location.protocol==='file:'?'':location.origin+location.pathname)+'#'+states[i].slug+'/forarbeten:'+r.id;
     const exact=base+':S'+currentAct.replace(':','-');
@@ -788,7 +830,7 @@
       footnotes:rec.footnotes, source:['Svenska · PDF-sida '+pages(rec),
         rec.superseded?'Ersatt före ikraftträdandet genom SFS '+rec.superseded:rec.effective?'Ikraftträdande '+rec.effective:'Kontrollera ikraftträdande i SFS',exact].filter(Boolean).join(' · ')
     });
-    const scope=c=>c.group?'Gemensam kommentar · '+c.group+' · ':'';
+    const scope=scopeText;
     for (const c of rec.comments||[]) items.push({
       title:label(r)+' '+ed.meta.abbr+' · Utdrag ur författningskommentaren till förslaget',
       text:c.text, link:c.url, source:scope(c)+'Prop. '+c.prop+' · '+c.section+' · PDF-sida '+c.page+' · Svenska · SFS '+currentAct
@@ -822,19 +864,20 @@
       }
       if (info.extract) {
         node.append(tag('p','Utdrag ur utfärdad text. Radbrytningar har anpassats.'),
-          tag('p',info.extract,'quote'));
+          tag('p',info.extract,'quote archiveText'));
         for (const note of info.footnotes||[]) node.append(tag('p','Not '+note,'source-note'));
       }
       else node.append(tag('p','Ingen säkerställd separat lydelsetext här. Kontrollera ändringen i originalet.'));
+      if (info.extract) node.append(excerptActions(ed,r,k,'sfs'));
       node.append(anchor('Läs SFS '+k+(info.page?' · PDF-sida '+pages(info):''),source.url+(info.page?'#page='+info.page:'')));
     }
     if (!onDate && currentAct===entry && !rec.superseded) law.append(tag('h3','Lagtext · '+states[i].date),tag('p',r.text||r.status,'quote'));
     original(law,currentAct);
     commentary.append(tag('h3','Författningskommentar'));
-    if (rec.comments) for (const c of rec.comments) commentary.append(
+    if (rec.comments) for (const [idx,c] of rec.comments.entries()) commentary.append(
       anchor('Prop. '+c.prop+' · '+c.section+' · PDF-sida '+c.page+' ↗',c.url),
       tag('p',scope(c)+'Utdrag ur kommentaren till förslaget. '+(c.anchor?'Kontrollerat textställe i äldre eller avvikande tryck.':'Maskinellt kopplat via rubriker i SFS och proposition.')),
-      tag('p',c.text,'quote'));
+      tag('p',c.text,'quote archiveText'),excerptActions(ed,r,currentAct,'c'+idx));
     else commentary.append(tag('p','Kommentar saknas eller kopplingen är oklar. Se förarbetena till hela författningen.'));
     background(commentary,archive,currentAct);
     const works=ed.archive?.related?.[currentAct]||[];
@@ -860,13 +903,77 @@
     const selected=steps.querySelector('[aria-pressed=true]');
     if (selected) steps.scrollLeft=selected.offsetLeft-steps.firstElementChild.offsetLeft;
   }
-  function works(requested='') {
+  function archivedSearch(ed,input,mode,list) {
+    const terms=Array.from(plain(input.value).matchAll(/"([^"]+)"|([^\s"]+)/g),m=>m[1]||m[2]);
+    if (!terms.length) {list.append('Skriv ord eller en fras inom citationstecken.');return;}
+    const hits=[];
+    for (const [id,chain] of Object.entries(ed.archive.history)) {
+      const row=archivedRow(ed,id);
+      for (const [act,info] of Object.entries(chain)) {
+        const entries=mode.value==='sfs'?[info.extract]:(info.comments||[]).map(c=>c.text);
+        for (const [n,text] of entries.entries()) {
+          if (!text) continue;
+          const body=plain(text);
+          if (!terms.every(s=>body.includes(s))) continue;
+          const source=mode.value==='sfs'?'SFS '+act:'Prop. '+info.comments[n].prop+' · s. '+info.comments[n].page+' · SFS '+act;
+          hits.push({row,act,source,text:text.replace(/\s+/g,' '),n});
+        }
+      }
+    }
+    const expression=new RegExp('('+terms.map(t=>t.replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+')).join('|')+')','ig');
+    const highlight=(node,text)=>text.split(expression).forEach((value,k)=>node.append(k%2?tag('mark',value):value));
+    const show=n=>{
+      const hit=hits[n];
+      timeline(hit.row,active,hit.act);
+      const blocks=detail.querySelectorAll('.historyGrid section');
+      const target=mode.value==='sfs'?blocks[0].querySelector('.archiveText'):
+        blocks[1].querySelectorAll('.archiveText')[hit.n];
+      const text=target.textContent;
+      target.replaceChildren();
+      highlight(target,text);
+      const prev=button('Föregående träff',()=>show(n-1)),next=button('Nästa träff',()=>show(n+1));
+      prev.disabled=!n;next.disabled=n===hits.length-1;
+      const nav=tag('div',null,'archivedate');
+      nav.append(button('Till träfflistan',()=>works(input.value,mode.value,n)));
+      if (hits.length>1) nav.append(prev,tag('span',(n+1)+' av '+hits.length),next);
+      detail.prepend(nav);
+      const first=target.querySelector('mark');
+      if(first) {
+        const column=blocks[mode.value==='sfs'?0:1];
+        column.scrollTop+=first.getBoundingClientRect().top-column.getBoundingClientRect().top-28;
+      }
+    };
+    list.append(tag('p',hits.length?hits.length+' träffar per utdrag och paragrafnummer. Gemensamma kommentarer kan återkomma.':'Ingen träff.'));
+    const page=begin=>{
+      const more=list.querySelector('.more');
+      if (more) more.remove();
+      for (let n=begin;n<Math.min(hits.length,begin+25);n++) {
+        const {row,source,text}=hits[n];
+        const start=Math.max(0,plain(text).indexOf(terms[0])-45);
+        const b=button(label(row)+' · '+source,()=>show(n)), snippet=tag('p');
+        b.dataset.hit=n;
+        highlight(snippet,(start?'… ':'')+text.slice(start,start+170)+(text.length>start+170?' …':''));
+        list.append(b,snippet);
+      }
+      if (begin+25<hits.length) {
+        const b=button('Visa fler',()=>page(begin+25));b.className='more';list.append(b);
+      }
+    };
+    page(0);
+    return page;
+  }
+  function works(requested='',filter='register',selected=-1) {
     const ed=editions[active], input=tag('input'), list=tag('div');
-    input.type='search'; input.placeholder='Sök på SFS eller proposition';
+    const mode=choice('Sök i förarbeten',[['register','Ändringsregister'],['comment','Författningskommentarer'],['sfs','SFS-utdrag']],filter,()=>{
+      input.value='';input.oninput();input.focus();
+    });
+    input.type='search';
     if (typeof requested==='string') input.value=requested;
-    input.setAttribute('aria-label',input.placeholder);
     input.oninput=()=>{
+      input.placeholder=mode.value==='register'?'Sök på SFS eller proposition':'Sök ord eller "exakt fras"';
+      input.setAttribute('aria-label',input.placeholder);
       list.replaceChildren();
+      if (mode.value!=='register') return archivedSearch(ed,input,mode,list);
       for (const key of Object.keys(ed.doc.records).reverse()) {
         const rec=ed.doc.records[key], q=plain(input.value).replace(/^(?:sfs|prop\.?)\s*/,'');
         const unique=/^\d{4}:\d+$/.test(q) && Object.hasOwn(ed.doc.records,q);
@@ -875,13 +982,17 @@
       }
       if (!list.children.length) list.append('Ingen träff.');
     };
-    input.oninput();
+    const add=input.oninput();
     const n=ed.archive?.counts;
     const coverage=tag('p',n ? n.SFS+' författningar · '+Object.keys(ed.doc.links).filter(k=>k.includes('/')).length+
       ' propositioner · '+n['betänkanden']+' betänkanden · '+n.skrivelser+' skrivelser. '+n.kommentarutdrag+' kopplingar till '+n.unika+' olika utdrag ur '+n.propositioner+
       ' propositioner för '+n['kommenterade nummer']+' paragrafnummer. Urval, kontrollera alltid PDF.':
       'Paragrafkommentarer har inte kunnat läsas in för denna utgåva.');
-    open('Förarbeten · '+ed.meta.abbr,coverage,tag('p','Grundförfattningen och ändringarna enligt Regeringskansliets register. Uppgifterna gäller respektive författning som helhet.'),anchor('Öppna ändringsregistret ↗',ed.doc.register),input,list);
+    open('Förarbeten · '+ed.meta.abbr,coverage,tag('p','Grundförfattningen och ändringarna enligt Regeringskansliets register. Uppgifterna gäller respektive författning som helhet.'),anchor('Öppna ändringsregistret ↗',ed.doc.register),...(n?[mode]:[]),input,list);
+    if (selected>=0 && add) {
+      for (let k=25;k<=selected;k+=25) add(k);
+      list.querySelector('[data-hit="'+selected+'"]')?.focus();
+    }
   }
   function changes() {
     const ed=editions[active], s=current(), list=tag('div',null,'options');
@@ -903,7 +1014,7 @@
   $('works').onclick=works;
   $('info').onclick=()=>{
     const ed=editions[active];
-    open('Om källorna',tag('h3',ed.meta.name),tag('p','Byggversion: 2026-12-19 02:03:27'),tag('p',$('review').textContent),
+    open('Om källorna',tag('h3',ed.meta.name),tag('p','Byggversion: 2026-12-19 02:15:06'),tag('p',$('review').textContent),
       tag('p','Bankrätt är en fristående lästjänst. Lagtexten bygger på Regeringskansliets och riksdagens konsoliderade text. Radbrytningar och avstavningar har anpassats för skärm.'),
       tag('p','Datumvalen visar den kontrollerade texten samt beslutade ändringar i samma underlag. Senare lagstiftning kan ändra utfallet. Övergångsbestämmelser kan göra äldre regler tillämpliga.'),
       anchor('Riksdagens lagtext ↗',ed.meta.url),anchor('Regeringskansliets fulltext ↗',ed.doc.full),
@@ -976,7 +1087,7 @@
   $('query').onfocus=()=>{if(query) search();};
 
   // Spara bara uttryckligen valda uppgifter, med lag och version i nyckeln.
-  const keyOf = s => 'fmr:lagar:v1:'+encode(s);
+  const keyOf = s => 'fmr:lagar:v1:'+(s.archive||encode(s));
   function localItem(key) {
     const raw=localStorage.getItem(key);
     if (raw===null) return {};
@@ -1021,8 +1132,9 @@
       if (!store(key,{...latest,note:area.value.trim()})) return;
       pressed(b,!!area.value.trim());modal.close();notify('Anteckningen har uppdaterats.');
     });
+    const binding=key.archive?'SFS '+key.act+' · '+(key.part==='sfs'?'lagutdrag':'kommentar '+(Number(key.part.slice(1))+1)):dayText(key.date);
     open('Anteckning · '+label(r)+' '+laws[key.slug].abbr,
-      tag('p','Sparas i den här webbläsaren för '+dayText(key.date)+'. Skriv inga skyddade uppgifter. Töm fältet och spara för att ta bort anteckningen.'),area,save);
+      tag('p','Sparas i den här webbläsaren för '+binding+'. Skriv inga skyddade uppgifter. Töm fältet och spara för att ta bort anteckningen.'),area,save);
     area.focus();
   }
   function viewLink(list) {
@@ -1055,11 +1167,7 @@
       content.replaceChildren(
         button('Visa valt stycke i lagen',()=>go(pin.id,i,pin.level)),
         button('Kopiera citat med källa',()=>copy(formatQuote(item))),
-        button('Lägg i citatsamling',()=>{
-          const entry=read(pin);
-          if(entry.quote && entry.quote.text!==item.text) return open('Textkonflikt',tag('p','Ett annat citat är sparat på adressen. Det sparade citatet ligger kvar.'));
-          if(store(pin,{...entry,quote:item})) saved();
-        }),
+        button('Lägg i citatsamling',()=>collect(pin,item)),
         button('Hämta Word',()=>window.bankrattWord([item])));
     }
     draw();open('Citat',select,content,body);
@@ -1083,15 +1191,17 @@
         if (typeof id!=='string' || (note!==undefined && typeof note!=='string') ||
             (star!==undefined && typeof star!=='boolean') || (!note&&!star&&!quote) ||
             Object.keys(row).some(k=>!['id','note','star','quote'].includes(k))) throw Error('Ogiltig post.');
-        const key=parse(id);
-        if(encode(key)!==id || entries.has(id)) throw Error('Felaktig eller dubbel versionsnyckel.');
+        const key=archiveKey(id)||parse(id);
+        if((key.archive||encode(key))!==id || entries.has(id)) throw Error('Felaktig eller dubbel versionsnyckel.');
         await ready(key.slug);
         const ed=edition(key), r=ed.byId.get(key.id);
-        if (!r || (key.level&&!window.bankrattNivaer(r).some(p=>p.id===key.level))) throw Error('Nivån saknas i denna utgåva.');
+        const special=key.archive && archivedExcerpt(key,ed);
+        if (!special && (!r || (key.level&&!window.bankrattNivaer(r).some(p=>p.id===key.level)))) throw Error('Nivån saknas i denna utgåva.');
         const entry={star,note};
         if (quote!==undefined) {
-          const item=excerpt(key,r,ed);
-          if (quote?.text!==item.text || quote?.source!==item.source || quote?.title!==item.title)
+          const item=special||excerpt(key,r,ed);
+          if (quote?.text!==item.text || quote?.source!==item.source || quote?.title!==item.title ||
+              JSON.stringify(quote?.footnotes)!==JSON.stringify(item.footnotes))
             throw Error('Citat och vald utgåva stämmer inte överens.');
           entry.quote=item;
         }
@@ -1122,16 +1232,27 @@
         }
         rows.push({id,...item});
         try {
-          const s=parse(id);
-          const title=s.id[0]==='T'?'SFS '+s.id.slice(1).replace('-',':'):s.id.replace(/^K(\d+[a-z]?)P(\d+[a-z]?)$/,'$1 kap. $2 §').replace(/(\d)([a-z])/g,'$1 $2');
-          const line=button(title+' '+window.bankrattDel(s.level)+' '+laws[s.slug].abbr+' · '+dayText(s.date),()=>navigate([s],0),item.star?'pin':'note');
-          list.append(line);
+          const archived=archiveKey(id);
+          if (archived) {
+            const suffix=archived.part==='sfs'?'SFS-utdrag':'Kommentar '+(Number(archived.part.slice(1))+1);
+            const ref=archived.id.slice(1).replace('P',':');
+            list.append(button(laws[archived.slug].abbr+' '+ref+' · '+suffix+' · '+archived.act,()=>{
+              const dest='#'+id.split('!')[0];
+              if (location.hash===dest) render();
+              else location.hash=dest;
+            },item.star?'pin':'note'));
+          } else {
+            const s=parse(id);
+            const title=s.id[0]==='T'?'SFS '+s.id.slice(1).replace('-',':'):s.id.replace(/^K(\d+[a-z]?)P(\d+[a-z]?)$/,'$1 kap. $2 §').replace(/(\d)([a-z])/g,'$1 $2');
+            const line=button(title+' '+window.bankrattDel(s.level)+' '+laws[s.slug].abbr+' · '+dayText(s.date),()=>navigate([s],0),item.star?'pin':'note');
+            list.append(line);
+          }
         } catch { list.append(tag('p',id+' · Äldre utgåva')); }
         if (item.note) list.append(tag('p','Anteckning · '+item.note,'quote'));
         if (item.quote) {
           quotes.push(item.quote);
           list.append(tag('p',item.quote.text,'quote'),tag('p',item.quote.source),button('Ta bort citat',()=>{
-            const s=parse(id), entry=read(s);
+            const s=archiveKey(id)||parse(id), entry=read(s);
             delete entry.quote;
             if(store(s,entry)) saved();
           }));
@@ -1145,9 +1266,13 @@
     }));
     const upload=tag('input');upload.type='file';upload.accept='.json';upload.setAttribute('aria-label','Återläs säkerhetskopia');
     upload.onchange=()=>restore(upload.files[0]);
+    const manual=tag('details'), area=tag('textarea');
+    area.setAttribute('aria-label','Inklistrad säkerhetskopia');
+    manual.append(tag('summary','Klistra in JSON om lokal filåtkomst är spärrad'),area,
+      button('Läs in från text',()=>restore(new Blob([area.value]))));
     if (quotes.length) list.prepend(button('Citatsamling till Word ('+quotes.length+')',()=>window.bankrattWord(quotes)));
     open('Sparat i webbläsaren',list,tag('h3','Återläs säkerhetskopia'),
-      tag('p','Välj en lokal JSON-fil. Befintliga poster behålls. Endast citat ingår i Word-exporten.'),upload);
+      tag('p','Välj en lokal JSON-fil. Befintliga poster behålls. Endast citat ingår i Word-exporten.'),upload,manual);
   }
   $('saved').onclick=saved;
   function recordVisit() {
@@ -1189,7 +1314,7 @@
     controls.append(button('Lästa vyer i fliken',trail,'list'),button('Bokmärken och anteckningar',saved,'pin'),
       button('Källor och versioner',$('info').onclick,'book'),
       button('Skriv ut kapitlet',()=>{modal.close();window.print();}));
-    open('Läsmeny',controls,tag('p','Byggversion: 2026-12-19 02:03:27'),tag('p','Tryck / för att söka. Skriv kapitel och paragraf eller ange en exakt fras inom citattecken. F3 och Skift+F3 bläddrar mellan träffarna. Understrukna ord med prickad linje visar lagens definition.'));
+    open('Läsmeny',controls,tag('p','Byggversion: 2026-12-19 02:15:06'),tag('p','Tryck / för att söka. Skriv kapitel och paragraf eller ange en exakt fras inom citattecken. F3 och Skift+F3 bläddrar mellan träffarna. Understrukna ord med prickad linje visar lagens definition.'));
   };
   document.addEventListener('keydown',e=>{
     if (modal.open || !states.length) return;
