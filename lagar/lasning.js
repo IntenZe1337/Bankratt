@@ -361,7 +361,6 @@
     const s=current(), ed=editions[i], r=ed.byId.get(s.id);
     document.title=label(r)+' '+ed.meta.abbr+' · Bankrätt · '+$('build').textContent;
     $('lawname').textContent=ed.meta.name;
-    $('series').textContent='Svenska författningar · '+ed.meta.abbr;
     $('review').textContent=reviewText(ed);
 
     const example=ed.meta.example;

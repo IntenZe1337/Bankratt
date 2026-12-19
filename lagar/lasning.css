@@ -28,7 +28,6 @@ select,textarea,#filter,#detail input{border:1px solid var(--border);border-radi
 .mast,.resultbar,.tochead,.panehead,.arthead,#foot,.modalhead{justify-content:space-between}
 .mast{gap:16px;padding:18px 0 15px}
 .mast h1{font-size:clamp(1.28rem,2vw,1.82rem);letter-spacing:-.025em;line-height:1.2}
-.eyebrow{margin:0 0 4px;font-size:.72rem}
 .actions{gap:7px}
 .actions button,.tools>button{border:1px solid var(--line);background:var(--panel);white-space:nowrap}
 #reader .actions button{min-height:41px;padding:8px 13px}
@@ -194,7 +193,6 @@ dialog::backdrop{background:#031a1d75}
  .theme{width:39px}
  .mast{display:block}
  .mast h1{margin:0;text-align:left;font-size:1.08rem}
- .mast .eyebrow{display:none}
  .actions{margin-top:8px}
  #reader .mast button{flex:1;min-height:36px;border-color:var(--line)}
  #reader .actions button{font-size:.84rem}

@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.20"
+__version__ = "2026.12.20.post1"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -155,6 +155,12 @@ def check_portal_faq(page, click):
     expect(loc("h1")).to_have_text("Vanliga frågor")
     expect(loc("#faq .readmore")).to_have_count(5)
     expect(loc("#faq details[open]")).to_have_count(0)
+    click("#faq-forhandsvisning summary")
+    expect(loc("#faq-forhandsvisning p")).to_contain_text("Tabb")
+    click("#faq-forhandsvisning summary")
+    expect(loc("#faq-forarbeten p")).to_contain_text(
+        "Förarbetsförteckningarna är inte fullständiga."
+    )
     click("#faq-overvaganden summary")
     expect(loc("#faq-overvaganden p")).to_be_visible()
     loc("#faq-overvaganden summary").press("Enter")
@@ -306,10 +312,8 @@ def run(browser, url, width):
     expect(loc('[aria-labelledby="book-oup"] li a')).to_have_count(21)
     expect(loc("#faq-oup a")).to_have_count(2)
     expect(loc('nav a[aria-current="page"]')).to_have_attribute("href", "#rattskallor")
-    expect(loc("#rattskallor .source-intro")).to_be_visible()
-    expect(loc(".source-intro small")).to_contain_text(
-        "Förarbetsförteckningarna är ännu inte fullständiga."
-    )
+    expect(loc("#rattskallor .source-intro")).to_have_count(0)
+    expect(loc("#rattskallor .fallback + .catalog")).to_be_visible()
     expect(
         loc(".catalog .related, .catalog .longname, .catalog a:not(.source)")
     ).to_have_count(0)
@@ -319,7 +323,6 @@ def run(browser, url, width):
     )
     click('nav a[href="#amnesomraden"]')
     expect(loc(".view:visible")).to_have_id("amnesomraden")
-    expect(loc(".source-intro")).to_be_hidden()
     page.go_back()
     expect(loc(".view:visible")).to_have_id("rattskallor")
     check_portal_faq(page, click)
@@ -428,6 +431,7 @@ def run(browser, url, width):
     expect(loc("#lawname")).to_have_text(
         "Lagen (2004:297) om bank- och finansieringsrörelse"
     )
+    expect(loc(".mast")).not_to_contain_text("Svenska författningar")
     expect(loc("#jumpbox")).to_have_accessible_name("Paragrafsök")
     expect(loc("#query")).to_have_accessible_name("Fritext i lag och kommentarer")
     page.fill("#jumpbox", "13:999")

@@ -66,9 +66,6 @@ main{flex:1}
 .view{margin-bottom:38px;scroll-margin-top:16px}
 .enhanced .fallback{display:none}
 .fallback{margin:1rem 0}
-.source-intro{display:grid;gap:8px;font-size:.96rem;line-height:1.55;margin:0 0 18px;text-wrap:pretty}
-.source-intro small{color:var(--muted);font-size:.875rem;font-style:italic}
-@media(max-width:745px){.source-intro{font-size:.92rem;margin-bottom:14px}}
 .area:target,.shelf:target{outline:2px solid var(--accent);outline-offset:4px}
 .areas,.catalog,.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .area,.shelf,.book,:is(.pending,.available){border:1px solid var(--line);border-radius:17px;background:var(--panel);scroll-margin-top:20px}
