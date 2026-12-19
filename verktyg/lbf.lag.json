@@ -286,5 +286,141 @@
         "K15P18"
       ]
     ]
+  },
+  "definitionRows": [
+    "K1P3",
+    "K1P4"
+  ],
+  "forms": {
+    "kreditinstitut": [
+      "kreditinstitutet",
+      "kreditinstituten",
+      "kreditinstitutets",
+      "kreditinstitutens",
+      "kreditinstituts"
+    ],
+    "kapitalbas": [
+      "kapitalbasen",
+      "kapitalbasens"
+    ],
+    "bank": [
+      "banken",
+      "bankens",
+      "banker",
+      "bankerna",
+      "bankers"
+    ],
+    "bankaktiebolag": [
+      "bankaktiebolaget",
+      "bankaktiebolagets",
+      "bankaktiebolagen",
+      "bankaktiebolagens",
+      "bankaktiebolags"
+    ],
+    "medlemsbank": [
+      "medlemsbanken",
+      "medlemsbanker",
+      "medlemsbankens",
+      "medlemsbanks"
+    ],
+    "finansiellt institut": [
+      "finansiella institut",
+      "finansiella instituten",
+      "finansiella institutet"
+    ],
+    "nyckelperson": [
+      "nyckelpersoner",
+      "nyckelpersonen",
+      "nyckelpersonens",
+      "nyckelpersonerna"
+    ],
+    "filial": [
+      "filialen",
+      "filialens",
+      "filialer",
+      "filialerna"
+    ],
+    "bankrörelse": [
+      "bankrörelsen"
+    ],
+    "finansieringsrörelse": [
+      "finansieringsrörelsen"
+    ],
+    "sparbank": [
+      "sparbanken",
+      "sparbanker",
+      "sparbankens",
+      "sparbanks"
+    ],
+    "kvalificerat innehav": [
+      "kvalificerade innehav",
+      "kvalificerade innehavet"
+    ],
+    "koncern": [
+      "koncernen",
+      "koncernens",
+      "koncerner"
+    ],
+    "startkapital": [
+      "startkapitalet"
+    ],
+    "återhämtningsplan": [
+      "återhämtningsplanen",
+      "återhämtningsplaner"
+    ],
+    "behörig myndighet": [
+      "behöriga myndigheten",
+      "behöriga myndigheter",
+      "behöriga myndigheterna",
+      "behöriga myndigheters"
+    ],
+    "betydande filial": [
+      "betydande filialen",
+      "betydande filialer"
+    ],
+    "hemland": [
+      "hemlandet",
+      "hemlandets"
+    ],
+    "koncernåterhämtningsplan": [
+      "koncernåterhämtningsplanen"
+    ],
+    "kreditmarknadsförening": [
+      "kreditmarknadsföreningar",
+      "kreditmarknadsföreningen",
+      "kreditmarknadsförenings"
+    ],
+    "kreditmarknadsföretag": [
+      "kreditmarknadsföretaget"
+    ],
+    "utländskt bankföretag": [
+      "utländska bankföretag"
+    ],
+    "utländskt kreditföretag": [
+      "utländska kreditföretag"
+    ],
+    "utländskt kreditinstitut": [
+      "utländska kreditinstitut",
+      "utländska kreditinstitutet",
+      "utländskt kreditinstituts"
+    ],
+    "generella betalsystem": [
+      "generellt betalsystem"
+    ],
+    "samordnande tillsynsmyndighet": [
+      "samordnande tillsynsmyndigheten"
+    ]
+  },
+  "definitionScopes": {
+    "koncern": {
+      "a": [
+        "K6a",
+        "K6b",
+        "K15b"
+      ],
+      "b": [
+        "*"
+      ]
+    }
   }
 }

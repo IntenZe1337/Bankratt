@@ -1,4 +1,140 @@
 window.bankrattData.lbf = {
+ "definitionScopes": {
+  "koncern": {
+   "a": [
+    "K6a",
+    "K6b",
+    "K15b"
+   ],
+   "b": [
+    "*"
+   ]
+  }
+ },
+ "forms": {
+  "kreditinstitut": [
+   "kreditinstitutet",
+   "kreditinstituten",
+   "kreditinstitutets",
+   "kreditinstitutens",
+   "kreditinstituts"
+  ],
+  "kapitalbas": [
+   "kapitalbasen",
+   "kapitalbasens"
+  ],
+  "bank": [
+   "banken",
+   "bankens",
+   "banker",
+   "bankerna",
+   "bankers"
+  ],
+  "bankaktiebolag": [
+   "bankaktiebolaget",
+   "bankaktiebolagets",
+   "bankaktiebolagen",
+   "bankaktiebolagens",
+   "bankaktiebolags"
+  ],
+  "medlemsbank": [
+   "medlemsbanken",
+   "medlemsbanker",
+   "medlemsbankens",
+   "medlemsbanks"
+  ],
+  "finansiellt institut": [
+   "finansiella institut",
+   "finansiella instituten",
+   "finansiella institutet"
+  ],
+  "nyckelperson": [
+   "nyckelpersoner",
+   "nyckelpersonen",
+   "nyckelpersonens",
+   "nyckelpersonerna"
+  ],
+  "filial": [
+   "filialen",
+   "filialens",
+   "filialer",
+   "filialerna"
+  ],
+  "bankrörelse": [
+   "bankrörelsen"
+  ],
+  "finansieringsrörelse": [
+   "finansieringsrörelsen"
+  ],
+  "sparbank": [
+   "sparbanken",
+   "sparbanker",
+   "sparbankens",
+   "sparbanks"
+  ],
+  "kvalificerat innehav": [
+   "kvalificerade innehav",
+   "kvalificerade innehavet"
+  ],
+  "koncern": [
+   "koncernen",
+   "koncernens",
+   "koncerner"
+  ],
+  "startkapital": [
+   "startkapitalet"
+  ],
+  "återhämtningsplan": [
+   "återhämtningsplanen",
+   "återhämtningsplaner"
+  ],
+  "behörig myndighet": [
+   "behöriga myndigheten",
+   "behöriga myndigheter",
+   "behöriga myndigheterna",
+   "behöriga myndigheters"
+  ],
+  "betydande filial": [
+   "betydande filialen",
+   "betydande filialer"
+  ],
+  "hemland": [
+   "hemlandet",
+   "hemlandets"
+  ],
+  "koncernåterhämtningsplan": [
+   "koncernåterhämtningsplanen"
+  ],
+  "kreditmarknadsförening": [
+   "kreditmarknadsföreningar",
+   "kreditmarknadsföreningen",
+   "kreditmarknadsförenings"
+  ],
+  "kreditmarknadsföretag": [
+   "kreditmarknadsföretaget"
+  ],
+  "utländskt bankföretag": [
+   "utländska bankföretag"
+  ],
+  "utländskt kreditföretag": [
+   "utländska kreditföretag"
+  ],
+  "utländskt kreditinstitut": [
+   "utländska kreditinstitut",
+   "utländska kreditinstitutet",
+   "utländskt kreditinstituts"
+  ],
+  "generella betalsystem": [
+   "generellt betalsystem"
+  ],
+  "samordnande tillsynsmyndighet": [
+   "samordnande tillsynsmyndigheten"
+  ]
+ },
+ "definitionRows": [
+  "K1P3",
+  "K1P4"
+ ],
  "chapters": {
   "K1": "1 kap. Inledande bestämmelser",
   "K2": "2 kap. Tillståndspliktig bank- och finansieringsrörelse",
@@ -78,7 +214,173 @@ window.bankrattData.lbf = {
    "headings": [
     "Övriga definitioner"
    ],
-   "act": "2026:1064"
+   "act": "2026:1064",
+   "terms": [
+    {
+     "name": "anknutet företag",
+     "led": []
+    },
+    {
+     "name": "bank",
+     "led": []
+    },
+    {
+     "name": "bankaktiebolag",
+     "led": []
+    },
+    {
+     "name": "behörig myndighet",
+     "led": []
+    },
+    {
+     "name": "betydande filial",
+     "led": []
+    },
+    {
+     "name": "blandat finansiellt holdingföretag",
+     "led": []
+    },
+    {
+     "name": "blandat finansiellt moderholdingföretag inom EES",
+     "led": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "name": "EES",
+     "led": []
+    },
+    {
+     "name": "EES-institut",
+     "led": []
+    },
+    {
+     "name": "filial",
+     "led": []
+    },
+    {
+     "name": "finansiellt holdingföretag",
+     "led": []
+    },
+    {
+     "name": "finansiellt institut",
+     "led": []
+    },
+    {
+     "name": "finansiellt moderholdingföretag inom EES",
+     "led": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "name": "hemland",
+     "led": []
+    },
+    {
+     "name": "holdingföretag med blandad verksamhet",
+     "led": []
+    },
+    {
+     "name": "kapitalbas",
+     "led": []
+    },
+    {
+     "name": "kapitaltäckningsdirektivet",
+     "led": []
+    },
+    {
+     "name": "koncern",
+     "led": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "name": "koncernåterhämtningsplan",
+     "led": []
+    },
+    {
+     "name": "kreditinstitut",
+     "led": []
+    },
+    {
+     "name": "kreditmarknadsbolag",
+     "led": []
+    },
+    {
+     "name": "kreditmarknadsförening",
+     "led": []
+    },
+    {
+     "name": "kreditmarknadsföretag",
+     "led": []
+    },
+    {
+     "name": "krishanteringsdirektivet",
+     "led": []
+    },
+    {
+     "name": "kvalificerat innehav",
+     "led": []
+    },
+    {
+     "name": "medlemsbank",
+     "led": []
+    },
+    {
+     "name": "moderföretag inom EES",
+     "led": []
+    },
+    {
+     "name": "moderinstitut inom EES",
+     "led": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "name": "nyckelperson",
+     "led": []
+    },
+    {
+     "name": "samordnande tillsynsmyndighet",
+     "led": []
+    },
+    {
+     "name": "sparbank",
+     "led": []
+    },
+    {
+     "name": "startkapital",
+     "led": []
+    },
+    {
+     "name": "tillsynsförordningen",
+     "led": []
+    },
+    {
+     "name": "utländskt bankföretag",
+     "led": []
+    },
+    {
+     "name": "utländskt kreditföretag",
+     "led": []
+    },
+    {
+     "name": "utländskt kreditinstitut",
+     "led": []
+    },
+    {
+     "name": "utländskt värdepappersföretag",
+     "led": []
+    },
+    {
+     "name": "återhämtningsplan",
+     "led": []
+    }
+   ]
   },
   {
    "id": "K1P5a",
@@ -2969,351 +3271,525 @@ window.bankrattData.lbf = {
   },
   "2004:444": {
    "works": "Prop. 2002/03:139, bet. 2003/04:FiU27, rskr. 2003/04:243",
-   "start": ""
+   "start": "",
+   "scope": "ändr. 1 kap 7 §, 3 kap 7 §, 9 kap 4 §, 12 kap 7 §",
+   "title": "Lag (2004:444) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2004:591": {
    "works": "Prop. 2003/04:112, bet. 2003/04:LU26, rskr. 2003/04:225, EGTL294/2001 s1",
-   "start": "2004-10-08"
+   "start": "2004-10-08",
+   "scope": "ändr. 3 kap 9 §, 11 kap 1 §; nya 10 kap 31, 32, 33, 34, 35, 36 §§, rubr. närmast före 10 kap 31 §",
+   "title": "Lag (2004:591) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2005:197": {
    "works": "Prop. 2004/05:30, bet. 2004/05:FiU24, rskr. 2004/05:190",
-   "start": "2005-05-01"
+   "start": "2005-05-01",
+   "scope": "ändr. 15 kap 10 §",
+   "title": "Lag (2005:197) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2005:497": {
    "works": "Prop. 2004/05:144, bet. 2004/05:JuU33, rskr. 2004/05:275 och 276",
-   "start": "2005-07-01"
+   "start": "2005-07-01",
+   "scope": "nya 1 kap 12, 13 §§, rubr. närmast före 1 kap 12, 13 §§",
+   "title": "Lag (2005:497) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2005:932": {
    "works": "Prop. 2004/05:158 och 2005/06:25, bet. 2005/06:LU5, rskr. 2005/06:74, EUTL24/2004 s1, EGTL294/2001 s1",
-   "start": "2006-01-01"
+   "start": "2006-01-01",
+   "scope": "upph. 10 kap; ändr. 1 kap 7 §, 3 kap 9 §, 7 kap 4 §, 11 kap 1, 2, §§, 13 kap 1, 10 §§, 15 kap 19 §, 16 kap 1 §, 17 kap 1 §; nytt 10 kap",
+   "title": "Lag (2005:932) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2005:1055": {
    "works": "Prop. 2005/06:37, bet. 2005/06:LU7, rskr. 2005/06:93",
-   "start": "2006-01-01"
+   "start": "2006-01-01",
+   "scope": "ändr. 15 kap 3, 17 §§",
+   "title": "Lag (2005:1055) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2006:405": {
    "works": "Prop. 2005/06:97, bet. 2005/06:LU25, rskr. 2005/06:230",
-   "start": "2007-01-01"
+   "start": "2007-01-01",
+   "scope": "nya 10 kap 12 a §, 12 kap 9 a §",
+   "title": "Lag (2006:405) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2006:543": {
    "works": "Prop. 2005/06:45, bet. 2005/06:FiU22, rskr. 2005/06:317, EUTL035/2003 s1, EUTL079/2005 s9",
-   "start": "2006-07-01"
+   "start": "2006-07-01",
+   "scope": "ändr. 3 kap 2 §, 7 kap 9 §, 14 kap 2, 6 §§, 17 kap 1 §; nya 3 kap 8 a §, 14 kap 2 a §",
+   "title": "Lag (2006:543) om bank- och finansieringsrörelse"
   },
   "2006:612": {
    "works": "Prop. 2005/06:150, bet. 2005/06:LU30, rskr. 2005/06:277, EGTL294/2001 s1, EUTL207/2003 s1",
-   "start": "2006-08-18 överg.best."
+   "start": "2006-08-18 överg.best.",
+   "scope": "ändr. 3 kap 9 §, 10 kap 38, 43 §§; nya 12 kap 21, 22, 23, 24, 25, 26, 27, 28, 29 §§, rubr. närmast före 12 kap 21 §",
+   "title": "Lag (2006:612) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2006:1387": {
    "works": "Prop. 2006/07:5, bet. 2006/07:FiU7, rskr. 2006/07:10, EUTL177/2006 s1",
-   "start": "2007-02-01"
+   "start": "2007-02-01",
+   "scope": "ändr. 1 kap 5, 8 §§, 3 kap 2 §, 6 kap 2, 3, 5 §§, 7 kap 11 §, 9 kap 1 §, 10 kap 37 §, 12 kap 20 §, 13 kap 11 §, 14 kap 2, 6 §§, 15 kap 1 §; rubr. närmast före 13 kap 7 § sätts närmast efter föregående par.; nya 6 kap 4 a, 4 b §§, 13 kap 6 a §, rubr. närmast före 6 kap 4 a, 4 b §§",
+   "title": "Lag (2006:1387) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2007:316": {
    "works": "Prop. 2006/07:70, bet. 2006/07:CU24, rskr. 2006/07:159",
-   "start": "2007-07-01 överg.best."
+   "start": "2007-07-01 överg.best.",
+   "scope": "ändr. 10 kap 25 §",
+   "title": "Lag (2007:316) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2007:563": {
    "works": "Prop. 2006/07:115, bet. 2006/07:FiU25, rskr. 2006/07:211, EUTL177/2006 s1",
-   "start": "2007-11-01"
+   "start": "2007-11-01",
+   "scope": "ändr. 1 kap 5 §, 4 kap 7 §, 6 kap 7 §, 7 kap 1, 3 §§",
+   "title": "Lag (2007:563) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2007:1465": {
    "works": "Prop. 2007/08:35, bet. 2007/08:FiU9, rskr. 2007/08:120, EGTL065/1968 s8, EUTL221/2003 s13",
-   "start": "2008-03-01"
+   "start": "2008-03-01",
+   "scope": "ändr. 13 kap 1 §",
+   "title": "Lag (2007:1465) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2008:7": {
    "works": "Prop. 2007/08:15, bet. 2007/08:CU4, rskr. 2007/08:121, EGTL294/2001 s1",
-   "start": "2008-02-15 överg.best."
+   "start": "2008-02-15 överg.best.",
+   "scope": "upph. 12 kap 17 §; ändr. 10 kap 19, 38 §§, 12 kap 13, 18 §§",
+   "title": "Lag (2008:7) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2008:601": {
    "works": "Prop. 2007/08:135, bet. 2007/08:NU14, rskr. 2007/08:237",
-   "start": "2008-11-01 överg.best."
+   "start": "2008-11-01 överg.best.",
+   "scope": "ändr. 10 kap 22 §§",
+   "title": "Lag (2008:601) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2008:913": {
    "works": "Prop. 2007/08:150, bet. 2008/09:CU2, rskr. 2008/09:7",
-   "start": "2009-01-01"
+   "start": "2009-01-01",
+   "scope": "ändr. 9 kap 5 §; ny 1 kap 10 a §",
+   "title": "Lag (2008:913) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2009:361": {
    "works": "Prop. 2008/09:155, bet. 2008/09:FiU32, rskr. 2008/09:225, EUTL177/2006 s1, EUTL247/2007 s1, EGTL375/1985 s3, EUTL76/2008 s42",
-   "start": "2009-07-01 överg.best."
+   "start": "2009-07-01 överg.best.",
+   "scope": "ändr. 1 kap. 5 §, 3 kap. 2 §, 10 kap. 3 §, 14 kap. 1, 2, 3, 6 §§; nya 1 kap. 5 a §, 14 kap. 2 b §, 16 kap. 2 §",
+   "title": "Lag (2009:361) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2009:504": {
    "works": "Prop. 2008/09:150, bet. 2008/09:KU24, rskr. 2008/09:237",
-   "start": "2009-06-30"
+   "start": "2009-06-30",
+   "scope": "ändr. 1 kap. 10 §",
+   "title": "Lag (2009:504) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2009:616": {
    "works": "Prop. 2008/09:148, bet. 2008/09:FiU31, rskr. 2008/09:262, EUTL177/2006 s1, EUTL81/2008 s38",
-   "start": "2009-07-01 överg.best."
+   "start": "2009-07-01 överg.best.",
+   "scope": "ändr. 1 kap. 4 §, 2 kap. 3 §",
+   "title": "Lag (2009:616) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2009:711": {
    "works": "Prop. 2008/09:180, bet. 2008/09:FiU38, rskr. 2008/09:298, EUTL310/2005 s1, EUTL24/2004 s1, EGTL294/2001 s1, EUTL207/2003 s1",
-   "start": "2009-07-15 överg.best."
+   "start": "2009-07-15 överg.best.",
+   "scope": "upph. 12 kap. 18 §; ändr. 10 kap. 1, 18, 19, 20, 22, 23, 38, 40 §§, 11 kap. 1 §, 12 kap. 1, 13, 14, 15, 16, 19, 21, 22, 24, 26 §§, 17 kap. 1 §; nya 10 kap. 25 a, 25 b, 40 a §§, 12 kap. 7 a, 17, 18, 24 a §§, 17 kap. 1 a §",
+   "title": "Lag (2009:711) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2010:760": {
    "works": "Prop. 2009/10:220, bet. 2009/10:FiU30, rskr. 2009/10:372",
-   "start": "2010-08-01"
+   "start": "2010-08-01",
+   "scope": "ändr. 2 kap. 2, 3 §§, 7 kap. 1 §",
+   "title": "Lag (2010:760) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2010:843": {
    "works": "Prop. 2009/10:204, bet. 2009/10:CU28, rskr. 2009/10:368",
-   "start": "2010-11-01"
+   "start": "2010-11-01",
+   "scope": "ändr. 10 kap. 9 §",
+   "title": "Lag (2010:843) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2010:1530": {
    "works": "Prop. 2009/10:235, bet. 2010/11:CU3, rskr. 2010/11:39",
-   "start": "2011-01-01"
+   "start": "2011-01-01",
+   "scope": "ändr. 10 kap. 25 a §, 12 kap. 18 §",
+   "title": "Lag (2010:1530) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2010:1853": {
    "works": "Prop. 2009/10:242, bet. 2010/11:CU5, rskr. 2010/11:80",
-   "start": "2011-01-01"
+   "start": "2011-01-01",
+   "scope": "ändr. 8 kap. 1 §",
+   "title": "Lag (2010:1853) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2010:1866": {
    "works": "Prop. 2010/11:23, bet. 2010/11:FiU18, rskr. 2010/11:57",
-   "start": "2010-12-31"
+   "start": "2010-12-31",
+   "scope": "ändr. 4 kap. 4 §",
+   "title": "Lag (2010:1866) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2011:460": {
    "works": "Prop. 2010/11:71, bet. 2010/11:FiU26, rskr. 2010/11:234",
-   "start": "2011-11-01"
+   "start": "2011-11-01",
+   "scope": "ändr. 1 kap. 9 §",
+   "title": "Lag (2011:460) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2011:768": {
    "works": "Prop. 2010/11:124, bet. 2010/11:FiU39, rskr. 2010/11:280, EUTL331/2010 s120",
-   "start": "2011-07-01"
+   "start": "2011-07-01",
+   "scope": "ändr. 1 kap. 5 §, 2 kap. 2 §, 7 kap. 1 §",
+   "title": "Lag (2011:768) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2011:830": {
    "works": "Prop. 2010/11:109, bet. 2010/11:FiU41, rskr. 2010/11:296",
-   "start": "2011-07-01"
+   "start": "2011-07-01",
+   "scope": "ändr. 16 kap.1 §; ny 6 kap. 3 a §, rubr. närmast före 6 kap. 3 a §",
+   "title": "Lag (2011:830) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2011:883": {
    "works": "Prop. 2010/11:135, bet. 2010/11:FiU38, rskr. 2010/11:315, EUTL302/2009 s32",
-   "start": "2011-08-01"
+   "start": "2011-08-01",
+   "scope": "ändr. 14 kap. 2 a §",
+   "title": "Lag (2011:883) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2011:898": {
    "works": "Prop. 2010/11:119, bet. 2010/11:JuU24, rskr. 2010/11:301",
-   "start": "2011-10-01 överg.best."
+   "start": "2011-10-01 överg.best.",
+   "scope": "ändr. 10 kap. 31 §",
+   "title": "Lag (2011:898) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2012:193": {
    "works": "Prop. 2011/12:70, bet. 2011/12:FiU38, rskr. 2011/12:184, EUTL331/2010 s120",
-   "start": "2012-05-15"
+   "start": "2012-05-15",
+   "scope": "ändr. 13 kap. 6 a §, rubr. närmast före 13 kap. 6 a §; ny 13 kap. 6 b §",
+   "title": "Lag (2012:193) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2012:374": {
    "works": "Prop. 2011/12:143, bet. 2011/12:FiU47, rskr. 2011/12:238, EUTL302/2010 s1",
-   "start": "2012-07-01"
+   "start": "2012-07-01",
+   "scope": "ändr. 7 kap. 1 §",
+   "title": "Lag (2012:374) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2013:106": {
    "works": "Prop. 2012/13:45, bet. 2012/13:JuU15, rskr. 2012/13:154",
-   "start": "2013-07-01"
+   "start": "2013-07-01",
+   "scope": "ändr. 17 kap. 2 §",
+   "title": "Lag (2013:106) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2013:165": {
    "works": "Bet. 2012/13:FiU27, rskr. 2012/13:180",
-   "start": "2013-04-25 överg.best."
+   "start": "2013-04-25 överg.best.",
+   "scope": "ändr. 10 kap. 31 §",
+   "title": "Lag (2013:165) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2013:231": {
    "works": "Prop. 2012/13:61, bet. 2012/13:CU15, rskr. 2012/13:190",
-   "start": "2013-06-01"
+   "start": "2013-06-01",
+   "scope": "ändr. 10 kap. 9 §, 12 kap. 9 §",
+   "title": "Lag (2013:231) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2013:455": {
    "works": "Prop. 2012/13:95, bet. 2012/13:FiU36, rskr. 2012/13:211",
-   "start": "2013-07-15 överg.best."
+   "start": "2013-07-15 överg.best.",
+   "scope": "upph. 15 kap. 6 §; ändr. 1 kap. 8 §, 3 kap. 8, 8 a §§, 4 kap. 5 §, 10 kap. 1, 20, 23, 25, 25 b, 40, 40 a §§, 15 kap. 7, 17 §§, 17 kap. 1, 2 §§",
+   "title": "Lag (2013:455) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2013:743": {
    "works": "Prop. 2012/13:166, bet. 2012/13:CU22, rskr. 2013/14:1",
-   "start": "2013-11-01"
+   "start": "2013-11-01",
+   "scope": "ändr. 10 kap. 9 §",
+   "title": "Lag (2013:743) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2014:487": {
    "works": "Prop. 2013/14:161, bet. 2013/14:FiU31, rskr. 2013/14:275",
-   "start": "2014-08-01"
+   "start": "2014-08-01",
+   "scope": "ändr. 13 kap. 16 §; ny 13 kap. 3 a §",
+   "title": "Lag (2014:487) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2014:557": {
    "works": "Prop. 2013/14:86, bet. 2013/14:CU26, rskr. 2013/14:293",
-   "start": "2014-08-01"
+   "start": "2014-08-01",
+   "scope": "ändr. 10 kap. 1 §; ny 10 kap. 5 a §",
+   "title": "Lag (2014:557) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2014:982": {
    "works": "Prop. 2013/14:228, bet. 2013/14:FiU19, rskr. 2013/14:390, direktiv 2013/36/EU, EUTL176/2013 s1, EUTL176/2013 s338",
-   "start": "2014-08-02 överg.best."
+   "start": "2014-08-02 överg.best.",
+   "scope": "upph. 7 kap. 9, 10, 11 §§, 9 kap. 3 §; ändr. 1 kap. 5, 8, 10 §§, 3 kap. 2 §, 7 kap. 2 §, 9 kap. 1 §, 10 kap. 37 §, 12 kap. 20 §, 13 kap. 3, 4, 6 a, 6 b, 7, 11 §§, 14 kap. 2, 6 §§, 15 kap. 1, 2, 3, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15 §§, 16 kap. 1 §, rubr. närmast före 15 kap. 7, 11 §§; nya 6 kap. 2 a, 4 c §§, 10 kap. 8 a, 8 b, 8 c §§, 12 kap. 6 a, 6 b, 6 c §§, 13 kap. 6 c §, 15 kap. 1 a, 1 b, 1 c §§, rubr. närmast före 6 kap. 4 c §",
+   "title": "Lag (2014:982) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2015:184": {
    "works": "Prop. 2014/15:57, bet. 2014/15:FiU13, rskr. 2014/15:146, direktiv 2013/36/EU",
-   "start": "2015-05-01 överg.best."
+   "start": "2015-05-01 överg.best.",
+   "scope": "nuvarande 15 kap. 1 a, 1 b, 1 c §§ betecknas 15 kap. 1 b, 1 c, 1 d §§; ändr. 1 kap. 5 a §, de nya 15 kap. 1 b, 1 c §§, 15 kap. 8, 9, 11, 14, 18 §§, 17 kap. 1 §, rubr. närmast före 15 kap. 1 §; nya 14 kap. 7 a §, 15 kap. 1 a, 8 a, 9 a, 9 b, 9 c, 9 d §§, rubr. närmast före 15 kap. 9 a §",
+   "title": "Lag (2015:184) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2015:558": {
    "works": "",
-   "start": ""
+   "start": "",
+   "scope": "ikrafttr. av 13 kap. 6 c, 7 §§, 15 kap. 15 § i 2014:982",
+   "title": "Förordning (2015:558) om ikraftträdande av 13 kap. 6 c och 7 §§ och 15 kap. 15 § lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2015:1029": {
    "works": "Prop. 2015/16:5, bet. 2015/16:FiU17, rskr. 2015/16:117, direktiv 2014/59/EU",
-   "start": "2016-02-01"
+   "start": "2016-02-01",
+   "scope": "ändr. 1 kap. 5 §, 6 kap. 2 §, 10 kap. 31 §, 13 kap. 6 b, 16 §§, 15 kap. 1 a §, 16 kap. 1, 2 §§, rubr. närmast före 13 kap. 5 § sätts närmast före 13 kap. 4 a §; nya 6 a, 6 b, 15 a, 15 b kap., nya 13 kap. 4 a, 5 a, 6 d, 8 a §§, 14 kap. 1 a §, 15 kap. 2 b, 2 c §§, rubr. närmast före 13 kap. 8 a §",
+   "title": "Lag (2015:1029) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2016:117": {
    "works": "Prop. 2015/16:4, bet. 2015/16:CU10, rskr. 2015/16:130",
-   "start": "2016-07-01"
+   "start": "2016-07-01",
+   "scope": "ändr. 12 kap. 7, 7 a §§; ny 12 kap. 1 a §",
+   "title": "Lag (2016:117) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2016:346": {
    "works": "Prop. 2015/16:89, bet. 2015/16:FiU30, rskr. 2015/16:179",
-   "start": "2016-05-01 överg.best."
+   "start": "2016-05-01 överg.best.",
+   "scope": "ändr. 16 kap. 1 §; ny 6 kap. 3 b §, rubr. närmast före 6 kap. 3 b §",
+   "title": "Lag (2016:346) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2016:437": {
    "works": "Prop. 2015/16:162, bet. 2015/16:CU21, rskr. 2015/16:236, direktiv 2006/43/EG",
-   "start": "2016-06-17 överg.best."
+   "start": "2016-06-17 överg.best.",
+   "scope": "nya 10 kap. 8 d, 9 a, 11 a, 11 b §§, 12 kap. 6 d, 9 b, 9 c, 9 d, 11 a, 11 b §§",
+   "title": "Lag (2016:437) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2016:626": {
    "works": "Prop. 2015/16:106, bet. 2015/16:FiU34, rskr. 2015/16:261",
-   "start": "2016-07-01"
+   "start": "2016-07-01",
+   "scope": "ändr. 4 kap. 4 §",
+   "title": "Lag (2016:626) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2016:893": {
    "works": "Prop. 2015/16:170, bet. 2016/17:FiU12, rskr. 2016/17:3",
-   "start": "2016-11-01"
+   "start": "2016-11-01",
+   "scope": "ny 6 kap. 2 b §, rubr. närmast före 6 kap. 2 a §",
+   "title": "Lag (2016:893) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2017:231": {
    "works": "Prop. 2016/17:76, bet. 2016/17:SfU13, rskr. 2016/17:197",
-   "start": "2017-05-01"
+   "start": "2017-05-01",
+   "scope": "ändr. 15 kap. 10 §",
+   "title": "Lag (2017:231) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2017:646": {
    "works": "Prop. 2016/17:173, bet. 2016/17:FiU32, rskr. 2016/17:341, direktiv (EU) 2015/849",
-   "start": "2017-08-01 överg.best."
+   "start": "2017-08-01 överg.best.",
+   "scope": "ändr. 14 kap. 2, 6 §§, 15 kap. 1 a, 8 §§",
+   "title": "Lag (2017:646) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2017:691": {
    "works": "Prop. 2016/17:162, bet. 2016/17:FiU35, rskr. 2016/17:353, direktiv 2013/36/EU",
-   "start": "2017-08-02 överg.best."
+   "start": "2017-08-02 överg.best.",
+   "scope": "ändr. 2 kap. 3 §, 6 kap. 7 §, 7 kap. 1, 3 §§, 15 kap. 8, 9 §§",
+   "title": "Lag (2017:691) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2017:1008": {
    "works": "Prop. 2016/17:218, bet. 2017/18:JuU4, rskr. 2017/18:28",
-   "start": "2017-12-01"
+   "start": "2017-12-01",
+   "scope": "ändr. 1 kap. 11, 12 §§",
+   "title": "Lag (2017:1008) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2017:1186": {
    "works": "Prop. 2017/18:4, bet. 2017/18:FiU15, rskr. 2017/18:77",
-   "start": "2018-01-01"
+   "start": "2018-01-01",
+   "scope": "ändr. 1 kap. 5 a §",
+   "title": "Lag (2017:1186) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2017:1342": {
    "works": "Prop. 2017/18:22, bet. 2017/18:FiU19, rskr. 2017/18:120",
-   "start": "2018-02-01 överg.best."
+   "start": "2018-02-01 överg.best.",
+   "scope": "ändr. 6 a kap. 3 §, 15 kap. 1 a, 10 §§, 16 kap. 1 §; nya 6 kap. 3 c, 3 d §§, rubr. närmast före 6 kap. 3 c, 3 d §§",
+   "title": "Lag (2017:1342) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2018:327": {
    "works": "Prop. 2017/18:142, bet. 2017/18:FiU39, rskr. 2017/18:246",
-   "start": "2018-05-25"
+   "start": "2018-05-25",
+   "scope": "ändr. 6 kap. 2 a §",
+   "title": "Lag (2018:327) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2018:725": {
    "works": "Prop. 2017/18:185, bet. 2017/18:CU25, rskr. 2017/18:306",
-   "start": "2018-07-01"
+   "start": "2018-07-01",
+   "scope": "ändr. 3 kap. 9 §, 12 kap. 1, 2, 5, 6 d, 7, 7 a, 9 a, 9 b, 9 c, 9 d, 10, 11 a, 12, 13, 14, 17, 18, 20, 29 §§, 13 kap. 1, 10 §§, 15 kap. 19 §; nya 12 kap. 12 a, 12 b §§, rubr. närmast före 12 kap. 12 b §",
+   "title": "Lag (2018:725) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2018:817": {
    "works": "Prop. 2017/18:235, bet. 2017/18:KU22, rskr. 2017/18:327",
-   "start": "2018-07-01"
+   "start": "2018-07-01",
+   "scope": "ändr. 17 kap. 1 §",
+   "title": "Lag (2018:817) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2018:1397": {
    "works": "Prop. 2017/18:137, bet. 2017/18:FiU47, rskr. 2017/18:438, direktiv 2014/59/EU",
-   "start": "2018-08-01"
+   "start": "2018-08-01",
+   "scope": "ändr. 1 kap. 5 §, 8 kap. 5 §, 15 kap. 1 a, 10 §§, 16 kap. 1 §; ny 6 a kap. 7 a §, rubr. närmast före 6 a kap. 7 a §",
+   "title": "Lag (2918:1397) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2018:1680": {
    "works": "Prop. 2017/18:267, bet. 2018/19:NU5, rskr. 2018/19:14",
-   "start": "2019-01-01"
+   "start": "2019-01-01",
+   "scope": "ändr. 1 kap. 9 §, 10 kap. 35, 36 §§, 11 kap. 1 §, rubr. närmast före 1 kap. 9 §, 10 kap. 35 §",
+   "title": "Lag (2018:1680) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2018:1791": {
    "works": "Prop. 2017/18:291, bet. 2018/19:FiU15, rskr. 2018/19:25",
-   "start": "2019-09-01"
+   "start": "2019-09-01",
+   "scope": "ändr. 1 kap. 11 §, 6 a kap. 3 §, 15 kap. 1 a, 10 §§, 16 kap. 1 §",
+   "title": "Lag (2018:1791) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2019:416": {
    "works": "Prop. 2018/19:83, bet. 2018/19:FiU40, rskr. 2018/19:237",
-   "start": "2019-07-21 överg.best."
+   "start": "2019-07-21 överg.best.",
+   "scope": "ändr. 1 kap. 7 §",
+   "title": "Lag (2019:416) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2019:727": {
    "works": "Prop. 2018/19:150, bet. 2019/20:FiU15, rskr. 2019/20:38, direktiv (EU) 2015/849",
-   "start": "2020-01-01"
+   "start": "2020-01-01",
+   "scope": "ändr. 13 kap. 6 a §",
+   "title": "Lag (2019:727) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2019:757": {
    "works": "Prop. 2018/19:158, bet. 2019/20:FiU12, rskr. 2019/20:27",
-   "start": "2019-12-15"
+   "start": "2019-12-15",
+   "scope": "ändr. 2 kap. 3 §",
+   "title": "Lag (2019:757) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2019:1248": {
    "works": "Prop. 2019/20:14, bet. 2019/20:FiU28, rskr. 2019/20:76, direktiv (EU) 2015/849",
-   "start": "2020-01-01 överg.best."
+   "start": "2020-01-01 överg.best.",
+   "scope": "ändr. 3 kap. 2 §; ny 15 kap. 15 a §",
+   "title": "Lag (2019:1248) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2020:671": {
    "works": "Prop. 2019/20:97, bet. 2019/20:FiU50, rskr. 2019/20:346",
-   "start": "2021-01-01 överg.best."
+   "start": "2021-01-01 överg.best.",
+   "scope": "ändr. 1 kap. 5 §, 3 kap. 1 §, 12 kap. 2 §, 13 kap. 1, 10 §§; nytt 10 a kap.",
+   "title": "Lag (2020:671) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2020:907": {
    "works": "Prop. 2019/20:173, bet. 2020/21:KU4, rskr. 2020/21:17",
-   "start": "2020-12-01"
+   "start": "2020-12-01",
+   "scope": "ändr. 1 kap. 10 §",
+   "title": "Lag (2020:907) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2020:991": {
    "works": "Prop. 2019/20:194, bet. 2020/21:CU3, rskr. 2020/21:51",
-   "start": "2021-01-01"
+   "start": "2021-01-01",
+   "scope": "ändr. 10 kap. 10, 16 §§",
+   "title": "Lag (2020:991) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2020:1025": {
    "works": "Prop. 2019/20:195, bet. 2020/21:FiU8, rskr. 2020/21:60",
-   "start": "2021-01-01 överg.best."
+   "start": "2021-01-01 överg.best.",
+   "scope": "ändr. 2 kap. 3 §",
+   "title": "Lag (2020:1025) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2020:1209": {
    "works": "Prop. 2020/21:36, bet. 2020/21:FiU37, rskr. 2020/21:116, direktiv 2013/36/EU",
-   "start": "2020-12-29 överg.best."
+   "start": "2020-12-29 överg.best.",
+   "scope": "ändr. 6 kap. 2 §, 6 b kap. 4 §, 8 kap. 6 §, 13 kap. 2, 6 a §§, 15 kap. 1, 1 a §§; nya 13 kap. 2 a §, 14 kap. 2 c §",
+   "title": "Lag (2020:1209) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2020:1215": {
    "works": "Prop. 2020/21:36, bet. 2020/21:FiU37, rskr. 2020/21:116, direktiv 2013/36/EU",
-   "start": ""
+   "start": "",
+   "scope": "ändr. 1 kap. 5 § i 2020:671",
+   "title": "Lag (2020:1215) om ändring i lagen (2020:671) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2021:470": {
    "works": "Prop. 2020/21:155, bet. 2020/21:FiU33, rskr. 2020/21:324, direktiv 2014/59/EU",
-   "start": "2021-07-01"
+   "start": "2021-07-01",
+   "scope": "ändr. 15 kap. 1 a §",
+   "title": "Lag (2021:470) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2021:492": {
    "works": "Prop. 2020/21:173, bet. 2020/21:FiU50, rskr. 2020/21:326, direktiv 2013/36/EU",
-   "start": "2021-06-26"
+   "start": "2021-06-26",
+   "scope": "ändr. 1 kap. 5 §",
+   "title": "Lag (2021:492) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2022:674": {
    "works": "Prop. 2021/22:133, bet. 2021/22:JuU31, rskr. 2021/22:324",
-   "start": "2022-07-01"
+   "start": "2022-07-01",
+   "scope": "ändr. 3 kap. 2 §, 14 kap. 2, 6 §§",
+   "title": "Lag (2022:674) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2022:804": {
    "works": "Prop. 2021/22:76, bet. 2021/22:FiU37, rskr. 2021/22:332",
-   "start": "2022-07-08 överg.best."
+   "start": "2022-07-08 överg.best.",
+   "scope": "ändr. 15 kap. 1 a §",
+   "title": "Lag (2022:804) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2022:1649": {
    "works": "Prop. 2021/22:286, bet. 2022/23:CU3, rskr. 2022/23:37",
-   "start": "2023-01-31"
+   "start": "2023-01-31",
+   "scope": "upph. 10 kap. 25 a §, 12 kap. 18 §; nuvarande 10 kap. 25 b § betecknas 10 kap. 25 a §; ändr. 10 kap. 1, 19, 20, 22, 25, den nya 25 a, 26 §§, 11 kap. 1 §, 12 kap. 1, 13, 14, 16 §§, rubr. närmast före 10 kap. 26 §; nya 10 kap. 30 a, 30 b, 30 c, 30 d, 30 e, 30 f, 30 g, 30 h, 30 i, 30 j, 30 k, 30 l §§, rubr. närmast före 10 kap. 30 a, 30 g §§",
+   "title": "Lag (2022:1649) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2023:828": {
    "works": "Prop. 2022/23:124, bet. 2023/24:FiU7, rskr. 2023/24:60",
-   "start": "2024-01-01"
+   "start": "2024-01-01",
+   "scope": "ändr. 15 kap. 9 d §",
+   "title": "Lag (2023:828) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2024:356": {
    "works": "Prop. 2023/24:124, bet. 2023/24:CU23, rskr. 2023/24:212, direktiv (EU) 2022/2464",
-   "start": "2024-07-01"
+   "start": "2024-07-01",
+   "scope": "ändr. 10 a kap. 1 §, 12 kap. 6 d, 8, 9, 12 a §§; nya 12 kap. 7 b, 8 a, 8 b, 8 c, 8 d, 8 e, 8 f, 8 g, 8 h, 20 a §§",
+   "title": "Lag (2024:356) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2024:845": {
    "works": "Prop. 2023/24:144, bet. 2024/25:JuU3, rskr. 2024/25:9",
-   "start": "2024-11-08"
+   "start": "2024-11-08",
+   "scope": "ändr. 1 kap. 11, 12 §§",
+   "title": "Lag (2024:845) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2024:1162": {
    "works": "Prop. 2024/25:43, bet. 2024/25:FiU12, rskr. 2024/25:61",
-   "start": "2024-12-30"
+   "start": "2024-12-30",
+   "scope": "ändr. 15 kap. 1 a §",
+   "title": "Lag (2024:1162) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2024:1284": {
    "works": "Prop. 2024/25:44, bet. 2024/25:FiU13, rskr. 2024/25:96, direktiv 2013/36/EU",
-   "start": "2025-01-17 överg.best."
+   "start": "2025-01-17 överg.best.",
+   "scope": "nuvarande 6 kap. 2 a, 2 b §§ betecknas 6 kap. 2 b, 2 c §§; ändr. den nya 6 kap. 2 c §, 10 kap. 1 §, 15 kap. 1 a §, 16 kap. 1 §, 17 kap. 1 §, rubr. närmast före 6 kap. 2 a § sätts närmast före 6 kap. 2 b §; ny 6 kap. 2 a §, rubr. närmast före 6 kap. 2 a §",
+   "title": "Lag (2024:1284) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2025:176": {
    "works": "Prop. 2024/25:65, bet. 2024/25:JuU9, rskr. 2024/25:148",
-   "start": "2025-04-01"
+   "start": "2025-04-01",
+   "scope": "ändr. 16 kap. 1 §; ny 1 kap. 10 b §",
+   "title": "Lag (2025:176) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2025:599": {
    "works": "Prop. 2024/25:138, bet. 2024/25:FiU37, rskr. 2024/25:216",
-   "start": "2025-07-01 överg.best."
+   "start": "2025-07-01 överg.best.",
+   "scope": "ny 1 kap. 7 a §, rubr. närmast före 1 kap. 7 a §",
+   "title": "Lag (2025:599) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2026:227": {
    "works": "Prop. 2025/26:119, bet. 2025/26:FiU36, rskr. 2025/26:171",
-   "start": "2026-04-01"
+   "start": "2026-04-01",
+   "scope": "upph. 6 kap. 3 b, 3 d §§, rubr. närmast före 6 kap. 3 b, 3 d §§; nuvarande 6 kap. 3 c § betecknas 6 kap. 3 b §, rubr. närmast före 6 kap. 3 c sätts närmast före 6 kap. 3 b §; ändr. den nya 6 kap.3 b §, 6 a kap. 3 §, 15 kap. 1 a, 10 §§, 16 kap. 1 §",
+   "title": "Lag (2026:227) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2026:630": {
    "works": "Prop. 2025/26:124, bet. 2025/26:FiU44, rskr. 2025/26:254, direktiv (EU) 2023/2864",
-   "start": "2030-01-10"
+   "start": "2030-01-10",
+   "scope": "ändr. 6 b kap. 16 §, 16 kap. 1 §",
+   "title": "Lag (2026:630) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2026:1064": {
    "works": "Prop. 2025/26:253, bet. 2025/26:FiU41, rskr. 2025/26:326, direktiv (EU) 2024/1619",
-   "start": "2026-07-01 överg.best."
+   "start": "2026-07-01 överg.best.",
+   "scope": "upph. 7 kap.12 §, 10 kap. 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 30 a, 30 b, 30 c, 30 d, 30 e, 30 f §§, 12 kap. 13, 14, 15, 16, 17, 19 §§, rubr. närmast före 7 kap. 12 §, 10 kap. 18, 26, 30 §§, 12 kap. 13 §, närmast efter 7 kap. 8 §; ändr. 1 kap. 5 , 5 a §§, 3 kap. 2 §, 6 kap. 5 §, 10 kap. 1, 8 b §§, 10 a kap. 1 §, 11 kap. 1 §, 12 kap. 1, 21, 22 §§, 13 kap. 2, 6 a §§, 14 kap. 1, 2, 2 a, 2 c, 6 §§, 15 kap. 1 a, 8, 18 §§, 16 kap. 1 §; nya 3 kap. 4 a, 4 b §§, 15 kap. 2 a §, rubr. närmast före 3 kap. 4 a §",
+   "title": "Lag (2026:1064) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2026:1065": {
    "works": "Prop. 2025/26:253, bet. 2025/26:FiU41, rskr. 2025/26:326, direktiv (EU) 2024/1619",
-   "start": "2027-01-11"
+   "start": "2027-01-11",
+   "scope": "upph. 4 kap. 4, 5, 6 §§, 15 kap. 17 §, rubr. närmast före 4 kap. 4 §; ändr. 1 kap. 2 §, 2 kap. 3 §, 4 kap. 7 §, 13 kap. 2 §",
+   "title": "Lag (2026:1065) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   },
   "2026:1080": {
    "works": "Prop. 2025/26:253, bet. 2025/26:FiU41, rskr. 2025/26:326",
-   "start": ""
+   "start": "",
+   "scope": "ändr. 16 kap. 1 §",
+   "title": "Lag (2026:1080) om ändring i lagen (2026:630) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   }
  },
  "full": "https://rkrattsbaser.gov.se/sfst?bet=2004:297",
