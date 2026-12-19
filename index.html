@@ -10,7 +10,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="symbol.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="manrope.css">
-<link rel="stylesheet" href="portal.css?v=20261219215535">
+<link rel="stylesheet" href="portal.css?v=20261219230823">
 <link rel="stylesheet" href="foreskrifter.css?v=20261219213129">
 <script src="tema.js?v=20261219062400" defer></script>
 <script src="lagar/register.js?v=20261219192049" defer></script>
@@ -20,7 +20,7 @@
 <script src="lagar/moduluppslag.js?v=202612190307" defer></script>
 <script src="foreskrifter-data.js?v=20261219213129" defer></script>
 <script src="foreskrifter.js?v=20261219213129" defer></script>
-<script src="portal.js?v=20261219221730" defer></script>
+<script src="portal.js?v=20261219230823" defer></script>
 </head>
 <body id="start">
 <a class="skip" href="#innehall">Till innehållet</a>
@@ -30,6 +30,7 @@
   <a href="#rattskallor">Rättskällor</a>
   <a href="#amnesomraden">Ämnesområden</a>
   <a href="#larobocker">Läroböcker</a>
+  <a href="#faq">FAQ</a>
  </nav>
  <button type="button" class="theme" hidden aria-label="Växla färgtema"><svg class="icon sun" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1"/></svg><svg class="icon moon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button>
 </div></header>
@@ -39,7 +40,7 @@
   <div class="lookup">
    <div class="search" hidden>
     <form role="search" autocomplete="off">
-     <svg class="icon search" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5.5 5.5"/></svg><input maxlength="90" type="search" id="q" aria-label="Sök rättskällor, lagrum och läroböcker" placeholder="Sök i Bankrätt" spellcheck="false" aria-controls="results">
+     <svg class="icon search" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5.5 5.5"/></svg><input maxlength="90" type="search" id="q" aria-label="Sök rättskällor, lagrum, läroböcker och vanliga frågor" placeholder="Sök i Bankrätt" spellcheck="false" aria-controls="results">
      <kbd>/</kbd><button type="submit">Sök</button>
     </form>
     <div id="results" hidden>
@@ -728,6 +729,90 @@
    </section>
   </div>
  </section>
+ <section class="view" id="faq" aria-label="Vanliga frågor">
+  <h2 class="fallback">Vanliga frågor</h2>
+  <section>
+   <h2>Om portalen</h2>
+   <div class="readmore">
+    <details id="faq-om">
+     <summary>Vad är Bankrätt?</summary>
+     <p>Bankrätt är en fristående lästjänst för svenska och europeiska regler om banker och kreditinstitut. Här kan du läsa bestämmelser, följa ändringar och gå vidare till originalen hos utgivarna.</p>
+    </details>
+    <details id="faq-ingangar">
+     <summary>Var ska jag börja?</summary>
+     <p>Välj <a href="#rattskallor">Rättskällor</a> om du vet vilken lag eller rättsakt du söker. Under <a href="#amnesomraden">Ämnesområden</a> kan du i stället följa en fråga, till exempel vilka tillstånd en bank behöver. I <a href="#larobocker">Läroböcker</a> förklaras reglerna med exempel och övningar.</p>
+    </details>
+   </div>
+  </section>
+  <section>
+   <h2>Rättskällor och laglydelser</h2>
+   <div class="readmore">
+    <details id="faq-lagtext">
+     <summary>Varifrån kommer lagtexten?</summary>
+     <p>För <a href="lagar.html#lbf">lagen om bank- och finansieringsrörelse (LBF)</a> och <a href="lagar.html#fl">förvaltningslagen (FL)</a> bygger den sammanställda texten på Regeringskansliets och riksdagens utgåvor. Under <strong>Källor och FAQ</strong> i lagläsaren finns kontrolldatum, senaste ändring och länkar till originalen.</p>
+    </details>
+    <details id="faq-datum">
+     <summary>Hur läser jag en äldre lydelse av en paragraf?</summary>
+     <p>Öppna paragrafen i LBF eller FL och välj <strong>Historik och kommentar</strong>. Välj en ändring eller ange ett datum. Historiken visar utdrag ur Svensk författningssamling (SFS). Kontrollera om paragrafen har bytt nummer och om det finns övergångsbestämmelser.</p>
+    </details>
+    <details id="faq-jamfora">
+     <summary>Hur jämför jag två bestämmelser?</summary>
+     <p>Välj <strong>Jämför</strong> i lagläsaren för att läsa två paragrafer eller datum sida vid sida. Med <a href="jamfor.html">Jämför två rättskällor</a> kan du också öppna två olika läsare.</p>
+    </details>
+   </div>
+  </section>
+  <section>
+   <h2>Författningskommentarer och förarbeten</h2>
+   <div class="readmore">
+    <details id="faq-kommentarer">
+     <summary>Hur läser jag alla kommentarer till en paragraf i följd?</summary>
+     <p>Öppna till exempel <a href="lagar.html#lbf/K13P3">13 kap. 3 § LBF</a> och välj <strong>Alla författningskommentarer</strong>. Den äldsta kommentaren visas först. Använd datumknapparna för att hoppa i tiden. På en smal skärm kan du välja <strong>Visa laglydelse</strong> och sedan gå tillbaka till samma plats i kommentaren.</p>
+    </details>
+    <details id="faq-koppling">
+     <summary>Hur hör en författningskommentar ihop med laglydelsen?</summary>
+     <p>Kommentaren beskriver regeringens förslag i propositionen. Den utfärdade lagtexten kan skilja sig från förslaget. Lagläsaren kopplar normalt ihop texterna genom att jämföra rubriker i SFS och propositionen. En gemensam kommentar kan visas vid flera paragrafer. Följ sidlänkarna för att läsa originalen.</p>
+    </details>
+    <details id="faq-overvaganden">
+     <summary>Var hittar jag regeringens överväganden?</summary>
+     <p>Välj det understrukna avsnittsnumret i kommentaren för att se en länk till propositionen. Prova avsnitt 4.8 i kommentaren till <a href="lagar.html#lbf/K15P14">15 kap. 14 § LBF</a>. Om avsnittet inte har kunnat bekräftas kan du följa länken till själva kommentaren i originalet.</p>
+    </details>
+    <details id="faq-forarbeten">
+     <summary>Varför saknas det ibland en kommentar?</summary>
+     <p>Urvalet är inte fullständigt. Ibland saknas en separat kommentar eller en säker koppling till paragrafen. Välj <strong>Övriga förarbeten</strong> vid paragrafen eller öppna <a href="#forarbeten">förarbetsförteckningarna</a>. Där finns även dokument som gäller författningen som helhet.</p>
+    </details>
+   </div>
+  </section>
+  <section>
+   <h2>Sökning och navigering</h2>
+   <div class="readmore">
+    <details id="faq-soka">
+     <summary>Hur söker jag direkt efter ett lagrum?</summary>
+     <p>Skriv till exempel <strong>LBF 13:3</strong>, <strong>FL 25 §</strong> eller <strong>CRR 92</strong> i sökrutan högst upp. Tryck på <kbd>/</kbd> för att gå till sökrutan. I lagläsaren kan du även söka i kommentarerna och använda citattecken för en exakt fras.</p>
+    </details>
+    <details id="faq-dela">
+     <summary>Hur delar jag en länk till det jag läser?</summary>
+     <p>Välj <strong>Kopiera länk till vyn</strong> i lagläsarens läsmeny. Länken tar mottagaren till de lagrum och datum du har valt. Dina egna anteckningar följer inte med.</p>
+    </details>
+   </div>
+  </section>
+  <section>
+   <h2>Läroböcker och kunskapstest</h2>
+   <div class="readmore">
+    <details id="faq-ovningar">
+     <summary>Vilka böcker innehåller övningar om Åbanken?</summary>
+     <p>Den fiktiva Åbanken återkommer i böckerna om <a href="larobok.html#styrning/ansvar">styrning</a>, <a href="larobok.html#kapital/forlust">kapitaltäckning</a> och <a href="larobok.html#tillstand/rorelse">tillstånd och ägarprövning</a>. Varje kapitel har en övning med återkoppling.</p>
+    </details>
+    <details id="faq-omprov">
+     <summary>Kan jag göra om frågor jag svarat fel på?</summary>
+     <p>Ja. Välj <strong>Gör om missade frågor</strong> efter kunskapstestet i en bok om Åbanken. Du kan också repetera med minneskort i en bok eller blanda kort från alla tre.</p>
+    </details>
+    <details id="faq-framsteg">
+     <summary>Var sparas mina framsteg?</summary>
+     <p>Böckerna om Åbanken sparar läsposition, lösta övningar, testresultat och repetitionsdatum i den webbläsare du använder. Uppgifterna följer inte med till andra enheter. Om webbläsaren blockerar lagring försvinner framstegen när du lämnar sidan eller laddar om den.</p>
+    </details>
+   </div>
+  </section>
+ </section>
 </main>
-<footer class="wrap"><span>Bankrätt · Byggversion: 2026-12-19 22:17:30</span><span>Rättskällor och fördjupning</span></footer>
+<footer class="wrap"><span>Bankrätt · Byggversion: 2026-12-19 23:08:23</span><span>Rättskällor och fördjupning</span></footer>
 </body></html>

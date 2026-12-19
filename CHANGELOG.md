@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-19. **FAQ** ligger till höger om **Läroböcker** i huvudmenyn. Startsidan samlar 14 frågor i fem kategorier. Sökning och direktlänkar öppnar den aktuella frågan.
+
 - 2026-12-19. Kapitaltäckningsboken får ett nytt andra kapitel med två parallella kapitalberäkningar och en jämförelse mellan krav och vägledning. Alla elva kapitel får historiska exempel, syfte, källor och återblicksfrågor. Portalens innehållsförteckning leder till alla 21 avsnitt i ÖUP-boken.
 
 - 2026-12-19. I LBF och förvaltningslagen kan avsnittshänvisningar i författningskommentarerna fällas ut med rubriker, korta utdrag och direktlänkar till propositionernas överväganden. Funktionen finns även vid sökning och i läskopian. Hänvisningar utan belagt mål markeras.

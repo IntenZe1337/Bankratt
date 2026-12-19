@@ -1,6 +1,6 @@
 # Bankrätt
 
-[Rättskällor](https://intenze1337.github.io/Bankratt/) · [Ämnesområden](https://intenze1337.github.io/Bankratt/#amnesomraden) · [Läroböcker](https://intenze1337.github.io/Bankratt/#larobocker)
+[Rättskällor](https://intenze1337.github.io/Bankratt/) · [Ämnesområden](https://intenze1337.github.io/Bankratt/#amnesomraden) · [Läroböcker](https://intenze1337.github.io/Bankratt/#larobocker) · [FAQ](https://intenze1337.github.io/Bankratt/#faq)
 
 ## Redaktionell struktur
 
@@ -9,6 +9,7 @@ Den 13 december 2026 fick Bankrätt tre ingångar till samma publicerade innehå
 - Ämnesområden samlar material efter ämne. Kapitaltäckning samlar IRK och ÖUP samt ett urval ur tillsynslagen. Tillstånd samlar frågor om rörelsen, personer och företagsstruktur.
 - Rättskällor är startsidan för både rotadressen och `#rattskallor`. Introduktionen beskriver ett urval av funktioner i de olika läsarna. Rättskällorna ordnas efter källtyp. Varje post visar bara namnet som länk. Nummer finns kvar i sökindexet. Lägg inga ämnes- eller paragrafgenvägar under namnen. Tillsynslagen är gemensam för flera ämnen. CRR och CRD öppnas direkt i IRK.
 - Läroböcker samlar fem böcker. IRK (10 avsnitt) och ÖUP (21 avsnitt) förvaltas i sina moduler. De tre böckerna om Åbanken har var sin innehållsförteckning i portalen och en gemensam läsare.
+- FAQ samlar vanliga frågor i fem kategorier. Frågorna finns i `index.html` och kan läsas utan JavaScript. Varje fråga har ett stabilt id för sökning och direktlänkar, exempelvis [Var hittar jag regeringens överväganden?](https://intenze1337.github.io/Bankratt/#faq-overvaganden). Lagläsaren har också en egen FAQ med källor för den valda lagen.
 
 Ingripanden och sanktioner leder till 15 och 17 kap. LBF. Förvaltningsrätt är fortfarande märkt ”Under uppbyggnad”. Sådana avsnitt innehåller enbart text. Behåll tidigare avsnittsadresser, men skapa inga genvägar, sökträffar eller externa ersättningslänkar till delar som saknar eget innehåll. Publicera en ingång när innehållet finns och länken har kontrollerats.
 

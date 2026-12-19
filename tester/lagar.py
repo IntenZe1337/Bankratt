@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.19.post13"
+__version__ = "2026.12.19.post14"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -134,6 +134,42 @@ def check_columns(page, click, width):
     expect(expanded).to_have_count(0)
     expect(entry.locator(".show-law")).to_be_focused()
     assert abs(scroll.evaluate("el=>el.scrollTop") - before) <= 1
+
+
+def check_portal_faq(page, click):
+    """Prova FAQ från huvudmenyn, sökrutan och en direktlänk."""
+    loc = page.locator
+    nav = loc("header nav a")
+    assert nav.all_text_contents() == [
+        "Rättskällor", "Ämnesområden", "Läroböcker", "FAQ"
+    ]
+    assert nav.evaluate_all("""aa=>aa.every((a,i)=>{
+        const box=a.getBoundingClientRect();
+        return box.top===aa[0].getBoundingClientRect().top &&
+          (!i || box.left>=aa[i-1].getBoundingClientRect().right) &&
+          box.right<=innerWidth && a.scrollWidth<=a.clientWidth+1;
+    })""")
+    click('nav a[href="#faq"]')
+    expect(loc(".view:visible")).to_have_id("faq")
+    expect(loc('nav a[aria-current="page"]')).to_have_text("FAQ")
+    expect(loc("h1")).to_have_text("Vanliga frågor")
+    expect(loc("#faq .readmore")).to_have_count(5)
+    expect(loc("#faq details[open]")).to_have_count(0)
+    click("#faq-overvaganden summary")
+    expect(loc("#faq-overvaganden p")).to_be_visible()
+    loc("#faq-overvaganden summary").press("Enter")
+    expect(loc("#faq-overvaganden p")).to_be_hidden()
+    page.go_back()
+    expect(loc(".view:visible")).to_have_id("rattskallor")
+    page.fill("#q", "regeringens överväganden")
+    click('#hits a[href="#faq-overvaganden"]')
+    expect(loc("#faq-overvaganden p")).to_be_in_viewport()
+    page.reload()
+    expect(loc("#faq-overvaganden p")).to_be_in_viewport()
+    assert loc("#faq a[href^='#']").evaluate_all(
+        "aa=>aa.every(a=>document.getElementById(a.hash.slice(1)))"
+    )
+    click('nav a[href="#rattskallor"]')
 
 
 def check_faq(page, click):
@@ -269,11 +305,13 @@ def run(browser, url, width):
     expect(loc(".source-intro")).to_be_hidden()
     page.go_back()
     expect(loc(".view:visible")).to_have_id("rattskallor")
+    check_portal_faq(page, click)
     page.evaluate("""localStorage.setItem('irk-test','test')""")
     for route in [
         "amnesomraden",
         "rattskallor",
         "larobocker",
+        "faq",
         "tillstand",
         "kapitaltackning",
     ]:
@@ -294,6 +332,8 @@ def run(browser, url, width):
     assert loc(".books:not(.manuals) .book li a").count() == 31
     assert loc(".manuals .book li a").count() == 34
     checked = {
+        "FAQ": ["#faq"],
+        "Vanliga frågor": ["#faq"],
         "LBF": ["#lbf"],
         "FL": ["#fl"],
         "Förvaltningslagen": ["#fl"],

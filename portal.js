@@ -53,7 +53,8 @@
     }
     const label = view.getAttribute('aria-label');
     heading.textContent = label;
-    select('.eyebrow').textContent = view.id === 'larobocker' ? 'Fördjupning' : 'Svensk rätt och EU-rätt';
+    select('.eyebrow').textContent = view.id === 'faq' ? 'FAQ' :
+      view.id === 'larobocker' ? 'Fördjupning' : 'Svensk rätt och EU-rätt';
     document.title = label + ' · Bankrätt';
     close();
     if (target && target !== view && view.contains(target)) {
@@ -83,7 +84,7 @@
   // WebKit kan återställa rullningsläget efter att en direktlänk har öppnat ett avsnitt.
   const initialHash = location.hash;
   const initialSection = document.getElementById(initialHash.slice(1));
-  if (initialSection?.matches('.guide [id]') && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+  if (initialSection?.matches('.guide [id], #faq details') && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
     window.addEventListener('pageshow', () => {
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (location.hash !== initialHash || !initialSection.getClientRects().length) return;
@@ -265,6 +266,10 @@
     ['Pelare 3', 'Offentliggörande', '#pelare-3', 'offentliggörande'],
     ['Räkneexempel', 'Samlat kapitalkrav och vägledning', '#kapitalexempel', 'TSCR SKK OCR'],
     ...permitSections, ...articles, ...sources.filter(item => item[2] !== oup), ...books,
+    ...Array.from(document.querySelectorAll('#faq details'), item => [
+      item.querySelector('summary').textContent, 'FAQ · ' + item.closest('section').querySelector('h2').textContent,
+      '#' + item.id
+    ]),
     ['1 a kap. 1 § tillsynslagen', 'Lagtext och förarbeten', law + '#K1aP1~comment', 'holdingföretag'],
     ['2 kap. 3 § tillsynslagen', 'Lagtext och förarbeten', law + '#K2P3~comment', 'ingripande särskilda kapitalbas- och likviditetskrav'],
     ['8 kap. 1 § tillsynslagen', 'Lagtext och förarbeten', law + '#K8P1~comment', 'ingripanden'],
@@ -301,6 +306,7 @@
     const q = normalize(value);
     if (!literal) return ['#K5P2~comment', '#sv-p22-b', '#crr-178', '#K2P3~comment'].flatMap(byEnd);
     if (!q) return [];
+    if (q === 'faq') return byEnd('#faq');
     if (q==='fffs' || q==='fi' || q==='finansinspektionen' || q==='bank och kredit') return byEnd('#foreskrifter');
     if (/^(?:fffs|bffs)\s*\d/.test(literal)) {
       const code=literal.replace(/\s/g,'');
