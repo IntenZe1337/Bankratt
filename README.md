@@ -1,5 +1,8 @@
 # Bankrätt
 
+> **Senaste version:** Ej taggad än.
+> Versionshistorik: [CHANGELOG.md](CHANGELOG.md)
+
 [Rättskällor](https://intenze1337.github.io/Bankratt/) · [Ämnesområden](https://intenze1337.github.io/Bankratt/#amnesomraden) · [Läroböcker](https://intenze1337.github.io/Bankratt/#larobocker) · [FAQ](https://intenze1337.github.io/Bankratt/#faq)
 
 ## Redaktionell struktur
