@@ -89,8 +89,10 @@
     window.addEventListener('pageshow', () => {
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (location.hash !== initialHash || !initialSection.getClientRects().length) return;
-        const top = initialSection.getBoundingClientRect().top;
-        if (top < 0 || top >= window.innerHeight) initialSection.scrollIntoView({block: 'start'});
+        const {top, bottom} = initialSection.getBoundingClientRect();
+        if (top < 0 || top >= innerHeight || (initialSection.matches('details') && bottom > innerHeight)) {
+          initialSection.scrollIntoView({block: 'start'});
+        }
       }));
     }, {once: true});
   }
@@ -159,7 +161,7 @@
     const href = 'lagar.html#' + meta.slug;
     for (const [shelf, path, title, ref] of [
       ['svenska-forfattningar', href, meta.abbr, meta.sfs],
-      ['forarbeten', href + '/forarbeten', 'Förarbeten till ' + meta.abbr, 'Förarbetsförteckning']
+      ['forarbeten', href + '/forarbeten', meta.abbr, 'Förarbetsförteckning']
     ]) {
       const area = document.getElementById(shelf);
       if (area.querySelector('a[href="' + path + '"]')) continue;
@@ -168,6 +170,7 @@
       link.className = 'source';
       link.dataset.keywords = meta.name;
       link.dataset.ref = ref;
+      if (shelf === 'forarbeten') link.setAttribute('aria-label', 'Förarbeten till ' + title);
       const name = document.createElement('strong');
       name.textContent = title;
       link.append(name);
@@ -181,7 +184,7 @@
     'Bankrätt', '#' + section.id
   ]);
   const sources = Array.from(document.querySelectorAll('.source'), a => [
-    a.textContent, a.dataset.ref, a.href, a.dataset.keywords
+    a.getAttribute('aria-label') || a.textContent, a.dataset.ref, a.href, a.dataset.keywords
   ]);
   const books = Array.from(document.querySelectorAll('.book'), book => {
     const title = book.querySelector('h2 span').textContent;

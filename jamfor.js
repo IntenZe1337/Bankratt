@@ -21,7 +21,9 @@
     const res=await fetch('./index.html');
     if(!res.ok) throw Error('Katalogen är inte tillgänglig.');
     const dom=new DOMParser().parseFromString(await res.text(),'text/html');
-    const catalog=[...dom.querySelectorAll('.catalog a.source')].map(a=>[a.textContent.trim(),checked(a.getAttribute('href'))]);
+    const catalog=[...dom.querySelectorAll('.catalog a.source')].map(a=>[
+      a.getAttribute('aria-label') || a.textContent.trim(), checked(a.getAttribute('href'))
+    ]);
     const choices=[...document.querySelectorAll('select')];
     const start=location.hash?location.hash.slice(1).split('|').map(v=>checked(decodeURIComponent(v))):catalog.slice(0,2).map(x=>x[1]);
     if(start.length!==2) throw Error('Adressen måste innehålla två källor.');

@@ -51,7 +51,7 @@ Kontroll den 13 december 2026. Svenska huvudkällor är 1 kap. 3–5 a, 7 och 7 
 
 ## Navigering och sökning
 
-Genvägarna till [LBF](lagar.html#lbf), [IRK](https://intenze1337.github.io/crr-rts-lasare/#start), [ÖUP](https://intenze1337.github.io/oup-lasare/), [Tillsynslagen](https://intenze1337.github.io/tillsynslagen-lasare/#tillsynslagen), [CRR](https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-top) och CRD finns i alla vyer. Vanliga ankarlänkar ger direktadresser och historik. Om JavaScript är avstängt visas de tre huvudavsnitten och båda ämnesöversikterna på samma sida.
+Under [Rättskällor](index.html#rattskallor) ligger de svenska lagarna, förarbetena och [parallelluppställningarna](index.html#parallelluppstallningar) tillsammans. Välj en lag för att se de rader som hänvisar till lagen eller **Samtliga** för att bläddra i alla sparade svenska tabeller. [Jämför två rättskällor](jamfor.html) nås via FAQ. Vanliga ankarlänkar ger direktadresser och historik.
 
 Sökningen i portal.js omfattar publicerade källor, utvalda bestämmelser, läroboksavsnitt samt paragrafnummer i tillsynslagen och lagregistret. Uppslag utan lagnamn, exempelvis 2:3, visar samtliga matchande lagar med tillsynslagen först. Skriv LBF 2:3 eller tillsynslagen 2:3 för att gå direkt till en lag. Se över registret vid lagändringar. Använd samma måladress för samma bestämmelse i ämnesvyn, rättskällevyn och sökningen.
 

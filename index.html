@@ -10,7 +10,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="symbol.svg?v=3" type="image/svg+xml">
 <link rel="stylesheet" href="manrope.css">
-<link rel="stylesheet" href="portal.css?v=20261220004352">
+<link rel="stylesheet" href="portal.css?v=20261220011309">
 <link rel="stylesheet" href="foreskrifter.css?v=20261219213129">
 <script src="tema.js?v=20261219062400" defer></script>
 <script src="lagar/register.js?v=20261219192049" defer></script>
@@ -20,7 +20,7 @@
 <script src="lagar/moduluppslag.js?v=20261220000944" defer></script>
 <script src="foreskrifter-data.js?v=20261219213129" defer></script>
 <script src="foreskrifter.js?v=20261219213129" defer></script>
-<script src="portal.js?v=20261220000944" defer></script>
+<script src="portal.js?v=20261220011309" defer></script>
 </head>
 <body id="start">
 <a class="skip" href="#innehall">Till innehållet</a>
@@ -51,18 +51,6 @@
      <p class="caption">Sök ämnen, rättskällor och läroboksavsnitt. Prova LBF 13:3, FL 25 §, FFFS 2014:1, CRR 92 eller ÖUP 22 b. Skriv CRR för ändringsakter, CRR 2020-12-28 178 för en äldre utgåva eller EBA/GL/2026/05 EN s. 25 för en PDF-sida.</p>
     </div>
    </div>
-   <div class="quick" role="group" aria-label="Genvägar">
-    <span>Genvägar</span>
-    <a data-module="irk" href="https://intenze1337.github.io/crr-rts-lasare/#start">IRK</a>
-    <a data-module="oup" href="https://intenze1337.github.io/oup-lasare/#eba-gl-2026-06" title="EBA:s riktlinjer om ÖUP · EBA/GL/2026/06">ÖUP</a>
-    <a href="lagar.html#lbf">LBF</a>
-    <a data-module="law" href="https://intenze1337.github.io/tillsynslagen-lasare/#tillsynslagen">Tillsynslagen</a>
-    <a href="lagar.html#fl" title="Förvaltningslagen">FL</a>
-    <a href="#foreskrifter" title="Finansinspektionens föreskrifter">FFFS</a>
-    <a data-module="crr" href="https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-top" title="Tillsynsförordningen">CRR</a>
-    <a href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-top">CRD</a>
-   </div>
-   <a class="parallel" href="jamfor.html">Jämför två rättskällor</a>
   </div>
  </div>
  <section class="view" id="rattskallor" aria-label="Rättskällor">
@@ -73,16 +61,35 @@
      <h2 id="heading-svenska-forfattningar">Svenska författningar</h2>
      <div class="entries">
       <a class="source" href="lagar.html#lbf" data-keywords="lag lagen om bank- och finansieringsrörelse" data-ref="2004:297"><strong>Lagen om bank- och finansieringsrörelse (LBF)</strong></a>
-      <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/#tillsynslagen" data-keywords="lag om särskild tillsyn över kreditinstitut och värdepappersbolag" data-ref="2014:968"><strong>Tillsynslagen</strong></a>
+      <a class="source" data-module="law" href="https://intenze1337.github.io/tillsynslagen-lasare/#tillsynslagen" data-keywords="lag om särskild tillsyn över kreditinstitut och värdepappersbolag" data-ref="2014:968"><strong>Tillsynslagen</strong></a>
       <a class="source" href="lagar.html#fl" data-keywords="förvaltningslag handläggning jäv kommunikation motivering överklagande" data-ref="2017:900"><strong>Förvaltningslagen (FL)</strong></a>
      </div>
     </section>
     <section class="shelf" id="forarbeten" aria-labelledby="heading-forarbeten">
      <h2 id="heading-forarbeten">Förarbeten</h2>
      <div class="entries">
-      <a class="source" href="lagar.html#lbf/forarbeten" data-keywords="propositioner ändringsregister" data-ref="Förarbetsförteckning"><strong>Förarbeten till LBF</strong></a>
-      <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/#forarbetsforteckning" data-keywords="propositioner" data-ref="Förarbetsförteckning"><strong>Förarbeten till tillsynslagen</strong></a>
-      <a class="source" href="lagar.html#fl/forarbeten" data-keywords="propositioner ändringsregister FL" data-ref="Förarbetsförteckning"><strong>Förarbeten till förvaltningslagen</strong></a>
+      <a class="source" href="lagar.html#lbf/forarbeten" data-keywords="propositioner ändringsregister" data-ref="Förarbetsförteckning" aria-label="Förarbeten till LBF"><strong>LBF</strong></a>
+      <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/#forarbetsforteckning" data-keywords="propositioner" data-ref="Förarbetsförteckning" aria-label="Förarbeten till tillsynslagen"><strong>Tillsynslagen</strong></a>
+      <a class="source" href="lagar.html#fl/forarbeten" data-keywords="propositioner ändringsregister FL" data-ref="Förarbetsförteckning" aria-label="Förarbeten till förvaltningslagen"><strong>Förvaltningslagen</strong></a>
+     </div>
+    </section>
+    <section class="shelf" id="parallelluppstallningar" aria-labelledby="heading-parallelluppstallningar">
+     <h2 id="heading-parallelluppstallningar">Parallelluppställningar</h2>
+     <div class="entries">
+      <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/#parallelluppstallningar/lbf" aria-label="Parallelluppställningar för LBF" data-keywords="bank- och finansieringsrörelse" data-ref="2004:297 · Direktiv"><strong>LBF</strong></a>
+      <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/#parallelluppstallningar/tillsynslagen" aria-label="Parallelluppställningar för tillsynslagen" data-ref="2014:968 · Direktiv"><strong>Tillsynslagen</strong></a>
+      <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/#parallelluppstallningar/fl" aria-label="Parallelluppställningar för förvaltningslagen" data-keywords="FL" data-ref="2017:900 · Direktiv"><strong>Förvaltningslagen</strong></a>
+      <a class="source" href="https://intenze1337.github.io/tillsynslagen-lasare/#parallelluppstallningar/alla" aria-label="Samtliga parallelluppställningar" data-keywords="jämförelsetabeller" data-ref="Direktiv och svenska bestämmelser"><strong>Samtliga</strong></a>
+     </div>
+    </section>
+   </div>
+   <div>
+    <section class="shelf" id="eu-forordningar" aria-labelledby="heading-eu-forordningar">
+     <h2 id="heading-eu-forordningar">EU-förordningar</h2>
+     <div class="entries">
+      <a class="source" data-module="crr" href="https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-top" data-keywords="CRR kapitaltäckningsförordningen" data-ref="575/2013"><strong>Tillsynsförordningen (CRR)</strong></a>
+      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#d529-top" data-keywords="delegerad förordning RTS väsentlighet modeller" data-ref="529/2014"><strong>Ändringar av interna metoder</strong></a>
+      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#d439-top" data-keywords="delegerad förordning RTS bedömningsmetod" data-ref="2022/439"><strong>Bedömning av IRK-metoden</strong></a>
      </div>
     </section>
     <section class="shelf" id="eu-direktiv" aria-labelledby="heading-eu-direktiv">
@@ -91,21 +98,11 @@
       <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#dcrd-top" data-keywords="CRD" data-ref="2013/36/EU"><strong>Kapitaltäckningsdirektivet (CRD)</strong></a>
      </div>
     </section>
-   </div>
-   <div>
-    <section class="shelf" id="eu-forordningar" aria-labelledby="heading-eu-forordningar">
-     <h2 id="heading-eu-forordningar">EU-förordningar</h2>
-     <div class="entries">
-      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-top" data-keywords="CRR kapitaltäckningsförordningen" data-ref="575/2013"><strong>Tillsynsförordningen (CRR)</strong></a>
-      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#d529-top" data-keywords="delegerad förordning RTS väsentlighet modeller" data-ref="529/2014"><strong>Ändringar av interna metoder</strong></a>
-      <a class="source" href="https://intenze1337.github.io/crr-rts-lasare/#d439-top" data-keywords="delegerad förordning RTS bedömningsmetod" data-ref="2022/439"><strong>Bedömning av IRK-metoden</strong></a>
-     </div>
-    </section>
     <section class="shelf" id="riktlinjer" aria-labelledby="heading-riktlinjer">
      <h2 id="heading-riktlinjer">Riktlinjer och vägledning</h2>
      <section class="entries" aria-labelledby="riktlinjer-oup">
       <h3 id="riktlinjer-oup">ÖUP <span>Översyns- och utvärderingsprocessen</span></h3>
-      <a class="source" href="https://intenze1337.github.io/oup-lasare/#eba-gl-2026-06" data-keywords="SREP översyns- och utvärderingsprocessen" data-ref="EBA/GL/2026/06"><strong>EBA:s riktlinjer om ÖUP</strong></a>
+      <a class="source" data-module="oup" href="https://intenze1337.github.io/oup-lasare/#eba-gl-2026-06" data-keywords="SREP översyns- och utvärderingsprocessen" data-ref="EBA/GL/2026/06"><strong>EBA:s riktlinjer om ÖUP</strong></a>
      </section>
      <section class="entries" aria-labelledby="riktlinjer-irk">
       <h3 id="riktlinjer-irk">IRK <span>Interna riskklassificeringsmetoden för kreditrisk</span></h3>
@@ -122,7 +119,6 @@
     <h3>Finansinspektionen · Bank och kredit</h3>
     <p id="fi-checked"></p>
    </div>
-   <p class="fi-note">FI:s kategori Bank och kredit kompletteras med föreskrifter som saknas i filtret. Även allmänna råd ingår. Länkarna öppnar FI:s webbplats i en ny flik.</p>
    <p id="fi-fallback">Öppna FI:s register för <a href="https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/index?grundforfattning=true&amp;andringsforfattning=true&amp;active=true&amp;categoryId=94">gällande</a> eller <a href="https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/index?grundforfattning=true&amp;andringsforfattning=true&amp;canceled=true&amp;categoryId=94">upphävda föreskrifter</a>.</p>
    <div id="fi-catalog" hidden>
     <div class="fi-filters">
@@ -167,7 +163,7 @@
       <div class="related"><a href="larobok.html#kapital/forlust">Lärobok om kapitaltäckning</a><a href="larobok.html#styrning/ansvar">Lärobok om styrning</a></div>
      </div>
      <section id="irk" class="subarea">
-      <h3><a href="https://intenze1337.github.io/crr-rts-lasare/#start"><strong>IRK</strong><span>Interna riskklassificeringsmetoden för kreditrisk</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h3>
+      <h3><a data-module="irk" href="https://intenze1337.github.io/crr-rts-lasare/#start"><strong>IRK</strong><span>Interna riskklassificeringsmetoden för kreditrisk</span><svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h3>
       <div class="related"><a href="https://intenze1337.github.io/crr-rts-lasare/#larobok-irk-1-start">Lärobok om IRK</a><a href="https://intenze1337.github.io/crr-rts-lasare/#rattsfragor">Rättsfrågor om IRK</a><a href="https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-178">CRR 178</a></div>
      </section>
      <section id="oup" class="subarea">
@@ -821,5 +817,5 @@
   </section>
  </section>
 </main>
-<footer class="wrap"><span>Bankrätt · Byggversion: 2026-12-20 00:43:52</span><span>Rättskällor och fördjupning</span></footer>
+<footer class="wrap">Version: 2026-12-20 01:13:09</footer>
 </body></html>

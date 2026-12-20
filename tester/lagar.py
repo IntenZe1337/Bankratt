@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.20.post1"
+__version__ = "2026.12.20.post2"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -314,6 +314,18 @@ def run(browser, url, width):
     expect(loc('nav a[aria-current="page"]')).to_have_attribute("href", "#rattskallor")
     expect(loc("#rattskallor .source-intro")).to_have_count(0)
     expect(loc("#rattskallor .fallback + .catalog")).to_be_visible()
+    expect(loc(".quick, .parallel")).to_have_count(0)
+    expect(loc("#foreskrifter")).not_to_contain_text("FI:s kategori Bank och kredit")
+    assert loc("footer").inner_text().startswith("Version: ")
+    assert "Rättskällor och fördjupning" not in loc("footer").inner_text()
+    names = ["LBF", "Tillsynslagen", "Förvaltningslagen"]
+    expect(loc("#forarbeten .source")).to_have_text(names)
+    tables = loc("#parallelluppstallningar .source")
+    expect(tables).to_have_text([*names, "Samtliga"])
+    for i, key in enumerate(("lbf", "tillsynslagen", "fl", "alla")):
+        expect(tables.nth(i)).to_have_attribute(
+            "href", law.split("#")[0] + "#parallelluppstallningar/" + key
+        )
     expect(
         loc(".catalog .related, .catalog .longname, .catalog a:not(.source)")
     ).to_have_count(0)
@@ -337,16 +349,6 @@ def run(browser, url, width):
     ]:
         page.goto(url + "#" + route)
         expect(loc("#" + route)).to_be_visible()
-        assert loc(".quick a").all_text_contents() == [
-            "IRK",
-            "ÖUP",
-            "LBF",
-            "Tillsynslagen",
-            "FL",
-            "FFFS",
-            "CRR",
-            "CRD",
-        ]
         layout()
     assert not loc(".pending a,.upcoming a,.pending button,.upcoming button").count()
     assert loc(".books:not(.manuals) .book li a").count() == 31
@@ -401,6 +403,12 @@ def run(browser, url, width):
         "Kalibrering": ["#larobok-irk-1-kalibrering"],
         "99:94": [],
         "LBF förarbeten": ["#lbf/forarbeten"],
+        "Parallelluppställningar": ["#parallelluppstallningar"],
+        "Parallelluppställningar LBF": ["#parallelluppstallningar/lbf"],
+        "FL parallelluppställningar": ["#parallelluppstallningar/fl"],
+        "Tillsynslagen parallelluppställningar": [
+            "#parallelluppstallningar/tillsynslagen"
+        ],
     }
     for key, suffix in checked.items():
         page.fill("#q", key)
@@ -791,7 +799,8 @@ def bank_rules(browser, url):
     page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True)
     loc = page.locator
     page.goto(url)
-    loc('.quick a[href="#foreskrifter"]').tap()
+    loc("#q").fill("FFFS")
+    loc('#hits a[href="#foreskrifter"]').tap()
     expect(loc("#fi-count")).to_be_in_viewport()
     rows = page.evaluate("window.bankrattFFFS.rows")
     assert len(rows) == len({row["url"] for row in rows}) == 401

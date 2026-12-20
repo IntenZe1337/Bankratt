@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-20. Parallelluppställningar har egna ingångar för LBF, tillsynslagen och förvaltningslagen samt en samlad vy.
+
 - 2026-12-20. Tillsynslagen och tillsynsförordningen har egna ingångar med Bankrätts meny. Även sökning, jämförelse, ämneslänkar och läroböcker leder dit. IRK-läsaren finns kvar med samma CRR-innehåll och en egen startsida.
 
 - 2026-12-19. **FAQ** ligger till höger om **Läroböcker** i huvudmenyn. Startsidan samlar 14 frågor i fem kategorier. Sökning och direktlänkar öppnar den aktuella frågan.
@@ -28,6 +30,8 @@
 
 ### Ändrat
 
+- 2026-12-20. Genvägsraden, jämförelselänken under sökfältet och introduktionen till FI:s register har tagits bort. Förarbetena visas med korta lagnamn och sidfoten visar bara versionen. EU-direktiven ligger tillsammans med EU-förordningarna.
+
 - 2026-12-20. Startsidan visar rättskällorna direkt under sökningen. FAQ förklarar hur man förhandsvisar definitioner och hänvisningar och upplyser om att förarbetsförteckningarna är ofullständiga.
 
 - 2026-12-20. I LBF och förvaltningslagen visas lagens namn och SFS-nummer utan kategoriraden ovanför rubriken.
@@ -49,6 +53,8 @@
 - LBF har samma typsnitt, textstorlek, radavstånd, radlängd och bakgrundsfärger som tillsynslagen i ljust och mörkt läge. Det gäller även när två lydelser visas intill varandra.
 
 ### Rättat
+
+- 2026-12-20. Vid omladdning i WebKit rullas FAQ-svaret fram även när bara frågan ryms i fönstret.
 
 - 2026-12-19. LBF-citat med det tidigare lagnamnet i källraden kan återläsas och sparas igen. Text, titel, noter och övriga källuppgifter måste fortfarande stämma med utgåvan.
 - 2026-12-19. Båda sökfälten aktiveras när lagen är inläst så att ett tidigt uppslag inte försvinner under hämtningen.
