@@ -10,7 +10,7 @@
       rad:/^\d{1,5}$/,d:/^\d{4}-?\d\d-?\d\d$/,compareDay:/^1$/,w:/^\d{8}$/,c:/^\d{8}$/,
       b:/^[a-z][a-z0-9]+-[a-zA-Z0-9_.-]+$/
     };
-    if (url.pathname===paths[1] && url.hash.startsWith('#crr-')) allowed.portal=/^bankratt$/;
+    if (url.pathname===paths[1] && /^#(crr|dcrd|d529|d439|gdod|gpd|hval)-/.test(url.hash)) allowed.portal=/^bankratt$/;
     if(url.origin!==location.origin || url.username || url.password || !paths.includes(url.pathname) ||
        !/^#[a-zA-Z0-9!._@~:\/-]+$|^$/.test(url.hash) ||
        [...url.searchParams].some(([k,v])=>!Object.hasOwn(allowed,k)||!allowed[k].test(v)||url.searchParams.getAll(k).length!==1))

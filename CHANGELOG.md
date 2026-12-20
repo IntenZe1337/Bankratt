@@ -30,6 +30,8 @@
 
 ### Ändrat
 
+- 2026-12-20. Rättsakterna och vägledningen på startsidan öppnas med LBF:s läsfärger och typografi. Länkarna till CRD, 529/2014, 2022/439 och EBA-texterna följer samma läsvy i sökning och jämförelse. IRK har kvar sin separata ingång.
+
 - 2026-12-20. Genvägsraden, jämförelselänken under sökfältet och introduktionen till FI:s register har tagits bort. Förarbetena visas med korta lagnamn och sidfoten visar bara versionen. EU-direktiven ligger tillsammans med EU-förordningarna.
 
 - 2026-12-20. Startsidan visar rättskällorna direkt under sökningen. FAQ förklarar hur man förhandsvisar definitioner och hänvisningar och upplyser om att förarbetsförteckningarna är ofullständiga.

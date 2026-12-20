@@ -9,7 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from lagar import Handler, TestServer
 
-__version__ = "2026.12.20"
+__version__ = "2026.12.20.post1"
 
 
 def width_ok(page):
@@ -99,7 +99,7 @@ def chapters(page, targets, registry):
             else:
                 code = {"crr": "crr", "crd": "dcrd"}[kind]
                 assert fragment == f"{code}-{parts[0]}" and "crr-rts-lasare/" in addr
-                assert ("?portal=bankratt#" in addr) == (kind == "crr")
+                assert "?portal=bankratt#" in addr
                 assert fragment in registry["irk"]
         # Båda felsvaren ska förklara olika misstag. Rätt svar låser uppgiften.
         for n in (2, 3, 1):

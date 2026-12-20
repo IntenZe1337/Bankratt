@@ -661,7 +661,7 @@
         const x=refs.external[id];
         if (!x) return;
         const url=new URL(x[3],location.protocol==='file:'?'https://intenze1337.github.io/':new URL('../',location.href));
-        if (url.hash.startsWith('#crr-')) url.searchParams.set('portal','bankratt');
+        if (/^#(crr|dcrd)-/.test(url.hash)) url.searchParams.set('portal','bankratt');
         const href=url.href;
         return {id,title:x[0]+' · '+x[1]+' · utdrag',text:x[2]+' …',href};
       });

@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.20.post2"
+__version__ = "2026.12.20.post3"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -305,7 +305,7 @@ def run(browser, url, width):
     assert page.evaluate("""() => [...document.links].every(a =>
       !a.pathname.endsWith('/crr-rts-lasare/') ||
       (new URL(a.href).searchParams.get('portal') === 'bankratt') ===
-        a.hash.startsWith('#crr-'))""")
+        /^#(crr|dcrd|d529|d439|gdod|gpd|hval)-/.test(a.hash))""")
     for selector in ("[data-module=oup]", "#riktlinjer-oup + a", "#oup .related a"):
         expect(loc(selector).first).to_have_attribute("href", guidelines)
     expect(loc("#oup h3 a")).to_have_attribute("href", "#oup-delar")
@@ -417,7 +417,8 @@ def run(browser, url, width):
     for query, href in (
         ("CRR 178", crr + "&v=20260626#crr-178"),
         ("CRR 2024-07-09 181.1", crr + "&v=20240709#crr-181-1"),
-        ("CRD 104a", irk + "#dcrd-104a"),
+        ("CRD 104a", crr + "#dcrd-104a"),
+        ("529/2014", crr + "#d529-top"),
     ):
         page.fill("#q", query)
         expect(loc("#hits a").first).to_have_attribute("href", href)

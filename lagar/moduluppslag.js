@@ -142,7 +142,8 @@
           }
           const source=id.startsWith('crd2027-')?'CRD 2027-01-11':
             id.startsWith('dcrd-')?'CRD 2026-07-11':'IRK · '+id.split('-')[0].toUpperCase();
-          return [label,source,irk+'#'+id];
+          const base=/^(dcrd|d529|d439|gdod|gpd|hval)-/.test(id)?crr:irk;
+          return [label,source,base+'#'+id];
         });
     }
   }

@@ -297,7 +297,7 @@
     ['ÖUP punkt 73 · Avdelning 5', 'Intern styrning och kontroll · Svenska', oup + '#sv-p73-2'],
     ['Artikel 178 i CRR', 'Fallissemang', crr + '#crr-178', 'definition default'],
     ['Artikel 143 i CRR', 'Tillstånd att använda IRK-metoden', crr + '#crr-143'],
-    ['Artikel 3 i 529/2014', 'Klassificering av ändringar', irk + '#d529-3', 'RTS'],
+    ['Artikel 3 i 529/2014', 'Klassificering av ändringar', crr + '#d529-3', 'RTS'],
     ['Rättsfrågor om IRK', 'Analys', irk + '#rattsfragor', 'temakartor'],
     ['Brister efter ett godkännande', 'IRK · Analys', irk + '#tema-brister', 'modellbrister'],
     ['Kapitalpåslag och modellbrister', 'IRK · Analys', irk + '#tema-kapital', 'kapitaltillägg'],
