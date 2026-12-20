@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-20. Sökning på ECB principer, ECB matris och ECB matris 178 öppnar de övergripande principerna eller granskningsmatrisen direkt från Bankrätt.
+
 - 2026-12-20. Sökningen `ECB kreditrisk` öppnar kreditriskkapitlets 319 punkter med hänvisningar, ämnesval och svenska tillsynskällor.
 
 - 2026-12-20. Startsidan söker på kapitel, punkt och utvalda ämnen i ECB:s vägledning om interna modeller. `ECB punkt 154` visar alla berörda kapitel. `ECB kreditrisk 154` öppnar punkten direkt och `ECB 154` öppnar som tidigare PDF-sidan.

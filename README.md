@@ -81,6 +81,7 @@ Det separata arkivet `lagar/fl.kallor.js` innehåller 51 författningskommentare
 
 ## Uppslag och källunderlag 2026-12-20
 
+- Sök på `ECB principer` för de 101 övergripande principerna. `ECB matris` jämför källor från både principer och kreditrisk. `ECB matris 178` utgår från artikel 178 i CRR.
 - Sök på `ECB kreditrisk` eller `ECB IRK` för att gå till översikten med 319 punkter. Där kan du filtrera på avsnitt, fotnoter, egna bedömningar och källfrågor.
 - I ECB-guiden öppnar `ECB kreditrisk 154` och `ECB 154 kreditrisk` samma punkt. Med `ECB punkt 154` väljer du mellan kreditrisk, marknadsrisk CRR2 och marknadsrisk CRR3. `ECB 154` och `ECB sida 154` öppnar PDF-sidan. Numreringen är kapitelvis och saknar punkterna 312–324 i kapitlet om kreditrisk.
 - Sök i guiden med `ECB PD calibration`, `ECB LGD downturn`, `ECB artikel 178`, `ECB försiktighetsmarginal` eller `ECB egna bedömningar`. Även `ECB PD-kalibrering`, `ECB MoC` och `ECB own assessments` fungerar.

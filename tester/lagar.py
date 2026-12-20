@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.20.post6"
+__version__ = "2026.12.20.post7"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -187,6 +187,10 @@ def check_ecb(page, crr):
         "ECB guide to internal models PDF-sida 154": ["p154"],
         "ECB sida 374": ["p374"],
         "ECB sida 375": [],
+        "ECB principer": ["find-principles"],
+        "ECB övergripande principer": ["find-principles"],
+        "ECB granskningsmatris": ["find-matrix"],
+        "ECB matris 178": ["find-matrix-178"],
         "ECB kreditrisk": ["find-credit"],
         "ECB credit risk": ["find-credit"],
         "ECB IRK": ["find-credit"],

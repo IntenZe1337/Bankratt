@@ -102,6 +102,9 @@
     ['counterparty','Motpartskreditrisk',125,/^(?:motpartskreditrisk|motpartsrisk|counterparty(?: credit risk)?)$/]
   ];
   const ecbTopics=[
+    ['principles','Övergripande principer · alla 101 punkter',/^(?:(?:allmanna|overgripande) )?principer$|^(?:overarching |general )?principles$/],
+    ['matrix','Granskningsmatris · ECB och rättskällorna',/^(?:(?:gransknings|kall)?matris(?:en)?|matrix)$/],
+    ['matrix-178','Granskningsmatris · CRR artikel 178',/^(?:granskningsmatris|matris|matrix) (?:crr )?(?:artikel )?178$/],
     ['credit','Kreditrisk · alla 319 punkter',/^(?:kreditrisk|credit risk|irk)$/],
     ['pd','Kalibrering av PD',/^(?:pd(?: calibration| kalibrering)?|kalibrering (?:av )?pd|calibration of pd)$/],
     ['lgd','LGD vid ekonomisk nedgång',
