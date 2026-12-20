@@ -92,14 +92,51 @@
     }
     return rows;
   }
+  // Juni 2026. Numreringen börjar om i varje kapitel. Kreditrisk hoppar från 311 till 325.
+  const ecbChapters=[
+    ['foreword','Förord',9,/^(?:forord|foreword)$/],
+    ['principles','Övergripande principer',101,/^(?:(?:(?:allmanna|overgripande) )?principer|(?:general )?principles)$/],
+    ['credit','Kreditrisk',335,/^(?:kreditrisk|credit(?: risk)?)$/],
+    ['market2','Marknadsrisk CRR2',191,/^(?:(?:marknadsrisk|market risk)(?: crr ?2)?|market2)$/],
+    ['market3','Marknadsrisk CRR3',184,/^(?:(?:marknadsrisk|market risk)(?: crr ?3)?|market3)$/],
+    ['counterparty','Motpartskreditrisk',125,/^(?:motpartskreditrisk|motpartsrisk|counterparty(?: credit risk)?)$/]
+  ];
+  const ecbTopics=[
+    ['pd','Kalibrering av PD',/^(?:pd(?: calibration| kalibrering)?|kalibrering (?:av )?pd|calibration of pd)$/],
+    ['lgd','LGD vid ekonomisk nedgång',
+      /^(?:lgd(?: (?:vid )?(?:downturn|lagkonjunktur|konjunkturnedgang|ekonomisk nedgang))?|(?:downturn|nedgangs) lgd)$/],
+    ['moc','Försiktighetsmarginal (MoC)',/^(?:moc|margins? of conservatism|forsiktighetsmarginal(?:er)?)$/],
+    ['178','Hänvisningar till artikel 178 i CRR',/^(?:crr )?(?:art\.?|artikel|article) 178(?: (?:i |of the )?crr)?$/],
+    ['own','Egna bedömningar',/^(?:egna bedomningar|own assessments?|ai(?: bedomningar)?)$/]
+  ];
+  function ecb(input,crr) {
+    const root=crr+'#ecb-', title='ECB guide to internal models';
+    if(!input) return [[title,'Juni 2026',root+'top']];
+    // Ett nummer utan kapitel eller ordet ”punkt” avser som tidigare PDF-sidan.
+    const page=input.match(/^(?:pdf[- ]?)?(?:sida|s\.|page)?\s*(\d+)$/);
+    if(page) {
+      const n=Number(page[1]);
+      return n>0 && n<=374 ? [[title,'PDF-sida '+n,root+'p'+n]] : [];
+    }
+    const q=input.normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/([a-z])[-–](?=[a-z])/g,'$1 ');
+    for(const [key,label,pattern] of ecbTopics) {
+      if(pattern.test(q)) return [[label,'Sök i '+title,root+'find-'+key]];
+    }
+    const ref=q.replace(/\b(?:punkt(?:en)?|p\.?|paragraph|para\.?)\s*(?=\d)/,'');
+    const first=ref.match(/^(\d+)(?: (?:i )?(.+))?$/);
+    const last=ref.match(/^(.+) (\d+)$/);
+    if(!first && !last) return;
+    const n=Number(first ? first[1] : last[2]);
+    const chapter=first ? first[2] : last[1];
+    return ecbChapters.filter(([key, , end, pattern])=>
+      (!chapter || pattern.test(chapter)) && n>=1 && n<=end &&
+      !(key==='credit' && n>311 && n<325)
+    ).map(([key,label])=>[label+' · punkt '+n,title,root+key+'-'+n]);
+  }
   function lookup(value,{irk,crr,oup,law}) {
     const q=value.trim().toLowerCase().replace(/\s+/g,' ');
-    const guide=q.match(/^ecb(?: guide to internal models)?(?: (?:pdf[- ]?)?(?:sida|s\.|page)?\s*(\d+))?$/);
-    if(guide) {
-      const n=Number(guide[1]);
-      if(guide[1] && (n<1||n>374))return [];
-      return [['ECB guide to internal models',n?'PDF-sida '+n:'Juni 2026',crr+'#ecb-'+(n?'p'+n:'top')]];
-    }
+    const guide=q.match(/^ecb(?: guide to internal models)?(?: (.+))?$/);
+    if(guide) return ecb(guide[1],crr);
     const pdf=q.match(/^(eba\/(?:gl|rep)\/\d{4}\/\d+)(?: (sv|en|svenska|engelska))? (?:s\.?|sid\.?|sida|page|pdf)\s*(\d+)$/);
     if(pdf) {
       const [,doc,lang,page]=pdf;

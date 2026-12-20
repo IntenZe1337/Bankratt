@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.20.post4"
+__version__ = "2026.12.20.post5"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -176,6 +176,65 @@ def check_portal_faq(page, click):
         "aa=>aa.every(a=>document.getElementById(a.hash.slice(1)))"
     )
     click('nav a[href="#rattskallor"]')
+
+
+def check_ecb(page, crr):
+    """PDF-sidor, kapitelbundna punkter och ämnen har skilda mål i ECB-guiden."""
+    links = page.locator("#hits a")
+    targets = {
+        "ECB": ["top"],
+        "ECB 154": ["p154"],
+        "ECB guide to internal models PDF-sida 154": ["p154"],
+        "ECB sida 374": ["p374"],
+        "ECB sida 375": [],
+        "ECB kreditrisk 154": ["credit-154"],
+        "ecb  154  KREDITRISK": ["credit-154"],
+        "ECB kreditrisk punkt 311": ["credit-311"],
+        "ECB kreditrisk 312": [],
+        "ECB punkt 324": [],
+        "ECB punkt 325": ["credit-325"],
+        "ECB credit risk 335": ["credit-335"],
+        "ECB punkt 336": [],
+        "ECB punkt 0": [],
+        "ECB förord 9": ["foreword-9"],
+        "ECB principer 101": ["principles-101"],
+        "ECB motpartskreditrisk 125": ["counterparty-125"],
+        "ECB marknadsrisk 184": ["market2-184", "market3-184"],
+        "ECB marknadsrisk 185": ["market2-185"],
+        "ECB marknadsrisk CRR3 185": [],
+        "ECB punkt 191 marknadsrisk CRR2": ["market2-191"],
+        "ECB punkt 154": ["credit-154", "market2-154", "market3-154"],
+        "ECB PD calibration": ["find-pd"],
+        "ECB PD-kalibrering": ["find-pd"],
+        "ECB PD": ["find-pd"],
+        "ECB artikel 178": ["find-178"],
+        "ECB Article 178 CRR": ["find-178"],
+        "ECB artikel 154": [],
+        "ECB LGD downturn": ["find-lgd"],
+        "ECB downturn LGD": ["find-lgd"],
+        "ECB LGD vid ekonomisk nedgång": ["find-lgd"],
+        "ECB LGD": ["find-lgd"],
+        "ECB försiktighetsmarginal": ["find-moc"],
+        "ECB margin of conservatism": ["find-moc"],
+        "ECB MoC": ["find-moc"],
+        "ECB egna bedömningar": ["find-own"],
+        "ECB own assessments": ["find-own"],
+        "ECB AI": ["find-own"],
+        "ECB AI-bedömningar": ["find-own"],
+    }
+    for query, suffixes in targets.items():
+        page.fill("#q", query)
+        actual = links.evaluate_all("aa=>aa.map(a=>a.href)")
+        assert actual == [crr + "#ecb-" + s for s in suffixes], (query, actual)
+    page.fill("#q", "ECB punkt 154")
+    page.press("#q", "Enter")
+    expect(links.first).to_be_focused()
+    expect(links.locator("strong")).to_have_text([
+        "Kreditrisk · punkt 154",
+        "Marknadsrisk CRR2 · punkt 154",
+        "Marknadsrisk CRR3 · punkt 154",
+    ])
+    page.keyboard.press("Escape")
 
 
 def check_faq(page, click):
@@ -353,6 +412,7 @@ def run(browser, url, width):
     assert not loc(".pending a,.upcoming a,.pending button,.upcoming button").count()
     assert loc(".books:not(.manuals) .book li a").count() == 31
     assert loc(".manuals .book li a").count() == 34
+    check_ecb(page, crr)
     checked = {
         "FAQ": ["#faq"],
         "Vanliga frågor": ["#faq"],
@@ -380,8 +440,6 @@ def run(browser, url, width):
         "2021/598 bilaga IV": ["#d598-bil4"],
         "2016/100 artikel 13": ["#i100-13"],
         "183/2014 4": ["#d183-4"],
-        "ECB sida 374": ["#ecb-p374"],
-        "ECB sida 375": [],
         "13:3": ["#lbf/K13P3"],
         "tillsynslagen": ["#tillsynslagen"],
         "tillsynslagen 5:2": ["#K5P2~comment"],

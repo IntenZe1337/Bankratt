@@ -79,7 +79,10 @@ Registret är en daterad kopia. Kontrollera båda uttagen, de tre detaljsidorna 
 
 Det separata arkivet `lagar/fl.kallor.js` innehåller 51 författningskommentarer ur prop. 2016/17:180, 2018/19:162 och 2024/25:141. Kontrollera utdrag, sidnummer och kopplingar mot originalen vid en ny import. [Förarbetsförteckningen](lagar.html#fl/forarbeten) länkar även till betänkanden och riksdagsskrivelser.
 
-## Uppslag och källunderlag 2026-12-19
+## Uppslag och källunderlag 2026-12-20
+
+- I ECB-guiden öppnar `ECB kreditrisk 154` och `ECB 154 kreditrisk` samma punkt. Med `ECB punkt 154` väljer du mellan kreditrisk, marknadsrisk CRR2 och marknadsrisk CRR3. `ECB 154` och `ECB sida 154` öppnar PDF-sidan. Numreringen är kapitelvis och saknar punkterna 312–324 i kapitlet om kreditrisk.
+- Sök i guiden med `ECB PD calibration`, `ECB LGD downturn`, `ECB artikel 178`, `ECB försiktighetsmarginal` eller `ECB egna bedömningar`. Även `ECB PD-kalibrering`, `ECB MoC` och `ECB own assessments` fungerar.
 
 - Prova även `ECB sida 374`, `2021/598 bilaga IV`, `183/2014 4`, `2016/100 artikel 13` och `EBA/GL/2020/05 punkt 47`. Sidhänvisningen avser den fysiska sidan i ECB:s engelska original från juni 2026. Hela guiden finns i läsaren och i offlinefilen.
 - Sök efter `LBF 2027-01-11 2:3 1 st.`, `tillsynslagen 2027-01-11 6:1 1 st. 6 p.`, `CRR 2024-07-09 181.1`, `CRD 2027-01-11 104a.1` eller `EBA/GL/2026/05 EN s. 25`. Fysisk PDF-sida är en separat ingång. Samma sidnummer i två dokument garanterar ingen språkparning.
