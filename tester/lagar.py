@@ -9,7 +9,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.20.post3"
+__version__ = "2026.12.20.post4"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -305,7 +305,7 @@ def run(browser, url, width):
     assert page.evaluate("""() => [...document.links].every(a =>
       !a.pathname.endsWith('/crr-rts-lasare/') ||
       (new URL(a.href).searchParams.get('portal') === 'bankratt') ===
-        /^#(crr|dcrd|d529|d439|gdod|gpd|hval)-/.test(a.hash))""")
+        /^#(crr|dcrd|d529|d439|gdod|gpd|hval|gdt|d171|d930|d598|d183|i100|ecb|gcrm)-/.test(a.hash))""")
     for selector in ("[data-module=oup]", "#riktlinjer-oup + a", "#oup .related a"):
         expect(loc(selector).first).to_have_attribute("href", guidelines)
     expect(loc("#oup h3 a")).to_have_attribute("href", "#oup-delar")
@@ -375,6 +375,13 @@ def run(browser, url, width):
         "SFS 2004:297": ["#lbf"],
         "575/2013": ["#crr-top"],
         "EBA/GL/2017/16": ["#gpd-top"],
+        "EBA/GL/2020/05 punkt 47": ["#gcrm-47"],
+        "EBA/GL/2020/05 punkt 48": [],
+        "2021/598 bilaga IV": ["#d598-bil4"],
+        "2016/100 artikel 13": ["#i100-13"],
+        "183/2014 4": ["#d183-4"],
+        "ECB sida 374": ["#ecb-p374"],
+        "ECB sida 375": [],
         "13:3": ["#lbf/K13P3"],
         "tillsynslagen": ["#tillsynslagen"],
         "tillsynslagen 5:2": ["#K5P2~comment"],

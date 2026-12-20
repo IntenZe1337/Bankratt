@@ -22,8 +22,19 @@
     for (const alias of aliases) add(points,lang+' '+norm(alias),item);
     if (id.includes('-h-p') && point.includes(' · ')) add(points,lang+' '+norm(point.split(' · ')[0]),item);
   }
+  // Nya dokument indexeras på de enheter som finns i respektive utgåva.
+  for (const [prefix,code,units,recitals] of [
+    ['d598','2021/598',7,12],['d183','183/2014',7,15],
+    ['i100','2016/100',14,16],['gcrm','EBA/GL/2020/05',47,0]
+  ]) {
+    const index=(name,num)=>add(eu,norm(code+name),[code+name,prefix+'-'+num]);
+    index('','top');
+    for(let n=1;n<=units;n++) index(' '+n,n);
+    for(let n=1;n<=recitals;n++) index(' skäl '+n,'s'+n);
+    if(prefix==='d598') ['I','II','III','IV'].forEach((nr,i)=>index(' bilaga '+nr,'bil'+(i+1)));
+  }
   const ids = new Set(data?.law);
-  const euName = /^(crr|crd|575\/2013|2013\/36\/eu|529\/2014|2022\/439|2018\/171|2021\/930|eba\/(?:gl|rep)\/\d{4}\/\d+)(?:\s+|$)/;
+  const euName = /^(crr|crd|575\/2013|2013\/36\/eu|529\/2014|2022\/439|2018\/171|2021\/930|183\/2014|2016\/100|2021\/598|eba\/(?:gl|rep)\/\d{4}\/\d+)(?:\s+|$)/;
   const clean = q => q.replace(/^(?:rts |(?:delegerad )?(?:förordning|direktiv) (?:\(eu\) )?(?:nr )?)/,'');
   function euro(q) {
     q=clean(q);
@@ -83,6 +94,12 @@
   }
   function lookup(value,{irk,crr,oup,law}) {
     const q=value.trim().toLowerCase().replace(/\s+/g,' ');
+    const guide=q.match(/^ecb(?: guide to internal models)?(?: (?:pdf[- ]?)?(?:sida|s\.|page)?\s*(\d+))?$/);
+    if(guide) {
+      const n=Number(guide[1]);
+      if(guide[1] && (n<1||n>374))return [];
+      return [['ECB guide to internal models',n?'PDF-sida '+n:'Juni 2026',crr+'#ecb-'+(n?'p'+n:'top')]];
+    }
     const pdf=q.match(/^(eba\/(?:gl|rep)\/\d{4}\/\d+)(?: (sv|en|svenska|engelska))? (?:s\.?|sid\.?|sida|page|pdf)\s*(\d+)$/);
     if(pdf) {
       const [,doc,lang,page]=pdf;
@@ -142,7 +159,7 @@
           }
           const source=id.startsWith('crd2027-')?'CRD 2027-01-11':
             id.startsWith('dcrd-')?'CRD 2026-07-11':'IRK · '+id.split('-')[0].toUpperCase();
-          const base=/^(dcrd|d529|d439|gdod|gpd|hval)-/.test(id)?crr:irk;
+          const base=/^(dcrd|d529|d439|gdod|gpd|hval|gdt|d171|d930|d598|d183|i100|ecb|gcrm)-/.test(id)?crr:irk;
           return [label,source,base+'#'+id];
         });
     }

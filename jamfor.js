@@ -10,7 +10,7 @@
       rad:/^\d{1,5}$/,d:/^\d{4}-?\d\d-?\d\d$/,compareDay:/^1$/,w:/^\d{8}$/,c:/^\d{8}$/,
       b:/^[a-z][a-z0-9]+-[a-zA-Z0-9_.-]+$/
     };
-    if (url.pathname===paths[1] && /^#(crr|dcrd|d529|d439|gdod|gpd|hval)-/.test(url.hash)) allowed.portal=/^bankratt$/;
+    if (url.pathname===paths[1] && /^#(crr|dcrd|d529|d439|gdod|gpd|hval|gdt|d171|d930|d598|d183|i100|ecb|gcrm)-/.test(url.hash)) allowed.portal=/^bankratt$/;
     if(url.origin!==location.origin || url.username || url.password || !paths.includes(url.pathname) ||
        !/^#[a-zA-Z0-9!._@~:\/-]+$|^$/.test(url.hash) ||
        [...url.searchParams].some(([k,v])=>!Object.hasOwn(allowed,k)||!allowed[k].test(v)||url.searchParams.getAll(k).length!==1))
@@ -21,7 +21,7 @@
     const res=await fetch('./index.html');
     if(!res.ok) throw Error('Katalogen är inte tillgänglig.');
     const dom=new DOMParser().parseFromString(await res.text(),'text/html');
-    const catalog=[...dom.querySelectorAll('.catalog a.source')].map(a=>[
+    const catalog=[...dom.querySelectorAll('.catalog a.source:not(#irk-kallor a)')].map(a=>[
       a.getAttribute('aria-label') || a.textContent.trim(), checked(a.getAttribute('href'))
     ]);
     const choices=[...document.querySelectorAll('select')];

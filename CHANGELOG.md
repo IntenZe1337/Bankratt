@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-20. IRK-katalogen har fått åtta ingångar med sökning och jämförelse. Hela ECB:s guide om interna modeller, EBA/GL/2020/05 och tre EU-förordningar finns nu i läsaren. Tre befintliga källor kan öppnas direkt från Bankrätt. FAQ och kompletterande länkar skiljer regler och beslut från tillsynsvägledning, frågesvar och förslag.
+
 - 2026-12-20. Parallelluppställningar har egna ingångar för LBF, tillsynslagen och förvaltningslagen samt en samlad vy.
 
 - 2026-12-20. Tillsynslagen och tillsynsförordningen har egna ingångar med Bankrätts meny. Även sökning, jämförelse, ämneslänkar och läroböcker leder dit. IRK-läsaren finns kvar med samma CRR-innehåll och en egen startsida.

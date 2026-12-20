@@ -118,13 +118,13 @@ main{flex:1}
  .entries h3 span{display:block;padding:0;border:0;margin-top:3px}
  .source strong{font-size:.95rem}
 }
-/* Håll rubrikerna i samma höjd även när källnamnen radbryts. */
-@supports (grid-template-rows:subgrid){
- @media(min-width:746px){
-  .catalog>div{display:grid;grid-template-rows:subgrid;grid-row:span 4}
-  #forarbeten,#riktlinjer{grid-row:span 2}
- }
-}
+/* Kolumnerna har olika många källgrupper. Låt öppna detaljer växa i egen kolumn. */
+.catalog{align-items:start}
+#irk-kallor details+details{border-top:1px solid var(--line)}
+#irk-kallor summary{cursor:pointer;font-weight:650;padding:13px 0;color:var(--accent)}
+#irk-kallor details p{line-height:1.55;color:var(--muted);font-size:.96rem;margin:0 0 7px}
+#irk-kallor .entries{padding:0 0 8px 14px}
+#irk-kallor .source:after{content:'↗';height:auto;width:auto;border:0;transform:none;color:var(--accent)}
 .book li strong{font-size:.97rem;font-weight:650;line-height:1.4}
 .upcoming{display:flex;align-items:baseline;gap:16px;margin-top:22px;padding:0 2px;color:var(--muted);font-size:.88rem}
 .upcoming .status{flex:none}
