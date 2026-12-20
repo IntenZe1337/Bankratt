@@ -102,6 +102,7 @@
     ['counterparty','Motpartskreditrisk',125,/^(?:motpartskreditrisk|motpartsrisk|counterparty(?: credit risk)?)$/]
   ];
   const ecbTopics=[
+    ['credit','Kreditrisk · alla 319 punkter',/^(?:kreditrisk|credit risk|irk)$/],
     ['pd','Kalibrering av PD',/^(?:pd(?: calibration| kalibrering)?|kalibrering (?:av )?pd|calibration of pd)$/],
     ['lgd','LGD vid ekonomisk nedgång',
       /^(?:lgd(?: (?:vid )?(?:downturn|lagkonjunktur|konjunkturnedgang|ekonomisk nedgang))?|(?:downturn|nedgangs) lgd)$/],

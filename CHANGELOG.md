@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-20. Sökningen `ECB kreditrisk` öppnar kreditriskkapitlets 319 punkter med hänvisningar, ämnesval och svenska tillsynskällor.
+
 - 2026-12-20. Startsidan söker på kapitel, punkt och utvalda ämnen i ECB:s vägledning om interna modeller. `ECB punkt 154` visar alla berörda kapitel. `ECB kreditrisk 154` öppnar punkten direkt och `ECB 154` öppnar som tidigare PDF-sidan.
 
 - 2026-12-20. IRK-katalogen har fått åtta ingångar med sökning och jämförelse. Hela ECB:s guide om interna modeller, EBA/GL/2020/05 och tre EU-förordningar finns nu i läsaren. Tre befintliga källor kan öppnas direkt från Bankrätt. FAQ och kompletterande länkar skiljer regler och beslut från tillsynsvägledning, frågesvar och förslag.
