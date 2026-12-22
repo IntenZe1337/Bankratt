@@ -70,7 +70,7 @@
   function supervision(input,law) {
     const split=input.match(/^(?:(\d{4}-\d\d-\d\d) )?(\d+\s*[a-z]?)\s*(?:kap\.?|:|\.)\s*(\d+(?:\s*[a-z](?!\w))?)\s*§?(?:\s+(.+))?$/);
     if(!split || (!split[1]&&!split[4])) return;
-    const day=split[1]||'2026-12-18';
+    const day=split[1]||window.bankrattIdag();
     if (Number.isNaN(Date.parse(day)) || new Date(day).toISOString().slice(0,10)!==day) return [];
     const key=('K'+split[2]+'P'+split[3]).replace(/\s/g,'');
     const versions=data?.units?.[key]||[];

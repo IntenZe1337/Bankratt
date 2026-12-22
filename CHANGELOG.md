@@ -68,6 +68,8 @@
 
 ### Rättat
 
+- 2026-12-22. Sökning på stycken, punkter och led i tillsynslagen öppnar dagens lydelse. Tidigare användes alltid lydelsen den 18 december 2026. Anges ett datum i sökningen gäller det som förut.
+
 - 2026-12-22. Lagläsaren och sökningen öppnar den lydelse av LBF som gäller i dag. Tidigare visades alltid lydelsen den 18 december 2026, även efter kommande ikraftträdanden. Äldre daterade länkar fungerar som förut och leder vidare till gällande lydelse.
 
 - 2026-12-22. Citat som sparades före den senaste kontrollen av LBF kan fortfarande återläsas.

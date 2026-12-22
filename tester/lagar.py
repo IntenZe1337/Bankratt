@@ -5,12 +5,13 @@ import functools
 import http.server
 import json
 from pathlib import Path
+import re
 import sys
 import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.22"
+__version__ = "2026.12.22.post1"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -861,6 +862,20 @@ def current_edition(browser, url):
         page.goto(url)
         page.fill("#q", "LBF 15:17 2 st.")
         expect(page.locator("#hits a")).to_have_count(hits)
+        # Tillsynslagen har egna brytdatum. Nya paragrafer ska hittas när de gäller.
+        page.fill("#q", "tillsynslagen 6:1 1 st.")
+        expect(page.locator("#hits a")).to_have_attribute(
+            "href",
+            "https://intenze1337.github.io/tillsynslagen-lasare/?lydelse="
+            + now[:10]
+            + "&rad=1#K6P1",
+        )
+        page.fill("#q", "tillsynslagen 5 b:1 1 st.")
+        expect(page.locator("#hits a")).to_have_count(int(now >= "2027-01-11"))
+        page.fill("#q", "tillsynslagen 2026-12-18 6:1 1 st.")
+        expect(page.locator("#hits a")).to_have_attribute(
+            "href", re.compile(r"\?lydelse=2026-12-18&rad=1#K6P1$")
+        )
         context.close()
     page = browser.new_page(viewport=dict(width=1300, height=900))
     page.goto(url + "lagar.html#lbf/forarbeten:K12P8d:S2026-2211")
