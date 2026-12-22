@@ -7,10 +7,10 @@ import json
 from pathlib import Path
 import re
 
-__version__ = "2026.12.19.post1"
+__version__ = "2026.12.22"
 
 ROOT = Path(__file__).resolve().parents[1]
-PORTAL = "https://intenze1337.github.io/Bankratt/"
+PORTAL = "https://intenze1337.github.io/bankrattsportalen/"
 
 
 def read(name):
