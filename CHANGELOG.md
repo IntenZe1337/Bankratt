@@ -44,6 +44,8 @@
 
 ### Ändrat
 
+- 2026-12-23. Texten om banker utanför EES under Tillstånd stämmer både före och efter den 11 januari 2027. Den anger när filialtillstånd krävs, de viktigaste undantagen och vad som gäller för äldre filialtillstånd. Länken till 4 kap. 4–6 §§ LBF visar lydelsen före upphävandet.
+
 - 2026-12-22. GitHub-repot heter nu `bankrattsportalen` och portalen ligger på https://intenze1337.github.io/bankrattsportalen/. GitHub Pages omdirigerar inte den tidigare adressen, så egna bokmärken till `/Bankratt/` behöver bytas. Sparade citat, anteckningar och studieframsteg finns kvar i webbläsaren.
 
 - 2026-12-20. Rättsakterna och vägledningen på startsidan öppnas med LBF:s läsfärger och typografi. Länkarna till CRD, 529/2014, 2022/439 och EBA-texterna följer samma läsvy i sökning och jämförelse. IRK har kvar sin separata ingång.

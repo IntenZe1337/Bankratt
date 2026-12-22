@@ -419,7 +419,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 26px;margin-top:auto;colo
  .deal .measurement{font-size:.875rem}
 }
 
-.permits :is(p,.date-note) a[href^="lagar"]{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.permits :is(p,.date-note) a:is([href^="lagar"],[href^="https:"]){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 
 #versions a,#versions label{display:inline-block;padding:6px 6px 6px 0}
 #versions select{font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);padding:5px}

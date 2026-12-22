@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / "verktyg"))
 import bevaka  # noqa: E402
 import foreskrifter  # noqa: E402
 
-__version__ = "2026.12.23"
+__version__ = "2026.12.23.post1"
 
 
 def load(slug):
@@ -109,6 +109,36 @@ class LawText(unittest.TestCase):
         doc = BeautifulSoup("<p>Ändrad: t.o.m. SFS 2027:5</p>", "html.parser")
         self.assertIsNone(bevaka.compare_version(doc, "2027:5"))
         self.assertIn("SFS 2027:5", bevaka.compare_version(doc, "2026:2211"))
+
+
+class PortalLinks(unittest.TestCase):
+    def test_undated_links_never_lead_to_repealed_law(self):
+        """Odaterade länkar öppnar dagens lydelse. Den måste finnas alla kända dagar."""
+        found = 0
+        for path in [ROOT / "index.html", *ROOT.glob("*.js")]:
+            code = path.read_text(encoding="utf-8")
+            links = re.findall(r"lagar\.html#(lbf|fl)/(K?\w*P\d+[a-z]?)(?![\w@])", code)
+            links += [
+                (slug, (f"K{chapter}" if chapter else "") + "P" + number)
+                for slug, chapter, number in re.findall(
+                    r"'(lbf|fl):(?:(\d+[a-z]?):)?(\d+[a-z]?)'", code
+                )
+            ]
+            for slug, key in links:
+                rows = [row for row in load(slug)["rows"] if row["id"] == key]
+                days = {row.get("from", "") for row in rows}
+                days |= {row["until"] for row in rows if "until" in row}
+                self.assertTrue(rows, (path.name, key))
+                for day in days:
+                    active = [
+                        row
+                        for row in rows
+                        if row.get("from", "") <= day < row.get("until", "9999")
+                        and not row.get("status")
+                    ]
+                    self.assertTrue(active, (path.name, key, day))
+                found += 1
+        self.assertGreater(found, 40)
 
 
 class Regulations(unittest.TestCase):
