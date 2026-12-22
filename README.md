@@ -142,6 +142,20 @@ Nya svenska lagar ska kunna läggas till direkt i Bankrätt. Samma sida, söknin
 - Läsaren byter lydelse vid midnatt svensk tid. Daterade länkar behåller sin lydelse och får en länk till den gällande. Sparade bokmärken och anteckningar flyttas inte. De finns kvar under **Sparat**.
 - En ny ändring kräver också en post i `lagar/lbf.kallor.js` med SFS-utdrag, förarbeten och uppdaterade antal. Kontrollsumman där ska vara densamma som i `lagar/lbf.js`. Annars stängs arkivet av i läsaren.
 
+### Källbevakning och tester
+
+Arbetsflödet [Källkontroll](https://github.com/IntenZe1337/bankrattsportalen/actions/workflows/kallkontroll.yml) körs varje morgon och när lagdata eller kontrollskripten ändras. Det kör `python verktyg/bevaka.py`, som jämför
+
+- lagtexten i LBF och FL med Regeringskansliets och riksdagens text, var för sig,
+- ändringsregistret med Regeringskansliets, så att nya SFS-nummer upptäcks,
+- FFFS-registret med FI:s uttag för Bank och kredit och de tre originaltrycken i `EXTRA`.
+
+Vid en avvikelse blir körningen röd, och sammanfattningen anger källa och paragraf eller nummer. Inga filer ändras. Källfel prövas om efter två och tio minuter. Beslutade ändringar som redan finns i portalen godtas i källans text från och med ikraftträdandet, men inte tidigare. `importera.py --check` kräver däremot exakt samma text som vid importen och kan därför avvika efter ett ikraftträdande.
+
+Nya lagar i `verktyg/*.lag.json` bevakas automatiskt. Förarbeten, EU-rätt och EBA:s riktlinjer ingår inte. Tillsynslagen bevakas i [sitt eget kodförråd](https://github.com/IntenZe1337/tillsynslagen-lasare/actions/workflows/kallkontroll.yml). GitHub pausar schemalagda körningar i publika kodförråd efter 60 dagar utan aktivitet. De slås på igen under Actions.
+
+Arbetsflödet [Tester](https://github.com/IntenZe1337/bankrattsportalen/actions/workflows/tester.yml) kör läsarens och läroböckernas prov i Chrome, Chromium och WebKit samt `python tester/bevakning.py`, som prövar bevakningens regler utan nät. Lokalt kan en webbläsare väljas med `--motor`, till exempel `python tester/lagar.py --motor chrome`. Beroenden finns i `verktyg/requirements.txt` och `tester/requirements.txt`.
+
 ### Lägga till en lag
 
 1. Kontrollera ansvarig utgivares fulltext, ändringsregister, kommande lydelser och ankare. Skapa en fil med suffixet `.lag.json` i `verktyg` med samma fält som för LBF. Ange en stabil unik nyckel, en verifierad grunddag, källa, antal kapitel och antal textposter inklusive dubbla lydelser och övergångsbestämmelser. Granska ord som delats vid radslut. Lägg bara in kontrollerade länkar.

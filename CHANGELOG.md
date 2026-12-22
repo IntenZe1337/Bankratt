@@ -4,6 +4,10 @@
 
 ### Tillagt
 
+- 2026-12-23. Daglig källkontroll i GitHub Actions för LBF, FL och FFFS. Den larmar vid nya ändringsförfattningar och ändrad text, men ändrar inga filer.
+
+- 2026-12-23. Läsarens och läroböckernas tester körs i Chrome, Chromium och WebKit vid varje kodändring på main.
+
 - 2026-12-22. LBF omfattar SFS 2026:2211, som ändrar 12 kap. 8 d § från den 1 januari 2027. SFS-utdrag, betänkande, riksdagsskrivelse och propositionens gemensamma kommentar finns i historiken.
 
 - 2026-12-20. Sökning på ECB principer, ECB matris och ECB matris 178 öppnar de övergripande principerna eller granskningsmatrisen direkt från Bankrätt.
@@ -67,6 +71,8 @@
 - LBF har samma typsnitt, textstorlek, radavstånd, radlängd och bakgrundsfärger som tillsynslagen i ljust och mörkt läge. Det gäller även när två lydelser visas intill varandra.
 
 ### Rättat
+
+- 2026-12-23. `foreskrifter.py --check` anger vilka poster som avviker och larmar inte när en känd föreskrift träder i kraft.
 
 - 2026-12-22. Sökning på stycken, punkter och led i tillsynslagen öppnar dagens lydelse. Tidigare användes alltid lydelsen den 18 december 2026. Anges ett datum i sökningen gäller det som förut.
 

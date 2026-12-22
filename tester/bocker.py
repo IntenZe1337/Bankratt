@@ -1,15 +1,15 @@
 """Interaktiva läroböcker. Kör från projektroten, valfritt med portalens URL."""
 
+import argparse
 import functools
 from pathlib import Path
-import sys
 import threading
 
 from playwright.sync_api import expect, sync_playwright
 
 from lagar import Handler, TestServer
 
-__version__ = "2026.12.20.post1"
+__version__ = "2026.12.23"
 
 
 def width_ok(page):
@@ -338,8 +338,14 @@ def run(browser, url, mobile):
 
 if __name__ == "__main__":
     server = None
-    if len(sys.argv) > 1:
-        root = sys.argv[1]
+    cli = argparse.ArgumentParser()
+    cli.add_argument("url", nargs="?", help="Publicerad rotadress")
+    cli.add_argument(
+        "--motor", choices=("chromium", "webkit"), help="Kör en webbläsare"
+    )
+    args = cli.parse_args()
+    if args.url:
+        root = args.url
     else:
         server = TestServer(
             ("127.0.0.1", 0),
@@ -351,6 +357,8 @@ if __name__ == "__main__":
         root = "http://127.0.0.1:" + str(server.server_port) + "/"
     with sync_playwright() as pw:
         for engine in (pw.chromium, pw.webkit):
+            if args.motor and engine.name != args.motor:
+                continue
             client = engine.launch()
             run(client, root, engine == pw.webkit)
             client.close()

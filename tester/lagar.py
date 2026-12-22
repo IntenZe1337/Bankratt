@@ -1,17 +1,17 @@
 """Kör från repots rot med lokal HTTP-server eller angiven rotadress."""
 
+import argparse
 from datetime import datetime
 import functools
 import http.server
 import json
 from pathlib import Path
 import re
-import sys
 import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.22.post1"
+__version__ = "2026.12.23"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -1136,8 +1136,12 @@ def administration(browser, url):
 
 if __name__ == "__main__":
     server = None
-    if len(sys.argv) > 1:
-        root = sys.argv[1]
+    cli = argparse.ArgumentParser()
+    cli.add_argument("url", nargs="?", help="Publicerad rotadress")
+    cli.add_argument("--motor", choices=("chrome", "webkit"), help="Kör en webbläsare")
+    args = cli.parse_args()
+    if args.url:
+        root = args.url
     else:
         server = TestServer(
             ("127.0.0.1", 0),
@@ -1148,7 +1152,7 @@ if __name__ == "__main__":
         threading.Thread(target=server.serve_forever, daemon=True).start()
         root = "http://127.0.0.1:" + str(server.server_port) + "/"
     with sync_playwright() as pw:
-        for engine in ("chrome", "webkit"):
+        for engine in (args.motor,) if args.motor else ("chrome", "webkit"):
             b = (
                 pw.chromium.launch(channel="chrome")
                 if engine == "chrome"

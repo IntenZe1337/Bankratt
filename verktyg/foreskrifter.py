@@ -13,7 +13,7 @@ from uuid import uuid4
 import requests
 from bs4 import BeautifulSoup
 
-__version__ = "2026.12.19.post1"
+__version__ = "2026.12.23"
 
 OUT = Path(__file__).resolve().parents[1] / "foreskrifter-data.js"
 HOST = "https://www.fi.se"
@@ -149,7 +149,7 @@ def save(path, raw):
         temp.unlink(missing_ok=True)
 
 
-def supplement(rows, cache, day):
+def supplement(rows, cache, day, fetch):
     bases = {r["id"]: r for r in rows if r["series"] == "FFFS"}
     for key, (start, page, old, digest) in EXTRA.items():
         number = key.replace(":", "")
@@ -210,7 +210,7 @@ def supplement(rows, cache, day):
         print(f"FFFS {key}, ikraftträdande {start} enligt originaltryck s. {page}")
 
 
-def collect(cache, day):
+def collect(cache, day, fetch=fetch):
     rows = []
     for status, url in SOURCES.items():
         page = cache / f"{status}.html"
@@ -219,12 +219,44 @@ def collect(cache, day):
         save(page, raw)
         print(f"Bank och kredit ({status}), {len(result)} bekräftade träffar")
         rows.extend(result)
-    supplement(rows, cache, day.isoformat())
+    supplement(rows, cache, day.isoformat(), fetch)
     keys = {(row["series"], row["id"]) for row in rows}
     links = {row["url"] for row in rows}
     if len(keys) != len(rows) or len(links) != len(rows):
         raise ValueError("Samma författning eller webbadress förekommer flera gånger")
     return rows
+
+
+def compare(rows, day):
+    """Beskriv skillnader mot det sparade registret.
+
+    Webbsidan räknar själv fram status vid kända ikraftträdanden. Gör likadant här,
+    så att bara verkliga registerändringar rapporteras.
+    """
+    saved = json.loads(OUT.read_text("utf8").removeprefix(PREFIX).removesuffix(";\n"))
+    old = {}
+    for row in saved["rows"]:
+        if row["status"] == "upcoming" and day >= row["effective"]:
+            row["status"] = "active"
+        if day >= row.get("repealedOn", "9999"):
+            row["status"] = "repealed"
+        old[row["series"] + " " + row["id"]] = row
+    new = {row["series"] + " " + row["id"]: row for row in rows}
+    result = [
+        f"Ny post hos FI: {k}, {new[k]['title']}" for k in new.keys() - old.keys()
+    ]
+    result += [f"Posten saknas hos FI: {k}" for k in old.keys() - new.keys()]
+    for key in new.keys() & old.keys():
+        fields = sorted(new[key].keys() | old[key].keys())
+        result += [
+            f"{key}, {field}: portalen har {old[key].get(field)!r}, "
+            f"FI har {new[key].get(field)!r}"
+            for field in fields
+            if old[key].get(field) != new[key].get(field)
+        ]
+    if saved["sources"] != SOURCES:
+        result.append("Källadresserna i registret avviker")
+    return sorted(result)
 
 
 def main():
@@ -256,17 +288,12 @@ def main():
         parser.error("Ofullständigt äldre uttag. Välj en ny katalog.")
     rows = collect(cache, day)
     if args.check:
-        # Jämför innehållet även när kontrollen görs efter publiceringsdagen.
-        old = OUT.read_text("utf8")
-        saved = json.loads(old.removeprefix(PREFIX).removesuffix(";\n"))
-        day = date.fromisoformat(saved["checked"])
+        if faults := compare(rows, day.isoformat()):
+            raise SystemExit("\n".join(["FI:s register avviker", *faults]))
+        return
     data = {"checked": day.isoformat(), "sources": SOURCES, "rows": rows}
     code = PREFIX + json.dumps(data, ensure_ascii=False, indent=1) + ";\n"
-    if args.check:
-        if old != code:
-            raise SystemExit("FI:s sökresultat avviker från foreskrifter-data.js")
-    else:
-        save(OUT, code.encode("utf8"))
+    save(OUT, code.encode("utf8"))
 
 
 if __name__ == "__main__":
