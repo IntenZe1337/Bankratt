@@ -1,5 +1,6 @@
 """Kör från repots rot med lokal HTTP-server eller angiven rotadress."""
 
+from datetime import datetime
 import functools
 import http.server
 import json
@@ -9,7 +10,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.20.post7"
+__version__ = "2026.12.22"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -95,6 +96,20 @@ def check_quotes(page, click):
     expect(loc("#detail")).to_contain_text("1 återlästa")
     assert stored() == current
     click("#dismiss")
+    # Ett citat från ett tidigare underlag godtas om lagen känner till ändringen.
+    for act, accepted in (("2026:1080", True), ("2099:1", False)):
+        page.evaluate("k=>localStorage.removeItem(k)", key)
+        earlier = source.replace("underlag t.o.m. 2026:2211", "underlag t.o.m. " + act)
+        assert earlier != source
+        restore(dict(old, id=identity, quote=dict(old["quote"], source=earlier)))
+        if accepted:
+            expect(loc("#detail")).to_contain_text("1 återlästa")
+            assert stored() == current
+        else:
+            expect(loc("#modalHeading")).to_have_text("Återläsning avbruten")
+            assert stored() is None
+        click("#dismiss")
+    page.evaluate("([k,v])=>localStorage.setItem(k,JSON.stringify(v))", [key, current])
 
 
 def check_columns(page, click, width):
@@ -328,6 +343,8 @@ def run(browser, url, width):
         has_touch=width < 600,
         color_scheme="light",
     )
+    # Dagens datum styr vilken lydelse som öppnas. Håll provet oberoende av klockan.
+    context.clock.set_fixed_time(datetime.fromisoformat("2026-12-22T12:00:00+01:00"))
     page = context.new_page()
     page.set_default_timeout(6500)
     errors = []
@@ -653,7 +670,7 @@ def run(browser, url, width):
         click('dialog button:text-is("Ändringar")')
     else:
         click("#changes")
-    assert loc("#detail .options button").count() == 10
+    assert loc("#detail .options button").count() == 11
     click('dialog button:has-text("6 b kap. 16 §")')
     chosen("K6bP16")
     if width < 746:
@@ -689,7 +706,7 @@ def run(browser, url, width):
     page.goto(url + "lagar.html#lbf/forarbeten")
     expect(loc("dialog")).to_be_visible()
     expect(loc("#detail")).not_to_contain_text("Urval, kontrollera alltid PDF")
-    assert loc(".sourceblock").count() == 88
+    assert loc(".sourceblock").count() == 89
     page.fill("#detail input", "2025/26:253")
     assert loc(".sourceblock").count() == 3
     click("#dismiss")
@@ -743,7 +760,7 @@ def all_chapters(browser, url):
         .split(" = ", 1)[1]
         .strip()[:-1]
     )
-    for date in ["2026-12-18", "2027-01-11", "2030-01-10"]:
+    for date in ["2026-12-18", "2027-01-01", "2027-01-11", "2030-01-10"]:
         for chapter in raw["chapters"]:
             rows = [
                 r
@@ -799,6 +816,59 @@ def all_chapters(browser, url):
     expect(page.locator(".reading-entry")).to_have_count(1)
     expect(page.locator(".reading-source")).to_contain_text("2016:346")
     page.close()
+
+
+def current_edition(browser, url):
+    """Läsaren och sökningen följer svensk tid. Daterade länkar ligger fast."""
+    old, new = "Revisorsinspektionen", "Myndigheten för redovisning och revision"
+    for now, date, agency, branches, hits in (
+        ("2026-12-22T12:00:00+01:00", "2026-12-18", old, "Upphör att gälla", 1),
+        ("2026-12-31T23:59:00+01:00", "2026-12-18", old, "Upphör att gälla", 1),
+        ("2027-01-01T00:00:00+01:00", "2027-01-01", new, "Upphör att gälla", 1),
+        ("2027-01-10T23:59:00+01:00", "2027-01-01", new, "Upphör att gälla", 1),
+        ("2027-01-11T00:00:00+01:00", "2027-01-11", new, "Upphävd", 0),
+        ("2030-01-10T00:00:00+01:00", "2030-01-10", new, "Upphävd", 0),
+    ):
+        context = browser.new_context(viewport=dict(width=1300, height=900))
+        context.clock.set_fixed_time(datetime.fromisoformat(now))
+        page = context.new_page()
+        page.set_default_timeout(6000)
+        edition = page.locator(".versions select")
+        selected = page.locator(".selected")
+        warning = page.locator(".panehead .warning")
+        page.goto(url + "lagar.html#lbf/K12P8d")
+        expect(edition).to_have_value(date)
+        expect(selected.locator(".lawtext")).to_contain_text(agency)
+        expect(warning).to_have_count(0)
+        page.goto(url + "lagar.html#lbf/K4P4")
+        expect(selected.locator(".dateflag")).to_contain_text(branches)
+        # En sparad länk behåller sin lydelse och leder vidare till den gällande.
+        page.goto(url + "lagar.html#lbf/K12P8d@2026-12-18")
+        expect(edition).to_have_value("2026-12-18")
+        expect(selected.locator(".lawtext")).to_contain_text(old)
+        if date == "2026-12-18":
+            expect(warning).to_have_count(0)
+        else:
+            expect(warning).to_contain_text("Äldre lydelse")
+            expect(selected.locator(".dateflag")).to_contain_text("Upphörde att gälla")
+            warning.locator("button").click()
+            expect(edition).to_have_value(date)
+            expect(selected.locator(".lawtext")).to_contain_text(new)
+        if date < "2030-01-10":
+            page.goto(url + "lagar.html#lbf/K12P8d@2030-01-10")
+            expect(warning).to_contain_text("Beslutade ändringar")
+        # Upphävda stycken ska inte föreslås som gällande rätt.
+        page.goto(url)
+        page.fill("#q", "LBF 15:17 2 st.")
+        expect(page.locator("#hits a")).to_have_count(hits)
+        context.close()
+    page = browser.new_page(viewport=dict(width=1300, height=900))
+    page.goto(url + "lagar.html#lbf/forarbeten:K12P8d:S2026-2211")
+    expect(page.locator("#detail")).to_contain_text("Ikraftträdande 2027-01-01")
+    expect(page.locator("#detail")).to_contain_text(new)
+    expect(page.locator("#detail")).to_contain_text("Senaste lydelse 2024:356")
+    page.close()
+    print("Lydelse efter dagens datum OK", browser.browser_type.name, flush=True)
 
 
 def second_law(browser, url):
@@ -1073,6 +1143,7 @@ if __name__ == "__main__":
             bank_rules(b, root)
             administration(b, root)
             delayed_law(b, root)
+            current_edition(b, root)
             if engine == "chrome":
                 all_chapters(b, root)
                 second_law(b, root)

@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-22. LBF omfattar SFS 2026:2211, som ändrar 12 kap. 8 d § från den 1 januari 2027. SFS-utdrag, betänkande, riksdagsskrivelse och propositionens gemensamma kommentar finns i historiken.
+
 - 2026-12-20. Sökning på ECB principer, ECB matris och ECB matris 178 öppnar de övergripande principerna eller granskningsmatrisen direkt från Bankrätt.
 
 - 2026-12-20. Sökningen `ECB kreditrisk` öppnar kreditriskkapitlets 319 punkter med hänvisningar, ämnesval och svenska tillsynskällor.
@@ -65,6 +67,10 @@
 - LBF har samma typsnitt, textstorlek, radavstånd, radlängd och bakgrundsfärger som tillsynslagen i ljust och mörkt läge. Det gäller även när två lydelser visas intill varandra.
 
 ### Rättat
+
+- 2026-12-22. Lagläsaren och sökningen öppnar den lydelse av LBF som gäller i dag. Tidigare visades alltid lydelsen den 18 december 2026, även efter kommande ikraftträdanden. Äldre daterade länkar fungerar som förut och leder vidare till gällande lydelse.
+
+- 2026-12-22. Citat som sparades före den senaste kontrollen av LBF kan fortfarande återläsas.
 
 - 2026-12-20. Vid omladdning i WebKit rullas FAQ-svaret fram även när bara frågan ryms i fönstret.
 

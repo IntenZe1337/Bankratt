@@ -440,6 +440,11 @@ window.bankrattKallor.lbf = {
    "url": "https://svenskforfattningssamling.se/sites/default/files/sfs/2026-06/SFS2026-1080.pdf",
    "public": "10 juni 2026",
    "sortDate": "2026-06-10"
+  },
+  "2026:2211": {
+   "url": "https://svenskforfattningssamling.se/sites/default/files/sfs/2026-12/SFS2026-2211.pdf",
+   "public": "22 december 2026",
+   "sortDate": "2026-12-22"
   }
  },
  "history": {
@@ -12794,6 +12799,17 @@ window.bankrattKallor.lbf = {
     "effective": "2024-07-01",
     "extract": "I samband med granskning av en hållbarhetsrapport för en koncern ska revisorn bedöma och utvärdera det granskningsarbete som har utförts av revisorer och andra oberoende granskare i de övriga koncernföretagen. Revi- sorn ska se till att han eller hon kan få tillgång till dokumentation av det gransk- ningsarbete som är relevant för koncerngranskningen. Om revisorn är förhindrad att göra den bedömning och utvärdering som avses i första stycket, ska han eller hon utföra kompletterande gransknings- arbete avseende dotterföretagen eller vidta andra lämpliga åtgärder. Revisorn ska också underrätta Revisorsinspektionen om hindret.",
     "lastPage": 2
+   },
+   "2026:2211": {
+    "register": true,
+    "page": 1,
+    "note": true,
+    "effective": "2027-01-01",
+    "extract": "I samband med granskning av en hållbarhetsrapport för en koncern ska revisorn bedöma och utvärdera det granskningsarbete som har utförts av revisorer och andra oberoende granskare i de övriga koncernföretagen. Revi- sorn ska se till att han eller hon kan få tillgång till dokumentation av det granskningsarbete som är relevant för koncerngranskningen. Om revisorn är förhindrad att göra den bedömning och utvärdering som avses i första stycket, ska han eller hon utföra kompletterande gransknings- arbete avseende dotterföretagen eller vidta andra lämpliga åtgärder. Revi- sorn ska också underrätta Myndigheten för redovisning och revision om hindret.",
+    "lastPage": 1,
+    "footnotes": [
+     "2 Senaste lydelse 2024:356. (PDF-sida 1)"
+    ]
    }
   },
   "K12P8e": {
@@ -13011,18 +13027,18 @@ window.bankrattKallor.lbf = {
   }
  },
  "counts": {
-  "SFS-rubriker": 693,
+  "SFS-rubriker": 694,
   "kommentarutdrag": 616,
-  "SFS": 88,
+  "SFS": 89,
   "sökbara nummer": 335,
   "utred": 6,
   "kommenterade nummer": 334,
-  "betänkanden": 84,
-  "skrivelser": 85,
+  "betänkanden": 85,
+  "skrivelser": 86,
   "unika": 537,
-  "utdrag": 693,
+  "utdrag": 694,
   "propositioner": 76,
-  "noter": 262
+  "noter": 263
  },
  "related": {
   "2004:297": [
@@ -14073,6 +14089,18 @@ window.bankrattKallor.lbf = {
     "https://data.riksdagen.se/dokument/HD0K326.html",
     "Riksdagsskrivelse 2025/26:326"
    ]
+  ],
+  "2026:2211": [
+   [
+    "Bet. 2026/27:NU7",
+    "https://data.riksdagen.se/dokument/HE01NU7.html",
+    "En myndighet för redovisning och revision"
+   ],
+   [
+    "Rskr. 2026/27:88",
+    "https://data.riksdagen.se/dokument/HE0K88.html",
+    "Riksdagsskrivelse 2026/27:88"
+   ]
   ]
  },
  "variants": {
@@ -14114,6 +14142,10 @@ window.bankrattKallor.lbf = {
   "2018:1680": [
    "Prop. 2017/18:267 · Allmänt om lagändringarna, avsnitt 17.1 · PDF-sida 223",
    "https://data.riksdagen.se/fil/64D55564-6AC7-4A34-8540-47FA9C9151FE#page=223"
+  ],
+  "2026:2211": [
+   "Prop. 2026/27:17 · Gemensam kommentar, avsnitt 8 · PDF-sida 41",
+   "https://data.riksdagen.se/fil/477B56B0-1858-4083-9B4C-F03A92ACBC63#page=41"
   ]
  },
  "unresolved": {
@@ -14142,7 +14174,7 @@ window.bankrattKallor.lbf = {
    "https://data.riksdagen.se/dokument/H001FiU27.html"
   ]
  },
- "checksum": "5b2e3258d52a269842138a0788335a1b4e5e21e2ac811db8f132e5298d695d90"
+ "checksum": "1068b8c9dbeb0bd9a498609f80aa2c0f92d1a9027015a76fce055afb0eaa79fb"
 };
 window.bankrattKallor.lbf.refs = {
  "matches": {

@@ -129,11 +129,18 @@ Säkerhetskopior av LBF-citat med den tidigare namnformen ”Lag (2004:297) …�
 
 Nya svenska lagar ska kunna läggas till direkt i Bankrätt. Samma sida, sökning, innehållsförteckning och jämförelse används för alla lagar. De tre fristående läsarna behåller sina adresser. Inga ändringar behövs i IRK för att lägga till en svensk författning.
 
-- [13 kap. 3 § LBF](lagar.html#lbf/K13P3) öppnar den kontrollerade grundvyn. [Jämför 4 kap. 4 §](lagar.html#lbf/K4P4@2026-12-18~lbf/K4P4@2027-01-11). [Förarbetsförteckningen](lagar.html#lbf/forarbeten) bygger på SFS-registret.
-- Varje läsruta anges med lagens stabila nyckel, en paragraf eller övergångsbestämmelse och ett valfritt utgåvedatum. Ett utelämnat datum ger den senast kontrollerade grundvyn. Ett okänt datum ger ett felmeddelande. Bevara daterade länkar och äldre utgåvor när grundvyn uppdateras. Migrera aldrig en äldre anteckning till en ny lydelse automatiskt.
+- [13 kap. 3 § LBF](lagar.html#lbf/K13P3) öppnar gällande lydelse. [Jämför 4 kap. 4 §](lagar.html#lbf/K4P4@2026-12-18~lbf/K4P4@2027-01-11). [Förarbetsförteckningen](lagar.html#lbf/forarbeten) bygger på SFS-registret.
+- Varje läsruta anges med lagens stabila nyckel, en paragraf eller övergångsbestämmelse och ett valfritt utgåvedatum. Ett utelämnat datum ger den lydelse som gäller i dag enligt underlaget, räknat i svensk tid. Ett okänt datum ger ett felmeddelande. Bevara daterade länkar och äldre utgåvor när grundvyn uppdateras. Migrera aldrig en äldre anteckning till en ny lydelse automatiskt.
 - Den 18 december 2026 omfattade LBF 22 kapitel, 334 paragrafnummer inklusive 34 upphävda och en ombetecknad paragraf samt 27 poster med övergångsbestämmelser. Underlaget sträcker sig till SFS 2026:1080. Sex paragrafer har två lydelser och fyra andra har ett framtida upphävande. Datumvyerna 11 januari 2027 och 10 januari 2030 visar beslutade ändringar enligt detta underlag. Äldre lydelser före kontrollen ingår inte. Kontrollera gällande underlag vid varje uppdatering.
 - [Riksdagens öppna data](https://data.riksdagen.se/dokument/sfs-2004-297.html) ger styckegränser och ankare. [Regeringskansliets fulltext](https://rkrattsbaser.gov.se/sfst?bet=2004:297) styr tecknen. Importen stannar om texterna skiljer sig efter normalisering av blanktecken och tankstreck. Efter struktureringen jämförs hela den återmonterade texten, även rubriker, ändringsnoter och övergångsbestämmelser, med fulltexten. Daterade noter visas som status och i källvyn. Tillåtna avstavningar vid radslut finns i lagens konfiguration.
 - [Ändringsregistret](https://rkrattsbaser.gov.se/sfsr?bet=2004:297) ger 88 poster inklusive grundförfattningen. Länkarna till 83 propositioner kontrollerades mot respektive dokumenttitel och 27 länkar till Svensk författningssamling mot SFS-numret. Kopplingen följer författningsnumret i lagtextens ändringsnot. Den avser förarbeten till hela författningen. Saknas en not visas grundförfattningens förarbeten som bakgrund. Hänvisningar inom lagen är ett kontrollerat urval. Definitionerna hämtas ur 1 kap. 5 § LBF.
+
+### Datum och nya ändringar
+
+- `checked` i lagens konfiguration är dagen då källorna kontrollerades. `base` är grundvyns datum. Det används i länkar, bokmärken och citat och ligger fast så länge ingen ändring har börjat gälla mellan `base` och `checked`. Importen stannar annars och anger vilken ändring det gäller. Utan `base` används `checked`.
+- Underlaget för LBF kontrollerades den 22 december 2026 och omfattar 89 poster till och med SFS 2026:2211. Den ändrar 12 kap. 8 d § från den 1 januari 2027. Övrig lagtext är oförändrad sedan kontrollen den 18 december. Datumvyerna är 2026-12-18, 2027-01-01, 2027-01-11 och 2030-01-10.
+- Läsaren byter lydelse vid midnatt svensk tid. Daterade länkar behåller sin lydelse och får en länk till den gällande. Sparade bokmärken och anteckningar flyttas inte. De finns kvar under **Sparat**.
+- En ny ändring kräver också en post i `lagar/lbf.kallor.js` med SFS-utdrag, förarbeten och uppdaterade antal. Kontrollsumman där ska vara densamma som i `lagar/lbf.js`. Annars stängs arkivet av i läsaren.
 
 ### Lägga till en lag
 

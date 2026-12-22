@@ -2105,7 +2105,18 @@ window.bankrattData.lbf = {
    "chapter": "K12",
    "number": "8 d §",
    "text": "I samband med granskning av en hållbarhetsrapport för en koncern ska revisorn bedöma och utvärdera det granskningsarbete som har utförts av revisorer och andra oberoende granskare i de övriga koncernföretagen. Revisorn ska se till att han eller hon kan få tillgång till dokumentation av det granskningsarbete som är relevant för koncerngranskningen.\n\nOm revisorn är förhindrad att göra den bedömning och utvärdering som avses i första stycket, ska han eller hon utföra kompletterande granskningsarbete avseende dotterföretagen eller vidta andra lämpliga åtgärder. Revisorn ska också underrätta Revisorsinspektionen om hindret.\nLag (2024:356).",
+   "until": "2027-01-01",
+   "notice": "/Upphör att gälla U:2027-01-01/",
    "act": "2024:356"
+  },
+  {
+   "id": "K12P8d",
+   "chapter": "K12",
+   "number": "8 d §",
+   "text": "I samband med granskning av en hållbarhetsrapport för en koncern ska revisorn bedöma och utvärdera det granskningsarbete som har utförts av revisorer och andra oberoende granskare i de övriga koncernföretagen. Revisorn ska se till att han eller hon kan få tillgång till dokumentation av det granskningsarbete som är relevant för koncerngranskningen.\n\nOm revisorn är förhindrad att göra den bedömning och utvärdering som avses i första stycket, ska han eller hon utföra kompletterande granskningsarbete avseende dotterföretagen eller vidta andra lämpliga åtgärder. Revisorn ska också underrätta Myndigheten för redovisning och revision om hindret. Lag (2026:2211).",
+   "from": "2027-01-01",
+   "notice": "/Träder i kraft I:2027-01-01/",
+   "act": "2026:2211"
   },
   {
    "id": "K12P8e",
@@ -3790,6 +3801,12 @@ window.bankrattData.lbf = {
    "start": "",
    "scope": "ändr. 16 kap. 1 §",
    "title": "Lag (2026:1080) om ändring i lagen (2026:630) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
+  },
+  "2026:2211": {
+   "works": "Prop. 2026/27:17, bet. 2026/27:NU7, rskr. 2026/27:88",
+   "start": "2027-01-01",
+   "scope": "ändr. 12 kap. 8 d §",
+   "title": "Lag (2026:2211) om ändring i lagen (2004:297) om bank- och finansieringsrörelse"
   }
  },
  "full": "https://rkrattsbaser.gov.se/sfst?bet=2004:297",
@@ -3985,11 +4002,13 @@ window.bankrattData.lbf = {
   "2025/26:119": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/utveckling-av-makrotillsynsomradet_hd03119/",
   "2025/26:124": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-europeisk-gemensam-atkomstpunkt-for-finansiell_hd03124/",
   "2025/26:253": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/eus-bankpaket_hd03253/",
+  "2026/27:17": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/en-myndighet-for-redovisning-och-revision_he0317/",
   "2025:176": "https://svenskforfattningssamling.se/doc/2025176.html",
   "2025:599": "https://svenskforfattningssamling.se/doc/2025599.html",
   "2026:1064": "https://svenskforfattningssamling.se/doc/20261064.html",
   "2026:1065": "https://svenskforfattningssamling.se/doc/20261065.html",
   "2026:1080": "https://svenskforfattningssamling.se/doc/20261080.html",
+  "2026:2211": "https://svenskforfattningssamling.se/doc/20262211.html",
   "2026:227": "https://svenskforfattningssamling.se/doc/2026227.html",
   "2026:630": "https://svenskforfattningssamling.se/doc/2026630.html"
  },
@@ -4053,5 +4072,5 @@ window.bankrattData.lbf = {
    ]
   ]
  },
- "checksum": "5b2e3258d52a269842138a0788335a1b4e5e21e2ac811db8f132e5298d695d90"
+ "checksum": "1068b8c9dbeb0bd9a498609f80aa2c0f92d1a9027015a76fce055afb0eaa79fb"
 };

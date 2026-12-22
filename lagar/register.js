@@ -5,8 +5,8 @@ window.bankrattLagar = {
   "abbr": "LBF",
   "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2004297-om-bank-och-finansieringsrorelse_sfs-2004-297/",
   "sfs": "2004:297",
-  "checked": "2026-12-18",
-  "version": "2026:1080",
+  "checked": "2026-12-22",
+  "version": "2026:2211",
   "example": "13:3",
   "historyOnly": [
    "K10P25b"
@@ -99,7 +99,8 @@ window.bankrattLagar = {
    "2026:630",
    "2026:1064",
    "2026:1065",
-   "2026:1080"
+   "2026:1080",
+   "2026:2211"
   ],
   "terms": {
    "bankrörelse": [
@@ -2028,7 +2029,95 @@ window.bankrattLagar = {
    ]
   },
   "changedParts": {
+   "2027-01-01": {
+    "K12P8d": [
+     "s1",
+     "s2"
+    ],
+    "K13P2": [
+     "s1",
+     "s2",
+     "s2p1",
+     "s2p2",
+     "s2p3",
+     "s2p4",
+     "s3",
+     "s4"
+    ],
+    "K15P17": [
+     "s1",
+     "s2",
+     "s3",
+     "s4",
+     "s5"
+    ],
+    "K16P1": [
+     "s1",
+     "s1p1",
+     "s1p2",
+     "s1p3",
+     "s1p4",
+     "s1p5",
+     "s1p6",
+     "s1p7",
+     "s1p8",
+     "s1p9",
+     "s1p10",
+     "s1p11",
+     "s1p12",
+     "s1p13",
+     "s1p14",
+     "s1p15",
+     "s1p16",
+     "s1p17"
+    ],
+    "K1P2": [
+     "s1"
+    ],
+    "K2P3": [
+     "s1",
+     "s1p1",
+     "s1p2",
+     "s1p3",
+     "s1p4",
+     "s1p4la",
+     "s1p4lb",
+     "s1p5",
+     "s1p5la",
+     "s1p5lb",
+     "s1p6",
+     "s2",
+     "s3"
+    ],
+    "K4P4": [
+     "s1",
+     "s1p1",
+     "s1p2",
+     "s1p3",
+     "s1p3la",
+     "s1p3lb"
+    ],
+    "K4P5": [
+     "s1"
+    ],
+    "K4P6": [
+     "s1"
+    ],
+    "K4P7": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "K6bP16": [
+     "s1",
+     "s2"
+    ]
+   },
    "2027-01-11": {
+    "K12P8d": [
+     "s1",
+     "s2"
+    ],
     "K13P2": [
      "s1",
      "s2",
@@ -2093,6 +2182,10 @@ window.bankrattLagar = {
     ]
    },
    "2030-01-10": {
+    "K12P8d": [
+     "s1",
+     "s2"
+    ],
     "K13P2": [
      "s1",
      "s2",
@@ -2159,6 +2252,7 @@ window.bankrattLagar = {
   },
   "dates": [
    "2026-12-18",
+   "2027-01-01",
    "2027-01-11",
    "2030-01-10"
   ],
@@ -2525,7 +2619,7 @@ window.bankrattLagar = {
    "T2025-599",
    "T2026-1064"
   ],
-  "hash": "7dd979341334"
+  "hash": "b8593b7a2e59"
  },
  "fl": {
   "slug": "fl",

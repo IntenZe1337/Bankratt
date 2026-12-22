@@ -117,7 +117,7 @@
     const [,slug,id,level,day] = match, meta=laws[slug];
     if (day && !meta.dates.includes(day)) throw Error('Den begärda lydelsen finns inte i denna utgåva.');
     if (id && id !== 'forarbeten' && !meta.ids.includes(id)) throw Error('Lagrum saknas i den här utgåvan.');
-    return {slug,level,id:!id || id==='forarbeten' ? meta.ids[0] : id,date:day||meta.checked};
+    return {slug,level,id:!id || id==='forarbeten' ? meta.ids[0] : id,date:day||window.bankrattDatum(meta)};
   }
   function edition(s) {
     const source=data[s.slug], doc={...source,chapters:{...source.chapters}};
@@ -476,8 +476,12 @@
       box.saveTimer=setTimeout(()=>{if(box.isConnected) remember();},140);
     };
     box.setAttribute('role','region'); box.setAttribute('aria-label',title);
-    if (s.date!==ed.meta.checked) {
-      const strip=tag('div','Beslutade ändringar t.o.m. '+dayText(s.date)+' enligt underlaget den '+dayText(ed.meta.checked)+'.','warning');
+    const valid=window.bankrattDatum(ed.meta);
+    if (s.date!==valid) {
+      const strip=tag('div',s.date>valid ?
+        'Beslutade ändringar t.o.m. '+dayText(s.date)+' enligt underlaget den '+dayText(ed.meta.checked)+'.' :
+        'Äldre lydelse. Lagen har ändrats sedan dess, senast den '+dayText(valid)+'. ','warning');
+      if (s.date<valid) strip.append(button('Visa gällande lydelse',()=>update(i,{date:valid})));
       bar.classList.add('future');
       bar.append(strip);
     }
@@ -514,8 +518,9 @@
     if (r.until || r.from) {
       const date=otherDate(r,i);
       const notice=tag('div',null,'dateflag');
-      const status=r.pending?'Införs den '+dayText(r.from)+' genom SFS '+r.act : r.expired?'Upphävd den '+dayText(r.until)+' genom SFS '+r.repeal :
-        r.until ? 'Upphör att gälla den '+dayText(r.until) : 'Träder i kraft den '+dayText(r.from);
+      const past=day=>day<=window.bankrattIdag();
+      const status=r.pending?(past(r.from)?'Infördes den ':'Införs den ')+dayText(r.from)+' genom SFS '+r.act : r.expired?'Upphävd den '+dayText(r.until)+' genom SFS '+r.repeal :
+        r.until ? (past(r.until)?'Upphörde att gälla den ':'Upphör att gälla den ')+dayText(r.until) : (past(r.from)?'I kraft sedan den ':'Träder i kraft den ')+dayText(r.from);
       notice.append(tag('strong',status),button('Jämför lydelser',()=>compare(i,date,r.id),'split'));
       el.append(notice);
     } else if (r.status) el.append(tag('p',r.status,'statusline'));
@@ -806,7 +811,7 @@
   function archiveKey(id) {
     const m=/^([a-z][a-z0-9]*)\/forarbeten:((?:K\d+[a-z]?)?P\d+[a-z]?):S(\d{4})-(\d+)!(sfs|c\d+)$/.exec(id);
     if (!m || !Object.hasOwn(laws,m[1])) return;
-    return {slug:m[1],id:m[2],date:laws[m[1]].checked,act:m[3]+':'+m[4],part:m[5],archive:id};
+    return {slug:m[1],id:m[2],date:laws[m[1]].dates[0],act:m[3]+':'+m[4],part:m[5],archive:id};
   }
   const pageSpan=info=>info.page+(info.lastPage>info.page?'–'+info.lastPage:'');
   const scopeText=c=>c.group?'Gemensam kommentar · '+c.group+' · ':'';
@@ -842,10 +847,16 @@
     if (quote?.text!==item.text || quote?.title!==item.title ||
         JSON.stringify(quote?.footnotes)!==JSON.stringify(item.footnotes)) return false;
     if (quote.source===item.source) return true;
+    if (key.archive || typeof quote.source!=='string') return false;
+    // Underlaget kan ha fått senare ändringar sedan citatet sparades. Text och datum är redan jämförda.
+    const known=source=>source.replace(/ · underlag t\.o\.m\. (\d{4}:\d+) · /,
+      (all,act)=>laws[key.slug].acts?.includes(act)?' · underlag · ':all);
+    const stored=known(quote.source),expected=known(item.source);
+    if (stored===expected) return true;
     // Äldre LBF-exporter använde obestämd form. Resten av källraden måste vara identisk.
-    return key.slug==='lbf' && !key.archive &&
-      item.source.startsWith('Lagen (2004:297) om bank- och finansieringsrörelse · ') &&
-      quote.source===item.source.replace(/^Lagen /,'Lag ');
+    return key.slug==='lbf' &&
+      expected.startsWith('Lagen (2004:297) om bank- och finansieringsrörelse · ') &&
+      stored===expected.replace(/^Lagen /,'Lag ');
   }
   function collect(pin,item) {
     const entry=read(pin);
@@ -1398,19 +1409,21 @@
       open('Ändringar · '+ed.meta.abbr,list,anchor('Ändringsregistret ↗',ed.doc.register));
       return;
     }
-    for (const day of ed.meta.dates.slice(1)) {
-      list.append(tag('h3',dayText(day)));
+    for (const [n,day] of ed.meta.dates.entries()) {
+      if (!n) continue;
+      const before=ed.meta.dates[n-1];
+      list.append(tag('h3',dayText(day)+(day<=window.bankrattIdag()?' · I kraft':'')));
       for (const row of ed.doc.rows.filter(r=>r.until===day ||
           (r.from===day && !ed.doc.rows.some(p=>p.id===r.id&&p.until===day)))) {
         const after=ed.doc.rows.find(r=>r.id===row.id && r.from===day);
         const description=label(row)+(row.from===day?' · Införs · '+row.act:after?' · Ny lydelse · '+after.act:' · Upphävs · '+row.repeal);
         list.append(button(description,()=>{
           $('follow').checked=true;
-          navigate([{...s,id:row.id,level:'',date:ed.meta.checked},{...s,id:row.id,level:'',date:day}],0);
+          navigate([{...s,id:row.id,level:'',date:before},{...s,id:row.id,level:'',date:day}],0);
         },'split'));
       }
     }
-    open('Beslutade ändringar',tag('p','Välj en bestämmelse för att jämföra med lydelsen den '+dayText(ed.meta.checked)+'. Kontrollera alltid övergångsbestämmelserna.'),list);
+    open('Beslutade ändringar',tag('p','Välj en bestämmelse för att jämföra med närmast föregående lydelse. Kontrollera alltid övergångsbestämmelserna.'),list);
   }
   $('changes').onclick=changes;
   $('works').onclick=works;
@@ -1430,7 +1443,7 @@
     question('Var hittar jag regeringens överväganden?',
       'Välj ett understruket avsnittsnummer i kommentaren. Då visas en länk till avsnittet i propositionen och ibland ett kort utdrag. Välj numret igen för att fälla ihop avsnittet.');
     question('Vad visar datumen i lagläsaren?',
-      'Datumvalen utgår från den kontrollerade lagtexten och beslutade ändringar i samma underlag. Senare lagstiftning kan ändra utfallet.',
+      'Läsaren öppnar den lydelse som gäller i dag enligt det kontrollerade underlaget. Du kan också välja äldre lydelser och beslutade ändringar. Lagstiftning efter kontrolldatumet kan ändra utfallet.',
       'Historiken visar originalutdrag per paragrafnummer. Ett nummer kan ha använts för olika bestämmelser. Kontrollera numreringen och övergångsbestämmelserna i originalet. Äldre regler kan fortfarande vara tillämpliga.');
     question('Vilka förarbeten ingår?',
       'Förteckningen följer Regeringskansliets ändringsregister. Om paragrafen saknar en avslutande ändringsnot visas grundförfattningens förarbeten. Dokumenten gäller hela författningen och behöver inte nämna den valda paragrafen. Kommentarerna är ett urval.',

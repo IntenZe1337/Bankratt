@@ -49,6 +49,13 @@ window.bankrattNivaer = function (row) {
   return parts.filter(p=>!duplicates.has(p.id));
 };
 
+// Välj den senaste lydelsen som har börjat gälla enligt svensk tid.
+window.bankrattIdag = () => new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'});
+window.bankrattDatum = function (law) {
+  const today=window.bankrattIdag();
+  return law.dates.filter(day=>day<=today).at(-1) || law.dates[0];
+};
+
 window.bankrattUppslag = function (value, within, byId, date) {
   const input = value.trim().toLowerCase();
   const found = [];
@@ -92,7 +99,7 @@ window.bankrattUppslag = function (value, within, byId, date) {
     const id = single ? 'P'+single[1].trim().replace(/\s/g,'') :
       ref ? prefix + ref[2].replace(/\s/g, '') : law.ids.find(id => id.startsWith(prefix));
     if (!law.ids.includes(id)) continue;
-    if (level && (chapter || !(byId ? window.bankrattNivaer(byId.get(id)).some(p=>p.id===level) : (law.changedParts?.[date]?.[id] || law.parts?.[id])?.includes(level)))) continue;
+    if (level && (chapter || !(byId ? window.bankrattNivaer(byId.get(id)).some(p=>p.id===level) : (law.changedParts?.[date||window.bankrattDatum(law)]?.[id] || law.parts?.[id])?.includes(level)))) continue;
     const display = text => text.replace(/(\d)([a-z])/, '$1 $2');
     const [ch, nr] = id.slice(1).split('P');
     const provision = single ? display(id.slice(1))+' §' : display(ch) + ' kap.' + (ref ? ' ' + display(nr) + ' §' : '');

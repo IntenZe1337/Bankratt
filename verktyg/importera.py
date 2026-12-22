@@ -12,7 +12,7 @@ from datetime import date
 import requests
 from bs4 import BeautifulSoup
 
-__version__ = "2026.12.19.post2"
+__version__ = "2026.12.22"
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "lagar"
@@ -148,7 +148,17 @@ def parse(body, official, cfg, records):
                 }
             )
 
-    dates = {cfg["checked"]}
+    # Grundvyns datum ligger fast i länkar och sparade citat tills en ändring
+    # har börjat gälla. Kontrolldatumet får vara senare.
+    base = cfg.get("base", cfg["checked"])
+    require(base <= cfg["checked"], "Grundvyn är senare än kontrollen")
+    for number, record in records.items():
+        for day in re.findall(r"\d{4}-\d\d-\d\d", record["start"]):
+            require(
+                not base < day <= cfg["checked"],
+                "Flytta fram grundvyn. " + number + " gäller från " + day,
+            )
+    dates = {base}
     groups = {}
     for row in rows:
         key = row["id"]
@@ -291,11 +301,12 @@ def build(cfg, cache):
         "Granska ändrad struktur",
     )
     term_index = {}
+    base = dates[0]
     for row in rows:
         key = row["id"]
         if row.get("status"):
             continue
-        selected = row.get("from", "") <= cfg["checked"] < row.get("until", "9999")
+        selected = row.get("from", "") <= base < row.get("until", "9999")
         if key in cfg.get("definitions", []):
             terms = []
             for line in row["text"].splitlines():
@@ -352,12 +363,12 @@ def build(cfg, cache):
     meta["parts"] = {
         r["id"]: levels(r)
         for r in rows
-        if r.get("from", "") <= cfg["checked"] < r.get("until", "9999")
+        if r.get("from", "") <= base < r.get("until", "9999")
     }
     changed = {r["id"] for r in rows if r.get("from") or r.get("until")}
     meta["changedParts"] = {}
     for day in dates:
-        if day == cfg["checked"]:
+        if day == base:
             continue
         selected = {key: [] for key in sorted(changed)}
         for r in rows:
