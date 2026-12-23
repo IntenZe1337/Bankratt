@@ -4,6 +4,12 @@
 
 ### Tillagt
 
+- 2026-12-23. FAQ förklarar vilken lydelse som visas, skillnaden mellan publicering, ikraftträdande och tillämpning, vilka källor som är bindande och vad förkortningarna betyder.
+
+- 2026-12-23. Översikterna och böckerna om Åbanken anger att förklaringarna är AI-genererade. Översikternas källor är grupperade efter lag, föreskrifter, EU-rätt, riktlinjer och förarbeten.
+
+- 2026-12-23. Avsnitten i översikterna om kapitaltäckning och tillstånd inleds med ett kort svar. Svaren är märkta som AI-genererade.
+
 - 2026-12-23. FI:s nya regler om filialer utanför EES (FFFS 2026:9, 2026:10 och 2026:11) visas som kommande från den 11 januari 2027. Samma dag upphävs FFFS 2023:18.
 
 - 2026-12-23. Lagimporten behåller äldre lydelser när Regeringskansliet och riksdagen har tagit bort dem. Nya, upphävda, omnumrerade och återinförda paragrafer samt ändrade rubriker får egna datum. Oförklarade skillnader stoppar importen.

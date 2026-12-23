@@ -234,9 +234,19 @@ footer{border-top:1px solid var(--line);padding:20px 0 26px;margin-top:auto;colo
 .guide .kicker{color:var(--blue);text-transform:uppercase;letter-spacing:.085em;font-size:.77rem;line-height:1.5;font-weight:780;margin:0 0 7px}
 .guide .refs{display:flex;gap:3px 16px;flex-wrap:wrap;align-items:center;margin-top:12px;color:var(--muted);font-size:.87rem;line-height:1.5}
 .guide .refs a{display:inline-flex;align-items:center;min-height:34px}
+.guide .refs.grouped{display:block}
+.refs.grouped>div{display:flex;flex-wrap:wrap;gap:0 16px;align-items:baseline}
+.refs.grouped>div{padding-left:6.9rem}
+.refs.grouped strong{flex:none;width:5.9rem;margin-left:-6.9rem;font-weight:650}
+@media(max-width:600px){.refs.grouped>div{padding:5px 0 0}.refs.grouped strong{flex:1 0 100%;margin:0}}
+.terms{margin:0;display:grid;gap:7px}
+.terms div{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:12px}
+.terms dt{font-weight:730}
+.terms dd{margin:0}
 .guide .date-note,.guide .formula-note,.guide-foot p{color:var(--muted);font-size:.9rem;max-width:100ch}
 .guide .date-note{border-left:3px solid var(--border);padding-left:14px;margin:12px 0 0}
 .guide .date-note a{text-decoration:underline;text-underline-offset:3px}
+.guide .short-answer{background:var(--soft);border-left:3px solid var(--accent);border-radius:0 9px 9px 0;padding:11px 15px;margin:4px 0 14px;max-width:100ch}
 .equation{margin:22px 0 14px;display:flex;justify-content:center;align-items:center;gap:24px;background:var(--soft);padding:24px 18px;font-size:1.08rem;border-radius:13px;text-align:center}
 .equation>span{font-size:1.7rem}
 .equation div{display:grid;gap:7px}
