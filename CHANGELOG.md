@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-23. Sökindexet och portalens länkar jämförs med de tre läsarna vid varje ändring och varje morgon.
+
 - 2026-12-23. FAQ förklarar vilken lydelse som visas, skillnaden mellan publicering, ikraftträdande och tillämpning, vilka källor som är bindande och vad förkortningarna betyder.
 
 - 2026-12-23. FAQ anger att förklaringarna är AI-genererade. Översikternas källor är grupperade efter lag, föreskrifter, EU-rätt, riktlinjer och förarbeten.
@@ -55,6 +57,10 @@
 ### Ändrat
 
 - 2027-01-11. Texten om utländska banker under Tillstånd beskriver de nya reglerna om tredjelandsfilialer som gällande. Den tar även upp de löpande kraven i 5 b kap. tillsynslagen.
+
+- 2026-12-23. En ändring på main publiceras automatiskt, men bara när alla tester är gröna. Därefter jämförs den publicerade sidan med den testade versionen.
+
+- 2026-12-23. README är en kort översikt. Driftsbeskrivningarna finns i mappen dokument.
 
 - 2026-12-23. Uppgifter om AI-genererad text, lydelser och kontrolldatum är samlade i FAQ. Översikterna, läroböckerna och källistorna har kortare noter, och de korta svaren visas utan ruta.
 
