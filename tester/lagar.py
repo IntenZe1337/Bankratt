@@ -588,6 +588,8 @@ def run(browser, url, width):
     expect(loc(".faq")).to_be_visible()
     page.keyboard.press("Escape")
     expect(loc("#faqShortcut")).to_be_focused()
+    # Fokus flyttas innan webbläsaren skickar close, som tar bort rutan.
+    expect(loc(".faq-preview")).to_have_count(0)
     assert loc(".reading-scroll").evaluate("el=>el.scrollTop") == top
     page.keyboard.press("Escape")
     expect(loc("dialog")).to_be_hidden()
