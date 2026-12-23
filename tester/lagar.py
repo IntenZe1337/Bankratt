@@ -434,6 +434,12 @@ def run(browser, url, width):
         page.goto(url + "#" + route)
         expect(loc("#" + route)).to_be_visible()
         layout()
+    # Varje fråga i översikterna ska besvaras direkt, och svaren ska vara märkta.
+    for route in ["kapitaltackning", "tillstand"]:
+        assert loc(f"#{route} details").evaluate_all(
+            "dd=>dd.every(d=>d.querySelector('summary').nextElementSibling.matches('.short-answer'))"
+        )
+        expect(loc(f"#{route} .guide-foot")).to_contain_text("AI-genererade")
     assert not loc(".pending a,.upcoming a,.pending button,.upcoming button").count()
     assert loc(".books:not(.manuals) .book li a").count() == 31
     assert loc(".manuals .book li a").count() == 34

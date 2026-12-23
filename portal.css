@@ -237,6 +237,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 26px;margin-top:auto;colo
 .guide .date-note,.guide .formula-note,.guide-foot p{color:var(--muted);font-size:.9rem;max-width:100ch}
 .guide .date-note{border-left:3px solid var(--border);padding-left:14px;margin:12px 0 0}
 .guide .date-note a{text-decoration:underline;text-underline-offset:3px}
+.guide .short-answer{background:var(--soft);border-left:3px solid var(--accent);border-radius:0 9px 9px 0;padding:11px 15px;margin:4px 0 14px;max-width:100ch}
 .equation{margin:22px 0 14px;display:flex;justify-content:center;align-items:center;gap:24px;background:var(--soft);padding:24px 18px;font-size:1.08rem;border-radius:13px;text-align:center}
 .equation>span{font-size:1.7rem}
 .equation div{display:grid;gap:7px}
