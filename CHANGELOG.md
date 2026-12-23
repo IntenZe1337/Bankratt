@@ -48,6 +48,8 @@
 
 ### Ändrat
 
+- 2027-01-11. Texten om utländska banker under Tillstånd beskriver de nya reglerna om tredjelandsfilialer som gällande. Den tar även upp de löpande kraven i 5 b kap. tillsynslagen.
+
 - 2026-12-23. Översikterna Kapitaltäckning och Tillstånd anger vad som ändras den 1 och 11 januari 2027. Övningen om kapitalgolvet utgår från innevarande år.
 
 - 2026-12-23. Texten om banker utanför EES under Tillstånd stämmer både före och efter den 11 januari 2027. Den anger när filialtillstånd krävs, de viktigaste undantagen och vad som gäller för äldre filialtillstånd. Länken till 4 kap. 4–6 §§ LBF visar lydelsen före upphävandet.
