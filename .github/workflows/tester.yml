@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   bevakning:
-    name: Källbevakningens regler
+    name: Regler för import och bevakning
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -21,6 +21,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r verktyg/requirements.txt
       - run: python tester/bevakning.py
+      - run: python tester/importen.py
   webblasare:
     name: ${{ matrix.prov }} i ${{ matrix.motor }}
     runs-on: ubuntu-24.04

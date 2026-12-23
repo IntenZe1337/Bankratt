@@ -70,7 +70,8 @@ window.bankrattUppslag = function (value, within, byId, date) {
         if(title!==name&&!law.forms?.[name]?.includes(title)) continue;
         const level=code+(sub?'l'+sub:'');
         const row=byId?.get(target);
-        if (!law.parts[target].includes(level) || (byId && !window.bankrattNivaer(row).some(p=>p.id===level))) continue;
+        const parts=law.changedParts?.[date||window.bankrattDatum(law)]?.[target] || law.parts?.[target] || [];
+        if (!parts.includes(level) || (byId && !window.bankrattNivaer(row).some(p=>p.id===level))) continue;
         found.push([name+(sub?' led '+sub:''),law.abbr+' · Definition','lagar.html#'+law.slug+'/'+target+'!'+level,target,level]);
       }
       if(found.length)continue;

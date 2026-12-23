@@ -20,38 +20,32 @@ from bs4 import BeautifulSoup
 
 import foreskrifter
 from importera import OUT, ROOT, compact, normalize, register
+from lydelser import DAY, headings
 
-__version__ = "2026.12.23"
+__version__ = "2026.12.23.post1"
 
 RK = "https://rkrattsbaser.gov.se/"
 # Tillfälliga källfel prövas om efter två och tio minuter.
 WAITS = (0, 120, 600)
-HEADING = re.compile(r"/Rubriken (upphör att gälla|träder i kraft) [UI]:([\d-]+)[^/]*/")
 
 
-def headings(row, day):
-    """Rubriker före paragrafen när beslutade rubrikändringar har förts in."""
-    result, rows = [], iter(row.get("headings", []))
-    for text in rows:
-        mark = HEADING.fullmatch(text)
-        if not mark or mark[2] > day:
-            result.append(text)
-        elif mark[1] == "upphör att gälla":
-            next(rows, None)
-    return "".join(result)
-
-
-def variants(row, data, day):
+def variants(row, day):
     """De lydelser av en post som källan kan visa den aktuella dagen."""
-    full = "".join(row.get("headings", [])) + row["number"]
-    result = [full + row.get("notice", "") + row["text"]]
-    if row.get("from", "9999") <= day:
-        result.append(headings(row, day) + row["number"] + row["text"])
+    number, notice, text = row["number"], row.get("notice", ""), row["text"]
+    result = []
+    # En avslutad lydelse utan notis har källan redan tagit bort.
+    if row.get("until", "9999") > day or "Upphör" in notice:
+        result.append("".join(row.get("headings", [])) + number + notice + text)
+    # Rubriken står kvar före en ny lydelse om den inte också upphör.
+    title = "".join(headings(row, day))
+    if row.get("from", "") <= day < row.get("until", "9999"):
+        known = DAY.search(notice)
+        result.append(
+            title + number + (notice if known and known[0] > day else "") + text
+        )
     if row.get("until", "9999") <= day:
-        # Rubriken står kvar före den nya lydelsen om den inte också upphör.
-        title = headings(row, day)
         if act := row.get("repeal"):
-            result.append(f"{title}{row['number']}Har upphävts genom lag ({act}).")
+            result.append(f"{title}{number}Har upphävts genom lag ({act}).")
         result.append(title)
     return sorted((normalize(text) for text in result), key=len, reverse=True)
 
@@ -86,7 +80,7 @@ def compare_text(official, data, day, hyphenation=()):
             return f"Vid {data['chapters'][key]}. Källan visar: {excerpt()}"
         pos += len(title)
         for row in (r for r in data["rows"] if r["chapter"] == key):
-            for option in variants(row, data, day):
+            for option in variants(row, day):
                 if text.startswith(option, pos):
                     pos += len(option)
                     break

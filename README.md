@@ -137,9 +137,12 @@ Nya svenska lagar ska kunna läggas till direkt i Bankrätt. Samma sida, söknin
 
 ### Datum och nya ändringar
 
-- `checked` i lagens konfiguration är dagen då källorna kontrollerades. `base` är grundvyns datum. Det används i länkar, bokmärken och citat och ligger fast så länge ingen ändring har börjat gälla mellan `base` och `checked`. Importen stannar annars och anger vilken ändring det gäller. Utan `base` används `checked`.
+- `checked` i lagens konfiguration är dagen då källorna kontrollerades. `base` är grundvyns datum. Det används i länkar, bokmärken och citat och ska inte ändras efter den första importen.
 - Underlaget för LBF kontrollerades den 22 december 2026 och omfattar 89 poster till och med SFS 2026:2211. Den ändrar 12 kap. 8 d § från den 1 januari 2027. Övrig lagtext är oförändrad sedan kontrollen den 18 december. Datumvyerna är 2026-12-18, 2027-01-01, 2027-01-11 och 2030-01-10.
 - Läsaren byter lydelse vid midnatt svensk tid. Daterade länkar behåller sin lydelse och får en länk till den gällande. Sparade bokmärken och anteckningar flyttas inte. De finns kvar under **Sparat**.
+- Källorna tar bort en äldre lydelse när ändringen har trätt i kraft. Importen behåller den från den sparade filen och lägger till nya lydelser med datum från ändringsregistret. Varje tillägg skrivs ut och ska granskas mot SFS.
+- Importen stannar om en skillnad inte kan förklaras. Tre fält i konfigurationen löser det efter granskning. `effective` anger ett ikraftträdande per post, till exempel `{"K5P1": "2027-03-01"}`. `corrected` listar poster där källan bara har rättat texten. `reviewed` listar poster per ändringslag när en mellanliggande lydelse saknas i källan, till exempel `{"2027:50": ["K5P1"]}`. En sådan lydelse måste läggas in från SFS-trycket för att visas.
+- Ta bort fälten när nästa import är klar. Återställ `lagar/` med Git före ett nytt försök om en import har skrivit fel datum.
 - En ny ändring kräver också en post i `lagar/lbf.kallor.js` med SFS-utdrag, förarbeten och uppdaterade antal. Kontrollsumman där ska vara densamma som i `lagar/lbf.js`. Annars stängs arkivet av i läsaren.
 
 ### Källbevakning och tester
@@ -150,11 +153,11 @@ Arbetsflödet [Källkontroll](https://github.com/IntenZe1337/bankrattsportalen/a
 - ändringsregistret med Regeringskansliets, så att nya SFS-nummer upptäcks,
 - FFFS-registret med FI:s uttag för Bank och kredit och de tre originaltrycken i `EXTRA`.
 
-Vid en avvikelse blir körningen röd, och sammanfattningen anger källa och paragraf eller nummer. Inga filer ändras. Källfel prövas om efter två och tio minuter. Beslutade ändringar som redan finns i portalen godtas i källans text från och med ikraftträdandet, men inte tidigare. `importera.py --check` kräver däremot exakt samma text som vid importen och kan därför avvika efter ett ikraftträdande.
+Vid en avvikelse blir körningen röd, och sammanfattningen anger källa och paragraf eller nummer. Inga filer ändras. Källfel prövas om efter två och tio minuter. Beslutade ändringar som redan finns i portalen godtas i källans text från och med ikraftträdandet, men inte tidigare. `importera.py --check` prövar dessutom att en ny import skulle ge samma filer.
 
 Nya lagar i `verktyg/*.lag.json` bevakas automatiskt. Förarbeten, EU-rätt och EBA:s riktlinjer ingår inte. Tillsynslagen bevakas i [sitt eget kodförråd](https://github.com/IntenZe1337/tillsynslagen-lasare/actions/workflows/kallkontroll.yml). GitHub pausar schemalagda körningar i publika kodförråd efter 60 dagar utan aktivitet. De slås på igen under Actions.
 
-Arbetsflödet [Tester](https://github.com/IntenZe1337/bankrattsportalen/actions/workflows/tester.yml) kör läsarens och läroböckernas prov i Chrome, Chromium och WebKit samt `python tester/bevakning.py`, som prövar bevakningens regler utan nät. Lokalt kan en webbläsare väljas med `--motor`, till exempel `python tester/lagar.py --motor chrome`. Beroenden finns i `verktyg/requirements.txt` och `tester/requirements.txt`.
+Arbetsflödet [Tester](https://github.com/IntenZe1337/bankrattsportalen/actions/workflows/tester.yml) kör läsarens och läroböckernas prov i Chrome, Chromium och WebKit samt `python tester/bevakning.py` och `python tester/importen.py`, som prövar bevakningens och importens regler utan nät. Lokalt kan en webbläsare väljas med `--motor`, till exempel `python tester/lagar.py --motor chrome`. Beroenden finns i `verktyg/requirements.txt` och `tester/requirements.txt`.
 
 ### Lägga till en lag
 

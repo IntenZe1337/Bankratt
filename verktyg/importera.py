@@ -12,7 +12,9 @@ from datetime import date
 import requests
 from bs4 import BeautifulSoup
 
-__version__ = "2026.12.22"
+from lydelser import group, merge, verify
+
+__version__ = "2026.12.23"
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "lagar"
@@ -148,18 +150,7 @@ def parse(body, official, cfg, records):
                 }
             )
 
-    # Grundvyns datum ligger fast i länkar och sparade citat tills en ändring
-    # har börjat gälla. Kontrolldatumet får vara senare.
-    base = cfg.get("base", cfg["checked"])
-    require(base <= cfg["checked"], "Grundvyn är senare än kontrollen")
-    for number, record in records.items():
-        for day in re.findall(r"\d{4}-\d\d-\d\d", record["start"]):
-            require(
-                not base < day <= cfg["checked"],
-                "Flytta fram grundvyn. " + number + " gäller från " + day,
-            )
-    dates = {base}
-    groups = {}
+    dates = {cfg["checked"]}
     for row in rows:
         key = row["id"]
         block = re.sub(r" *\n *", "\n", row["text"]).strip()
@@ -170,7 +161,6 @@ def parse(body, official, cfg, records):
         )
         if match:
             kind, day, repeal = match.groups()
-            require(date.fromisoformat(day) > date.fromisoformat(cfg["checked"]), day)
             dates.add(day)
             row["until" if kind == "U" else "from"] = day
             row["notice"] = match[0]
@@ -190,35 +180,11 @@ def parse(body, official, cfg, records):
                 row["status"] = "Ombetecknad"
         if row.get("act"):
             require(row["act"] in records, row["act"])
-        groups.setdefault(key, []).append(row)
-    for key, group in groups.items():
-        for day in dates:
-            active = [
-                r for r in group if r.get("from", "") <= day < r.get("until", "9999")
-            ]
-            require(
-                len(active) == 1
-                or (
-                    not active
-                    and (
-                        all(r.get("from", "") > day for r in group)
-                        or any(r.get("repeal") and r["until"] <= day for r in group)
-                    )
-                ),
-                (key, day),
-            )
+    verify(rows, dates)
     if "sectionStarts" in cfg:
         starts = [r["id"] for r in rows if len(r.get("headings", [])) == 2]
         require(all(len(r.get("headings", [])) <= 2 for r in rows), "Extra rubrik")
         require(starts == cfg["sectionStarts"], "Granska avsnittsrubrikerna")
-    for key in cfg.get("definitions", []):
-        require(key in groups, key)
-    for key, targets in cfg.get("references", {}).items():
-        for phrase, target in targets:
-            require(
-                target in groups and any(phrase in r["text"] for r in groups[key]),
-                (key, phrase),
-            )
     complete = "".join(
         ("" if ch == "lag" else title)
         + "".join(
@@ -235,7 +201,20 @@ def parse(body, official, cfg, records):
     for word in cfg.get("hyphenation", []):
         check = check.replace(word, word.replace("-", ""))
     require(re.sub(r"\s", "", complete) == check, "Textförlust efter styckeindelning")
-    return chapters, rows, sorted(dates), list(groups)
+    return chapters, rows
+
+
+def configured(cfg, rows):
+    """Angivna definitioner och hänvisningar ska finnas i någon sparad lydelse."""
+    groups = group(rows)
+    for key in cfg.get("definitions", []):
+        require(key in groups, key)
+    for key, targets in cfg.get("references", {}).items():
+        for phrase, target in targets:
+            require(
+                target in groups and any(phrase in r["text"] for r in groups[key]),
+                (key, phrase),
+            )
 
 
 def levels(row):
@@ -261,8 +240,53 @@ def levels(row):
     return [p for p in parts if parts.count(p) == 1]
 
 
-def build(cfg, cache):
+def saved(slug):
+    """Senaste importen, eller None för en ny lag."""
+    path = OUT / (slug + ".js")
+    if not path.exists():
+        return None
+    prefix = f"window.bankrattData.{slug} = "
+    data = json.loads(path.read_text("utf8").removeprefix(prefix).removesuffix(";\n"))
+    register = (OUT / "register.js").read_text("utf8")
+    laws = json.loads(
+        register.removeprefix("window.bankrattLagar = ").removesuffix(";\n")
+    )
+    for row in data["rows"]:
+        # Definitionerna räknas fram på nytt i build.
+        row.pop("terms", None)
+    return dict(data, dates=laws[slug]["dates"])
+
+
+def editions(cfg, chapters, rows, records, stored, day):
+    """Lägg ihop källans text med sparade lydelser och beräkna datumvyerna."""
+    base = cfg.get("base", cfg["checked"])
+    require(base <= cfg["checked"], "Grundvyn är senare än kontrollen")
+    if stored:
+        require(
+            base == stored["dates"][0], "Grundvyns datum ligger fast i äldre länkar"
+        )
+        source = dict(chapters=chapters, rows=rows, records=records)
+        chapters, rows, log = merge(stored, source, day, cfg)
+        for line in log:
+            print(cfg["slug"], line)
+    else:
+        require(base == cfg["checked"], "En ny lag saknar äldre lydelser")
+        require(
+            all(r.get("from") or r.get("until", "9999") > base for r in rows),
+            "Källan har ännu inte fört in alla ändringar",
+        )
+    changes = {r[k] for r in rows for k in ("from", "until") if k in r}
+    dates = sorted({base} | {d for d in changes if d > base})
+    verify(rows, dates)
+    if stored:
+        lost = {d for d in stored["dates"] if d <= day} - set(dates)
+        require(not lost, "Datumvyer som redan har gällt saknas: " + ", ".join(lost))
+    return chapters, rows, dates
+
+
+def build(cfg, cache, stored=None, day=None):
     slug, sfs = cfg["slug"], cfg["sfs"]
+    day = day or cfg["checked"]
     data = "https://data.riksdagen.se/dokument/sfs-" + sfs.replace(":", "-") + ".html"
     rk = "https://rkrattsbaser.gov.se/"
     full, index = rk + "sfst?bet=" + sfs, rk + "sfsr?bet=" + sfs
@@ -288,17 +312,29 @@ def build(cfg, cache):
             require(1 <= first <= last <= cfg["rows"], phrase)
             references[key].extend((phrase, f"P{n}") for n in range(first, last + 1))
     cfg = dict(cfg, references=references)
-    chapters, rows, dates, ids = parse(body, official, cfg, records)
+    chapters, rows = parse(body, official, cfg, records)
     targets = {a.get("name") for a in site.select("a[name]")} | {
         a["id"] for a in site.select("[id]")
     }
     require(
-        all(i in targets for i in ids if i.startswith(("K", "P"))),
+        all(r["id"] in targets for r in rows if r["id"].startswith(("K", "P"))),
         "Ankare saknas hos riksdagen",
     )
+    chapters, rows, dates = editions(cfg, chapters, rows, records, stored, day)
+    configured(cfg, rows)
+    ids = list(dict.fromkeys(r["id"] for r in rows))
+    # Arkivet är knutet till kontrollsumman. Behåll den när bara källans
+    # redovisning av kända ändringar skiljer sig.
+    unchanged = stored and all(
+        stored[key] == value
+        for key, value in (("chapters", chapters), ("rows", rows), ("records", records))
+    )
+    checksum = hashlib.sha256(normalize(official).encode()).hexdigest()
+    if unchanged:
+        checksum = stored["checksum"]
     require(
         len(chapters) == cfg["chapters"] and len(rows) == cfg["rows"],
-        "Granska ändrad struktur",
+        f"Granska ändrad struktur, {len(chapters)} kapitel och {len(rows)} lydelser",
     )
     term_index = {}
     base = dates[0]
@@ -306,7 +342,8 @@ def build(cfg, cache):
         key = row["id"]
         if row.get("status"):
             continue
-        selected = row.get("from", "") <= base < row.get("until", "9999")
+        # Sökningen på uttryck följer den senast kontrollerade lydelsen.
+        selected = row.get("from", "") <= cfg["checked"] < row.get("until", "9999")
         if key in cfg.get("definitions", []):
             terms = []
             for line in row["text"].splitlines():
@@ -336,7 +373,7 @@ def build(cfg, cache):
         references=cfg.get("references", {}),
         links=cfg["links"],
         related=cfg.get("related", {}),
-        checksum=hashlib.sha256(normalize(official).encode()).hexdigest(),
+        checksum=checksum,
     )
     code = (
         "window.bankrattData."
@@ -438,6 +475,7 @@ if __name__ == "__main__":
     cli.add_argument("--cache", type=Path, help="Rotkatalog med källfiler per lag")
     cli.add_argument("--check", action="store_true", help="Kontrollera utan att skriva")
     args = cli.parse_args()
+    today = date.today().isoformat()
     catalog, files = {}, {}
     paths = (ROOT / "verktyg").glob("*.lag.json")
     # Behåll LBF först som läsarens förval.
@@ -446,7 +484,11 @@ if __name__ == "__main__":
         slug = config["slug"]
         require(re.fullmatch("[a-z][a-z0-9]*", slug) and slug not in catalog, slug)
         catalog[slug], files[slug + ".js"] = build(
-            config, args.cache / slug if args.cache else None
+            config,
+            args.cache / slug if args.cache else None,
+            saved(slug),
+            # Sparade källsidor visar läget den dag de kontrollerades.
+            config["checked"] if args.cache else today,
         )
     files["register.js"] = (
         "window.bankrattLagar = "

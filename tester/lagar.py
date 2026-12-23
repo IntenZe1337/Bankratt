@@ -11,7 +11,7 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
-__version__ = "2026.12.23"
+__version__ = "2026.12.23.post1"
 
 
 class TestServer(http.server.ThreadingHTTPServer):
@@ -886,6 +886,86 @@ def current_edition(browser, url):
     print("Lydelse efter dagens datum OK", browser.browser_type.name, flush=True)
 
 
+def later_editions(browser, url):
+    """Flera lydelser av samma paragraf, även efter upphävande och rubrikbyte."""
+    start, act = "2027-03-01", "2027:99"
+    root = Path(__file__).resolve().parents[1] / "lagar"
+    law, catalog = (
+        json.loads(
+            (root / name).read_text(encoding="utf-8").split(" = ", 1)[1].strip()[:-1]
+        )
+        for name in ("lbf.js", "register.js")
+    )
+
+    def add(key, text, **fields):
+        rows = law["rows"]
+        last = [n for n, row in enumerate(rows) if row["id"] == key][-1]
+        old = rows[last]
+        old.setdefault("until", start)
+        new = {k: old[k] for k in ("id", "chapter", "number")}
+        new.update(fields, text=text, act=act)
+        new["from"] = start
+        rows.insert(last + 1, new)
+
+    add("K12P8d", "Tredje lydelsen.")
+    add("K4P5", "Ny paragraf på gammal plats.")
+    add("K2P3", "Text med ny rubrik.", headings=["Ny rubrik"], change=act)
+    first = next(row for row in law["rows"] if row["id"] == "K2P3")
+    heading = first["headings"][0]
+    first["headings"] = [f"/Rubriken upphör att gälla U:{start}/", heading]
+    law["records"][act] = {"start": start, "scope": "", "works": "", "title": ""}
+    meta = catalog["lbf"]
+    meta["dates"] = sorted([*meta["dates"], start])
+    meta["acts"].append(act)
+    parts = dict(meta["changedParts"]["2027-01-11"], K12P8d=["s1"], K4P5=["s1"])
+    meta["changedParts"][start] = dict(parts, K2P3=["s1"])
+
+    context = browser.new_context(viewport=dict(width=1300, height=900))
+    context.clock.set_fixed_time(datetime.fromisoformat("2027-04-01T12:00:00+02:00"))
+    files = {
+        "lbf": "window.bankrattData.lbf = " + json.dumps(law) + ";",
+        "register": "window.bankrattLagar = " + json.dumps(catalog) + ";",
+    }
+
+    def serve(route):
+        name = re.search(r"/lagar/(\w+)\.js", route.request.url)[1]
+        kind = "text/javascript; charset=utf-8"
+        route.fulfill(body=files[name], content_type=kind)
+
+    context.route(re.compile(r"/lagar/(lbf|register)\.js"), serve)
+    page = context.new_page()
+    page.set_default_timeout(6000)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    article = page.locator(".selected")
+    for key, day, text, title in (
+        ("K12P8d", "2026-12-18", "Revisorsinspektionen", None),
+        ("K12P8d", "2027-01-01", "Myndigheten för redovisning och revision", None),
+        ("K12P8d", "", "Tredje lydelsen.", None),
+        ("K4P5", "2026-12-18", "prövas av Finansinspektionen", None),
+        ("K4P5", "2027-01-11", "Upphävd den 11 jan. 2027", None),
+        ("K4P5", "", "Ny paragraf på gammal plats.", None),
+        ("K2P3", "2026-12-18", "utländskt bankföretag", heading),
+        ("K2P3", "2027-01-11", "utländskt kreditinstitut", heading),
+        ("K2P3", "", "Text med ny rubrik.", "Ny rubrik"),
+    ):
+        page.goto(f"{url}lagar.html#lbf/{key}" + (f"@{day}" if day else ""))
+        expect(page.locator(".versions select")).to_have_value(day or start)
+        expect(article).to_have_attribute("data-id", key)
+        expect(article).to_contain_text(text)
+        expect(page.locator(f'.reading [data-id="{key}"]')).to_have_count(1)
+        if title:
+            expect(article.locator(".arthead")).to_contain_text(title)
+            expect(article.locator(".arthead")).not_to_contain_text("/Rubriken")
+    page.click("#changes")
+    for text in ("12 kap. 8 d § · Ny lydelse", "4 kap. 5 § · Införs"):
+        expect(page.locator("#detail .options")).to_contain_text(text)
+    expect(page.locator("#detail .options")).to_contain_text("Ny lydelse · " + act)
+    assert not errors, errors
+    context.close()
+    print("Flera lydelser i följd OK", browser.browser_type.name, flush=True)
+
+
 def second_law(browser, url):
     """Pröva en andra lag i minnet. Inga extra författningar levereras till läsaren."""
     page = browser.new_page(viewport=dict(width=1300, height=900))
@@ -1163,6 +1243,7 @@ if __name__ == "__main__":
             administration(b, root)
             delayed_law(b, root)
             current_edition(b, root)
+            later_editions(b, root)
             if engine == "chrome":
                 all_chapters(b, root)
                 second_law(b, root)

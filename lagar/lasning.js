@@ -119,21 +119,33 @@
     if (id && id !== 'forarbeten' && !meta.ids.includes(id)) throw Error('Lagrum saknas i den här utgåvan.');
     return {slug,level,id:!id || id==='forarbeten' ? meta.ids[0] : id,date:day||window.bankrattDatum(meta)};
   }
+  // Rubriken står på lydelsen där den infördes. Beslutade rubrikändringar är märkta.
+  function rubrics(row,date) {
+    const list=[],all=row.headings||[];
+    for (let i=0;i<all.length;i++) {
+      const mark=/^\/Rubriken (upphör att gälla|träder i kraft) [UI]:(\d{4}-\d\d-\d\d)/.exec(all[i]);
+      if (!mark || mark[2]>date) list.push(all[i]);
+      else if (mark[1]==='upphör att gälla') i++;
+    }
+    return list;
+  }
   function edition(s) {
     const source=data[s.slug], doc={...source,chapters:{...source.chapters}};
     const rows=[], byId=new Map(), sections=new Map(), defs=new Map();
     let section='lag';
     const headings=new Map();
     for (const row of doc.rows) {
-      if (row.headings && !row.headings.some(t=>t.startsWith('/'))) headings.set(row.id,row.headings);
       const pending=row.from && row.from>s.date;
+      if (row.headings && !pending) headings.set(row.id,rubrics(row,s.date));
       if (pending && (byId.has(row.id)||doc.rows.some(other=>other.id===row.id&&
         (!other.from||other.from<row.from)))) continue;
       const expired = row.until && row.until<=s.date;
-      if (expired && !row.repeal) continue;
+      // En upphävd paragraf kan senare ha ersatts av en ny med samma nummer.
+      if (expired && (!row.repeal || doc.rows.some(other=>other.id===row.id &&
+        other.from>=row.until && other.from<=s.date))) continue;
       let r = pending ? {...row,status:'Ännu inte i kraft',pending:true,text:'',headings:[]} :
         expired ? {...row,act:row.repeal,status:'Upphävd',text:'',expired:true,headings:[]} :
-        row.from && !row.headings && headings.has(row.id) ? {...row,headings:headings.get(row.id)} : row;
+        headings.has(row.id) ? {...row,headings:headings.get(row.id)} : row;
       // I en lag utan kapitel inleder en överrubrik och en underrubrik ett avsnitt.
       // Använd rubriken i navigeringen, behåll paragrafens SFS-ankare och nummer.
       if (r.chapter==='lag') {
@@ -802,7 +814,7 @@
     info.append(tag('h3',r.act?'SFS och förarbeten':'Grundförfattning och förarbeten'));
     const acts=new Set([r.act||ed.meta.sfs]);
     if (r.repeal) acts.add(r.repeal);
-    for (const version of ed.doc.rows.filter(v=>v.id===r.id && v.from && v.act)) acts.add(version.act);
+    for (const version of ed.doc.rows.filter(v=>v.id===r.id && v.from && v.act)) acts.add(version.act).add(version.change||version.act);
     for (const act of acts) info.append(actBlock(ed,act));
     if (ed.archive && r.chapter!=='overgang') info.append(button('Visa ändringskedja och kommentarer',()=>timeline(r,i),'date'));
     info.append(anchor('Regeringskansliets ändringsregister ↗',ed.doc.register));
@@ -1416,7 +1428,7 @@
       for (const row of ed.doc.rows.filter(r=>r.until===day ||
           (r.from===day && !ed.doc.rows.some(p=>p.id===r.id&&p.until===day)))) {
         const after=ed.doc.rows.find(r=>r.id===row.id && r.from===day);
-        const description=label(row)+(row.from===day?' · Införs · '+row.act:after?' · Ny lydelse · '+after.act:' · Upphävs · '+row.repeal);
+        const description=label(row)+(row.from===day?' · Införs · '+(row.change||row.act):after?' · Ny lydelse · '+(after.change||after.act):' · Upphävs · '+row.repeal);
         list.append(button(description,()=>{
           $('follow').checked=true;
           navigate([{...s,id:row.id,level:'',date:before},{...s,id:row.id,level:'',date:day}],0);

@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-23. Lagimporten behåller äldre lydelser när Regeringskansliet och riksdagen har tagit bort dem. Nya, upphävda, omnumrerade och återinförda paragrafer samt ändrade rubriker får egna datum. Oförklarade skillnader stoppar importen.
+
 - 2026-12-23. Daglig källkontroll i GitHub Actions för LBF, FL och FFFS. Den larmar vid nya ändringsförfattningar och ändrad text, men ändrar inga filer.
 
 - 2026-12-23. Läsarens och läroböckernas tester körs i Chrome, Chromium och WebKit vid varje kodändring på main.
@@ -73,6 +75,8 @@
 - LBF har samma typsnitt, textstorlek, radavstånd, radlängd och bakgrundsfärger som tillsynslagen i ljust och mörkt läge. Det gäller även när två lydelser visas intill varandra.
 
 ### Rättat
+
+- 2026-12-23. Lagläsaren visar rätt rubrik för varje lydelse och bara en paragraf när ett upphävt nummer har återanvänts.
 
 - 2026-12-23. `foreskrifter.py --check` anger vilka poster som avviker och larmar inte när en känd föreskrift träder i kraft.
 
