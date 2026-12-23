@@ -434,15 +434,18 @@ def run(browser, url, width):
         page.goto(url + "#" + route)
         expect(loc("#" + route)).to_be_visible()
         layout()
-    # Varje fråga i översikterna ska besvaras direkt, och svaren ska vara märkta.
+    # Varje fråga i översikterna ska besvaras direkt under frågan.
     for route in ["kapitaltackning", "tillstand"]:
         assert loc(f"#{route} details").evaluate_all(
             "dd=>dd.every(d=>d.querySelector('summary').nextElementSibling.matches('.short-answer'))"
         )
-        expect(loc(f"#{route} .guide-foot")).to_contain_text("AI-genererade")
+        # Förbehållen samlas i FAQ och nås från varje översikt.
+        expect(loc(f'#{route} .guide-foot a[href="#faq-underlag"]')).to_have_count(1)
+        expect(loc(f"#{route}")).not_to_contain_text("AI-genererad")
         assert loc(f"#{route} .refs.grouped > div").evaluate_all(
             "dd=>dd.length>0 && dd.every(d=>d.querySelector('strong') && d.children.length>1)"
         )
+    expect(loc("#faq-ai")).to_contain_text("AI-genererade")
     # Förkortningarna ska gå att nå från översikterna.
     page.goto(url + "#kapitaltackning")
     click('#kapitaltackning a[href="#faq-forkortningar"]')
