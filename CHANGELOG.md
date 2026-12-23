@@ -6,9 +6,9 @@
 
 - 2026-12-23. FAQ förklarar vilken lydelse som visas, skillnaden mellan publicering, ikraftträdande och tillämpning, vilka källor som är bindande och vad förkortningarna betyder.
 
-- 2026-12-23. Översikterna och böckerna om Åbanken anger att förklaringarna är AI-genererade. Översikternas källor är grupperade efter lag, föreskrifter, EU-rätt, riktlinjer och förarbeten.
+- 2026-12-23. FAQ anger att förklaringarna är AI-genererade. Översikternas källor är grupperade efter lag, föreskrifter, EU-rätt, riktlinjer och förarbeten.
 
-- 2026-12-23. Avsnitten i översikterna om kapitaltäckning och tillstånd inleds med ett kort svar. Svaren är märkta som AI-genererade.
+- 2026-12-23. Avsnitten i översikterna om kapitaltäckning och tillstånd inleds med ett kort svar.
 
 - 2026-12-23. FI:s nya regler om filialer utanför EES (FFFS 2026:9, 2026:10 och 2026:11) visas som kommande från den 11 januari 2027. Samma dag upphävs FFFS 2023:18.
 
@@ -55,6 +55,8 @@
 ### Ändrat
 
 - 2027-01-11. Texten om utländska banker under Tillstånd beskriver de nya reglerna om tredjelandsfilialer som gällande. Den tar även upp de löpande kraven i 5 b kap. tillsynslagen.
+
+- 2026-12-23. Uppgifter om AI-genererad text, lydelser och kontrolldatum är samlade i FAQ. Översikterna, läroböckerna och källistorna har kortare noter, och de korta svaren visas utan ruta.
 
 - 2026-12-23. Översikterna Kapitaltäckning och Tillstånd anger vad som ändras den 1 och 11 januari 2027. Övningen om kapitalgolvet utgår från innevarande år.
 

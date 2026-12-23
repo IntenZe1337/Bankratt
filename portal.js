@@ -371,7 +371,7 @@
     head.textContent='EUT · ändringsakter ('+changes+') och rättelser ('+(acts.length-changes)+')';
     details.append(head);
     const note=document.createElement('p');
-    note.textContent='Relationer hos EU:s publikationsbyrå 2026-12-19. Datum avser publicering i EUT. Kontrollera ikraftträdande och tillämpning i varje akt.';
+    note.textContent='Datum avser publicering i EUT. Uppgifter per 2026-12-19.';
     details.append(note);
     for(const [code,day,urls,languages] of acts) {
       const row=document.createElement('p');
