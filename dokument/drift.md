@@ -1,0 +1,43 @@
+# Tester, publicering och källbevakning
+
+Till [översikten](../README.md).
+
+## Tester och publicering
+
+GitHub Pages visar grenen `gh-pages`. Varje ändring på main testas av arbetsflödet [Tester](https://github.com/IntenZe1337/bankrattsportalen/actions/workflows/tester.yml). När alla tester är gröna flyttar jobbet **Publicera** `gh-pages` till samma commit och jämför sedan den publicerade sidan med den testade versionen, fil för fil. Faller ett test publiceras ingenting, och sidan ligger kvar i sin tidigare version.
+
+- **Att slå ihop till main är att publicera.** Vänta med en ändring som gäller från ett visst datum tills den dagen.
+- Flytta inte `gh-pages` för hand. Då kringgås testerna.
+- Har main fått en nyare version under tiden publiceras bara den.
+- Faller ett test på grund av ett tillfälligt fel: välj **Re-run failed jobs** i körningen. Publiceringen fortsätter när testerna är gröna.
+- Är **Publicera** röd: läs loggen. Antingen har `gh-pages` commits som saknas på main eller så visar sidan inte den nya versionen i tid. Kontrollera sidan med `python verktyg/publicerad.py`.
+- För att återställa en tidigare version: ångra ändringen med `git revert` i en ny pull request. Skriv inte om historiken.
+
+Tester som ingår i Tester:
+
+| Prov | Innehåll |
+|---|---|
+| `tester/bevakning.py` och `tester/importen.py` | Källbevakningens och importens regler, utan nät |
+| `tester/lagar.py` | Lagläsaren i Chrome och WebKit |
+| `tester/bocker.py` | Läroböckerna i Chromium och WebKit |
+| `tester/sokindex.py` | Sökindexet och länkarna mot de tre läsarna, se [Sökning och sökindex](sokindex.md#test-mot-läsarna) |
+
+Lokalt kan en webbläsare väljas med `--motor`, till exempel `python tester/lagar.py --motor chrome`. Beroenden finns i `verktyg/requirements.txt` och `tester/requirements.txt`.
+
+## Källbevakning
+
+Arbetsflödet [Källkontroll](https://github.com/IntenZe1337/bankrattsportalen/actions/workflows/kallkontroll.yml) körs varje morgon och när lagdata eller kontrollskripten ändras. Det kör `python verktyg/bevaka.py`, som jämför
+
+- lagtexten i LBF och FL med Regeringskansliets och riksdagens text, var för sig,
+- ändringsregistret med Regeringskansliets, så att nya SFS-nummer upptäcks,
+- FFFS-registret med FI:s uttag för Bank och kredit och de sex originaltrycken i `EXTRA`.
+
+Vid en avvikelse blir körningen röd, och sammanfattningen anger källa och paragraf eller nummer. Inga filer ändras. Källfel prövas om efter två och tio minuter. Beslutade ändringar som redan finns i portalen godtas i källans text från och med ikraftträdandet, men inte tidigare. `importera.py --check` prövar dessutom att en ny import skulle ge samma filer.
+
+Nya lagar i `verktyg/*.lag.json` bevakas automatiskt. Förarbeten ingår inte. Övriga källor bevakas i sina egna kodförråd:
+
+- [tillsynslagen](https://github.com/IntenZe1337/tillsynslagen-lasare/actions/workflows/kallkontroll.yml), varje morgon,
+- [EBA:s riktlinjer om ÖUP](https://github.com/IntenZe1337/oup-lasare/actions/workflows/kallkontroll.yml), varje morgon,
+- [IRK-källorna](https://github.com/IntenZe1337/crr-rts-lasare/actions/workflows/kallkontroll.yml), varje måndag.
+
+GitHub pausar schemalagda körningar i publika kodförråd efter 60 dagar utan aktivitet. De slås på igen under Actions.
