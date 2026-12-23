@@ -5,6 +5,9 @@ window.bankLab = (() => {
   const pct = n => num(n) + ' %';
   const billion = n => num(n) + ' mdkr';
   const million = n => num(n) + ' mnkr';
+  // Kapitalgolvets faktor ändras varje årsskifte 2025–2030. Utgå från innevarande år.
+  const thisYear = Number(new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'}).slice(0,4));
+  const floorYear = Math.min(2030,Math.max(2025,thisYear));
   const labs = {
     'styrning/ansvar': {
       title: 'Tre kontor, hur många risker?',
@@ -102,9 +105,9 @@ window.bankLab = (() => {
     },
     'kapital/golv': {
       title: 'När styr kapitalgolvet?',
-      task: 'Förutse utfallet 2026 och byt sedan år. Standardiserat belopp är 100 mdkr. Åbanken använder infasningen. Bortse från gruppundantag, andra övergångsregler och ändringar i portföljen.',
+      task: 'Förutse utfallet ' + floorYear + ' och byt sedan år. Standardiserat belopp är 100 mdkr. Åbanken använder infasningen. Bortse från gruppundantag, andra övergångsregler och ändringar i portföljen.',
       fields: [
-        ['År',2025,2030,2026,String],
+        ['År',2025,2030,floorYear,String],
         ['Belopp utan golv',30,90,50,billion],
         ['Tillämpa begränsningen i artikel 465.2 när det är möjligt']
       ],

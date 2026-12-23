@@ -1041,7 +1041,7 @@ def bank_rules(browser, url):
     loc('#hits a[href="#foreskrifter"]').tap()
     expect(loc("#fi-count")).to_be_in_viewport()
     rows = page.evaluate("window.bankrattFFFS.rows")
-    assert len(rows) == len({row["url"] for row in rows}) == 401
+    assert len(rows) == len({row["url"] for row in rows}) == 404
     assert all(row["url"].startswith("https://www.fi.se/") for row in rows)
     today = page.evaluate(
         "new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'})"
@@ -1053,6 +1053,9 @@ def bank_rules(browser, url):
         ("2026:31", "2026-11-20"),
         ("2026:36", "2027-12-01"),
         ("2026:38", "2027-01-01"),
+        ("2026:9", "2027-01-11"),
+        ("2026:10", "2027-01-11"),
+        ("2026:11", "2027-01-11"),
     ]:
         (row,) = [row for row in rows if row["id"] == key]
         assert row["effective"] == start
@@ -1069,7 +1072,11 @@ def bank_rules(browser, url):
         expect(loc("#hits a")).to_have_attribute("href", row["url"])
         expect(loc("#hits small")).to_contain_text(start)
         loc("#q").fill("")
-    for key, day in [("2016:29", "2026-11-20"), ("2008:25", "2027-01-01")]:
+    for key, day in [
+        ("2016:29", "2026-11-20"),
+        ("2008:25", "2027-01-01"),
+        ("2023:18", "2027-01-11"),
+    ]:
         (row,) = [row for row in rows if row["id"] == key]
         assert row["status"] == ("active" if today < day else "repealed")
     loc("#fi-next").tap()

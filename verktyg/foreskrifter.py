@@ -29,7 +29,8 @@ SOURCES = {
 # FI:s söklista saknar serie. Dessa två originaltryck är utgivna i BFFS.
 BFFS = {"1991/b199116/": "1991:16", "198722/": "1987:22"}
 PREFIX = "window.bankrattFFFS = "
-# Bankrelevanta grundförfattningar som saknades i FI:s kategori 2026-12-19.
+# Bankrelevanta grundförfattningar som saknades i FI:s kategori 2026-12-19
+# respektive 2026-12-23 (2026:9–2026:11).
 # Ikraftträdande, sida och upphävande kontrollerade i respektive originaltryck.
 # För 2026:36 anges fel årtal i registerraden. Stoppa om ett tryck byts ut.
 EXTRA = {
@@ -50,6 +51,26 @@ EXTRA = {
         29,
         "2008:25",
         "b9dc6af18155687b8b65ba702a6278a5fdede309e5684b05045c4fad2983b284",
+    ),
+    # 2026:9 upphäver hela 2023:18. De allmänna råden om svenska instituts
+    # filialer utanför EES finns från samma dag i 2026:11.
+    "2026:9": (
+        "2027-01-11",
+        3,
+        "2023:18",
+        "5c4c5e10b8a81141fd7d59b880c3ed30bb67749c19191d156f4e29afe8997fe2",
+    ),
+    "2026:10": (
+        "2027-01-11",
+        3,
+        None,
+        "e9a4480e20a86796f88bc27e11d1481170a24c4397a76c3311cda94de81b19d1",
+    ),
+    "2026:11": (
+        "2027-01-11",
+        2,
+        None,
+        "37f203eac262a17d39bc3198774ef30784316d8fda13146dc220533dc79311f5",
     ),
 }
 
@@ -158,7 +179,9 @@ def supplement(rows, cache, day, fetch):
         raw = path.read_bytes() if path.exists() else fetch(url)
         doc = BeautifulSoup(raw.decode("utf-8-sig"), "html.parser")
         heading, title = doc.select_one("main h1"), doc.select_one("main h2")
-        link = doc.select_one(f'main a[href$="/fs{number[2:]}.pdf"]')
+        # Filnamnet har minst två siffror i löpnumret, t.ex. fs2609.pdf för 2026:9.
+        file = f"fs{key[2:4]}{key[5:]:0>2}.pdf"
+        link = doc.select_one(f'main a[href$="/{file}"]')
         if (
             not heading
             or heading.get_text(strip=True) != "FFFS " + key

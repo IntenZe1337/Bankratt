@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-23. FI:s nya regler om filialer utanför EES (FFFS 2026:9, 2026:10 och 2026:11) visas som kommande från den 11 januari 2027. Samma dag upphävs FFFS 2023:18.
+
 - 2026-12-23. Lagimporten behåller äldre lydelser när Regeringskansliet och riksdagen har tagit bort dem. Nya, upphävda, omnumrerade och återinförda paragrafer samt ändrade rubriker får egna datum. Oförklarade skillnader stoppar importen.
 
 - 2026-12-23. Daglig källkontroll i GitHub Actions för LBF, FL och FFFS. Den larmar vid nya ändringsförfattningar och ändrad text, men ändrar inga filer.
@@ -45,6 +47,8 @@
 - Daterade uppslag i EU-texter och svensk lag, EUT:s ändringsakter och rättelser, äldre konsolideringar och EBA:s PDF-sidor kan nås från startsidan.
 
 ### Ändrat
+
+- 2026-12-23. Översikterna Kapitaltäckning och Tillstånd anger vad som ändras den 1 och 11 januari 2027. Övningen om kapitalgolvet utgår från innevarande år.
 
 - 2026-12-23. Texten om banker utanför EES under Tillstånd stämmer både före och efter den 11 januari 2027. Den anger när filialtillstånd krävs, de viktigaste undantagen och vad som gäller för äldre filialtillstånd. Länken till 4 kap. 4–6 §§ LBF visar lydelsen före upphävandet.
 

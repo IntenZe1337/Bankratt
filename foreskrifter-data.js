@@ -1,5 +1,5 @@
 window.bankrattFFFS = {
- "checked": "2026-12-19",
+ "checked": "2026-12-23",
  "sources": {
   "active": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/index?grundforfattning=true&andringsforfattning=true&active=true&categoryId=94",
   "repealed": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/index?grundforfattning=true&andringsforfattning=true&canceled=true&categoryId=94"
@@ -442,7 +442,9 @@ window.bankrattFFFS = {
    "title": "Finansinspektionens allmänna råd om tillstånd för kreditinstitut utanför EES att inrätta filial i Sverige och tillstånd för svenska kreditinstitut att inrätta filial utanför EES",
    "url": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/2023/202318/",
    "status": "active",
-   "type": "Grundförfattning"
+   "type": "Grundförfattning",
+   "repealedOn": "2027-01-11",
+   "repealedBy": "2026:9"
   },
   {
    "id": "2023:17",
@@ -3431,6 +3433,37 @@ window.bankrattFFFS = {
    "effective": "2027-01-01",
    "original": "https://www.fi.se/contentassets/6d0e58a2a6d64a0d954c1ef50d96bb45/fs2638.pdf#page=29",
    "replaces": "2008:25"
+  },
+  {
+   "id": "2026:9",
+   "series": "FFFS",
+   "type": "Grundförfattning",
+   "url": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/2026/20269/",
+   "title": "Finansinspektionens föreskrifter om tillstånd för vissa företag utanför EES att inrätta filial i Sverige",
+   "status": "upcoming",
+   "effective": "2027-01-11",
+   "original": "https://www.fi.se/contentassets/a9719ddce4c3406b8ee87d5abe5db244/fs2609.pdf#page=3",
+   "replaces": "2023:18"
+  },
+  {
+   "id": "2026:10",
+   "series": "FFFS",
+   "type": "Grundförfattning",
+   "url": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/2026/202610/",
+   "title": "Finansinspektionens föreskrifter om vissa krav för tredjelandsfilialer",
+   "status": "upcoming",
+   "effective": "2027-01-11",
+   "original": "https://www.fi.se/contentassets/83f6ac75c1174fd3a2708adaf1fd8405/fs2610.pdf#page=3"
+  },
+  {
+   "id": "2026:11",
+   "series": "FFFS",
+   "type": "Grundförfattning",
+   "url": "https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/2026/202611/",
+   "title": "Finansinspektionens allmänna råd om tillstånd för svenska kreditinstitut att inrätta filial utanför EES",
+   "status": "upcoming",
+   "effective": "2027-01-11",
+   "original": "https://www.fi.se/contentassets/c319bf810af04dfe8502a085474434cf/fs2611.pdf#page=2"
   }
  ]
 };

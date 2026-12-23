@@ -41,7 +41,7 @@ Kör `python tester/bocker.py` från roten med Playwright för Chromium och WebK
 
 [Ämnesöversikten](https://intenze1337.github.io/bankrattsportalen/#kapitaltackning) skiljer mellan kapitaltäckningsreglernas tre pelare och [de fyra delarna av ÖUP](https://intenze1337.github.io/bankrattsportalen/#oup-delar). IRK hör till riskberäkningen. ÖUP är tillsynsmyndighetens prövning inom pelare 2 och omfattar fler frågor än kapitaltäckning. Ämnessidan ger sammanhanget. Läsaren kan fortfarande gå direkt till modulerna från startsidan.
 
-Kontroll den 13 december 2026. Utgångspunkter är CRR (EU) nr 575/2013 i lydelsen den 26 juni 2026, särskilt artiklarna 92, 107, 143, 429, 431 och 465, CRD 2013/36/EU i lydelsen den 11 juli 2026, särskilt artiklarna 73, 97–98, 100–101, 104–104b, 128 och 141, 2 och 5 kap. tillsynslagen (2014:968) samt 2 och 8 kap. lagen (2014:966) om kapitalbuffertar. Den senare lagen anges i text eftersom den saknar egen modul. Punktnumren 10, 37, 292, 333, 337 och 342 i EBA/GL/2026/06 avser den svenska texten. Riktlinjerna tillämpas huvudsakligen från den 1 januari 2027. Kontrollera punkt 10 och undantagen vid uppdatering.
+Kontroll den 13 december 2026. Utgångspunkter är CRR (EU) nr 575/2013 i lydelsen den 26 juni 2026, särskilt artiklarna 92, 107, 143, 429, 431 och 465, CRD 2013/36/EU i lydelsen den 11 juli 2026, särskilt artiklarna 73, 97–98, 100–101, 104–104b, 128 och 141, 2 och 5 kap. tillsynslagen (2014:968) samt 2 och 8 kap. lagen (2014:966) om kapitalbuffertar. Den senare lagen anges i text eftersom den saknar egen modul. Punktnumren 10, 37, 292, 333, 337 och 342 i EBA/GL/2026/06 avser den svenska texten. Riktlinjerna tillämpas huvudsakligen från den 1 januari 2027. Kontrollera punkt 10 och undantagen vid uppdatering. Den 23 december 2026 jämfördes EU-artiklarna med CRR per den 1 januari 2027 och CRD per den 11 januari 2027. Lydelsen var oförändrad. Övriga delar av översikten kontrollerades inte på nytt.
 
 [Räkneexemplet](https://intenze1337.github.io/bankrattsportalen/#kapitalexempel) avser en fiktiv bank med 100 miljarder kronor i totalt riskvägt exponeringsbelopp och en kapitalbas som helt består av kärnprimärkapital. Testa de fyra utfallen med 9, 12, 14 och 15,5 miljarder. De ska visa underskott mot totalt ÖUP-kapitalkrav, underskott i bufferten, uppfyllda krav men underskriden vägledning respektive även uppnådd vägledning. Nivåerna för särskilt kapitalbaskrav, buffertar och vägledning är antaganden. Bruttosoliditeten bedöms separat.
 
@@ -49,7 +49,7 @@ Kontroll den 13 december 2026. Utgångspunkter är CRR (EU) nr 575/2013 i lydels
 
 [Ämnesöversikten](https://intenze1337.github.io/bankrattsportalen/#tillstand) skiljer mellan rörelsetillstånd, lämplighetsprövningar, godkännanden, anmälningar och tillstånd för enskilda transaktioner eller metoder. Den leder till bestämmelser och förarbeten i de befintliga modulerna. Hänvisningar till lagen (2004:297) om bank- och finansieringsrörelse (LBF) leder till den gemensamma lagläsaren. Hänvisningar till flera paragrafer inom samma kapitel öppnar den första i urvalet.
 
-Kontroll den 13 december 2026. Svenska huvudkällor är 1 kap. 3–5 a, 7 och 7 a §§, 2–4 och 14 kap. LBF samt 1 a kap. tillsynslagen (2014:968). Kontrollera särskilt ändringarna i SFS 2026:1064, 2026:1065 och 2026:1072. Vid uppdatering den 11 januari 2027 behöver texten om tredjelandsfilialer ses över med hänsyn till både ikraftträdandet och punkterna 2 och 3 i övergångsbestämmelserna till SFS 2026:1072. EU-hänvisningarna avser samma lydelser av CRD och CRR som i Kapitaltäckning.
+Kontroll den 13 december 2026. Svenska huvudkällor är 1 kap. 3–5 a, 7 och 7 a §§, 2–4 och 14 kap. LBF samt 1 a kap. tillsynslagen (2014:968). Kontrollera särskilt ändringarna i SFS 2026:1064, 2026:1065 och 2026:1072. Den 23 december 2026 jämfördes översikten med ändringarna i LBF och tillsynslagen den 1 och 11 januari 2027. De berör bara texten om utländska banker. Den stämmer före och efter den 11 januari. Punkterna 2 och 3 i övergångsbestämmelserna till SFS 2026:1072 styr ansökningar och avtal. EU-hänvisningarna avser samma lydelser av CRD och CRR som i Kapitaltäckning.
 
 [Förvärvsexemplet](https://intenze1337.github.io/bankrattsportalen/#forvarvsexempel) avser ett fiktivt köp. Bank A har 1 000 miljoner kronor i godtagbart kapital. Prova alla kombinationer av 8 eller 10 procent i Bank B och ett innehav värt 120 eller 150 miljoner. Vid 10 procent aktualiseras ägarprövning. Vid 150 miljoner aktualiseras tillstånd för väsentligt förvärv. Även vid lägre ägarandel kan väsentligt inflytande ge ett kvalificerat innehav. I exemplet antas att så inte är fallet.
 
@@ -67,13 +67,16 @@ Sökningen körs lokalt. Ljust läge är förvalt oavsett systemtema. Startsidan
 
 Urval och status utgår från [FI:s register](https://www.fi.se/sv/regler/fis-forfattningssamling-fffs/sok-fffs/). Kategorin kan omfatta flera verksamhetsområden och utelämna andra regler som berör banker. Den omfattar även allmänna råd och två äldre BFFS-tryck. FI kan lista en ändringsförfattning som gällande trots att grundförfattningen är upphävd. När detta gäller en kopplad grundförfattning visas en upplysning på raden.
 
-De tre tilläggen saknades i bankfiltret 2026-12-19. Läsaren använder datumen i originaltrycken och växlar status vid sidladdning enligt svensk tid.
+De sex tilläggen saknades i bankfiltret 2026-12-19 respektive 2026-12-23. Läsaren använder datumen i originaltrycken och växlar status vid sidladdning enligt svensk tid.
 
 - [FFFS 2026:31, s. 21](https://www.fi.se/contentassets/a68a09ad9a074ede81a5483e6e759999/fs2631.pdf#page=21) upphäver 2016:29 från 2026-11-20.
 - [FFFS 2026:38, s. 29](https://www.fi.se/contentassets/6d0e58a2a6d64a0d954c1ef50d96bb45/fs2638.pdf#page=29) ersätter 2008:25 från 2027-01-01. Se även övergångsreglerna.
 - [FFFS 2026:36, s. 1](https://www.fi.se/contentassets/e4b9d24ad14243c69bebacc2e0dfeabd/fs2636.pdf#page=1) träder i kraft 2027-12-01. FI:s registerrad angav 2026-12-01 vid kontrollen.
+- [FFFS 2026:9, s. 3](https://www.fi.se/contentassets/a9719ddce4c3406b8ee87d5abe5db244/fs2609.pdf#page=3) om tredjelandsfilialer i Sverige upphäver 2023:18 från 2027-01-11.
+- [FFFS 2026:10, s. 3](https://www.fi.se/contentassets/83f6ac75c1174fd3a2708adaf1fd8405/fs2610.pdf#page=3) om krav för tredjelandsfilialer träder i kraft 2027-01-11.
+- [FFFS 2026:11, s. 2](https://www.fi.se/contentassets/c319bf810af04dfe8502a085474434cf/fs2611.pdf#page=2) om svenska kreditinstituts filialer utanför EES träder i kraft 2027-01-11.
 
-Registret är en daterad kopia. Kontrollera båda uttagen, de tre detaljsidorna och originaltryckens kontrollsummor med `python verktyg/foreskrifter.py --check`. Om ett tryck ändras måste ikraftträdandet, upphävandet och sidan granskas på nytt innan kontrollsumman ändras i `EXTRA`. Kör utan `--check` för att uppdatera, granska förändringarna och höj versionsnumret för `foreskrifter-data.js` i startsidan. Källsidor sparas utanför projektet. Med `--cache <katalog>` kan ett sparat uttag kontrolleras igen. Efter komplettering fanns 215 gällande, 2 kommande och 184 upphävda poster 2026-12-19.
+Registret är en daterad kopia. Kontrollera båda uttagen, de sex detaljsidorna och originaltryckens kontrollsummor med `python verktyg/foreskrifter.py --check`. Om ett tryck ändras måste ikraftträdandet, upphävandet och sidan granskas på nytt innan kontrollsumman ändras i `EXTRA`. Kör utan `--check` för att uppdatera, granska förändringarna och höj versionsnumret för `foreskrifter-data.js` i startsidan. Källsidor sparas utanför projektet. Med `--cache <katalog>` kan ett sparat uttag kontrolleras igen. Efter komplettering fanns 215 gällande, 5 kommande och 184 upphävda poster 2026-12-23.
 
 [Förvaltningslagen (2017:900)](lagar.html#fl) omfattar 49 paragrafer och övergångsbestämmelser i [riksdagens lydelse](https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/forvaltningslag-2017900_sfs-2017-900/) till och med SFS 2025:582. Sök exempelvis `25 § FL` eller `FL 25 § första stycket 2 p.`. Innehållet följer lagens åtta avsnitt. För jämförelse med tidigare lydelser av [2 §](lagar.html#fl/P2) och [33 §](lagar.html#fl/P33) finns **Historik och kommentar**. Grundvyn är daterad 2026-12-19. Äldre texter visas som utdrag ur SFS-trycken.
 
@@ -151,7 +154,7 @@ Arbetsflödet [Källkontroll](https://github.com/IntenZe1337/bankrattsportalen/a
 
 - lagtexten i LBF och FL med Regeringskansliets och riksdagens text, var för sig,
 - ändringsregistret med Regeringskansliets, så att nya SFS-nummer upptäcks,
-- FFFS-registret med FI:s uttag för Bank och kredit och de tre originaltrycken i `EXTRA`.
+- FFFS-registret med FI:s uttag för Bank och kredit och de sex originaltrycken i `EXTRA`.
 
 Vid en avvikelse blir körningen röd, och sammanfattningen anger källa och paragraf eller nummer. Inga filer ändras. Källfel prövas om efter två och tio minuter. Beslutade ändringar som redan finns i portalen godtas i källans text från och med ikraftträdandet, men inte tidigare. `importera.py --check` prövar dessutom att en ny import skulle ge samma filer.
 

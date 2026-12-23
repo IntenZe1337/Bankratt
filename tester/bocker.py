@@ -199,6 +199,10 @@ def labs(page, base):
     expect(verdict).to_have_count(2)
     width_ok(page)
     go("kapital/golv")
+    year = page.evaluate(
+        "new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Stockholm'})"
+    )[:4]
+    expect(loc("#lab-0")).to_have_value(min(max(year, "2025"), "2030"))
     for year, rate in enumerate(["50", "55", "60", "65", "70", "72,5"], 2025):
         inputs(year, 40, rate + " % av")
     inputs(2028, 40, "5,2 mdkr")
