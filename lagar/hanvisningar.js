@@ -1100,6 +1100,22 @@ window.bankrattHanvisningar = {
     ],
     [
      0,
+     436,
+     "beslut nr 716/2009/EG",
+     [
+      "32009D0716#"
+     ]
+    ],
+    [
+     0,
+     493,
+     "beslut 2009/78/EG",
+     [
+      "32009D0078#"
+     ]
+    ],
+    [
+     0,
      560,
      "förordning 806/2014/EU",
      [
@@ -1595,6 +1611,14 @@ window.bankrattHanvisningar = {
      "förordning (EU) nr 537/2014",
      [
       "32014R0537#"
+     ]
+    ],
+    [
+     0,
+     248,
+     "beslut 2005/909/EG",
+     [
+      "32005D0909#"
      ]
     ]
    ],
@@ -3006,6 +3030,14 @@ window.bankrattHanvisningar = {
      "förordning (EU) nr 537/2014",
      [
       "32014R0537#"
+     ]
+    ],
+    [
+     0,
+     258,
+     "beslut 2005/909/EG",
+     [
+      "32005D0909#"
      ]
     ]
    ],
@@ -4842,6 +4874,14 @@ window.bankrattHanvisningar = {
      "lagen (2004:298)",
      [
       "2004:298#"
+     ]
+    ],
+    [
+     0,
+     88,
+     "lagen (2004:297)",
+     [
+      "K1P1"
      ]
     ]
    ],
@@ -7265,6 +7305,12 @@ window.bankrattHanvisningar = {
    "Artikel 1\nTillämpningsområde\n1. I detta direktiv finns föreskrifter om åtgärder som skall samordna medlemsstaternas lagar och andra författningar samt uppförandekoder och andra arrangemang, inklusive arrangemang som fastställs av organisationer som officiellt bemyndigats att reglera marknaderna (nedan kallade ”regler”), som avser uppköpserbjudanden av värdepapper i bolag som lyder under lagstiftning i medlemsstaterna, om alla dessa värdepapper eller några av dem är upptagna till handel på en reglerad marknad i den mening som avses i rådets direktiv 93/22/EEG (11) i en eller flera medlemsstater (nedan kallad ”reglerad marknad”).\n2. Detta direktiv skall inte tillämpas på uppköpserbjudanden avseende värdepapper som utfärdas av bolag vars verksamhet utgörs av kollektiv investering av kapital från allmänheten och som tillämpar principen om riskspridning och vars andelar på innehavarens begäran återköps eller inlöses, direkt eller indirekt, med medel från bolagens tillgångar. Åtgärder som vidtas av sådana bolag för att säkerställa att börsvärdet av andelarna i dem inte betydligt avviker från bolagens nettotillgångsvärde skall jämställas med sådant återköp eller sådan inlösen.\n3. Detta direktiv skall inte tillämpas på uppköpserbjudanden av värdepapper som emitterats av medlemsstaternas centralbanker.",
    "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32004L0025"
   ],
+  "32005D0909#": [
+   "KOMMISSIONENS BESLUT av den 14 december 2005 om upprättandet av en expertgrupp för att bistå kommissionen med rådgivning och underlätta samarbete mellan offentliga tillsynssystem för lagstadgade revisorer och revisionsföretag (2005/909/EG)",
+   "lydelse enligt EUT",
+   "Artikel 1\nEn expertgrupp benämnd Europeiska gruppen av tillsynsorgan för revisorer (nedan kallad ”gruppen”) inrättas härmed av kommissionen.",
+   "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32005D0909"
+  ],
   "32005L0056#": [
    "EUROPAPARLAMENTETS OCH RÅDETS DIREKTIV 2005/56/EG av den 26 oktober 2005 om gränsöverskridande fusioner av bolag med begränsat ansvar (Text av betydelse för EES)",
    "lydelse enligt EUT",
@@ -7300,6 +7346,18 @@ window.bankrattHanvisningar = {
    "lydelse enligt EUT",
    "Artikel 1\nSyfte och räckvidd\n1. I detta direktiv fastställs krav med avseende på utnyttjande av vissa aktieägarrättigheter som är kopplade till aktier med rösträtt vid bolagsstämmor i bolag, som har sitt säte i en medlemsstat och vilkas aktier är upptagna till handel på en reglerad marknad belägen i eller med verksamhet inom en medlemsstat.\n2. Den medlemsstat som är behörig att reglera frågor som omfattas av detta direktiv skall vara den medlemsstat i vilken bolaget har sitt säte och hänvisningar till ”tillämplig lagstiftning” utgör hänvisningar till denna medlemsstats lagstiftning.\n3. Medlemsstaterna får från detta direktiv undanta följande typer av bolag:\na) Företag för kollektiva investeringar i den mening som avses i artikel 1.2 i rådets direktiv 85/611/EEG av den 20 december 1985 om samordning av lagar och andra författningar som avser företag för kollektiva investeringar i överlåtbara värdepapper (fondföretag) (7).\nb) Företag vilkas enda syfte är kollektiva investeringar av offentligt kapital, och som tillämpar principen om riskspridning och inte eftersträvar rättslig eller administrativ kontroll över någon av emittenterna av företagens underliggande investeringar, förutsatt att dessa företag för kollektiva investeringar har tillstånd och står under tillsyn av behöriga myndigheter och att de har ett förvaringsinstitut som utövar uppgifter som motsvarar dem som anges i direktiv 85/611/EEG.\nc) Kooperativa sammanslutningar.",
    "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32007L0036"
+  ],
+  "32009D0078#": [
+   "KOMMISSIONENS BESLUT av den 23 januari 2009 om inrättande av kommittén för europeiska banktillsynsmyndigheter (Text av betydelse för EES) (2009/78/EG)",
+   "lydelse enligt EUT",
+   "Artikel 1\nEn oberoende rådgivande grupp på banktillsynsområdet inom gemenskapen, kommittén för europeiska banktillsynsmyndigheter, CEBS, (nedan kallad kommittén) inrättas härmed.",
+   "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32009D0078"
+  ],
+  "32009D0716#": [
+   "EUROPAPARLAMENTETS OCH RÅDETS BESLUT nr 716/2009/EG av den 16 september 2009 om inrättande av ett gemenskapsprogram till stöd för särskild verksamhet på området finansiella tjänster, finansiell rapportering och revision",
+   "lydelse enligt EUT",
+   "Artikel 1\nSyfte och tillämpningsområde\nEtt gemenskapsprogram (nedan kallat programmet) inrättas härmed för perioden från och med den 1 januari 2010 till och med den 31 december 2013 för att stödja verksamheten i organ som bidrar till att uppnå målen för gemenskapspolitiken i fråga om tillsynskonvergens och samarbete på området finansiella tjänster samt i fråga om finansiell rapportering och revision.",
+   "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32009D0716"
   ],
   "32009L0065#": [
    "EUROPAPARLAMENTETS OCH RÅDETS DIREKTIV 2009/65/EG av den 13 juli 2009 om samordning av lagar och andra författningar som avser företag för kollektiva investeringar i överlåtbara värdepapper (fondföretag) (omarbetning) (Text av betydelse för EES)",

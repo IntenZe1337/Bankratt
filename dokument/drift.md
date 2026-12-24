@@ -19,6 +19,7 @@ Tester som ingår i Tester:
 |---|---|
 | `tester/bevakning.py` och `tester/importen.py` | Källbevakningens och importens regler, utan nät |
 | `tester/lagar.py` | Lagläsaren i Chrome och WebKit |
+| `tester/olankade.py` | Hänvisningar i lagtext och förarbeten som saknar länk |
 | `tester/bocker.py` | Läroböckerna i Chromium och WebKit |
 | `tester/sokindex.py` | Sökindexet och länkarna mot de tre läsarna, se [Sökning och sökindex](sokindex.md#test-mot-läsarna) |
 

@@ -552,6 +552,19 @@ class Builder:
                 i += 1
 
 
+DECISION = re.compile(r"beslut (?:nr )?(?:(\d{1,3})/(\d{4})|(\d{4})/(\d+))/E[GU]\b")
+
+
+def singles(build, text, sfs):
+    """EU-beslut med nummer och den egna lagen med SFS-nummer."""
+    for m in DECISION.finditer(text):
+        ident = build.eu_target(f"3{m[2] or m[3]}D{int(m[1] or m[4]):04}", "")
+        if ident:
+            yield m.start(), m[0], [ident]
+    for m in re.finditer(rf"lagen \({sfs}\)", text):
+        yield m.start(), m[0], ["K1P1" if sfs == "2004:297" else "P1"]
+
+
 def load():
     """Läs lagarnas data som läsaren gör."""
     code = (
@@ -605,7 +618,7 @@ def main():
             context, rows = {}, []
             for n, text in enumerate(row["text"].split("\n")):
                 taken = [(o, o + len(p)) for i, o, p, _ in old.get(name, []) if i == n]
-                for start, phrase, ids in sorted(build.line(text, row, own, day, context), key=lambda x: (x[0], -len(x[1]))):
+                for start, phrase, ids in sorted(build.line(text, row, own, day, context) + list(singles(build, text, own.sfs)), key=lambda x: (x[0], -len(x[1]))):
                     if any(a < start + len(phrase) and start < b for a, b in taken):
                         continue
                     ids = list(dict.fromkeys(ids))

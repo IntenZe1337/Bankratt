@@ -13,6 +13,7 @@ from datetime import date, timedelta
 import json
 from pathlib import Path
 import re
+import sys
 
 import eurattsakter
 import hanvisningar as h
@@ -215,6 +216,15 @@ GIVEN = [
     ("ska enligt UCITS-direktivet (⟦artikel 99d.4⟧)", [["32009L0065", "99d.4"]], ""),
     ("Hänvisningarna i ⟦17 kap. 11 § första stycket 2 och 3⟧ i den nya föreningslagen", [["2018:672", "K17P11"]], ""),
     ("förenklad avveckling (⟦18 kap. 1–7 §§⟧ i den lagen)", [["2018:672", *(f"K18P{x}" for x in range(1, 8))]], ""),
+    ("motsvarar ⟦2 kap. 5 a § lagen (1998:1479)⟧ om kontoföring", [["förslag", "prop 2013/14:86#1998:1479 K2P5a"]], ""),
+    ("Punkten 14 (⟦punkten 15⟧ i lagrådsremissen)", [["förslag", "remiss 2015/16:5#K16P1p15"]], ""),
+    ("(jfr ⟦prop. 1997/98:186 s. 193 och 194⟧, prop.", [["Prop. 1997/98:166", 193, 194]], "propositionen skriver 1997/98:186, som inte har den sidan; paragraferna om fusion kommenteras i prop. 1997/98:166"),
+    ("s. 215–217 och ⟦prop. 1997/98:186 s. 194⟧)", [["Prop. 1997/98:166", 194]], "propositionen skriver 1997/98:186, som inte har den sidan; paragraferna om fusion kommenteras i prop. 1997/98:166"),
+    ("s. 215–217, ⟦prop. 1997/98:186 s. 194⟧, prop.", [["Prop. 1997/98:166", 194]], "propositionen skriver 1997/98:186, som inte har den sidan; paragraferna om fusion kommenteras i prop. 1997/98:166"),
+    ("har ändrats (se prop. 2013/14:228, ⟦SFS 2014:982⟧)", [["", "K1P5@2014:982"]], ""),
+    ("ändring av ⟦förordning (EU) nr 648/2012⟧5", [["32012R0648", ""]], ""),
+    ("fungerande inre marknad (⟦skäl 3⟧ i ändringsdirektivet)", [["32022L2556", "s3"]], ""),
+    ("som liksom övriga delar av ⟦kapitel 15 b⟧ är nya", [["", *(f"K15bP{n}@2015:1029" for n in range(1, 6))]], ""),
     ("kreditinstitut och värdepappersbolag (⟦8 kap. 5 och 8 §§⟧) i stället för", [["1995:1559", "K8P5", "K8P8"]], ""),
     ("riktmärkning av interna metoder (⟦artiklarna 77⟧ och ⟦78⟧)", [[CRD, "77"], [CRD, "78"]], ""),
     ("I ⟦2 §⟧ görs en ändring med anledning av att beteckningen", [["", "P2"]], ""),
@@ -222,7 +232,27 @@ GIVEN = [
 ]
 
 
-def given(build, flat, used):
+# Texter ur propositionernas lagförslag, lästa mot riksdagens PDF.
+PROPOSALS = {
+    "prop 2013/14:86#1998:1479 K2P5a": [
+        "2 kap. 5 a § lagen (1998:1479) om kontoföring av finansiella instrument",
+        "ny den 1 augusti 2014, text enligt prop. 2013/14:86 s. 114 som riksdagen antog utan ändring (bet. 2013/14:CU26)",
+        "Skyldigheten enligt 8 kap. 46 a § aktiebolagslagen (2005:551) för styrelsen i ett publikt aktiebolag att årligen fastställa en skriftlig "
+        "arbetsordning för sitt arbete gäller även för styrelsen i en central värdepappersförvarare som är ett privat aktiebolag. Detsamma gäller "
+        "skyldigheten enligt 8 kap. 46 b § samma lag för styrelsen i ett publikt aktiebolag att i skriftliga instruktioner ange arbetsfördelningen "
+        "mellan bolagsorganen.\nStyrelsens ordförande ska bevaka att styrelsen fullgör de uppgifter som anges i denna paragraf.",
+        "https://data.riksdagen.se/dokument/H10386.pdf#page=114",
+    ],
+    "remiss 2015/16:5#K16P1p15": [
+        "16 kap. 1 § 15 LBF enligt lagrådsremissen",
+        "förslag i lagrådsremissen, inte gällande rätt · prop. 2015/16:5, bilaga 5, s. 1342",
+        "Regeringen eller den myndighet som regeringen bestämmer får meddela föreskrifter om\n15. sådana avgifter som avses i 13 kap. 16 §.",
+        "https://data.riksdagen.se/dokument/H3035.pdf#page=1342",
+    ],
+}
+
+
+def given(build, flat, used, pages):
     """Träffarna ur GIVEN i en text. Mål utan författning är paragrafer i den egna lagen."""
     for place, targets, note in GIVEN:
         at = flat.find(re.sub("[⟦⟧]", "", place))
@@ -234,6 +264,11 @@ def given(build, flat, used):
             start = at + sum(map(len, parts[: 2 * n + 1]))
             if not act:
                 ids = names
+            elif act == "förslag":
+                ids = names
+                build.external.update({x: list(PROPOSALS[x]) for x in names})
+            elif act.startswith("Prop. "):
+                ids = [pages.page(act, pages.files(act[6:]), x) for x in names]
             elif ":" in act:
                 ids = [build.section(act, name, build.day) if name else build.act(act) for name in names]
             else:
@@ -466,22 +501,23 @@ class Builder(h.Builder):
 
 
 def passages(slug, archive, reasons):
-    """(text, rad, dag, slag) där slag är kommentar, lagtext eller skäl."""
+    """(text, rad, dag, slag, proposition, nyckel) där slag är kommentar, lagtext eller skäl."""
     for name, acts in archive["history"].items():
         for act, info in acts.items():
             day = info.get("effective")
             if not day:
                 continue
             if info.get("extract"):
-                yield info["extract"], name, day, "lagtext"
+                yield info["extract"], name, day, "lagtext", None, None
             for n, x in enumerate(info.get("comments") or []):
-                yield x["text"], name, day, "kommentar"
-                ref = reasons["refs"].get(f"{slug}/{name}/{act}/{n}")
+                where = f"{slug}/{name}/{act}/{n}"
+                yield x["text"], name, day, "kommentar", x["prop"], where
+                ref = reasons["refs"].get(where)
                 for _, _, numbers in ref[1] if ref else []:
                     for number in numbers:
                         part = reasons["sections"].get(ref[0], {}).get(number)
                         if part and part.get("excerpt"):
-                            yield part["excerpt"], name, day, "skäl"
+                            yield part["excerpt"], name, day, "skäl", ref[0], None
 
 
 def archives(tillsyn, sources):
@@ -525,6 +561,17 @@ def main():
     build = Builder(options.cache, options.day, eurattsakter.Texts(options.cache))
     build.original = Original(options.cache)
     build.editions, build.archive = {}, archives(options.tillsyn, sources)
+    # Sidor och avsnitt i propositioner läses med samma verktyg som i tillsynslagens läsare.
+    sys.path.insert(0, str(options.tillsyn / "granskning"))
+    import forarbetssidor
+
+    pages = forarbetssidor.Sources(options.cache)
+    pages.external = build.external
+    # Avsnitt som läsaren redan återger visas med samma utdrag.
+    for prop, parts in reasons["sections"].items():
+        for number, x in parts.items():
+            if x and x.get("excerpt"):
+                build.external[f"avsnitt {prop}/{number}"] = [f"Prop. {prop} avsnitt {number} · {x['title']}", "utdrag", x["excerpt"], x["url"]]
     rows, seen, shown, used = {}, set(), [], set()
     for slug, archive in sources.items():
         history = archive["history"]
@@ -543,7 +590,7 @@ def main():
             if name not in own.order and name[-1] > "a" and name[:-1] + chr(ord(name[-1]) - 1) in own.order:
                 own.order.insert(own.order.index(name[:-1] + chr(ord(name[-1]) - 1)) + 1, name)
         own.chapters = {k[1:]: 1 for k in data[slug]["chapters"] if re.fullmatch(r"K\w+", k)}
-        for text, name, day, kind in passages(slug, archive, reasons):
+        for text, name, day, kind, prop, where in passages(slug, archive, reasons):
             mark = f"{slug}/{fingerprint(text)}"
             if mark in rows:
                 continue
@@ -563,7 +610,13 @@ def main():
                 if kind == "kommentar":
                     spans = [(x[0], x[0] + len(x[1])) for x in hits]
                     hits += [x for x in lone(build, flat) if not any(a < x[0] + len(x[1]) and x[0] < b for a, b in spans)]
-                fixed = list(given(build, flat, used))
+                fixed = list(h.singles(build, flat, own.sfs))
+                if prop:
+                    # Avsnitt som läsaren själv öppnar i kommentaren behöver ingen länk till.
+                    opened = {a for a, _, _ in reasons["refs"].get(where, [0, []])[1]}
+                    fixed += [x for x in pages.links(flat, prop, set(), {}) if at + places[x[0]] not in opened]
+                own_rows = list(given(build, flat, used, pages))
+                fixed = [x for x in fixed if not any(a < x[0] + len(x[1]) and x[0] < a + len(p) for a, p, _ in own_rows)] + own_rows
                 hits = [x for x in hits if not any(a < x[0] + len(x[1]) and x[0] < a + len(p) for a, p, _ in fixed)]
                 hits += fixed
                 sure = {a for a, _, _ in fixed}
@@ -573,7 +626,7 @@ def main():
                     if start < end:
                         continue
                     ids = list(dict.fromkeys(ids))
-                    if any("#" not in i for i in ids):
+                    if any(re.fullmatch(r"(?:K\w+?)?P\w+(?:@.*)?", i) for i in ids):
                         # I propositionens skäl är det inte säkert vilken lag en ensam paragraf avser.
                         if start not in sure and (
                             kind == "skäl" or ids == [name] or foreign(flat, start, stop, kind == "kommentar")
@@ -612,7 +665,7 @@ def main():
         encoding="utf-8",
     )
     print(sum(map(len, rows.values())), "länkar i", len(out["rader"]), "texter,", len(external), "utdrag")
-    print("\n".join(dict.fromkeys(build.missing)))
+    print("\n".join(dict.fromkeys(build.missing + pages.missing)))
     if options.lista:
         for slug, name, day, kind, links in shown:
             for start, phrase, ids in links:

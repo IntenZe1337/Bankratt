@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-24. Omkring 930 hänvisningar till i LBF och förvaltningslagen har fått förhandsvisning: stycken och punkter ("första stycket 2", "punkt 5"), sidor i äldre propositioner, avsnitt, skäl och EU-beslut. Ett stycke i den egna paragrafen visas i den lydelse som texten handlar om. Propositionernas sidor visas ordagrant ur riksdagens original. I kommentarerna till fusionsreglerna hänvisar prop. 2021/22:286 till prop. 1997/98:186, som inte har de sidorna. Rutan visar prop. 1997/98:166 med en upplysning om det.
+- 2026-12-24. Testet `tester/olankade.py` söker igenom lagtext, SFS-utdrag och förarbeten efter hänvisningar utan länk.
 - 2026-12-24. De hänvisningar i förarbetena till LBF och förvaltningslagen och i LBF:s övergångsbestämmelser som saknade förhandsvisning har fått det. Andra lagar och EU-rättsakter visas i lydelsen vid propositionens tid när den finns hos utgivaren. Annars anges vilken lydelse som visas och om paragrafen har ändrats därefter.
 - 2026-12-24. Hänvisningar i författningskommentarer, propositionsutdrag och äldre SFS-utdrag till LBF och förvaltningslagen kan förhandsvisas på samma sätt som i lagtexten. En paragraf i den egna lagen visas i den lydelse som gällde vid ändringen. Läspositionen finns kvar när rutan stängs.
 - 2026-12-24. Alla hänvisningar i LBF och förvaltningslagen till andra paragrafer, kapitel, lagar och EU-rättsakter kan förhandsvisas. Texten är hämtad från riksdagen och EU:s publikationsbyrå och visas med lydelse och länk till originalet. Upphävda lagar är märkta.
