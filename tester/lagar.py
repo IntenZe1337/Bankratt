@@ -417,6 +417,26 @@ def run(browser, url, width):
         "aa=>aa.length>0 && aa.every(a=>a.textContent.trim()==="
         "a.querySelector('strong').textContent.trim())"
     )
+    # Förordningarna anges med typ och nummer, utom tillsynsförordningen.
+    delegated, implementing = (
+        "Delegerad förordning (EU) ",
+        "Genomförandeförordning (EU) ",
+    )
+    expect(loc("#eu-forordningar .source")).to_have_text(
+        [
+            "Tillsynsförordningen (CRR)",
+            delegated + "nr 183/2014",
+            delegated + "nr 529/2014",
+            implementing + "2016/100",
+            delegated + "2018/171",
+            delegated + "2021/598",
+            delegated + "2021/930",
+            delegated + "2022/439",
+        ]
+    )
+    assert loc('.catalog .source[href*="CELEX:3"]').evaluate_all(
+        "aa=>aa.length===4 && aa.every(a=>a.textContent.endsWith(' '+a.dataset.ref))"
+    )
     click('nav a[href="#amnesomraden"]')
     expect(loc(".view:visible")).to_have_id("amnesomraden")
     page.go_back()
@@ -483,6 +503,10 @@ def run(browser, url, width):
         "2021/598 bilaga IV": ["#d598-bil4"],
         "2016/100 artikel 13": ["#i100-13"],
         "183/2014 4": ["#d183-4"],
+        "Delegerad förordning (EU) nr 529/2014": ["#d529-top"],
+        "Genomförandeförordning (EU) 2016/100": ["#i100-top"],
+        "Kommissionens delegerade förordning (EU) 2021/598": ["#d598-top"],
+        "Riskvikter vid specialutlåning": ["#d598-top"],
         "13:3": ["#lbf/K13P3"],
         "tillsynslagen": ["#tillsynslagen"],
         "tillsynslagen 5:2": ["#K5P2~comment"],
@@ -1151,6 +1175,152 @@ def bank_rules(browser, url):
     print("Bank och kredit, alla status- och typval OK", browser.browser_type.name)
 
 
+def references(browser, url):
+    """Alla hänvisningar i lagtexten har ett mål med innehåll och kan förhandsvisas."""
+    page = browser.new_page(viewport={"width": 1390, "height": 900})
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    loc = page.locator
+    tip = loc("#quickpeek")
+    for slug, section, phrase, title, text in (
+        ("lbf", "K1P5a", "2 § första stycket 1", "4 kap. 2 § lag (1991:980)", "depåbevis"),
+        ("lbf", "K12P7", "6 kap. 29 §", "6 kap. 29 § lag (2018:672)", ""),
+        ("lbf", "K13P6b", "20.7", "Artikel 20.7 i direktiv 2014/59/EU", ""),
+        ("lbf", "K11P1", "31-34 §§", "10 kap. 31 § LBF", ""),
+        ("fl", "P10", "10 kap. 3 §", "10 kap. 3 § offentlighets- och sekretesslag", ""),
+    ):
+        page.goto(url + f"lagar.html#{slug}/{section}")
+        link = loc(".selected .cross").get_by_text(phrase, exact=True)
+        link.focus()
+        expect(tip.locator("strong")).to_contain_text(title)
+        expect(tip.locator("p")).to_contain_text(text)
+        link.press("Enter")
+        expect(loc("#detail h3").first).to_contain_text(title)
+        loc("#dismiss").click()
+    page.goto(url + "lagar.html#fl/P10")
+    loc(".selected .cross").get_by_text("10 kap. 3 §", exact=True).click()
+    original = loc("#detail .options a")
+    expect(original).to_have_count(1)
+    expect(original).to_have_text("Läs hos riksdagen ↗")
+    assert original.get_attribute("href").startswith("https://data.riksdagen.se/")
+    broken = page.evaluate(r"""async () => {
+      for (const slug of ['lbf','fl']) for (const f of ['.js','.kallor.js']) {
+        if (f==='.js' ? bankrattData[slug] : bankrattKallor?.[slug]) continue;
+        const el=document.createElement('script'); el.src='lagar/'+slug+f;
+        await new Promise((ok,no)=>{el.onload=ok;el.onerror=no;document.head.append(el);});
+      }
+      const {matches,external}=bankrattHanvisningar, bad=[];
+      for (const slug of Object.keys(matches)) {
+        const doc=bankrattData[slug], refs=bankrattKallor[slug].refs;
+        for (const [key,rows] of Object.entries(matches[slug])) {
+          const [id,from]=key.split('@');
+          const row=doc.rows.find(r=>r.id===id&&(r.from||'')===(from||''));
+          if (!row) { bad.push(key); continue; }
+          const lines=row.text.split('\n');
+          for (const [n,at,phrase,ids] of rows) {
+            if (!lines[n]?.startsWith(phrase,at)) bad.push(key+' '+phrase);
+            if (refs.matches[key]?.some(([m,o,p])=>m===n&&o<at+phrase.length&&o+p.length>at))
+              bad.push('dubbel '+key+' '+phrase);
+            for (const t of ids) if (!external[t]?.[2]?.trim() && !doc.rows.some(r=>r.id===t))
+              bad.push(key+' '+t);
+          }
+        }
+      }
+      const linked=(slug,key,n,at)=>[...matches[slug][key]||[],...bankrattKallor[slug].refs.matches[key]||[]]
+        .some(([m,o,p])=>m===n&&o<=at&&at<o+p.length);
+      for (const slug of ['lbf','fl']) for (const r of bankrattData[slug].rows) {
+        if (r.chapter==='overgang') continue;
+        const key=r.id+(r.from?'@'+r.from:'');
+        r.text.split('\n').forEach((line,n)=>{
+          // Ändringsbeteckningen och noten om upphävande är inga hänvisningar.
+          for (const m of line.matchAll(/§|[Aa]rtik(?:el|larna) \d|\(\d{4}:\d+\)/g))
+            if (!linked(slug,key,n,m.index) && !/(?:^|\s)(?:Lag|genom lag) $/.test(line.slice(0,m.index)))
+              bad.push('olänkad '+key+' '+line.slice(Math.max(0,m.index-30),m.index+20));
+        });
+      }
+      return bad;
+    }""")
+    assert not broken, broken
+    assert not errors, errors
+    page.close()
+    print("Hänvisningar i LBF och FL OK", browser.browser_type.name, flush=True)
+
+
+def cited_preparations(browser, url):
+    """Hänvisningar i författningskommentarer och SFS-utdrag har ett innehåll och bevarar läspositionen."""
+    page = browser.new_page(viewport={"width": 1390, "height": 900})
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    loc = page.locator
+    tip = loc("#quickpeek")
+    for slug, section, phrase, title in (
+        ("lbf", "K15P1", "7 kap. 15 §", "7 kap. 15 § bankrörelselag (1987:617) · upphävd 2004-07-01"),
+        ("lbf", "K1P5a", "2 § första stycket 1", "4 kap. 2 § lag (1991:980)"),
+        ("lbf", "K10P19", "24 och 25 §§", "10 kap. 24 § LBF · SFS"),
+        ("lbf", "K11P1", "31–34 §§", "10 kap. 31 § LBF · SFS"),
+        ("lbf", "K15P2b", "artikel 81.2", "Artikel 81.2 i direktiv 2014/59/EU"),
+        ("fl", "P1", "1 § FL", ""),
+        ("fl", "P13", "10 § första stycket", "10 § språklag (2009:600)"),
+    ):
+        page.goto(url + f"lagar.html#{slug}/{section}")
+        loc(".selected .all-comments").first.click()
+        phrase, title = ("1 §", "1 § förvaltningslag (1986:223)") if not title else (phrase, title)
+        links = loc("#detail .cross").get_by_text(phrase, exact=True)
+        for n in range(links.count()):
+            # Rullning döljer rutan, så länken ska vara synlig innan den får fokus.
+            links.nth(n).evaluate("b=>b.scrollIntoView({block:'center'})")
+            page.wait_for_timeout(250)
+            links.nth(n).evaluate("b=>{b.blur();b.focus({preventScroll:true})}")
+            if title.replace(" LBF", "") in tip.locator("strong").inner_text().replace(" LBF", ""):
+                break
+        expect(tip).to_be_visible()
+        assert title.replace(" LBF", "") in tip.locator("strong").inner_text().replace(" LBF", ""), (section, title)
+        links.nth(n).press("Enter")
+        layer = loc(".ref-preview")
+        expect(layer.locator("h3").first).to_contain_text(title.replace(" LBF", ""))
+        layer.get_by_role("button", name="Tillbaka").click()
+        expect(layer).to_have_count(0)
+        expect(links.nth(n)).to_be_focused()
+        expect(loc("#modal")).to_be_visible()
+        loc("#dismiss").click()
+    broken = page.evaluate(r"""async () => {
+      if (!bankrattKallor.lbf) {
+        const el=document.createElement('script'); el.src='lagar/lbf.kallor.js';
+        await new Promise((ok,no)=>{el.onload=ok;el.onerror=no;document.head.append(el);});
+      }
+      const {rader,utdrag}=bankrattForarbeten, bad=[], used=new Set();
+      const mark=text=>{let h=2166136261;
+        for (let n=0;n<text.length;n++) h=Math.imul(h^text.charCodeAt(n),16777619);
+        return text.length+'-'+(h>>>0);};
+      for (const slug of ['lbf','fl']) {
+        const history=bankrattKallor[slug].history, texts=[];
+        for (const acts of Object.values(history)) for (const info of Object.values(acts))
+          texts.push(info.extract,...(info.comments||[]).map(c=>c.text));
+        for (const prop of Object.values(bankrattOvervaganden.sections)) for (const part of Object.values(prop))
+          texts.push(part?.excerpt);
+        for (const text of texts) {
+          if (!text) continue;
+          const key=slug+'/'+mark(text); let end=0;
+          for (const [at,phrase,ids] of rader[key]||[]) {
+            used.add(key);
+            if (at<end||!text.startsWith(phrase,at)) bad.push(key+' '+phrase);
+            end=at+phrase.length;
+            for (const id of ids) {
+              const [name,act]=id.includes('#')?[id]:id.split('@');
+              if (!(act?history[name]?.[act]?.extract:utdrag[id]?.[2]||history[name])) bad.push(key+' '+id);
+            }
+          }
+        }
+      }
+      for (const key of Object.keys(rader)) if (!used.has(key)) bad.push('utan text '+key);
+      return bad;
+    }""")
+    assert not broken, broken[:20]
+    assert not errors, errors
+    page.close()
+    print("Hänvisningar i förarbeten och SFS-utdrag OK", browser.browser_type.name, flush=True)
+
+
 def administration(browser, url):
     page = browser.new_page(viewport={"width": 1390, "height": 900})
     errors = []
@@ -1267,6 +1437,8 @@ if __name__ == "__main__":
             )
             check_theme(b, root)
             bank_rules(b, root)
+            references(b, root)
+            cited_preparations(b, root)
             administration(b, root)
             delayed_law(b, root)
             current_edition(b, root)

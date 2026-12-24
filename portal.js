@@ -184,7 +184,8 @@
     'Bankrätt', '#' + section.id
   ]);
   const sources = Array.from(document.querySelectorAll('.source'), a => [
-    a.getAttribute('aria-label') || a.textContent, a.dataset.ref, a.href, a.dataset.keywords
+    a.getAttribute('aria-label') || a.textContent, a.dataset.topic || a.dataset.ref, a.href,
+    a.dataset.keywords, a.dataset.ref
   ]);
   const books = Array.from(document.querySelectorAll('.book'), book => {
     const title = book.querySelector('h2 span').textContent;
@@ -341,7 +342,7 @@
     }
     const matches = window.bankrattUppslag?.(literal) || [];
     if (matches.length && !/^\d/.test(literal)) return matches;
-    const reference = sources.filter(item => normalize(item[1]) === q);
+    const reference = sources.filter(item => normalize(item[4]) === q);
     if (reference.length) return reference;
     if (matches.length) return matches;
     if (q.split(' ').some(word => Object.hasOwn(window.bankrattLagar || {}, word)) && /\d/.test(q)) return [];

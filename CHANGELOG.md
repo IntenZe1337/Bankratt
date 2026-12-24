@@ -4,6 +4,9 @@
 
 ### Tillagt
 
+- 2026-12-24. Hänvisningar i författningskommentarer, propositionsutdrag och äldre SFS-utdrag till LBF och förvaltningslagen kan förhandsvisas på samma sätt som i lagtexten. En paragraf i den egna lagen visas i den lydelse som gällde vid ändringen. Läspositionen finns kvar när rutan stängs.
+- 2026-12-24. Alla hänvisningar i LBF och förvaltningslagen till andra paragrafer, kapitel, lagar och EU-rättsakter kan förhandsvisas. Texten är hämtad från riksdagen och EU:s publikationsbyrå och visas med lydelse och länk till originalet. Upphävda lagar är märkta.
+
 - 2026-12-23. Sökindexet och portalens länkar jämförs med de tre läsarna vid varje ändring och varje morgon.
 
 - 2026-12-23. FAQ förklarar vilken lydelse som visas, skillnaden mellan publicering, ikraftträdande och tillämpning, vilka källor som är bindande och vad förkortningarna betyder.
@@ -57,6 +60,8 @@
 ### Ändrat
 
 - 2027-01-11. Texten om utländska banker under Tillstånd beskriver de nya reglerna om tredjelandsfilialer som gällande. Den tar även upp de löpande kraven i 5 b kap. tillsynslagen.
+
+- 2026-12-24. EU-förordningarna under Rättskällor anges med rättsaktstyp och nummer, till exempel Delegerad förordning (EU) 2022/439, och är ordnade efter år. Tillsynsförordningen (CRR) behåller sitt namn. Sökningen visar vad varje förordning handlar om och hittar även hela beteckningen.
 
 - 2026-12-23. En ändring på main publiceras automatiskt, men bara när alla tester är gröna. Därefter jämförs den publicerade sidan med den testade versionen.
 

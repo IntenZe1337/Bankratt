@@ -42,6 +42,23 @@ Nya svenska lagar ska kunna läggas till direkt i Bankrätt. Samma sida, söknin
 - Ta bort fälten när nästa import är klar. Återställ `lagar/` med Git före ett nytt försök om en import har skrivit fel datum.
 - En ny ändring kräver också en post i `lagar/lbf.kallor.js` med SFS-utdrag, förarbeten och uppdaterade antal. Kontrollsumman där ska vara densamma som i `lagar/lbf.js`. Annars stängs arkivet av i läsaren.
 
+### Hänvisningar till andra rättskällor
+
+`lagar/hanvisningar.js` kompletterar de granskade hänvisningarna i `lagar/<lag>.kallor.js`, som alltid har företräde. Filen byggs med `python verktyg/hanvisningar.py --cache <mapp>`. Skriptet hämtar svenska författningar från riksdagen och EU-rättsakter från EU:s publikationsbyrå, i konsoliderad lydelse när en sådan är vald i `verktyg/eurattsakter.py`. Lagtexten ändras inte.
+
+- En hänvisning länkas bara när målet finns i källan. Övriga skrivs ut. `--lista` visar alla nya länkar för granskning mot lagtexten.
+- En uppräkning som ”29 § andra stycket och 33 § lagen (2014:968)” knyts till den lag som anges sist. Paragrafer vars kapitel framgår tidigare i meningen anges i `REVIEWED` efter kontroll mot lagtexten.
+- En länk till ett helt kapitel visar kapitlets innehåll. En länk till en hel författning visar första paragrafen eller artikeln och kapitelrubrikerna. En lång artikel i en hel rättsakt avkortas med […].
+- Kontrollen 2026-12-24 omfattar 577 nya länkar och 466 utdrag. Hänvisningar till äldre lydelser i övergångsbestämmelserna till SFS 2020:1209 och 2022:804 är inte länkade. Riksdagen saknar fulltext för ändringslagarna 2022:803 och 2025:596.
+- Kör skriptet igen efter en ny import av lagtext och höj versionen på `lagar/hanvisningar.js` i `lagar/lasning.js`. `tester/lagar.py` stoppar en hänvisning utan mål eller länk.
+
+`lagar/forarbeten.js` ger samma länkar i författningskommentarer, propositionsutdrag och äldre SFS-utdrag. Filen byggs med `python verktyg/forarbeten.py --cache <mapp>` och söks på textens kontrollsumma, så en ändrad text visas utan länkar tills skriptet har körts igen.
+
+- En hänvisning till den egna lagen leder till SFS-utdraget som gällde när ändringen trädde i kraft. Andra lagar visas i riksdagens lydelse och märks. En EU-bestämmelse som har upphävts visas i den ursprungliga lydelsen.
+- Kortnamn som BRL, LFV, ABL och FL tolkas efter propositionens tid i `SHORT` och `EU_SHORT`.
+- Kontrollen 2026-12-24 omfattar 4 635 länkar i 1 111 texter. Omkring 90 hänvisningar är inte länkade eftersom rättsakten eller lydelsen inte kan fastställas säkert, till exempel ”artikel 23.5 i direktivet”.
+- Höj versionen på `lagar/forarbeten.js` i `lagar/lasning.js` när filen har byggts om.
+
 ### Lägga till en lag
 
 1. Kontrollera ansvarig utgivares fulltext, ändringsregister, kommande lydelser och ankare. Skapa en fil med suffixet `.lag.json` i `verktyg` med samma fält som för LBF. Ange en stabil unik nyckel, en verifierad grunddag, källa, antal kapitel och antal textposter inklusive dubbla lydelser och övergångsbestämmelser. Granska ord som delats vid radslut. Lägg bara in kontrollerade länkar.
