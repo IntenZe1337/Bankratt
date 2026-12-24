@@ -250,6 +250,9 @@ class Texts:
             if not rows:
                 return None
         if reader:
+            # Definitionerna skrivs "artikel 4.51" men står i artikelns första punkt.
+            if parts[1] == {"crr": "4", "dcrd": "3"}[reader] and path and int(re.match(r"\d+", path[0])[0]) > 2:
+                path = ["1", *path]
             url = f"crr-rts-lasare/#{reader}-" + "-".join([parts[1], *path])
         return [f"Artikel {ref} i {self.short(code)}", self.state(code), readable(rows), url]
 

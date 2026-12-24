@@ -7367,7 +7367,7 @@ window.bankrattHanvisningar = {
    "Artikel 4.51 i förordning (EU) nr 575/2013",
    "2026-06-26",
    "(51) startkapital : de belopp och typer av kapitalbas som anges i artikel 12 i direktiv 2013/36/EU.",
-   "crr-rts-lasare/#crr-4-51"
+   "crr-rts-lasare/#crr-4-1-51"
   ],
   "32013R0575#h|prt_II": [
    "DEL TVÅ. KAPITALBAS OCH KVALIFICERADE SKULDER · förordning (EU) nr 575/2013",
