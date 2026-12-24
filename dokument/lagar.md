@@ -58,10 +58,10 @@ Stycken och punkter länkas av `withParts` i `lagar/lasning.js` när texten visa
 
 - En författningskommentar visar lydelsen den dag ändringen trädde i kraft. Propositionens skäl visar lydelsen dagen före, eller den första lydelsen om bestämmelsen var ny.
 - Sidor och avsnitt i propositioner hämtas ur riksdagens PDF med `granskning/forarbetssidor.py` i tillsynslagens kodförråd, som ska ligga bredvid portalens. Inskannade propositioner visas ur riksdagens webbtext och märks så. Texter ur lagförslag står i `PROPOSALS`.
-- Det gäller även andra lagar och EU-rättsakter när lydelsen finns hos utgivaren. `verktyg/aldre-lydelser.json` anger SFS-trycken. Annars visas riksdagens lydelse, och rutan anger om paragrafen har ändrats sedan dess. SFS-tryck från tiden före april 2018 har inte hämtats.
+- Det gäller även andra lagar och EU-rättsakter när lydelsen finns hos utgivaren. `verktyg/aldre-lydelser.json` anger SFS-trycken. Annars visas riksdagens lydelse, och rutan anger om paragrafen har ändrats sedan dess. SFS-tryck från tiden före april 2018 har inte hämtats. I stället används `verktyg/propositionslydelser.json`: 108 lydelser ur spalten Nuvarande lydelse i propositioner. Rutan anger propositionen och länkar till sidan. En post gäller bara de dagar som står i `days`.
 - Hänvisningar som bara kan förstås i sitt sammanhang och skrivfel i källan står i `GIVEN` efter läsning mot originalet. En rad som inte längre används stoppar skriptet.
 - Kortnamn som BRL, LFV, ABL och FL tolkas efter propositionens tid i `SHORT` och `EU_SHORT`.
-- Kontrollen 2026-12-24 omfattar 4 752 länkar i 1 127 texter. En hänvisning är inte länkad: 2 kap. 5 a § lagen (1998:1479) i 2014 års lydelse, som inte har gått att hämta.
+- Kontrollen 2026-12-24 omfattar 4 752 länkar i 1 127 texter. En hänvisning är inte länkad: SOU 1972:15, som inte finns hos riksdagen.
 - Höj versionen på `lagar/forarbeten.js` i `lagar/lasning.js` när filen har byggts om.
 
 ### Lägga till en lag
