@@ -396,6 +396,9 @@ class Builder(h.Builder):
     # Dagen då ändringen trädde i kraft. I propositionens skäl är self.then dagen före den.
     since = LONG
 
+    # Lydelser som bara finns återgivna i spalten "Nuvarande lydelse" i en proposition.
+    quoted = json.loads((h.ROOT / "verktyg" / "propositionslydelser.json").read_text("utf-8"))
+
     def moment(self, day, reasons):
         """Skälen beskriver rätten före ändringen, kommentarerna den nya."""
         self.since = day
@@ -454,6 +457,14 @@ class Builder(h.Builder):
             label = self.external[ident][0] if ident else f"{h.number(name)} {self.name(sfs)}"
             dated = f"{sfs}@{act}#{name}"
             self.external[dated] = [label, (f"träder i kraft {begin}" if begin > self.day else f"lydelse från {begin}") + f" enligt SFS {act}", text, url]
+            return dated
+        quoted = next((x for x in self.quoted.get(sfs, {}).get(name, []) if self.then in x["days"]), None)
+        plain = re.sub(r"\s*Lag \(\d{4}:\d+\)\.$", "", self.external[ident][2]) if ident else ""
+        if quoted and "@" not in (ident or "") and "".join(quoted["text"].split()) != "".join(plain.split()):
+            label = self.external[ident][0] if ident else f"{h.number(name)} {self.name(sfs)}"
+            source = "ursprunglig lydelse" if quoted["sfs"] == sfs else f"lydelse enligt SFS {quoted['sfs']}"
+            dated = f"{sfs}@{quoted['sfs']}#{name}"
+            self.external[dated] = [label, f"{source}, återgiven i prop. {quoted['prop']}", quoted["text"], quoted["url"]]
             return dated
         if not ident or "@" in ident:
             return ident
