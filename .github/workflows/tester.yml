@@ -32,6 +32,7 @@ jobs:
         include:
           - { prov: lagar, motor: chrome }
           - { prov: lagar, motor: webkit }
+          - { prov: olankade, motor: chrome }
           - { prov: bocker, motor: chromium }
           - { prov: bocker, motor: webkit }
     steps:

@@ -299,6 +299,13 @@ class Texts:
             body = annex(units.get("b" + part[1], []), part[2])
             name = f"Bilaga {part[1]}".strip()
             return body and [f"{name}, avsnitt {part[2]}, till {self.short(code)}", self.state(code), "\n".join(body), url]
+        whole = re.fullmatch(r"s(\d+)|b([IVX]+|0)", ref)
+        if whole:
+            # Skäl N eller en hel bilaga.
+            if ref not in units:
+                return None
+            name = f"Skäl {whole[1]}" if whole[1] else f"Bilaga {whole[2]}".replace(" 0", "")
+            return [f"{name} {'i' if whole[1] else 'till'} {self.short(code)}", self.state(code), opening(readable(units[ref]), 6000), url]
         parts = re.match(r"(\d+[a-z]*)((?:\.\d+[a-z]?)*)(?: (\w+) stycket)?(?: (?:led(?:en)? )?([a-z]{1,2}))?$", ref)
         if not parts or parts[1] not in units:
             return None

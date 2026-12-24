@@ -49,12 +49,15 @@ Nya svenska lagar ska kunna läggas till direkt i Bankrätt. Samma sida, söknin
 - En hänvisning länkas bara när målet finns i källan. Övriga skrivs ut. `--lista` visar alla nya länkar för granskning mot lagtexten.
 - En uppräkning som ”29 § andra stycket och 33 § lagen (2014:968)” knyts till den lag som anges sist. Paragrafer vars kapitel framgår tidigare i meningen anges i `REVIEWED` efter kontroll mot lagtexten.
 - En länk till ett helt kapitel visar kapitlets innehåll. En länk till en hel författning visar första paragrafen eller artikeln och kapitelrubrikerna. En lång artikel i en hel rättsakt avkortas med […].
-- Kontrollen 2026-12-24 omfattar 581 nya länkar och 470 utdrag. Övergångsbestämmelser som finns bara i SFS-trycket anges ordagrant i `TRANSITIONS`. Riksdagen saknar fulltext för ändringslagarna 2022:803 och 2025:596.
+- Kontrollen 2026-12-24 omfattar 586 nya länkar och 473 utdrag. Övergångsbestämmelser som finns bara i SFS-trycket anges ordagrant i `TRANSITIONS`. Riksdagen saknar fulltext för ändringslagarna 2022:803 och 2025:596.
 - Kör skriptet igen efter en ny import av lagtext och höj versionen på `lagar/hanvisningar.js` i `lagar/lasning.js`. `tester/lagar.py` stoppar en hänvisning utan mål eller länk.
+
+Stycken och punkter länkas av `withParts` i `lagar/lasning.js` när texten visas. ”4 § första stycket 2” blir en länk. Ett stycke utan paragraf leder till den egna paragrafen om inte orden runt om anger en annan bestämmelse. `tester/olankade.py` söker med en fristående sökning efter hänvisningar utan länk och ska köras efter varje ny import. Ett undantag i testet anger skälet.
 
 `lagar/forarbeten.js` ger samma länkar i författningskommentarer, propositionsutdrag och äldre SFS-utdrag. Filen byggs med `python verktyg/forarbeten.py --cache <mapp>` och söks på textens kontrollsumma, så en ändrad text visas utan länkar tills skriptet har körts igen.
 
 - En författningskommentar visar lydelsen den dag ändringen trädde i kraft. Propositionens skäl visar lydelsen dagen före, eller den första lydelsen om bestämmelsen var ny.
+- Sidor och avsnitt i propositioner hämtas ur riksdagens PDF med `granskning/forarbetssidor.py` i tillsynslagens kodförråd, som ska ligga bredvid portalens. Inskannade propositioner visas ur riksdagens webbtext och märks så. Texter ur lagförslag står i `PROPOSALS`.
 - Det gäller även andra lagar och EU-rättsakter när lydelsen finns hos utgivaren. `verktyg/aldre-lydelser.json` anger SFS-trycken. Annars visas riksdagens lydelse, och rutan anger om paragrafen har ändrats sedan dess. SFS-tryck från tiden före april 2018 har inte hämtats.
 - Hänvisningar som bara kan förstås i sitt sammanhang och skrivfel i källan står i `GIVEN` efter läsning mot originalet. En rad som inte längre används stoppar skriptet.
 - Kortnamn som BRL, LFV, ABL och FL tolkas efter propositionens tid i `SHORT` och `EU_SHORT`.
