@@ -9,6 +9,7 @@ Ett mål som inte säkert kan fastställas länkas inte. Resultatet är lagar/fo
 """
 
 import argparse
+from datetime import date, timedelta
 import json
 from pathlib import Path
 import re
@@ -51,6 +52,8 @@ SHORT = [
     ("lagen om bank- och finansieringsrörelse", "2004:297", "", LONG),
     ("penningtvättslagen", "2017:630", "2017-08-01", LONG),
     ("terroristbrottslagen", "2022:666", "2022-07-01", LONG),
+    ("regeringsformen", "1974:152", "", LONG),
+    ("RF", "1974:152", "", LONG),
     ("lagen om understödsföreningar", "1972:262", "", LONG),
     ("lagen om allmänna förvaltningsdomstolar", "1971:289", "", LONG),
     ("lagen om värdepappersrörelse", "1991:981", "", "2007-11-01"),
@@ -126,6 +129,123 @@ def names(slug, day):
     h.EU_NAMED.update(acts)
     h.LAW = re.compile(LAW.replace(NAMED, longest(laws)))
     h.EU = re.compile(EU.replace(EU_NAMED, longest(acts)))
+
+
+# Hänvisningar vars mål framgår av sammanhanget men inte av orden intill. Varje rad är läst mot
+# propositionen och mot bestämmelsen den leder till: (textställe, mål för varje ⟦led⟧, not).
+# Egna paragrafer visas i lydelsen den dagen, eller i den angivna. En rad som inte används är ett fel.
+CRD, CRD_2006, BRRD, CSRD = "32013L0036", "32006L0048", "32014L0059", "32022L2464"
+GIVEN = [
+    ("startkapital: det kapital som definieras i ⟦artikel 57 a⟧ och ⟦b⟧ i Europaparlamentets", [[CRD_2006, "57 a"], [CRD_2006, "57 b"]], ""),
+    ("och ⟦lagen (2014:000) om särskild tillsyn över kreditinstitut och värdepappersbolag⟧", [["2014:968", ""]], "propositionen skriver 2014:000"),
+    ("20, 24–26 samt ⟦avsnitt A i bilagan⟧ till krishanteringsdirektivet", [["32014L0059", "b A"]], ""),
+    ("räknas upp i ⟦avsnitt A i bilagan⟧ till direktivet", [["32014L0059", "b A"]], ""),
+    ("enligt ⟦punkt 11 i avsnitt C i bilaga I⟧ till MiFID II", [["32014L0065", "bI C"]], ""),
+    ("I ⟦artikel 71.2 d⟧ ställs krav på medlemsstaterna att införa regler", [[CRD, "71.2 d"]], ""),
+    ("lagen om bank- och finansieringsrörelse (⟦1 kap. 10 §⟧) finns bestämmelser", [["", "K1P10"]], ""),
+    ("Enligt ⟦artikel 26⟧ i direktivet kan en utredningsorder", [["32014L0041", "26"]], ""),
+    ("framgår av ⟦1 kap. 3 § 5⟧ i den nya kapitaltäckningslagen", [["2006:1371", "K1P3"]], ""),
+    ("Enligt ⟦artikel 1.3c)⟧ i ändringsdirektivet ska", [["32009L0014", "1.3 c"]], ""),
+    ("som finns i ⟦artiklarna 97–101⟧ i direktivet. Nivåer ska fastställas", [[CRD, "97", "98", "99", "100", "101"]], ""),
+    ("blir tillämpliga (⟦8 kap. 5 § första stycket 2 och 3 och tredje stycket⟧ LBF)", [["", "K8P5"]], ""),
+    ("tillämpningen av aktiebolagslagens ⟦23 kap. 21 a §⟧.", [["2005:551", "K23P21a"]], ""),
+    ("flyttas till den nya ⟦24 §⟧ i det kapitlet", [["2005:551", "K10P24"]], ""),
+    ("Ändringen i ⟦10 kap. 25 §⟧ är en följdändring", [["", "K10P25"]], ""),
+    ("ansvaret för olika kategorier av revisorer. Eftersom ⟦2 §⟧ hänvisar till ⟦1 §⟧ samma lag", [["1975:1385", "K15P2"], ["1975:1385", "K15P1"]], ""),
+    ("gentemot aktieägare och annan som för de personkategorier som nämns i ⟦1 §⟧", [["1975:1385", "K15P1"]], ""),
+    ("behandlas ansvaret för revisor. Eftersom ⟦2 §⟧ hänvisar till ⟦1 §⟧ samma lag", [["1987:667", "K13P2"], ["1987:667", "K13P1"]], ""),
+    ("gentemot föreningsmedlem och annan som för de personkategorier som nämns i ⟦1 §⟧", [["1987:667", "K13P1"]], ""),
+    ("med en hänvisning till ⟦41 b §⟧ i samma kapitel", [["2018:672", "K16P41b"]], ""),
+    ("genomför delvis ⟦artikel 3.25⟧ i direktivet om företagens", [[CSRD, "3.25"]], ""),
+    ("genomför delvis ⟦artikel 3.27⟧ i direktivet om företagens", [[CSRD, "3.27"]], ""),
+    ("genomför delvis ⟦artikel 1.11⟧ i direktivet om företagens", [[CSRD, "1.11"]], ""),
+    ("genomför delvis ⟦artikel 3.15⟧ i direktivet om företagens", [[CSRD, "3.15"]], ""),
+    ("genomför delvis ⟦artikel 3.16⟧ i direktivet om företagens", [[CSRD, "3.16"]], ""),
+    ("genomför delvis ⟦artiklarna 1.13⟧ och ⟦3.18⟧ i direktivet om företagens", [[CSRD, "1.13"], [CSRD, "3.18"]], ""),
+    ("genomför delvis ⟦artikel 3.18⟧ i direktivet om företagens", [[CSRD, "3.18"]], ""),
+    ("utifrån vissa kriterier (⟦artikel 91⟧)", [[CRD, "91"]], ""),
+    ("innehav i ett kreditinstitut (⟦artiklarna 22–24⟧)", [[CRD, "22", "23", "24"]], ""),
+    ("som räknas upp i nuvarande ⟦7 kap. 16 § första stycket 1–4 och 8⟧ och i förekommande", [["1987:617", "K7P16"]], ""),
+    ("(se i det följande under ⟦2 och 3 §§⟧)", [["", "K15P2", "K15P3"]], ""),
+    ("Paragrafen motsvarar närmast ⟦7 kap. 16 § tredje stycket⟧ och 5 kap. 17 §", [["1987:617", "K7P16"]], ""),
+    ("Genom bestämmelsen genomförs ⟦artikel 12⟧ bankdirektivet", [["32001L0024", "12"]], ""),
+    ("Enligt ⟦artikel 13.1⟧ försäkringsdirektivet skall ett tillstånd", [["32001L0017", "13.1"]], ""),
+    ("Ändringen innebär att ⟦artikel 59.3 a⟧ i direktivet delvis genomförs", [["32015L0849", "59.3 a"]], ""),
+    ("genomför delar av ⟦artiklarna 4⟧, ⟦5⟧, ⟦7⟧, ⟦9⟧, ⟦20⟧, ⟦24–26⟧ samt avsnitt A i bilagan till krishanteringsdirektivet",
+     [[BRRD, "4"], [BRRD, "5"], [BRRD, "7"], [BRRD, "9"], [BRRD, "20"], [BRRD, "24", "25", "26"]], ""),
+    ("som det hänvisas till i ⟦artikel 1 c⟧ och ⟦d⟧ i direktivet", [[BRRD, "1.1 c"], [BRRD, "1.1 d"]], ""),
+    ("som avses i ⟦artikel 74.1⟧ i direktivet och deras åligganden", [[CRD, "74.1"]], ""),
+    ("motsvarande beslut (se ⟦31 kap. 1 §⟧ i den nya aktiebolagslagen)", [["2005:551", "K31P1"]], ""),
+    ("ändras till ⟦18 § tredje stycket⟧, vilket endast är en följdändring", [["", "K15P18"]], ""),
+    ("en bestämmelse (⟦41 §⟧) som reglerar vilka beslut som får överklagas", [["2017:900", "P41"]], ""),
+    ("som avses i ⟦artikel 8.3⟧ i SE-förordningen", [["32001R2157", "8.3"]], ""),
+    ("som avses i ⟦artikel 8.3⟧ i SE- förordningen", [["32001R2157", "8.3"]], ""),
+    ("Enligt ⟦artikel 28.1⟧ i den s.k. SCE-förordningen", [["32003R1435", "28.1"]], ""),
+    ("för finansiell tillsyn (⟦artikel 6⟧). Bestämmelsen motsvaras", [[CRD, "6"]], ""),
+    ("genomför delvis ⟦artiklarna 47.2a⟧, ⟦56 första stycket g⟧ och ⟦h⟧, ⟦58a.1–58a.3⟧, ⟦115.3⟧, ⟦116.1a⟧ och ⟦116.6⟧ i kapitaltäckningsdirektivet",
+     [[CRD, "47.2a"], [CRD, "56 g"], [CRD, "56 h"], [CRD, "58a.1", "58a.2", "58a.3"], [CRD, "115.3"], [CRD, "116.1a"], [CRD, "116.6"]], ""),
+    ("i lydelsen enligt ⟦artikel 4.2⟧ i ändringsdirektivet", [["32022L2556", "4.2"]], ""),
+    ("värdepappersbolag som avses i ⟦1 kap. 2 § första stycket 7 c–g⟧ lagen (2014:968)", [["2014:968", "K1P2"]], ""),
+    ("som utövar kontrollfunktioner, jfr ⟦artikel 92.2⟧.", [[CRD, "92.2"]], ""),
+    ("riskprofil i enlighet med ⟦artikel 92.2⟧ (se ⟦artikel 94.2⟧)", [[CRD, "92.2"], [CRD, "94.2"]], ""),
+    ("medling i enlighet med ⟦artiklarna 41.2⟧, ⟦43.5⟧, ⟦50.4⟧ och ⟦51.2⟧ i direktivet", [[CRD, "41.2"], [CRD, "43.5"], [CRD, "50.4"], [CRD, "51.2"]], ""),
+    ("ska i stället ⟦artiklarna 152–159⟧ tillämpas", [[CRD, "152", "153", "154", "155", "156", "157", "158", "159"]], ""),
+    ("endast har en motsvarighet i ⟦artikel 50⟧, som ska börja tillämpas", [[CRD, "50"]], ""),
+    ("gränsöverskridande verksamhet (⟦artiklarna 50⟧ och ⟦51⟧)", [[CRD, "50"], [CRD, "51"]], ""),
+    ("motsvaras av ⟦artikel 133a⟧ i 2006 års kreditinstitutsdirektiv", [[CRD_2006, "131a"]],
+     "propositionen skriver artikel 133a, som inte finns; enligt jämförelsetabellen i direktiv 2013/36/EU motsvaras artikel 116 av artikel 131a"),
+    ("Nuvarande ⟦1 a §⟧ får en ny beteckning, 1 b §", [["", "K15P1a@2014:982"]], ""),
+    ("ersätter nuvarande ⟦1 b §⟧ som nu betecknas 1 c §", [["", "K15P1b@2014:982"]], ""),
+    ("ersätter nuvarande ⟦1 c §⟧ som nu betecknas 1 d §", [["", "K15P1c@2014:982"]], ""),
+    ("Genom ändringarna genomförs ⟦artikel 23.5⟧ i direktivet", [["32019L2162", "23.5"]], ""),
+    ("andra administrativa åtgärder (⟦artiklarna 22.2 d⟧ och ⟦23⟧)", [["32019L2162", "22.2 d"], ["32019L2162", "23"]], ""),
+    ("ansvariga för överträdelsen (⟦artikel 50.5⟧)", [["32022R2554", "50.5"]], ""),
+    ("genomför delvis ⟦artiklarna 66.1 g–j⟧ och ⟦67.1 j⟧, ⟦r⟧ och ⟦u–ab⟧",
+     [[CRD, *(f"66.1 {x}" for x in "ghij")], [CRD, "67.1 j"], [CRD, "67.1 r"], [CRD, *(f"67.1 {x}" for x in "u v w x y z aa ab".split())]], ""),
+    ("som får fastställas (jfr ⟦9, 19 och 19 a §§⟧ och prop. 2015/16:26 s. 148 f.", [["2007:528", "K25P9", "K25P19", "K25P19a"]],
+     "lagen och kapitlet framgår av prop. 2015/16:26 s. 148"),
+    ("sanktionsföreläggande i ⟦15 kap. 9 a–9 d §§⟧ lagen om bank- och finansieringsrörelse (⟦17 § första stycket⟧ valutaväxlingslagen)",
+     [["", "K15P9a", "K15P9b", "K15P9c", "K15P9d"], ["1996:1006", "P17"]], ""),
+    ("som avses i ⟦1 kap. 1 § första stycket 2⟧ lagen resolution om företaget", [["2015:1016", "K1P1"]], ""),
+    ("krishanteringsdirektivets definition i ⟦artikel 19.5 b⟧", [[BRRD, "19.5 b"]], ""),
+    ("omfattas av resolution enligt ⟦lagen (2016:000) om resolution⟧", [["2015:1016", ""]], "propositionen skriver 2016:000"),
+    ("i krishanteringsdirektivet ska enligt ⟦artikel 24⟧ fattas av ledningsorganet", [[BRRD, "24"]], ""),
+    ("författningskommentaren till ⟦15 kap. 2 b §⟧ vad gäller överträdelsernas art", [["", "K15P2b"]], ""),
+    ("meddelas enligt ⟦8 kap. 2 § första stycket 1⟧ regeringsformen", [["1974:152", "K8P2"]], ""),
+    ("ska enligt UCITS-direktivet (⟦artikel 99d.4⟧)", [["32009L0065", "99d.4"]], ""),
+    ("Hänvisningarna i ⟦17 kap. 11 § första stycket 2 och 3⟧ i den nya föreningslagen", [["2018:672", "K17P11"]], ""),
+    ("förenklad avveckling (⟦18 kap. 1–7 §§⟧ i den lagen)", [["2018:672", *(f"K18P{x}" for x in range(1, 8))]], ""),
+    ("kreditinstitut och värdepappersbolag (⟦8 kap. 5 och 8 §§⟧) i stället för", [["1995:1559", "K8P5", "K8P8"]], ""),
+    ("riktmärkning av interna metoder (⟦artiklarna 77⟧ och ⟦78⟧)", [[CRD, "77"], [CRD, "78"]], ""),
+    ("I ⟦2 §⟧ görs en ändring med anledning av att beteckningen", [["", "P2"]], ""),
+    ("som har fattat beslutet (jfr ⟦31 och 33 §§⟧)", [["", "P31", "P33"]], ""),
+]
+
+
+def given(build, flat, used):
+    """Träffarna ur GIVEN i en text. Mål utan författning är paragrafer i den egna lagen."""
+    for place, targets, note in GIVEN:
+        at = flat.find(re.sub("[⟦⟧]", "", place))
+        if at < 0:
+            continue
+        used.add(place)
+        parts = re.split("[⟦⟧]", place)
+        for n, (act, *names) in enumerate(targets):
+            start = at + sum(map(len, parts[: 2 * n + 1]))
+            if not act:
+                ids = names
+            elif ":" in act:
+                ids = [build.section(act, name, build.day) if name else build.act(act) for name in names]
+            else:
+                ids = [build.eu_target(act, name) for name in names]
+            if not all(ids):
+                raise ValueError(f"mål saknas: {place}")
+            if note:
+                for i, ident in enumerate(ids):
+                    row = build.external[ident]
+                    ids[i] = "not " + ident
+                    build.external[ids[i]] = [row[0], f"{row[1]} · {note}", *row[2:]]
+            yield start, parts[2 * n + 1], ids
 
 
 def joined(text):
@@ -235,7 +355,95 @@ class Original(eurattsakter.Texts):
 
 
 class Builder(h.Builder):
+    """Hänvisningarna leder till lydelsen den dag då ändringen trädde i kraft (self.then)."""
+
+    then = LONG
+    # Dagen då ändringen trädde i kraft. I propositionens skäl är self.then dagen före den.
+    since = LONG
+
+    def moment(self, day, reasons):
+        """Skälen beskriver rätten före ändringen, kommentarerna den nya."""
+        self.since = day
+        self.then = str(date.fromisoformat(day) - timedelta(days=1)) if reasons else day
+
+    def edition(self, code, name):
+        if name not in self.editions:
+            self.editions[name] = eurattsakter.Texts(self.cache, {code: name})
+        return self.editions[name]
+
+    def known(self, code, ref):
+        """Bestämmelsen finns i någon utgåva av akten."""
+        return bool(self.texts.card(code, ref)) or any(self.edition(code, x).card(code, ref) for x in [code, *eurattsakter.editions(code, self.cache)])
+
     def eu_target(self, code, ref):
+        """Bestämmelsen i den utgåva av akten som gällde self.then, annars i den närmaste senare eller tidigare som har den."""
+        whole = re.sub(r"^(\d+) ([a-z]{1,2})(?=$|\.)", r"\1\2", ref)
+        if whole != ref and not self.known(code, ref) and self.known(code, whole):
+            # "artikel 160 b" är en egen artikel och inte ett led i artikel 160.
+            ref = whole
+        ref = re.sub(r"^(\d+[a-z]?\.\d+)([a-z])$", lambda m: m[0] if self.known(code, m[0]) else f"{m[1]} {m[2]}", ref)
+        ident = self.eu_now(code, ref)
+        if not ref or ident and "~" in ident:
+            return ident
+        ref = ident.split("#")[1] if ident else ref
+        names = eurattsakter.editions(code, self.cache)
+        day = min(self.then, self.day).replace("-", "")
+        past = [x for x in names if x[-8:] <= day]
+        first = [past[-1]] if past else []
+        for name in [*first, *([code] if len(past) < 2 else []), *(x for x in names if x[-8:] > day), *past[-2::-1]]:
+            card = self.edition(code, name).card(code, ref)
+            if not card:
+                continue
+            now = ident and self.external[ident]
+            if now and "".join(now[2].split()) == "".join(card[2].split()):
+                if len(names) < 2 or name == self.texts.source.get(code, code):
+                    return ident
+                same = f"{code}=#{ref}"
+                self.external[same] = [now[0], now[1] + ", samma lydelse då", *now[2:]]
+                return same
+            dated = f"{name}#{ref}"
+            stamp = "-".join((name[-8:-4], name[-4:-2], name[-2:]))
+            state = "ursprunglig lydelse" if name == code else ("kommande lydelse " if stamp > self.day else "lydelse ") + stamp
+            self.external[dated] = [card[0], state, card[2], card[3]]
+            return dated
+        return ident
+
+    def section(self, sfs, name, day):
+        ident = super().section(sfs, name, day)
+        # En bestämmelse som är ny genom ändringen visas i sin första lydelse.
+        old = self.older(sfs, name, self.then) or self.older(sfs, name, self.since)
+        if old:
+            begin, act, text, url, _ = old
+            if ident and "".join(text.split()) == "".join(self.external[ident][2].split()):
+                return ident
+            label = self.external[ident][0] if ident else f"{h.number(name)} {self.name(sfs)}"
+            dated = f"{sfs}@{act}#{name}"
+            self.external[dated] = [label, (f"träder i kraft {begin}" if begin > self.day else f"lydelse från {begin}") + f" enligt SFS {act}", text, url]
+            return dated
+        if not ident or "@" in ident:
+            return ident
+        row, law = self.external[ident], self.laws[sfs]
+        acts = re.findall(r"(?:Lag|Förordning|Kungörelse) \((\d{4}:\d+)\)", row[2])
+        gone = re.fullmatch(r"Har upphävts genom \w+ \((\d{4}:\d+)\)\.", row[2])
+        days = law.begins.get(acts[-1]) if acts else [""]
+        if gone:
+            sign, note = "-", f"upphävd genom SFS {gone[1]}, den äldre lydelsen visas inte"
+        elif days and max(days) <= self.then:
+            sign, note = "=", "inte ändrad därefter"
+        elif min(days or [acts[-1]]) > (self.then if days else str(int(self.then[:4]) + 1)):
+            sign, note = "+", f"ändrad därefter genom SFS {acts[-1]}"
+        else:
+            sign, note = ".", f"senast ändrad genom SFS {acts[-1]}"
+        dated = f"{sfs}{sign}#{name}"
+        self.external[dated] = [row[0], f"{row[1]}, {note}", *row[2:]]
+        return dated
+
+    def older(self, sfs, name, day):
+        """(från, SFS, text, länk, till) för paragrafens lydelse den dagen, ur de egna arkiven."""
+        fit = [x for x in self.archive.get(sfs, {}).get(name, []) if x[0] <= day < x[4]]
+        return max(fit) if fit else None
+
+    def eu_now(self, code, ref):
         """En bestämmelse som har upphävts eller skrivits om visas i den ursprungliga lydelsen.
 
         Finns ledet inte heller där visas närmast överordnade punkt eller artikel.
@@ -276,10 +484,38 @@ def passages(slug, archive, reasons):
                             yield part["excerpt"], name, day, "skäl"
 
 
+def archives(tillsyn, sources):
+    """{lag: {paragraf: [(från, SFS, text, länk, till)]}} för de lagar vars äldre lydelser finns i läsarna eller i SFS-tryck."""
+    source = (tillsyn / "data.js").read_text("utf-8")
+    data = json.JSONDecoder().raw_decode(source[source.index("{") :])[0]
+    out = {"2014:968": {}, "2004:297": {}}
+    for record in data["lawrecords"]:
+        out["2014:968"][record["id"]] = [
+            (x["from"], x["sfs"], x["text"], f"tillsynslagen-lasare/?lydelse={x['from']}#{x['id']}", x.get("until") or LONG)
+            for x in record["versions"]
+            if x.get("text")
+        ]
+    for name, acts in sources["lbf"]["history"].items():
+        out["2004:297"][name] = [
+            (x["effective"], act, joined(x["extract"])[0], "bankrattsportalen/lagar.html#lbf/" + name, LONG)
+            for act, x in acts.items()
+            if x.get("extract") and x.get("effective") and not x.get("superseded")
+        ]
+    printed = json.loads((h.ROOT / "verktyg" / "aldre-lydelser.json").read_text("utf-8"))
+    for sfs, sections in printed.items():
+        if sfs != "om":
+            out[sfs] = {
+                name: [(x["from"], x["sfs"], x["text"], x["url"], x["until"]) for x in rows]
+                for name, rows in sections.items()
+            }
+    return out
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     cli.add_argument("--cache", type=Path, required=True)
     cli.add_argument("--day", default="2026-12-24")
+    cli.add_argument("--tillsyn", type=Path, default=h.ROOT.parent / "tillsynslagen-lasare")
     cli.add_argument("--lista", action="store_true", help="skriv ut alla länkar för granskning")
     options = cli.parse_args()
     options.cache.mkdir(parents=True, exist_ok=True)
@@ -288,7 +524,8 @@ def main():
     reasons = json.JSONDecoder().raw_decode(source[source.index("{") :])[0]
     build = Builder(options.cache, options.day, eurattsakter.Texts(options.cache))
     build.original = Original(options.cache)
-    rows, seen, shown = {}, set(), []
+    build.editions, build.archive = {}, archives(options.tillsyn, sources)
+    rows, seen, shown, used = {}, set(), [], set()
     for slug, archive in sources.items():
         history = archive["history"]
         for acts in history.values():
@@ -311,6 +548,7 @@ def main():
             if mark in rows:
                 continue
             names(slug, day)
+            build.moment(day, kind == "skäl")
             links, context, named, at = [], {}, set(), 0
             for part in re.split(r"(\n+|(?<=:) +(?=– )|(?<=[,;a-zåäö]) (?=– ))" if ": – " in text else r"(\n+)", text):
                 if not part.strip():
@@ -325,6 +563,10 @@ def main():
                 if kind == "kommentar":
                     spans = [(x[0], x[0] + len(x[1])) for x in hits]
                     hits += [x for x in lone(build, flat) if not any(a < x[0] + len(x[1]) and x[0] < b for a, b in spans)]
+                fixed = list(given(build, flat, used))
+                hits = [x for x in hits if not any(a < x[0] + len(x[1]) and x[0] < a + len(p) for a, p, _ in fixed)]
+                hits += fixed
+                sure = {a for a, _, _ in fixed}
                 end = 0
                 for start, phrase, ids in sorted(hits, key=lambda x: (x[0], -len(x[1]))):
                     stop = start + len(phrase)
@@ -333,9 +575,14 @@ def main():
                     ids = list(dict.fromkeys(ids))
                     if any("#" not in i for i in ids):
                         # I propositionens skäl är det inte säkert vilken lag en ensam paragraf avser.
-                        if kind == "skäl" or ids == [name] or foreign(flat, start, stop, kind == "kommentar"):
+                        if start not in sure and (
+                            kind == "skäl" or ids == [name] or foreign(flat, start, stop, kind == "kommentar")
+                        ):
                             continue
-                        dated = [wording(history, i, day, own.order) for i in ids]
+                        dated = [
+                            i if "@" in i else wording(history, i, build.then, own.order) or wording(history, i, day, own.order)
+                            for i in ids
+                        ]
                         if re.search(r"\d(?: ?[a-z])?\s*[-–]\s*\d", phrase) and dated[0] and dated[-1]:
                             # Paragrafer som inte fanns inom intervallet den dagen utelämnas.
                             dated = [i for i in dated if i]
@@ -354,6 +601,9 @@ def main():
                 at += len(part)
             rows[mark] = links
             shown.append((slug, name, day, kind, links))
+    unused = [place for place, _, _ in GIVEN if place not in used]
+    if unused:
+        raise ValueError("oanvända rader i GIVEN: " + "; ".join(unused))
     # Tecken utanför BMP förekommer inte, så positionerna är desamma i JavaScript.
     external = {k: v for k, v in sorted(build.external.items()) if k in seen}
     out = {"rader": {k: v for k, v in rows.items() if v}, "utdrag": external}

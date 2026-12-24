@@ -107,8 +107,8 @@
       const archive='lagar/'+slug+'.kallor.js?v='+meta.hash+'-202612190219';
       async function load(url) { if (!await script(url)) await script(url+'&retry=1'); }
       // Länkar till andra rättskällor. Lagtexten kan läsas även om filen inte går att hämta.
-      const links='lagar/hanvisningar.js?v=20261224140000';
-      const cited='lagar/forarbeten.js?v=20261224160000';
+      const links='lagar/hanvisningar.js?v=20261224210000';
+      const cited='lagar/forarbeten.js?v=20261224210000';
       await Promise.all([load(main),meta.historyOnly&&load(archive),!window.bankrattHanvisningar&&load(links),
         !window.bankrattForarbeten&&load(cited)]);
       if (!data[slug]) throw Error('Kunde inte hämta lagtexten. Ladda om sidan eller öppna originalet.');
@@ -696,7 +696,7 @@
       const url=new URL(x[3],location.protocol==='file:'?'https://intenze1337.github.io/':new URL('../',location.href));
       if (/^#(crr|dcrd)-/.test(url.hash)) url.searchParams.set('portal','bankratt');
       const href=url.href;
-      const original=/riksdagen\.se$/.test(url.hostname)?'Läs hos riksdagen':/europa\.eu$/.test(url.hostname)?'Läs i EUR-Lex':'';
+      const original=/riksdagen\.se$/.test(url.hostname)?'Läs hos riksdagen':/europa\.eu$/.test(url.hostname)?'Läs i EUR-Lex':/svenskforfattningssamling\.se$/.test(url.hostname)?'Läs i SFS':'';
       if (x===whole) return {id,title:x[0]+' · '+x[1],text:x[2],href,original};
       return {id,title:x[0]+' · '+x[1]+' · utdrag',text:x[2]+' …',href};
     });

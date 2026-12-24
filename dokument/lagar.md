@@ -49,14 +49,16 @@ Nya svenska lagar ska kunna läggas till direkt i Bankrätt. Samma sida, söknin
 - En hänvisning länkas bara när målet finns i källan. Övriga skrivs ut. `--lista` visar alla nya länkar för granskning mot lagtexten.
 - En uppräkning som ”29 § andra stycket och 33 § lagen (2014:968)” knyts till den lag som anges sist. Paragrafer vars kapitel framgår tidigare i meningen anges i `REVIEWED` efter kontroll mot lagtexten.
 - En länk till ett helt kapitel visar kapitlets innehåll. En länk till en hel författning visar första paragrafen eller artikeln och kapitelrubrikerna. En lång artikel i en hel rättsakt avkortas med […].
-- Kontrollen 2026-12-24 omfattar 577 nya länkar och 466 utdrag. Hänvisningar till äldre lydelser i övergångsbestämmelserna till SFS 2020:1209 och 2022:804 är inte länkade. Riksdagen saknar fulltext för ändringslagarna 2022:803 och 2025:596.
+- Kontrollen 2026-12-24 omfattar 581 nya länkar och 470 utdrag. Övergångsbestämmelser som finns bara i SFS-trycket anges ordagrant i `TRANSITIONS`. Riksdagen saknar fulltext för ändringslagarna 2022:803 och 2025:596.
 - Kör skriptet igen efter en ny import av lagtext och höj versionen på `lagar/hanvisningar.js` i `lagar/lasning.js`. `tester/lagar.py` stoppar en hänvisning utan mål eller länk.
 
 `lagar/forarbeten.js` ger samma länkar i författningskommentarer, propositionsutdrag och äldre SFS-utdrag. Filen byggs med `python verktyg/forarbeten.py --cache <mapp>` och söks på textens kontrollsumma, så en ändrad text visas utan länkar tills skriptet har körts igen.
 
-- En hänvisning till den egna lagen leder till SFS-utdraget som gällde när ändringen trädde i kraft. Andra lagar visas i riksdagens lydelse och märks. En EU-bestämmelse som har upphävts visas i den ursprungliga lydelsen.
+- En författningskommentar visar lydelsen den dag ändringen trädde i kraft. Propositionens skäl visar lydelsen dagen före, eller den första lydelsen om bestämmelsen var ny.
+- Det gäller även andra lagar och EU-rättsakter när lydelsen finns hos utgivaren. `verktyg/aldre-lydelser.json` anger SFS-trycken. Annars visas riksdagens lydelse, och rutan anger om paragrafen har ändrats sedan dess. SFS-tryck från tiden före april 2018 har inte hämtats.
+- Hänvisningar som bara kan förstås i sitt sammanhang och skrivfel i källan står i `GIVEN` efter läsning mot originalet. En rad som inte längre används stoppar skriptet.
 - Kortnamn som BRL, LFV, ABL och FL tolkas efter propositionens tid i `SHORT` och `EU_SHORT`.
-- Kontrollen 2026-12-24 omfattar 4 635 länkar i 1 111 texter. Omkring 90 hänvisningar är inte länkade eftersom rättsakten eller lydelsen inte kan fastställas säkert, till exempel ”artikel 23.5 i direktivet”.
+- Kontrollen 2026-12-24 omfattar 4 752 länkar i 1 127 texter. En hänvisning är inte länkad: 2 kap. 5 a § lagen (1998:1479) i 2014 års lydelse, som inte har gått att hämta.
 - Höj versionen på `lagar/forarbeten.js` i `lagar/lasning.js` när filen har byggts om.
 
 ### Lägga till en lag
