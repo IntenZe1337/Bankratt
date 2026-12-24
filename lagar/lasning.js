@@ -62,7 +62,7 @@
   const shortLabel = id => id.startsWith('P') ? id.slice(1)+' §' : id.replace(/^K/,'').replace('P',':');
   const modal = $('modal'), detail = $('detail');
   function open(title,...nodes) {
-    hidePeek();modal.classList.remove('wide');
+    hidePeek();modal.querySelector('.ref-preview')?.close();modal.classList.remove('wide');
     $('faqShortcut')?.remove();
     $('modalHeading').textContent = title;
     detail.replaceChildren(...nodes);
@@ -108,7 +108,9 @@
       async function load(url) { if (!await script(url)) await script(url+'&retry=1'); }
       // Länkar till andra rättskällor. Lagtexten kan läsas även om filen inte går att hämta.
       const links='lagar/hanvisningar.js?v=20261224140000';
-      await Promise.all([load(main),meta.historyOnly&&load(archive),!window.bankrattHanvisningar&&load(links)]);
+      const cited='lagar/forarbeten.js?v=20261224160000';
+      await Promise.all([load(main),meta.historyOnly&&load(archive),!window.bankrattHanvisningar&&load(links),
+        !window.bankrattForarbeten&&load(cited)]);
       if (!data[slug]) throw Error('Kunde inte hämta lagtexten. Ladda om sidan eller öppna originalet.');
     })());
     return loads.get(slug).catch(e=>{loads.delete(slug);throw e;});
@@ -616,11 +618,15 @@
   let owner;
   function hidePeek() {
     owner?.removeAttribute('aria-describedby');owner=null;tip.hidden=true;
+    if (tip.parentElement!==document.body) document.body.append(tip);
   }
   function preview(b,title,text) {
     function show() {
-      if (modal.open || !b.isConnected) return;
+      const dialog=b.closest('dialog');
+      if (modal.open&&!dialog || !b.isConnected) return;
       hidePeek();owner=b;
+      // Rutan måste ligga i samma dialog som länken för att synas ovanpå den.
+      (dialog||document.body).append(tip);
       const rect=b.getBoundingClientRect();
       tip.replaceChildren(tag('strong',title),tag('p',text.slice(0,350)+(text.length>350?'…':'')),
         tag('small','Öppna för att läsa mer eller jämföra'));
@@ -640,7 +646,7 @@
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&owner){e.preventDefault();e.stopImmediatePropagation();hidePeek();}
   },true);
-  function showReference(items,i,key) {
+  function showReference(items,i,key,trigger) {
     const body=tag('div');
     for (const item of items) {
       const bar=tag('div',null,'options');
@@ -661,7 +667,67 @@
       }
       body.append(tag('h3',item.title),tag('p',item.text,'quote'),bar);
     }
-    open('Hänvisning i källtexten',body);
+    const host=trigger?.closest('dialog');
+    if (!host) return open('Hänvisning i källtexten',body);
+    // Från ett förarbete visas hänvisningen ovanpå, så att läsposition och utfällda avsnitt finns kvar.
+    const layer=tag('dialog',null,'law-preview ref-preview'),head=tag('div',null,'modalhead'),pane=tag('div',null,'ref-body');
+    layer.setAttribute('aria-label','Hänvisning i källtexten');
+    head.append(tag('strong','Hänvisning i källtexten'),button('Tillbaka',()=>layer.close(),'left'));
+    pane.append(body);layer.append(head,pane);
+    layer.onclose=()=>{layer.remove();if(trigger.isConnected)trigger.focus({preventScroll:true});hidePeek();};
+    host.append(layer);
+    layer.showModal();
+  }
+  function crossItems(ids,i,external) {
+    const ed=editions[i],refs=ed.archive?.refs;
+    return ids.map(id=>{
+      if (id.includes('@')&&!id.includes('#')) {
+        const [target,act]=id.split('@');
+        const info=ed.archive.history[target]?.[act];
+        if (!info?.extract) return;
+        return {id:target,act,title:label(archivedRow(ed,target))+' · SFS '+act+
+          ' · '+(info.effective?'ikraftträdande '+info.effective:'före ikraftträdandet')+' · utdrag',text:info.extract,
+          source:ed.archive.sources[act].url+'#page='+info.page};
+      }
+      const local=ed.byId.get(id);
+      if (local) return {id,title:label(local)+' '+ed.meta.abbr+' · '+states[i].date,text:local.status||local.text};
+      const whole=external?.[id], x=refs?.external[id]||whole;
+      if (!x) return;
+      const url=new URL(x[3],location.protocol==='file:'?'https://intenze1337.github.io/':new URL('../',location.href));
+      if (/^#(crr|dcrd)-/.test(url.hash)) url.searchParams.set('portal','bankratt');
+      const href=url.href;
+      const original=/riksdagen\.se$/.test(url.hostname)?'Läs hos riksdagen':/europa\.eu$/.test(url.hostname)?'Läs i EUR-Lex':'';
+      if (x===whole) return {id,title:x[0]+' · '+x[1],text:x[2],href,original};
+      return {id,title:x[0]+' · '+x[1]+' · utdrag',text:x[2]+' …',href};
+    });
+  }
+  function crossButton(phrase,ids,items,i,id) {
+    const b=button('',()=>showReference(items,i,{...states[i],id,level:''},b));
+    b.className='term cross';b.dataset.targets=ids.join(' ');
+    b.setAttribute('aria-label',phrase+', visa hänvisning');
+    preview(b,items.length>2?items[0].title+' och '+(items.length-1)+' till':items.map(x=>x.title).join(' · '),items[0].text);
+    return b;
+  }
+  // Samma beräkning som i verktyg/forarbeten.py. En ändrad text får inga länkar.
+  function textMark(text) {
+    let h=2166136261;
+    for (let n=0;n<text.length;n++) h=Math.imul(h^text.charCodeAt(n),16777619);
+    return text.length+'-'+(h>>>0);
+  }
+  function citedText(node,text,ed,id,from=0,to=text.length) {
+    const source=window.bankrattForarbeten,i=editions.indexOf(ed);
+    let pos=from;
+    for (const [at,phrase,ids] of i<0?[]:source?.rader[ed.meta.slug+'/'+textMark(text)]||[]) {
+      if (at<pos || at+phrase.length>to || !text.startsWith(phrase,at)) continue;
+      const items=crossItems(ids,i,source.utdrag);
+      if (!items.every(Boolean)) continue;
+      const b=crossButton(phrase,ids,items,i,ed.byId.has(id)?id:states[i].id);
+      b.append(phrase);
+      node.append(text.slice(pos,at),b);
+      pos=at+phrase.length;
+    }
+    node.append(text.slice(pos,to));
+    return node;
   }
   function fillLine(parent,line,r,i,n,start=0) {
     const ed=editions[i], refs=ed.archive?.refs, tokens=[];
@@ -670,31 +736,9 @@
     for (const [row,offset,phrase,ids] of [...refs?.matches[rowkey]||[],...added?.matches[ed.meta.slug]?.[rowkey]||[]]) {
       if (row!==n || offset<start || !line.startsWith(phrase,offset)) continue;
       if (tokens.some(t=>t.pos<offset+phrase.length && t.pos+t.text.length>offset)) continue;
-      const items=ids.map(id=>{
-        if (id.includes('@')) {
-          const [target,act]=id.split('@');
-          const info=ed.archive.history[target]?.[act];
-          if (!info?.extract || !ed.byId.has(target)) return;
-          return {id:target,act,title:label(ed.byId.get(target))+' · SFS '+act+
-            ' · ikraftträdande '+info.effective+' · utdrag',text:info.extract,
-            source:ed.archive.sources[act].url+'#page='+info.page};
-        }
-        const local=ed.byId.get(id);
-        if (local) return {id,title:label(local)+' '+ed.meta.abbr+' · '+states[i].date,text:local.status||local.text};
-        const whole=added?.external[id], x=refs?.external[id]||whole;
-        if (!x) return;
-        const url=new URL(x[3],location.protocol==='file:'?'https://intenze1337.github.io/':new URL('../',location.href));
-        if (/^#(crr|dcrd)-/.test(url.hash)) url.searchParams.set('portal','bankratt');
-        const href=url.href;
-        const original=/riksdagen\.se$/.test(url.hostname)?'Läs hos riksdagen':/europa\.eu$/.test(url.hostname)?'Läs i EUR-Lex':'';
-        if (x===whole) return {id,title:x[0]+' · '+x[1],text:x[2],href,original};
-        return {id,title:x[0]+' · '+x[1]+' · utdrag',text:x[2]+' …',href};
-      });
+      const items=crossItems(ids,i,added?.external);
       if (!items.length || items.some(x=>!x)) continue;
-      const b=button('',()=>showReference(items,i,{...states[i],id:r.id,level:''}));
-      b.className='term cross';b.dataset.targets=ids.join(' ');
-      b.setAttribute('aria-label',phrase+', visa hänvisning');
-      preview(b,items.length>2?items[0].title+' och '+(items.length-1)+' till':items.map(x=>x.title).join(' · '),items[0].text);
+      const b=crossButton(phrase,ids,items,i,r.id);
       tokens.push({pos:offset,text:phrase,b});
     }
     if (ed.re && r.chapter!=='overgang' && !ed.doc.definitions.includes(r.id) && !r.status) for(const match of line.matchAll(ed.re)) {
@@ -885,11 +929,11 @@
     if (store(pin,{...entry,quote:item})) saved();
   }
   function appendLaw(node,ed,r,act,info) {
-    node.append(tag('p',info.extract,'quote archiveText'));
+    node.append(citedText(tag('p',null,'quote archiveText'),info.extract,ed,r.id));
     for (const note of info.footnotes||[]) node.append(tag('p','Not '+note,'source-note'));
     node.append(excerptActions(ed,r,act,'sfs'));
   }
-  function reasonPreview(panel,c,nums) {
+  function reasonPreview(panel,c,nums,ed,id) {
     const source=window.bankrattOvervaganden.sections[c.prop];
     for (const sec of nums) {
       const item=source[sec],part=tag('span',null,'reason-section');
@@ -902,7 +946,7 @@
           const note=tag('span',label,'source-note');
           if (item.from && item.from!==item.page)
             note.append(' · ',anchor('PDF-sida '+item.from+' ↗',item.url.split('#')[0]+'#page='+item.from));
-          part.append(note,tag('span',item.excerpt,'reason-excerpt'));
+          part.append(note,citedText(tag('span',null,'reason-excerpt'),item.excerpt,ed,id));
         }
       } else {
         part.append(tag('span','Avsnittsnumret står i kommentaren men kunde inte beläggas i prop. '+c.prop+'.','source-note'),
@@ -912,7 +956,7 @@
     }
   }
   let reasonId=0;
-  function commentText(key,c) {
+  function commentText(key,c,ed,id) {
     const node=tag('p',null,'quote archiveText'),index=window.bankrattOvervaganden;
     const ref=index?.refs[key];
     let pos=0;
@@ -925,7 +969,7 @@
       panel.hidden=true;
       const cite=button(phrase,()=>{
         const opening=panel.hidden;
-        if (opening) reasonPreview(panel,c,nums);
+        if (opening) reasonPreview(panel,c,nums,ed,id);
         else panel.replaceChildren();
         panel.hidden=!opening;
         cite.setAttribute('aria-expanded',String(opening));
@@ -934,14 +978,13 @@
       cite.className='reason-cite';
       cite.setAttribute('aria-expanded','false');
       cite.setAttribute('aria-controls',panel.id);
-      node.append(c.text.slice(pos,start),cite);
+      citedText(node,c.text,ed,id,pos,start).append(cite);
       pos=start+phrase.length;
       const suffix=c.text.slice(pos).match(/^[.,)\]]*/)[0];
       node.append(suffix,panel);
       pos+=suffix.length;
     }
-    node.append(c.text.slice(pos));
-    return node;
+    return citedText(node,c.text,ed,id,pos);
   }
   // Markera även sökfraser som korsar en avsnittslänk utan att ersätta knappen.
   function markExcerpt(node,ranges) {
@@ -956,7 +999,7 @@
     }
   }
   function appendComment(node,ed,r,act,c,idx) {
-    const text=commentText([ed.meta.slug,r.id,act,idx].join('/'),c);
+    const text=commentText([ed.meta.slug,r.id,act,idx].join('/'),c,ed,r.id);
     node.append(anchor(scopeText(c)+'Prop. '+c.prop+' · '+c.section+' · PDF-sida '+c.page+' ↗',c.url),
       text,excerptActions(ed,r,act,'c'+idx));
     return text;
@@ -1480,7 +1523,7 @@
     return faq;
   }
   $('info').onclick=()=>open($('info').textContent,faqContent(editions[active]));
-  modal.onclose=()=>detail.querySelector('.faq-preview[open]')?.close();
+  modal.onclose=()=>{for (const layer of modal.querySelectorAll('.faq-preview[open],.ref-preview[open]')) layer.close();};
   function openWithFaq(ed,title,...nodes) {
     open(title,...nodes);
     // Lägg frågorna ovanpå läsvyn så att läsposition och utfällda avsnitt bevaras.

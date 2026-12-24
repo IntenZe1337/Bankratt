@@ -45,6 +45,7 @@ def build():
     payload = payload.replace('"./#', '"' + PORTAL + "#")
     payload += "\n" + read("lagar/overvaganden.js")
     payload += "\n" + read("lagar/hanvisningar.js")
+    payload += "\n" + read("lagar/forarbeten.js")
     js = read("lagar/lasning.js")
     start = js.index("  const ready =")
     end = js.index("  function parse(", start)
