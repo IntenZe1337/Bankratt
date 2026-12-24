@@ -1246,6 +1246,81 @@ def references(browser, url):
     print("Hänvisningar i LBF och FL OK", browser.browser_type.name, flush=True)
 
 
+def cited_preparations(browser, url):
+    """Hänvisningar i författningskommentarer och SFS-utdrag har ett innehåll och bevarar läspositionen."""
+    page = browser.new_page(viewport={"width": 1390, "height": 900})
+    errors = []
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    loc = page.locator
+    tip = loc("#quickpeek")
+    for slug, section, phrase, title in (
+        ("lbf", "K15P1", "7 kap. 15 §", "7 kap. 15 § bankrörelselag (1987:617) · upphävd 2004-07-01"),
+        ("lbf", "K1P5a", "2 § första stycket 1", "4 kap. 2 § lag (1991:980)"),
+        ("lbf", "K10P19", "24 och 25 §§", "10 kap. 24 § LBF · SFS"),
+        ("lbf", "K11P1", "31–34 §§", "10 kap. 31 § LBF · SFS"),
+        ("lbf", "K15P2b", "artikel 81.2", "Artikel 81.2 i direktiv 2014/59/EU"),
+        ("fl", "P1", "1 § FL", ""),
+        ("fl", "P13", "10 § första stycket", "10 § språklag (2009:600)"),
+    ):
+        page.goto(url + f"lagar.html#{slug}/{section}")
+        loc(".selected .all-comments").first.click()
+        phrase, title = ("1 §", "1 § förvaltningslag (1986:223)") if not title else (phrase, title)
+        links = loc("#detail .cross").get_by_text(phrase, exact=True)
+        for n in range(links.count()):
+            # Rullning döljer rutan, så länken ska vara synlig innan den får fokus.
+            links.nth(n).evaluate("b=>b.scrollIntoView({block:'center'})")
+            page.wait_for_timeout(120)
+            links.nth(n).focus()
+            if title.replace(" LBF", "") in tip.locator("strong").inner_text().replace(" LBF", ""):
+                break
+        expect(tip).to_be_visible()
+        assert title.replace(" LBF", "") in tip.locator("strong").inner_text().replace(" LBF", ""), (section, title)
+        links.nth(n).press("Enter")
+        layer = loc(".ref-preview")
+        expect(layer.locator("h3").first).to_contain_text(title.replace(" LBF", ""))
+        layer.get_by_role("button", name="Tillbaka").click()
+        expect(layer).to_have_count(0)
+        expect(links.nth(n)).to_be_focused()
+        expect(loc("#modal")).to_be_visible()
+        loc("#dismiss").click()
+    broken = page.evaluate(r"""async () => {
+      if (!bankrattKallor.lbf) {
+        const el=document.createElement('script'); el.src='lagar/lbf.kallor.js';
+        await new Promise((ok,no)=>{el.onload=ok;el.onerror=no;document.head.append(el);});
+      }
+      const {rader,utdrag}=bankrattForarbeten, bad=[], used=new Set();
+      const mark=text=>{let h=2166136261;
+        for (let n=0;n<text.length;n++) h=Math.imul(h^text.charCodeAt(n),16777619);
+        return text.length+'-'+(h>>>0);};
+      for (const slug of ['lbf','fl']) {
+        const history=bankrattKallor[slug].history, texts=[];
+        for (const acts of Object.values(history)) for (const info of Object.values(acts))
+          texts.push(info.extract,...(info.comments||[]).map(c=>c.text));
+        for (const prop of Object.values(bankrattOvervaganden.sections)) for (const part of Object.values(prop))
+          texts.push(part?.excerpt);
+        for (const text of texts) {
+          if (!text) continue;
+          const key=slug+'/'+mark(text); let end=0;
+          for (const [at,phrase,ids] of rader[key]||[]) {
+            used.add(key);
+            if (at<end||!text.startsWith(phrase,at)) bad.push(key+' '+phrase);
+            end=at+phrase.length;
+            for (const id of ids) {
+              const [name,act]=id.includes('#')?[id]:id.split('@');
+              if (!(act?history[name]?.[act]?.extract:utdrag[id]?.[2]||history[name])) bad.push(key+' '+id);
+            }
+          }
+        }
+      }
+      for (const key of Object.keys(rader)) if (!used.has(key)) bad.push('utan text '+key);
+      return bad;
+    }""")
+    assert not broken, broken[:20]
+    assert not errors, errors
+    page.close()
+    print("Hänvisningar i förarbeten och SFS-utdrag OK", browser.browser_type.name, flush=True)
+
+
 def administration(browser, url):
     page = browser.new_page(viewport={"width": 1390, "height": 900})
     errors = []
@@ -1363,6 +1438,7 @@ if __name__ == "__main__":
             check_theme(b, root)
             bank_rules(b, root)
             references(b, root)
+            cited_preparations(b, root)
             administration(b, root)
             delayed_law(b, root)
             current_edition(b, root)

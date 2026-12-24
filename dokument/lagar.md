@@ -52,6 +52,13 @@ Nya svenska lagar ska kunna läggas till direkt i Bankrätt. Samma sida, söknin
 - Kontrollen 2026-12-24 omfattar 577 nya länkar och 466 utdrag. Hänvisningar till äldre lydelser i övergångsbestämmelserna till SFS 2020:1209 och 2022:804 är inte länkade. Riksdagen saknar fulltext för ändringslagarna 2022:803 och 2025:596.
 - Kör skriptet igen efter en ny import av lagtext och höj versionen på `lagar/hanvisningar.js` i `lagar/lasning.js`. `tester/lagar.py` stoppar en hänvisning utan mål eller länk.
 
+`lagar/forarbeten.js` ger samma länkar i författningskommentarer, propositionsutdrag och äldre SFS-utdrag. Filen byggs med `python verktyg/forarbeten.py --cache <mapp>` och söks på textens kontrollsumma, så en ändrad text visas utan länkar tills skriptet har körts igen.
+
+- En hänvisning till den egna lagen leder till SFS-utdraget som gällde när ändringen trädde i kraft. Andra lagar visas i riksdagens lydelse och märks. En EU-bestämmelse som har upphävts visas i den ursprungliga lydelsen.
+- Kortnamn som BRL, LFV, ABL och FL tolkas efter propositionens tid i `SHORT` och `EU_SHORT`.
+- Kontrollen 2026-12-24 omfattar 4 635 länkar i 1 111 texter. Omkring 90 hänvisningar är inte länkade eftersom rättsakten eller lydelsen inte kan fastställas säkert, till exempel ”artikel 23.5 i direktivet”.
+- Höj versionen på `lagar/forarbeten.js` i `lagar/lasning.js` när filen har byggts om.
+
 ### Lägga till en lag
 
 1. Kontrollera ansvarig utgivares fulltext, ändringsregister, kommande lydelser och ankare. Skapa en fil med suffixet `.lag.json` i `verktyg` med samma fält som för LBF. Ange en stabil unik nyckel, en verifierad grunddag, källa, antal kapitel och antal textposter inklusive dubbla lydelser och övergångsbestämmelser. Granska ord som delats vid radslut. Lägg bara in kontrollerade länkar.

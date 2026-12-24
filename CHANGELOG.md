@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- 2026-12-24. Hänvisningar i författningskommentarer, propositionsutdrag och äldre SFS-utdrag till LBF och förvaltningslagen kan förhandsvisas på samma sätt som i lagtexten. En paragraf i den egna lagen visas i den lydelse som gällde vid ändringen. Läspositionen finns kvar när rutan stängs.
 - 2026-12-24. Alla hänvisningar i LBF och förvaltningslagen till andra paragrafer, kapitel, lagar och EU-rättsakter kan förhandsvisas. Texten är hämtad från riksdagen och EU:s publikationsbyrå och visas med lydelse och länk till originalet. Upphävda lagar är märkta.
 
 - 2026-12-23. Sökindexet och portalens länkar jämförs med de tre läsarna vid varje ändring och varje morgon.
