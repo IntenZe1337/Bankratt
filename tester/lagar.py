@@ -1229,12 +1229,12 @@ def references(browser, url):
       const linked=(slug,key,n,at)=>[...matches[slug][key]||[],...bankrattKallor[slug].refs.matches[key]||[]]
         .some(([m,o,p])=>m===n&&o<=at&&at<o+p.length);
       for (const slug of ['lbf','fl']) for (const r of bankrattData[slug].rows) {
-        if (r.chapter==='overgang') continue;
         const key=r.id+(r.from?'@'+r.from:'');
         r.text.split('\n').forEach((line,n)=>{
           // Ändringsbeteckningen och noten om upphävande är inga hänvisningar.
           for (const m of line.matchAll(/§|[Aa]rtik(?:el|larna) \d|\(\d{4}:\d+\)/g))
-            if (!linked(slug,key,n,m.index) && !/(?:^|\s)(?:Lag|genom lag) $/.test(line.slice(0,m.index)))
+            // Införandebestämmelsen nämner den egna lagen vid namn.
+            if (!(r.id==='T2004-297'&&m[0]==='(2004:297)') && !linked(slug,key,n,m.index) && !/(?:^|\s)(?:Lag|genom lag) $/.test(line.slice(0,m.index)))
               bad.push('olänkad '+key+' '+line.slice(Math.max(0,m.index-30),m.index+20));
         });
       }
@@ -1259,6 +1259,9 @@ def cited_preparations(browser, url):
         ("lbf", "K10P19", "24 och 25 §§", "10 kap. 24 § LBF · SFS"),
         ("lbf", "K11P1", "31–34 §§", "10 kap. 31 § LBF · SFS"),
         ("lbf", "K15P2b", "artikel 81.2", "Artikel 81.2 i direktiv 2014/59/EU"),
+        ("lbf", "K6P4c", "artikel 92.2", "Artikel 92.2 i direktiv 2013/36/EU · lydelse 2014-03-20"),
+        ("lbf", "K15P8", "artikel 59.3 a", "Artikel 59.3 a i direktiv (EU) 2015/849"),
+        ("lbf", "K12P12a", "17 kap. 11 § första stycket 2 och 3", "17 kap. 11 § lag (2018:672) om ekonomiska föreningar · lydelse från 2018-07-01"),
         ("fl", "P1", "1 § FL", ""),
         ("fl", "P13", "10 § första stycket", "10 § språklag (2009:600)"),
     ):
@@ -1288,7 +1291,7 @@ def cited_preparations(browser, url):
         const el=document.createElement('script'); el.src='lagar/lbf.kallor.js';
         await new Promise((ok,no)=>{el.onload=ok;el.onerror=no;document.head.append(el);});
       }
-      const {rader,utdrag}=bankrattForarbeten, bad=[], used=new Set();
+      const {rader,utdrag}=bankrattForarbeten, bad=[], used=new Set(), open=[];
       const mark=text=>{let h=2166136261;
         for (let n=0;n<text.length;n++) h=Math.imul(h^text.charCodeAt(n),16777619);
         return text.length+'-'+(h>>>0);};
@@ -1296,11 +1299,16 @@ def cited_preparations(browser, url):
         const history=bankrattKallor[slug].history, texts=[];
         for (const acts of Object.values(history)) for (const info of Object.values(acts))
           texts.push(info.extract,...(info.comments||[]).map(c=>c.text));
+        const own=new Set(texts);
         for (const prop of Object.values(bankrattOvervaganden.sections)) for (const part of Object.values(prop))
           texts.push(part?.excerpt);
-        for (const text of texts) {
+        for (const text of new Set(texts)) {
           if (!text) continue;
           const key=slug+'/'+mark(text); let end=0;
+          // Varje paragraf, artikel och författning är en länk. Lagen (2004:297) är läsarens egen lag.
+          if (rader[key]||own.has(text)) for (const m of text.matchAll(/§§?|\b[Aa]rtik(?:el|larna) \d|\(\d{4}:\d+\)/g))
+            if (m[0]!=='(2004:297)'&&!(rader[key]||[]).some(([at,p])=>at<=m.index&&m.index<at+p.length))
+              open.push(text.slice(Math.max(0,m.index-30),m.index+30));
           for (const [at,phrase,ids] of rader[key]||[]) {
             used.add(key);
             if (at<end||!text.startsWith(phrase,at)) bad.push(key+' '+phrase);
@@ -1313,7 +1321,9 @@ def cited_preparations(browser, url):
         }
       }
       for (const key of Object.keys(rader)) if (!used.has(key)) bad.push('utan text '+key);
-      return bad;
+      // 2 kap. 5 a § i lagen (1998:1479) är upphävd och lydelsen från 2014 går inte att hämta.
+      const left=open.filter(x=>!x.includes('2 kap. 5 a §'));
+      return left.length?[...bad,left.length+' olänkade',...left]:bad;
     }""")
     assert not broken, broken[:20]
     assert not errors, errors
