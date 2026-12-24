@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-24. Alla hänvisningar i LBF och förvaltningslagen till andra paragrafer, kapitel, lagar och EU-rättsakter kan förhandsvisas. Texten är hämtad från riksdagen och EU:s publikationsbyrå och visas med lydelse och länk till originalet. Upphävda lagar är märkta.
+
 - 2026-12-23. Sökindexet och portalens länkar jämförs med de tre läsarna vid varje ändring och varje morgon.
 
 - 2026-12-23. FAQ förklarar vilken lydelse som visas, skillnaden mellan publicering, ikraftträdande och tillämpning, vilka källor som är bindande och vad förkortningarna betyder.

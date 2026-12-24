@@ -1,0 +1,562 @@
+"""Bygg länkar och utdrag för hänvisningar i LBF och förvaltningslagen.
+
+    python verktyg/hanvisningar.py --cache MAPP
+
+De granskade hänvisningarna i lagar/<lag>.kallor.js behålls oförändrade och har
+företräde. Skriptet lägger till det som saknas: andra lagar, hela kapitel, hela
+rättsakter och EU-rätt. Lagtexten hämtas ordagrant från riksdagen och EU:s
+publikationsbyrå. Ett mål som inte finns i källan länkas inte utan skrivs ut.
+Resultatet är lagar/hanvisningar.js.
+"""
+
+import argparse
+import concurrent.futures
+import html
+import json
+from pathlib import Path
+import re
+import subprocess
+import urllib.request
+
+import eurattsakter
+
+ROOT = Path(__file__).resolve().parents[1]
+RIKSDAGEN = "https://data.riksdagen.se/dokument/sfs-{}.html"
+LEVELS = "första|andra|tredje|fjärde|femte|sjätte|sjunde|åttonde"
+# Namn som används utan författningsnummer i lagtexten.
+NAMED = {
+    "aktiebolagslagen": "2005:551",
+    "föräldrabalken": "1949:381",
+    "brottsbalken": "1962:700",
+    "tryckfrihetsförordningen": "1949:105",
+    "årsredovisningslagen": "1995:1554",
+    "revisionslagen": "1999:1079",
+    "konkurslagen": "1987:672",
+    "lagen om insättningsgaranti": "1995:1571",
+    "lagen om ekonomiska föreningar": "2018:672",
+    "lagen om utgivning av säkerställda obligationer": "2003:1223",
+    "lagen om särskild tillsyn över kreditinstitut och värdepappersbolag": "2014:968",
+    "lagen om handel med finansiella instrument": "1991:980",
+    "lagen om värdepappersmarknaden": "2007:528",
+    "lagen om europabolag": "2004:575",
+    "lagen om europakooperativ": "2006:595",
+}
+# Paragrafer vars kapitel anges tidigare i meningen. Granskade mot lagtexten.
+REVIEWED = {
+    ("K11P1", "31-34 §§"): "10",
+    ("K11P1", "35 och 36 §§"): "10",
+}
+# Beteckningar som LBF själv definierar, och två förordningar som förkortas i 10 och 12 kap.
+EU_NAMED = {
+    "tillsynsförordningen": "32013R0575",
+    "kapitaltäckningsdirektivet": "32013L0036",
+    "krishanteringsdirektivet": "32014L0059",
+    "SE-förordningen": "32001R2157",
+    "SCE-förordningen": "32003R1435",
+}
+NUM = r"\d+(?: [a-z](?![\wåäö]))?"
+SEP = r"(?:\s*[-–]\s*|\s*,\s*(?:och |eller |samt )?|\s+(?:och|eller|samt)\s+)"
+NUMS = rf"{NUM}(?:{SEP}{NUM})*"
+PART = rf"(?:\s+(?:{LEVELS})(?:\s*(?:,|och|eller|samt|[-–])\s*(?:{LEVELS}))*\s+(?:styckena|stycket|meningen|meningarna))"
+ITEM = r"(?:\s+\d+(?: ?[a-z](?![\wåäö]))?(?:\s*(?:,|och|eller|[-–])\s*\d+(?: [a-z](?![\wåäö]))?)*(?!\s*(?:§|kap|(?!(?:och|eller|samt|lagen)\b)[a-zåäö]{3,}|:|/))(?![\d.]))"
+ATOM = re.compile(
+    rf"(?<![\w:/.])(?:(?P<kap>{NUM}) kap\.\s+(?P<list>{NUMS})\s*§§?"
+    rf"|(?P<alone>{NUMS})\s*§§?"
+    rf"|(?P<kaps>{NUMS}) kap\.(?!\s*\d+(?: [a-z])?(?:{SEP}{NUM})*\s*§))(?P<tail>{PART}?{ITEM}?{PART}{{0,2}})"
+)
+LAW = re.compile(
+    r"(?P<name>(?:[Oo]ffentlighets- och )?[A-Za-zÅÄÖåäö-]*(?:lagen|balken|förordningen|kungörelsen))\s*\((?P<sfs>\d{4}:\d+)(?:\)| om )"
+    r"|(?<![\w-])(?P<bare>"
+    + "|".join(NAMED)
+    + r")(?!\s*\()(?![\w-])"
+    r"|(?<![\w-])(?P<back>samma lag|den lagen|nämnda lag)(?![\w-])"
+)
+EU = re.compile(
+    r"(?P<kind>[Ff]örordning(?:en|arna|ar)?|[Dd]irektiv(?:et|en)?)\s+(?:\((?:EU|EG|EEG)\)\s*)?(?:nr\s*)?"
+    r"(?P<a>\d+)/(?P<b>\d+)(?:/(?:EU|EG|EEG))?"
+    r"|(?<![\w-])(?P<bare>"
+    + "|".join(EU_NAMED)
+    + r")(?![\w-])"
+    r"|(?<![\w-])(?P<back>samma (?:förordning|direktiv)|den förordningen|det direktivet)(?![\w-])"
+)
+EU_MORE = re.compile(
+    r"\s*(?:,|och|samt)\s*(?:\((?:EU|EG|EEG)\)\s*)?(?:nr\s*)?(?P<a>\d+)/(?P<b>\d+)(?:/(?:EU|EG|EEG))?"
+)
+ART_ITEM = rf"\d+[a-z]{{0,2}}(?:\.\d+[a-z]?)*(?:\s+(?:{LEVELS}) stycket)?(?:\s+(?:led(?:en)? )?[a-hj-z](?![\wåäö]))?"
+ART = re.compile(
+    rf"(?<![\wåäö])[Aa]rtik(?:el|eln|larna)\s+(?P<list>{ART_ITEM}(?:{SEP}{ART_ITEM})*)"
+)
+PARTS = re.compile(
+    r"(?<![\wåäö])del (?P<prt>två|tre|fyra|fem|sex|sju|åtta)(?:, avdelning(?:en|arna)? (?P<tis>[IVX]+(?:\s*(?:och|[-–])\s*[IVX]+)?))?(?:, kapitel (?P<cpt>\d+))?"
+)
+# Stycken och punkter mellan paragrafen och lagens namn: "§ första stycket 1, 2 och 4".
+DETAIL = rf"(?:[\s,–-]*(?:och\s|eller\s|samt\s)?\s*(?:\d+(?: ?[a-z])?(?![\wåäö])|(?:{LEVELS})(?![\wåäö])|styckena|stycket|meningen|meningarna))*"
+JOIN = re.compile(DETAIL + r"\s*(?:i\s+)?")
+CHAIN = re.compile(DETAIL + r"\s*(?:,\s*)?(?:(?:och|eller|samt)\s+)?(?:enligt\s+)?")
+WORDS = {"två": "II", "tre": "III", "fyra": "IV", "fem": "V", "sex": "VI", "sju": "VII", "åtta": "VIII"}
+
+
+def key(chapter, number):
+    n = number.replace(" ", "")
+    return f"K{chapter.replace(' ', '')}P{n}" if chapter else f"P{n}"
+
+
+def download(sfs, cache):
+    path = cache / (sfs.replace(":", "-") + ".html")
+    if not path.exists():
+        url = RIKSDAGEN.format(sfs.replace(":", "-"))
+        request = urllib.request.Request(url, headers={"User-Agent": "curl/8.5"})
+        with urllib.request.urlopen(request, timeout=50) as reply:
+            path.write_bytes(reply.read())
+    return path.read_text(encoding="utf-8")
+
+
+def plain(fragment):
+    fragment = re.sub(r"<h[2-5][^>]*>.*?</h[2-5]>", "", fragment, flags=re.S)
+    fragment = re.sub(r"\s+", " ", fragment)
+    fragment = re.sub(r"<br ?/?>|</p>", "\n", fragment)
+    text = html.unescape(re.sub(r"<[^>]+>", "", fragment))
+    lines = [re.sub(r"[ \t\xa0]+", " ", line).strip() for line in text.split("\n")]
+    return "\n".join(line for line in lines if line)
+
+
+class Law:
+    """En författning i riksdagens konsoliderade fulltext."""
+
+    def __init__(self, sfs, page):
+        self.sfs = sfs
+        self.title = html.unescape(re.search(r"<h2>(.*?)</h2>", page, re.S)[1]).strip()
+        latest = re.search(r"t\.o\.m\. SFS (\d{4}:\d+)", page)
+        self.latest = latest[1] if latest else sfs
+        # En upphävd författning visas i sin sista lydelse och märks ut.
+        ended = re.search(r"<b>Upphävd</b>:\s*(\d{4}-\d\d-\d\d)", page)
+        self.state = f"upphävd {ended[1]}, sista lydelse" if ended else "lydelse t.o.m. SFS " + self.latest
+        body = page
+        if '<div class="sfstoc">' in page:
+            body = page.split('<div class="sfstoc">')[-1]
+            body = body[body.index("</div>") :]
+        body = re.split(r'<h3 name="overgang"', body)[0]
+        self.rows, self.chapters, self.order, self.anchors = {}, {}, [], {}
+        marks = list(
+            re.finditer(
+                r'<a class="paragraf" name="([^"]+)"><b>[^<]*</b></a>|<h3 name="K(\w+)">(.*?)</h3>|<h4[^>]*>(.*?)</h4>',
+                body,
+                re.S,
+            )
+        )
+        # I en lag utan kapitel kan ett kapitelnummer i löptexten ha blivit en rubrik.
+        chaptered = any(mark[2] == "1" for mark in marks)
+        chapter = None
+        for i, mark in enumerate(marks):
+            if mark[2]:
+                if not chaptered:
+                    continue
+                chapter = mark[2]
+                self.chapters.setdefault(chapter, [plain("<p>" + mark[3])])
+                continue
+            if mark[4] is not None:
+                if chapter:
+                    self.chapters[chapter].append(("h", plain("<p>" + mark[4])))
+                continue
+            end = marks[i + 1].start() if i + 1 < len(marks) else len(body)
+            text = plain(body[mark.end() : end])
+            begin = re.search(r"/Träder i kraft I:(\d{4}-\d\d-\d\d)/", text)
+            stop = re.search(r"/Upphör att gälla U:(\d{4}-\d\d-\d\d)/", text)
+            text = re.sub(r"/(?:Träder i kraft I|Upphör att gälla U):[^/]*/\s*", "", text).strip()
+            anchor = mark[1].split("S")[0]
+            name = anchor if chaptered else re.sub(r"^K\w+?(?=P)", "", anchor)
+            self.anchors.setdefault(name, anchor)
+            if name not in self.rows:
+                self.order.append(name)
+                if chapter:
+                    self.chapters[chapter].append(("p", name))
+            self.rows.setdefault(name, []).append(
+                (begin and begin[1], stop and stop[1], text)
+            )
+
+    def at(self, name, day):
+        """Lydelsen en viss dag. En kommande bestämmelse returneras med sitt datum."""
+        rows = self.rows.get(name, [])
+        for begin, stop, text in rows:
+            if (not begin or begin <= day) and (not stop or stop > day):
+                return begin, text
+        for begin, stop, text in rows:
+            if begin and begin > day:
+                return begin, text
+        return None
+
+
+def spread(numbers, order, chapter):
+    """Paragraferna i en uppräkning, med intervall utskrivna efter lagens ordning."""
+    out, last = [], None
+    for part in re.finditer(rf"({SEP})?({NUM})", numbers):
+        name = key(chapter, part[2])
+        if name not in order:
+            return None
+        if part[1] and re.fullmatch(r"\s*[-–]\s*", part[1]) and last:
+            a, b = order.index(last), order.index(name)
+            if b <= a:
+                return None
+            out += order[a + 1 : b + 1]
+        else:
+            out.append(name)
+        last = name
+    return out
+
+
+def names(sfs, short):
+    return f"{short} ({sfs})" if short else sfs
+
+
+class Builder:
+    def __init__(self, cache, day, texts):
+        self.cache, self.day, self.texts = cache, day, texts
+        self.laws, self.external, self.missing = {}, {}, []
+        self.short, self.eu = {}, {}
+
+    def law(self, sfs):
+        if sfs not in self.laws:
+            try:
+                self.laws[sfs] = Law(sfs, download(sfs, self.cache))
+            except (OSError, TypeError, ValueError) as error:
+                self.missing.append(f"{sfs}: {error}")
+                self.laws[sfs] = None
+        return self.laws[sfs]
+
+    def href(self, sfs, name, later=None):
+        if sfs == "2014:968":
+            return "tillsynslagen-lasare/" + (f"?lydelse={later}" if later else "") + "#" + name
+        if sfs == "2017:900":
+            return "bankrattsportalen/lagar.html#fl/" + name
+        if sfs == "2004:297":
+            return "bankrattsportalen/lagar.html#lbf/" + name
+        return RIKSDAGEN.format(sfs.replace(":", "-")) + "#" + self.law(sfs).anchors.get(name, name)
+
+    def section(self, sfs, name, day):
+        law = self.law(sfs)
+        found = law and law.at(name, day)
+        if not found or not found[1]:
+            return None
+        begin, text = found
+        later = begin and begin > self.day
+        ident = f"{sfs}#{name}" + ("@" + begin if later else "")
+        if ident not in self.external:
+            match = re.fullmatch(r"(?:K(\w+?))?P(\w+)", name)
+            number = re.sub(r"(\d)([a-z])", r"\1 \2", match[2]) + " §"
+            if match[1]:
+                number = re.sub(r"(\d)([a-z])", r"\1 \2", match[1]) + " kap. " + number
+            state = "träder i kraft " + begin if later else law.state
+            self.external[ident] = [
+                f"{number} {self.name(sfs)}",
+                state,
+                text,
+                self.href(sfs, name, begin if later else None),
+            ]
+        return ident
+
+    def name(self, sfs):
+        law = self.law(sfs)
+        return re.sub(r"^(\w)", lambda m: m[1].lower(), law.title) if law else sfs
+
+    def chapter(self, sfs, chapter):
+        law = self.law(sfs)
+        rows = law and law.chapters.get(chapter.replace(" ", ""))
+        if not rows:
+            return None
+        ident = f"{sfs}#K{chapter.replace(' ', '')}"
+        if ident not in self.external:
+            lines, pending = [], []
+            for kind, value in rows[1:]:
+                if kind == "h":
+                    pending.append(value)
+                    continue
+                number = re.sub(r"(\d)([a-z])", r"\1 \2", value.split("P")[1]) + " §"
+                if pending or not lines:
+                    lines.append([pending[-1] if pending else "", number, number])
+                    pending = []
+                else:
+                    lines[-1][2] = number
+            text = "\n".join(
+                (title + ": " if title else "") + (a if a == b else a[:-2] + "–" + b + "§")
+                for title, a, b in lines
+            )
+            first = next(v for k, v in rows[1:] if k == "p")
+            self.external[ident] = [
+                f"{rows[0]} · {self.name(sfs)}",
+                "kapitlets innehåll, " + law.state,
+                text,
+                self.href(sfs, first),
+            ]
+        return ident
+
+    def act(self, sfs):
+        law = self.law(sfs)
+        if not law or not law.order:
+            return None
+        ident = sfs + "#"
+        if ident not in self.external:
+            first = law.order[0]
+            found = law.at(first, self.day)
+            chapters = [rows[0] for rows in law.chapters.values()]
+            text = "1 § " + found[1] if found else ""
+            if chapters:
+                text += "\n\nKapitel\n" + "\n".join(chapters)
+            self.external[ident] = [
+                law.title,
+                law.state,
+                text.strip(),
+                self.href(sfs, first),
+            ]
+        return ident
+
+    def eu_target(self, code, ref):
+        ident = f"{code}#{ref}"
+        if ident not in self.external:
+            card = self.texts.card(code, ref)
+            if not card:
+                self.missing.append(f"{code} {ref}")
+                return None
+            self.external[ident] = card
+        return ident
+
+    # ---------- en rad ----------
+    def line(self, text, row, own, day, context):
+        """[(position, text, [mål])] för de hänvisningar som kan beläggas."""
+        out, laws = [], []
+        for m in LAW.finditer(text):
+            if m["sfs"]:
+                sfs = m["sfs"]
+                if m["name"].lower() != "lagen":
+                    NAMED.setdefault(m["name"].lower(), sfs)
+            elif m["bare"]:
+                sfs = NAMED[m["bare"]]
+            else:
+                sfs = laws[-1][2] if laws else context.get("law")
+            if not sfs:
+                continue
+            end = m.end("sfs") if m[0].endswith(" om ") else m.end()
+            laws.append((m.start(), end, sfs, bool(m["back"])))
+        if laws:
+            context["law"] = laws[-1][2]
+        for start, end, sfs, back in laws:
+            if not back and sfs != own.sfs:
+                ident = self.act(sfs)
+                if ident:
+                    out.append((start, text[start:end], [ident]))
+        atoms = [m for m in ATOM.finditer(text)]
+        owner = {}
+        for i in range(len(atoms) - 1, -1, -1):
+            m = atoms[i]
+            after = text[m.end() :]
+            law = next((x for x in laws if x[0] >= m.end()), None)
+            if law and JOIN.fullmatch(text[m.end() : law[0]]):
+                owner[i] = law[2]
+            elif i + 1 < len(atoms) and i + 1 in owner:
+                gap = text[m.end() : atoms[i + 1].start()]
+                explicit = m["kap"] or m["kaps"] or not (atoms[i + 1]["kap"] or atoms[i + 1]["kaps"])
+                if explicit and CHAIN.fullmatch(gap):
+                    owner[i] = owner[i + 1]
+            if i not in owner and re.match(r"\s*(?:i\s+)?(?:den\s|lagen om|förordningen|[\w-]+(?:lagen|balken|förordningen)\b)", after):
+                owner[i] = None
+        # "följande bestämmelser i 4 kap. lagen (1991:980) … :" styr de strecksatser som följer.
+        intro = re.search(r"(\d+(?: [a-z])?) kap\.\s+(?=.*:$)", text)
+        listed = context.get("list") if re.match(r"[-–]\s", text) else None
+        if text.endswith(":"):
+            follow = intro and next((x for x in laws if x[0] == intro.end()), None)
+            context["list"] = (follow[2], intro[1]) if follow else None
+        elif not listed:
+            context["list"] = None
+        chapter = None
+        for i, m in enumerate(atoms):
+            if i in owner and owner[i] is None:
+                self.missing.append(f"{row['id']}: {text[m.start():m.end() + 40]}")
+                continue
+            sfs = owner.get(i, own.sfs)
+            given = REVIEWED.get((row["id"], m[0].strip()))
+            if listed and i not in owner and not m["kap"] and not m["kaps"]:
+                sfs, given = listed
+            source = own if sfs == own.sfs else self.law(sfs)
+            if not source:
+                continue
+            previous = i and re.fullmatch(
+                r"\s*(?:,|och|eller|samt)\s*", text[atoms[i - 1].end() : m.start()]
+            ) or i and CHAIN.fullmatch(text[atoms[i - 1].end() : m.start()])
+            if m["kaps"]:
+                ids = []
+                for part in re.findall(NUM, m["kaps"]):
+                    ids.append(self.chapter(sfs, part))
+                if re.search(r"\d\s*[-–]\s*\d", m["kaps"]):
+                    order = list(source.chapters)
+                    a, b = [x.replace(" ", "") for x in re.findall(NUM, m["kaps"])][:: max(1, len(re.findall(NUM, m["kaps"])) - 1)][:2]
+                    ids = [self.chapter(sfs, x) for x in order[order.index(a) : order.index(b) + 1]] if a in order and b in order else [None]
+                chapter = None
+            else:
+                chap = m["kap"] or given or (chapter if previous and owner.get(i, own.sfs) == owner.get(i - 1, own.sfs) else None)
+                chapter = chap
+                if not chap and source.chapters and sfs == own.sfs and row["chapter"].startswith("K"):
+                    chap = row["chapter"][1:]
+                found = spread(m["list"] or m["alone"], source.order, chap)
+                if not found and not m["kap"] and sfs != own.sfs:
+                    found = spread(m["alone"], source.order, None)
+                if not found:
+                    self.missing.append(f"{row['id']}: {text[m.start():m.end() + 45]!r} ({sfs})")
+                    continue
+                if sfs == own.sfs:
+                    ids = found
+                else:
+                    ids = [self.section(sfs, name, day) for name in found]
+            if ids and all(ids):
+                out.append((m.start(), m[0].rstrip(), ids))
+        self.eu_line(text, out, context)
+        return out
+
+    def eu_line(self, text, out, context):
+        acts = []
+        for m in EU.finditer(text):
+            if m["bare"]:
+                code = EU_NAMED[m["bare"]]
+            elif m["back"]:
+                code = acts[-1][2] if acts else context.get("eu")
+            else:
+                code = eurattsakter.celex(m["kind"], m["a"], m["b"])
+            if not code:
+                continue
+            acts.append((m.start(), m.end(), code, bool(m["back"])))
+            at = m.end()
+            while not m["bare"] and not m["back"] and (more := EU_MORE.match(text, at)):
+                start = more.start("a")
+                acts.append((start, more.end(), eurattsakter.celex(m["kind"], more["a"], more["b"]), False))
+                at = more.end()
+        for start, end, code, back in acts:
+            if not back:
+                ident = self.eu_target(code, "")
+                if ident:
+                    out.append((start, text[start:end], [ident]))
+        if acts:
+            context["eu"] = acts[-1][2]
+        for m in [*ART.finditer(text), *PARTS.finditer(text)]:
+            act = next((x for x in acts if x[0] >= m.end()), None)
+            gap = act and text[m.end() : act[0]]
+            if not act or not re.fullmatch(
+                r"\s*(?:(?:i|av|enligt)\s+)?(?:Europaparlamentets och rådets\s+|rådets\s+)?", gap
+            ):
+                # "artikel 92a eller 92b", "artiklarna 5-10 … eller 45 i"
+                if not gap or not re.match(r"[^.;]*?\bi\s+$", gap) or len(gap) > 60 or "enligt" in gap:
+                    self.missing.append(f"EU: {text[m.start():m.end() + 60]!r}")
+                    continue
+            if m.re is PARTS:
+                titles = re.findall(r"[IVX]+", m["tis"] or "")
+                if m["tis"] and re.search("[-–]", m["tis"]):
+                    roman = eurattsakter.ROMAN
+                    titles = roman[roman.index(titles[0]) : roman.index(titles[1]) + 1]
+                refs = [
+                    "h|prt_" + WORDS[m["prt"]] + (".tis_" + t if t else "") + (".cpt_" + m["cpt"] if m["cpt"] else "")
+                    for t in titles or [""]
+                ]
+                ids = [self.eu_target(act[2], ref) for ref in refs]
+                if all(ids):
+                    out.append((m.start(), m[0], ids))
+                continue
+            base = m.start("list")
+            items, last = [], None
+            for part in re.finditer(rf"({SEP})?({ART_ITEM})", m["list"]):
+                span = part[1] and re.fullmatch(r"\s*[-–]\s*", part[1])
+                items.append((base + part.start(2), base + part.end(2), part[2], span))
+            i = 0
+            while i < len(items):
+                start, end, label, _ = items[i]
+                refs = [label]
+                while i + 1 < len(items) and items[i + 1][3]:
+                    refs += self.texts.between(act[2], refs[-1], items[i + 1][2])
+                    end = items[i + 1][1]
+                    i += 1
+                if start == base:
+                    start = m.start()
+                ids = [self.eu_target(act[2], ref) for ref in refs]
+                if ids and all(ids):
+                    out.append((start, text[start:end], ids))
+                i += 1
+
+
+def load():
+    """Läs lagarnas data som läsaren gör."""
+    code = (
+        "global.window={};const fs=require('fs');"
+        "for(const f of process.argv.slice(1))eval(fs.readFileSync(f,'utf8'));"
+        "process.stdout.write(JSON.stringify([window.bankrattData,window.bankrattKallor]))"
+    )
+    files = [str(ROOT / "lagar" / n) for n in ("lbf.js", "lbf.kallor.js", "fl.js", "fl.kallor.js")]
+    code = code.replace("global.window={}", "global.window={bankrattData:{}}")
+    return json.loads(subprocess.run(["node", "-e", code, *files], check=True, capture_output=True, text=True).stdout)
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    cli.add_argument("--cache", type=Path, required=True)
+    cli.add_argument("--day", default="2026-12-24")
+    cli.add_argument("--lista", action="store_true", help="skriv ut alla nya länkar för granskning")
+    options = cli.parse_args()
+    options.cache.mkdir(parents=True, exist_ok=True)
+    data, sources = load()
+    wanted = {m for law in data.values() for row in law["rows"] for m in re.findall(r"(?:lagen|balken|förordningen|kungörelsen)\s*\((\d{4}:\d+)\)", row["text"])}
+    wanted |= set(NAMED.values())
+    codes = set(EU_NAMED.values())
+    for law in data.values():
+        for row in law["rows"]:
+            for m in EU.finditer(row["text"]):
+                if m["a"]:
+                    codes.add(eurattsakter.celex(m["kind"], m["a"], m["b"]))
+                    at = m.end()
+                    while more := EU_MORE.match(row["text"], at):
+                        codes.add(eurattsakter.celex(m["kind"], more["a"], more["b"]))
+                        at = more.end()
+    texts = eurattsakter.Texts(options.cache)
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        jobs = [pool.submit(download, sfs, options.cache) for sfs in wanted]
+        jobs += [pool.submit(texts.load, code) for code in codes if code]
+        for job in jobs:
+            job.exception()
+    build = Builder(options.cache, options.day, texts)
+    result, added, seen = {}, 0, set()
+    for slug, law in data.items():
+        own = Law.__new__(Law)
+        own.sfs = {"lbf": "2004:297", "fl": "2017:900"}[slug]
+        own.order = list(dict.fromkeys(r["id"] for r in law["rows"] if not r["id"].startswith("T")))
+        own.chapters = {k[1:]: 1 for k in law["chapters"] if re.fullmatch(r"K\w+", k)}
+        old = sources[slug]["refs"]["matches"]
+        matches = {}
+        for row in law["rows"]:
+            name = row["id"] + ("@" + row["from"] if row.get("from") else "")
+            day = max(options.day, row.get("from") or "")
+            context, rows = {}, []
+            for n, text in enumerate(row["text"].split("\n")):
+                taken = [(o, o + len(p)) for i, o, p, _ in old.get(name, []) if i == n]
+                for start, phrase, ids in sorted(build.line(text, row, own, day, context), key=lambda x: (x[0], -len(x[1]))):
+                    if any(a < start + len(phrase) and start < b for a, b in taken):
+                        continue
+                    ids = list(dict.fromkeys(ids))
+                    if ids == [row["id"]]:
+                        continue
+                    taken.append((start, start + len(phrase)))
+                    rows.append([n, start, phrase, ids])
+                    seen.update(ids)
+            if rows:
+                matches[name] = rows
+                added += len(rows)
+        result[slug] = matches
+    external = {k: v for k, v in sorted(build.external.items()) if k in seen}
+    out = {"matches": result, "external": external}
+    (ROOT / "lagar" / "hanvisningar.js").write_text(
+        "window.bankrattHanvisningar = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n",
+        encoding="utf-8",
+    )
+    print(added, "nya länkar,", len(external), "utdrag")
+    print("\n".join(dict.fromkeys(build.missing)))
+    if options.lista:
+        for slug, rows in result.items():
+            for name, links in rows.items():
+                print(*(f"{slug} {name} {n}:{p} {t!r} {' '.join(ids[:3])} {len(ids)}" for n, p, t, ids in links), sep="\n")
+
+
+if __name__ == "__main__":
+    main()
