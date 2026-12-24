@@ -56,6 +56,8 @@
 
 ### Ändrat
 
+- 2026-12-24. EU-förordningarna under Rättskällor anges med rättsaktstyp och nummer, till exempel Delegerad förordning (EU) 2022/439, och är ordnade efter år. Tillsynsförordningen (CRR) behåller sitt namn. Sökningen visar vad varje förordning handlar om och hittar även hela beteckningen.
+
 - 2026-12-23. En ändring på main publiceras automatiskt, men bara när alla tester är gröna. Därefter jämförs den publicerade sidan med den testade versionen.
 
 - 2026-12-23. README är en kort översikt. Driftsbeskrivningarna finns i mappen dokument.

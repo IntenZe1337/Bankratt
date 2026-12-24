@@ -35,7 +35,7 @@
   }
   const ids = new Set(data?.law);
   const euName = /^(crr|crd|575\/2013|2013\/36\/eu|529\/2014|2022\/439|2018\/171|2021\/930|183\/2014|2016\/100|2021\/598|eba\/(?:gl|rep)\/\d{4}\/\d+)(?:\s+|$)/;
-  const clean = q => q.replace(/^(?:rts |(?:delegerad )?(?:förordning|direktiv) (?:\(eu\) )?(?:nr )?)/,'');
+  const clean = q => q.replace(/^(?:rts |(?:kommissionens )?(?:(?:delegerade? )?(?:förordning|direktiv)|genomförandeförordning) (?:\(eu\) )?(?:nr )?)/,'');
   function euro(q) {
     q=clean(q);
     const suffix=q.match(/^(.+?) (?:i )?(crr|crd|\d+\/\d+(?:\/eu)?|eba\/(?:gl|rep)\/\d{4}\/\d+)$/);

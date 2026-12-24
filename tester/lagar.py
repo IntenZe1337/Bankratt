@@ -417,6 +417,26 @@ def run(browser, url, width):
         "aa=>aa.length>0 && aa.every(a=>a.textContent.trim()==="
         "a.querySelector('strong').textContent.trim())"
     )
+    # Förordningarna anges med typ och nummer, utom tillsynsförordningen.
+    delegated, implementing = (
+        "Delegerad förordning (EU) ",
+        "Genomförandeförordning (EU) ",
+    )
+    expect(loc("#eu-forordningar .source")).to_have_text(
+        [
+            "Tillsynsförordningen (CRR)",
+            delegated + "nr 183/2014",
+            delegated + "nr 529/2014",
+            implementing + "2016/100",
+            delegated + "2018/171",
+            delegated + "2021/598",
+            delegated + "2021/930",
+            delegated + "2022/439",
+        ]
+    )
+    assert loc('.catalog .source[href*="CELEX:3"]').evaluate_all(
+        "aa=>aa.length===4 && aa.every(a=>a.textContent.endsWith(' '+a.dataset.ref))"
+    )
     click('nav a[href="#amnesomraden"]')
     expect(loc(".view:visible")).to_have_id("amnesomraden")
     page.go_back()
@@ -483,6 +503,10 @@ def run(browser, url, width):
         "2021/598 bilaga IV": ["#d598-bil4"],
         "2016/100 artikel 13": ["#i100-13"],
         "183/2014 4": ["#d183-4"],
+        "Delegerad förordning (EU) nr 529/2014": ["#d529-top"],
+        "Genomförandeförordning (EU) 2016/100": ["#i100-top"],
+        "Kommissionens delegerade förordning (EU) 2021/598": ["#d598-top"],
+        "Riskvikter vid specialutlåning": ["#d598-top"],
         "13:3": ["#lbf/K13P3"],
         "tillsynslagen": ["#tillsynslagen"],
         "tillsynslagen 5:2": ["#K5P2~comment"],
