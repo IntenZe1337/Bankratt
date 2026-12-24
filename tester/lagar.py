@@ -1269,8 +1269,8 @@ def cited_preparations(browser, url):
         for n in range(links.count()):
             # Rullning döljer rutan, så länken ska vara synlig innan den får fokus.
             links.nth(n).evaluate("b=>b.scrollIntoView({block:'center'})")
-            page.wait_for_timeout(120)
-            links.nth(n).focus()
+            page.wait_for_timeout(250)
+            links.nth(n).evaluate("b=>{b.blur();b.focus({preventScroll:true})}")
             if title.replace(" LBF", "") in tip.locator("strong").inner_text().replace(" LBF", ""):
                 break
         expect(tip).to_be_visible()
