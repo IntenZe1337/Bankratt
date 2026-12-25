@@ -396,7 +396,7 @@ class Builder(h.Builder):
     # Dagen då ändringen trädde i kraft. I propositionens skäl är self.then dagen före den.
     since = LONG
 
-    # Lydelser som bara finns återgivna i spalten "Nuvarande lydelse" i en proposition.
+    # Lydelser före april 2018, jämförda med propositionerna, och paragrafer som infördes senare.
     quoted = json.loads((h.ROOT / "verktyg" / "propositionslydelser.json").read_text("utf-8"))
 
     def moment(self, day, reasons):
@@ -464,18 +464,21 @@ class Builder(h.Builder):
             label = self.external[ident][0] if ident else f"{h.number(name)} {self.name(sfs)}"
             source = "ursprunglig lydelse" if quoted["sfs"] == sfs else f"lydelse enligt SFS {quoted['sfs']}"
             dated = f"{sfs}@{quoted['sfs']}#{name}"
-            self.external[dated] = [label, f"{source}, återgiven i prop. {quoted['prop']}", quoted["text"], quoted["url"]]
+            self.external[dated] = [label, f"{source}, " + (f"återgiven i prop. {quoted['prop']}" if quoted["prop"] else "hämtad från lagen.nu"), quoted["text"], quoted["url"]]
             return dated
         if not ident or "@" in ident:
             return ident
         row, law = self.external[ident], self.laws[sfs]
         acts = re.findall(r"(?:Lag|Förordning|Kungörelse) \((\d{4}:\d+)\)", row[2])
+        added = self.quoted["nya"].get(sfs, {}).get(name)
         gone = re.fullmatch(r"Har upphävts genom \w+ \((\d{4}:\d+)\)\.", row[2])
         days = law.begins.get(acts[-1]) if acts else [""]
         if gone:
             sign, note = "-", f"upphävd genom SFS {gone[1]}, den äldre lydelsen visas inte"
         elif days and max(days) <= self.then:
             sign, note = "=", "inte ändrad därefter"
+        elif added and int(added[:4]) >= int(self.then[:4]):
+            sign, note = "*", f"infördes senare, genom SFS {added}"
         elif min(days or [acts[-1]]) > (self.then if days else str(int(self.then[:4]) + 1)):
             sign, note = "+", f"ändrad därefter genom SFS {acts[-1]}"
         else:
