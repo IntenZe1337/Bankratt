@@ -20,6 +20,7 @@ import sys
 from tempfile import TemporaryDirectory
 import time
 from datetime import date
+from urllib.parse import urlsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -180,6 +181,32 @@ class Unread(list):
     """Källan kunde inte läsas. Det säger inget om huruvida innehållet stämmer."""
 
 
+def patient(fetch, limit=2):
+    """Hoppa över en värd som två gånger inte har gått att ansluta till.
+
+    Annars kan en källa som är ur funktion ta hela körningens tid, så att
+    jämförelsen med de övriga aldrig redovisas.
+    """
+    faults = {}
+
+    def wrapped(url):
+        host = urlsplit(url).hostname
+        if faults.get(host, 0) >= limit:
+            raise requests.exceptions.ConnectionError(
+                f"{host} svarade inte på {limit} tidigare försök i samma omgång."
+            )
+        try:
+            return fetch(url)
+        except (
+            requests.exceptions.ConnectionError,
+            requests.exceptions.Timeout,
+        ):
+            faults[host] = faults.get(host, 0) + 1
+            raise
+
+    return wrapped
+
+
 def run(checks, day, fetch=foreskrifter.fetch, waits=WAITS, pause=time.sleep):
     """Kör varje kontroll för sig. Ett fel döljer inte resultatet av de övriga."""
     result, left = {}, dict(checks)
@@ -187,9 +214,11 @@ def run(checks, day, fetch=foreskrifter.fetch, waits=WAITS, pause=time.sleep):
         if left and wait:
             print(f"Försöker igen om {wait} sekunder.", flush=True)
             pause(wait)
+        # Varje omgång börjar om, så att en värd som svarar igen prövas.
+        guarded = patient(fetch)
         for name, check in list(left.items()):
             try:
-                result[name] = check(day, fetch)
+                result[name] = check(day, guarded)
                 del left[name]
             except requests.exceptions.RequestException as exc:
                 result[name] = Unread([f"Källan kunde inte läsas. {exc}"])
