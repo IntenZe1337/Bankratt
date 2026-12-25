@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- 2026-12-25. Hela sökindexet kan byggas om ur läsarna. Tidigare saknades underlaget för IRK-läsarens mål. Led i EBA:s fokusrutor hittas både med "led a" och "punkt a".
 - 2026-12-25. Den publicerade sidan öppnas i Chromium och WebKit efter varje publicering. Kontrollen är gemensam för portalen och de tre läsarna, som publiceras först när deras tester är gröna.
 - 2026-12-25. Källkontrollen bevakar rättspraxis: EU-domstolens förhandsavgöranden om CRR och CRD och svenska avgöranden om tillsynslagen, buffertlagen, LBF, CRR, CRD och pelare 2-vägledning. Den bevakar även FI:s sida om kapitalkrav, FI:s metodpromemorior för pelare 2 och FI:s besked om EBA:s riktlinjer. Larmet anger vilka texter som behöver läsas om.
 - 2026-12-25. Källkontrollen jämför LBF och förvaltningslagen med riksdagen även när Regeringskansliets databas inte svarar. Källor som inte kunde läsas redovisas som okontrollerade i ett eget jobb och blandas inte ihop med avvikelser.
