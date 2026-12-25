@@ -17,6 +17,7 @@ on:
       - 'verktyg/importera.py'
       - 'verktyg/lydelser.py'
       - 'verktyg/requirements.txt'
+      - 'verktyg/underlag.*'
 permissions:
   contents: read
 jobs:

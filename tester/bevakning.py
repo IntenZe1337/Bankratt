@@ -16,8 +16,9 @@ sys.path.insert(0, str(ROOT / "verktyg"))
 
 import bevaka  # noqa: E402
 import foreskrifter  # noqa: E402
+import underlag  # noqa: E402
 
-__version__ = "2026.12.23.post1"
+__version__ = "2026.12.25"
 
 
 def load(slug):
@@ -205,7 +206,44 @@ class Runner(unittest.TestCase):
         register = (ROOT / "lagar/register.js").read_text(encoding="utf-8")
         names = re.findall(r'^  "name": "(.+)"', register, re.M)
         self.assertGreaterEqual(len(names), 2)
-        self.assertEqual({*names, "FFFS, Bank och kredit"}, set(bevaka.configured()))
+        others = {"FFFS, Bank och kredit", *underlag.checks()}
+        self.assertEqual({*names, *others}, set(bevaka.configured()))
+
+
+class Sources(unittest.TestCase):
+    """Källor bakom böcker och översikter."""
+
+    known = {"version": "2026:1", "texts": ["Boken, buffert"]}
+
+    def page(self, text="1 kap. Buffertar 1 § Riksbanken beslutar.", act="2026:1"):
+        head = f"Lag (2014:966) om buffertar SFS nr: 2014:966 Ändrad: t.o.m. SFS {act}"
+        return f"<div>{head}</div><div>{text}</div>".encode()
+
+    def check(self, page):
+        known = self.known | underlag.fingerprint(self.page(), "2014:966")
+        return underlag.statute("2014:966", known, lambda url: page)
+
+    def test_statute(self):
+        self.assertEqual(self.check(self.page()), [])
+        [fault] = self.check(self.page(act="2027:5"))
+        self.assertIn("t.o.m. SFS 2027:5", fault)
+        self.assertIn("Läs om: Boken, buffert", fault)
+        [fault] = self.check(self.page("1 kap. Buffertar 1 § FI beslutar."))
+        self.assertIn("utan ny ändringsförfattning", fault)
+
+    def test_wrong_page(self):
+        for page in (b"<p>Tillf\xc3\xa4lligt fel</p>", self.page("Texten saknas")):
+            with self.assertRaises(ValueError):
+                self.check(page)
+
+    def test_regulations(self):
+        rows, known = underlag.register(), underlag.load()["fffs"]
+        self.assertEqual(underlag.regulations(rows, known), [])
+        rows.append({"id": "2027:1", "parent": "2014:1", "status": "active"})
+        next(r for r in rows if r["id"] == "2018:16")["status"] = "repealed"
+        text = "\n".join(underlag.regulations(rows, known))
+        self.assertIn("FFFS 2014:1 har ändrats genom FFFS 2027:1. Läs om:", text)
+        self.assertIn("FFFS 2018:16 är upphävd", text)
 
 
 if __name__ == "__main__":

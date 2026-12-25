@@ -1,0 +1,68 @@
+{
+  "sfs": {
+    "2014:966": {
+      "name": "Lag om kapitalbuffertar",
+      "version": "2026:1071",
+      "sha256": "6ec5639beccc4898ce5dda32ae7301ae911dcb668ae044882ea4dd5a8a7d8ad8",
+      "texts": [
+        "Översikten Kapitaltäckning, kapitalbuffertar",
+        "Boken om kapitaltäckning, buffert och helhet",
+        "ÖUP-boken (oup-lasare), utfall och underskridanden"
+      ]
+    },
+    "2014:967": {
+      "name": "Lag om införande av lagen om kapitalbuffertar",
+      "version": null,
+      "sha256": "02849eae81cb551dd32caad87caad5712f0f9008a1d6fb3b742ae619bef5b947",
+      "texts": [
+        "Boken om kapitaltäckning, buffert",
+        "ÖUP-boken (oup-lasare), underskridanden"
+      ]
+    },
+    "2014:993": {
+      "name": "Förordning om särskild tillsyn och kapitalbuffertar",
+      "version": "2026:1093",
+      "sha256": "b5d740499a6143209f474e0755c7c1eea623bcfb09aa272751052abe572a4d4e",
+      "texts": [
+        "Boken om kapitaltäckning, golv",
+        "ÖUP-boken (oup-lasare), processens fyra delar"
+      ]
+    }
+  },
+  "fffs": {
+    "2014:1": {
+      "name": "Finansinspektionens föreskrifter och allmänna råd om styrning, riskhantering och kontroll i kreditinstitut",
+      "amendments": [
+        "2014:30",
+        "2016:8",
+        "2017:8",
+        "2021:21",
+        "2024:28",
+        "2026:15"
+      ],
+      "texts": [
+        "Boken om styrning, alla kapitel"
+      ]
+    },
+    "2018:16": {
+      "name": "Finansinspektionens föreskrifter och allmänna råd om hantering av kreditrisker i kreditinstitut och värdepappersbolag",
+      "amendments": [
+        "2026:19",
+        "2026:34"
+      ],
+      "texts": [
+        "Boken om styrning, alla kapitel"
+      ]
+    },
+    "2023:13": {
+      "name": "Finansinspektionens föreskrifter om ägar-, ägarlednings- och ledningsprövning i kreditinstitut",
+      "amendments": [
+        "2026:21"
+      ],
+      "texts": [
+        "Översikten Tillstånd, ny vd och ledningsprövning",
+        "Boken om tillstånd, ledning och helhet"
+      ]
+    }
+  }
+}
