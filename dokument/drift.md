@@ -29,14 +29,27 @@ Lokalt kan en webbläsare väljas med `--motor`, till exempel `python tester/lag
 
 Arbetsflödet [Källkontroll](https://github.com/IntenZe1337/bankrattsportalen/actions/workflows/kallkontroll.yml) körs varje morgon och när lagdata eller kontrollskripten ändras. Det kör `python verktyg/bevaka.py`, som jämför
 
-- lagtexten i LBF och FL med Regeringskansliets och riksdagens text, var för sig,
+- lagtexten i LBF och FL med riksdagens text och med Regeringskansliets text, var för sig,
 - ändringsregistret med Regeringskansliets, så att nya SFS-nummer upptäcks,
 - FFFS-registret med FI:s uttag för Bank och kredit och de sex originaltrycken i `EXTRA`,
-- de författningar som böckerna och översikterna bygger på med lydelsen i `verktyg/underlag.json`.
+- de författningar som böckerna och översikterna bygger på med lydelsen i `verktyg/underlag.json`,
+- FI:s sida om kapitalkrav, FI:s metodpromemorior för pelare 2 och FI:s besked om EBA:s riktlinjer med `verktyg/myndigheter.json`,
+- svensk praxis och EU-domstolens förhandsavgöranden med `verktyg/praxis.json`.
 
-Vid en avvikelse blir körningen röd, och sammanfattningen anger källa och paragraf eller nummer. Inga filer ändras. Källfel prövas om efter två och tio minuter. Beslutade ändringar som redan finns i portalen godtas i källans text från och med ikraftträdandet, men inte tidigare. `importera.py --check` prövar dessutom att en ny import skulle ge samma filer.
+Varje källa prövas för sig, så att en källa som inte svarar inte döljer resultatet av de andra. Körningen har två jobb:
 
-**Underlaget** omfattar lagen (2014:966) om kapitalbuffertar, lagen (2014:967), förordningen (2014:993) och FFFS 2014:1, 2018:16 och 2023:13. De saknar egen läsare. Larmet anger vilka texter som ska läsas om. Rätta texterna mot originalet, uppdatera datumen i FAQ och kör därefter `python verktyg/underlag.py --skriv`. Lägg till en författning i filen när en text börjar bygga på den. Rättspraxis, FI:s metodpromemorior och EBA:s tabeller över vilka myndigheter som följer riktlinjerna bevakas inte. Kontrollera dem för hand.
+| Jobb | Rött betyder |
+|---|---|
+| Källorna stämmer med portalen | En källa avviker. Sammanfattningen anger källa och paragraf, nummer eller avgörande. |
+| Alla källor kunde kontrolleras | En källa gick inte att läsa. Dess innehåll är okontrollerat, inte ändrat. |
+
+Inga filer ändras. Källfel prövas om efter två och tio minuter. Beslutade ändringar som redan finns i portalen godtas i källans text från och med ikraftträdandet, men inte tidigare. `importera.py --check` prövar dessutom att en ny import skulle ge samma filer.
+
+**Underlaget** omfattar lagen (2014:966) om kapitalbuffertar, lagen (2014:967), förordningen (2014:993) och FFFS 2014:1, 2018:16 och 2023:13. De saknar egen läsare. Larmet anger vilka texter som ska läsas om. Rätta texterna mot originalet, uppdatera datumen i FAQ och kör därefter `python verktyg/underlag.py --skriv`. Lägg till en författning i filen när en text börjar bygga på den.
+
+**FI och EBA.** Avsnitten på [FI:s sida om kapitalkrav](https://www.fi.se/sv/regler/hitta-regler/bank/kapitalkrav/) jämförs vart för sig, så att en ny metod eller kalibrering syns. Metodpromemoriorna som böckerna bygger på jämförs byte för byte. FI:s besked om riktlinjerna hämtas ur [EBA:s samlade tabell](https://www.eba.europa.eu/about-us/legal-and-policy-framework/compliance-eba-regulatory-products). Där betyder N att FI inte följer riktlinjerna, följer dem delvis eller inte har svarat i tid. Läs då beskedet hos FI. Kör `python verktyg/myndigheter.py --skriv` när texterna är rättade.
+
+**Rättspraxis.** EU-domstolens förhandsavgöranden om CRR och CRD hämtas från Publikationsbyrån. Svenska avgöranden om tillsynslagen, buffertlagen, LBF, CRR och CRD och avgöranden som nämner pelare 2-vägledning hämtas från lagen.nu, som återger domstolarnas öppna databas och går att filtrera på författning. Larmet länkar till domstolens egen publicering. Läs avgörandet där och kör därefter `python verktyg/praxis.py --skriv`. Avgörandena som redan finns i filen är utgångsläget när bevakningen infördes. Förvaltningsrätternas domar och beslut att inte meddela prövningstillstånd ingår normalt inte i databasen och bevakas därför inte.
 
 Nya lagar i `verktyg/*.lag.json` bevakas automatiskt. Förarbeten ingår inte. Övriga källor bevakas i sina egna kodförråd:
 
