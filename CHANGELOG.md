@@ -6,6 +6,7 @@
 
 - 2026-12-25. Källkontrollen bevakar rättspraxis: EU-domstolens förhandsavgöranden om CRR och CRD och svenska avgöranden om tillsynslagen, buffertlagen, LBF, CRR, CRD och pelare 2-vägledning. Den bevakar även FI:s sida om kapitalkrav, FI:s metodpromemorior för pelare 2 och FI:s besked om EBA:s riktlinjer. Larmet anger vilka texter som behöver läsas om.
 - 2026-12-25. Källkontrollen jämför LBF och förvaltningslagen med riksdagen även när Regeringskansliets databas inte svarar. Källor som inte kunde läsas redovisas som okontrollerade i ett eget jobb och blandas inte ihop med avvikelser.
+- 2026-12-25. Menyn har fått posten **Lexikon** med sidan [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer). Den samlar 52 myndigheter, domstolar, EU-organ, internationella organ och branschorganisationer på bankområdet med kort beskrivning och länk till respektive webbplats. Aktörerna går att söka fram på namn och förkortning.
 - 2026-12-25. Den dagliga källkontrollen omfattar även de författningar som böckerna och översikterna bygger på utan att de har en egen läsare: lagen (2014:966) om kapitalbuffertar, lagen (2014:967), förordningen (2014:993) och FFFS 2014:1, 2018:16 och 2023:13. Larmet anger vilka texter som behöver läsas om.
 - 2026-12-25. FAQ anger fler texter som är AI-genererade eller saknar uppgift om hur de har kommit till, och datum för läroböckerna om IRK och ÖUP.
 - 2026-12-25. Hänvisningen till SOU 1972:15 s. 123 i prop. 2016/17:180 avsnitt 5.2 har fått förhandsvisning. Texten är hämtad från lagen.nu.

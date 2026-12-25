@@ -157,7 +157,7 @@ def check_portal_faq(page, click):
     loc = page.locator
     nav = loc("header nav a")
     assert nav.all_text_contents() == [
-        "Rättskällor", "Ämnesområden", "Läroböcker", "FAQ"
+        "Rättskällor", "Ämnesområden", "Läroböcker", "Lexikon", "FAQ"
     ]
     assert nav.evaluate_all("""aa=>aa.every((a,i)=>{
         const box=a.getBoundingClientRect();
@@ -191,6 +191,33 @@ def check_portal_faq(page, click):
     assert loc("#faq a[href^='#']").evaluate_all(
         "aa=>aa.every(a=>document.getElementById(a.hash.slice(1)))"
     )
+    click('nav a[href="#rattskallor"]')
+
+
+def check_actors(page, click):
+    """Aktörerna nås från menyn, sökrutan och med direktlänk."""
+    loc = page.locator
+    click('nav a[href="#aktorer"]')
+    expect(loc(".view:visible")).to_have_id("aktorer")
+    expect(loc('nav a[aria-current="page"]')).to_have_text("Lexikon")
+    expect(loc("h1")).to_have_text("Aktörer")
+    expect(loc(".eyebrow")).to_have_text("Lexikon")
+    assert loc("#aktorer dl > div").evaluate_all("""rows=>rows.length>40 &&
+      new Set(rows.map(r=>r.id)).size===rows.length &&
+      rows.every(r=>/^aktor-[a-z-]+$/.test(r.id) && r.querySelector('dd').textContent &&
+        r.querySelector('dt a').protocol==='https:')""")
+    for query, target in (
+        ("Riksbanken", "#aktor-riksbanken"),
+        ("EBA", "#aktor-eba"),
+        ("Bokföringsnämnden", "#aktor-redovisning-revision"),
+        ("Finanstilsynet Norge", "#aktor-norge"),
+    ):
+        page.fill("#q", query)
+        expect(loc("#hits a").first).to_have_attribute("href", target)
+    click("#hits a")
+    expect(loc("#aktor-norge dd")).to_be_in_viewport()
+    page.reload()
+    expect(loc("#aktor-norge dd")).to_be_in_viewport()
     click('nav a[href="#rattskallor"]')
 
 
@@ -442,11 +469,13 @@ def run(browser, url, width):
     page.go_back()
     expect(loc(".view:visible")).to_have_id("rattskallor")
     check_portal_faq(page, click)
+    check_actors(page, click)
     page.evaluate("""localStorage.setItem('irk-test','test')""")
     for route in [
         "amnesomraden",
         "rattskallor",
         "larobocker",
+        "aktorer",
         "faq",
         "tillstand",
         "kapitaltackning",
@@ -490,6 +519,7 @@ def run(browser, url, width):
         "FL 50 §": [],
         "FL 1:1": [],
         "FFFS": ["#foreskrifter"],
+        "FI": ["#aktor-fi", "#foreskrifter"],
         "LBF 13:3": ["#lbf/K13P3"],
         "3 kap. 4 b § LBF": ["#lbf/K3P4b"],
         "LBF 6 b:16": ["#lbf/K6bP16"],
