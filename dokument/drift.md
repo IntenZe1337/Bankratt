@@ -36,7 +36,7 @@ Arbetsflödet [Källkontroll](https://github.com/IntenZe1337/bankrattsportalen/a
 
 Vid en avvikelse blir körningen röd, och sammanfattningen anger källa och paragraf eller nummer. Inga filer ändras. Källfel prövas om efter två och tio minuter. Beslutade ändringar som redan finns i portalen godtas i källans text från och med ikraftträdandet, men inte tidigare. `importera.py --check` prövar dessutom att en ny import skulle ge samma filer.
 
-**Underlaget** omfattar lagen (2014:966) om kapitalbuffertar, lagen (2014:967), förordningen (2014:993) och FFFS 2014:1, 2018:16 och 2023:13. De saknar egen läsare. Larmet anger vilka texter som ska läsas om. Rätta texterna mot originalet, uppdatera datumen i FAQ och kör därefter `python verktyg/underlag.py --skriv`. Lägg till en författning i filen när en text börjar bygga på den. Rättspraxis, FI:s metodpromemorior och EBA:s tabeller över vilka myndigheter som följer riktlinjerna bevakas inte. Kontrollera dem för hand.
+**Underlaget** omfattar lagen (2014:966) om kapitalbuffertar, lagen (2014:967), förordningen (2014:993), lagarna 1995:1571, 2003:1223, 2015:1016 och 2026:226 samt FFFS 2010:7, 2014:1, 2018:16 och 2023:13. De saknar egen läsare. Larmet anger vilka texter som ska läsas om. Rätta texterna mot originalet, uppdatera datumen i FAQ och kör därefter `python verktyg/underlag.py --skriv`. Lägg till en författning i filen när en text börjar bygga på den. Rättspraxis, FI:s metodpromemorior och EBA:s tabeller över vilka myndigheter som följer riktlinjerna bevakas inte. Kontrollera dem för hand.
 
 Nya lagar i `verktyg/*.lag.json` bevakas automatiskt. Förarbeten ingår inte. Övriga källor bevakas i sina egna kodförråd:
 
