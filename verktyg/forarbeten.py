@@ -477,13 +477,18 @@ class Builder(h.Builder):
         ident = super().section(sfs, name, day)
         # En bestämmelse som är ny genom ändringen visas i sin första lydelse.
         old = self.older(sfs, name, self.then) or self.older(sfs, name, self.since)
+        gone = ident and re.fullmatch(r"Har upphävts genom \w+ \((\d{4}:\d+)\)\.", self.external[ident][2])
+        ended = f", upphävd genom SFS {gone[1]}" if gone else ""
+        if gone and not old:
+            # Paragrafen upphörde den dagen. Den sista lydelsen visas.
+            old = self.older(sfs, name, str(date.fromisoformat(self.then) - timedelta(days=1)))
         if old:
             begin, act, text, url, _ = old
             if ident and "".join(text.split()) == "".join(self.external[ident][2].split()):
                 return ident
             label = self.external[ident][0] if ident else f"{h.number(name)} {self.name(sfs)}"
             dated = f"{sfs}@{act}#{name}"
-            self.external[dated] = [label, (f"träder i kraft {begin}" if begin > self.day else f"lydelse från {begin}") + f" enligt SFS {act}", text, url]
+            self.external[dated] = [label, (f"träder i kraft {begin}" if begin > self.day else f"lydelse från {begin}") + f" enligt SFS {act}{ended}", text, url]
             return dated
         quoted = next((x for x in self.quoted.get(sfs, {}).get(name, []) if self.then in x["days"]), None)
         plain = re.sub(r"\s*Lag \(\d{4}:\d+\)\.$", "", self.external[ident][2]) if ident else ""
@@ -491,18 +496,22 @@ class Builder(h.Builder):
             label = self.external[ident][0] if ident else f"{h.number(name)} {self.name(sfs)}"
             source = "ursprunglig lydelse" if quoted["sfs"] == sfs else f"lydelse enligt SFS {quoted['sfs']}"
             dated = f"{sfs}@{quoted['sfs']}#{name}"
-            self.external[dated] = [label, f"{source}, " + (f"återgiven i prop. {quoted['prop']}" if quoted["prop"] else "hämtad från lagen.nu"), quoted["text"], quoted["url"]]
+            record = quoted["prop"] if quoted["prop"].startswith("bet. ") else "prop. " + quoted["prop"]
+            shown = f"återgiven i {record}" if quoted["prop"] else "hämtad från lagen.nu"
+            self.external[dated] = [label, f"{source}, {shown}{ended}", quoted["text"], quoted["url"]]
             return dated
         if not ident or "@" in ident:
             return ident
         row, law = self.external[ident], self.laws[sfs]
         acts = re.findall(r"(?:Lag|Förordning|Kungörelse) \((\d{4}:\d+)\)", row[2])
         added = self.quoted["nya"].get(sfs, {}).get(name)
-        gone = re.fullmatch(r"Har upphävts genom \w+ \((\d{4}:\d+)\)\.", row[2])
-        days = (law.begins.get(acts[-1]) or self.quoted["ikraft"].get(sfs, {}).get(acts[-1])) if acts else [""]
-        if gone:
+        known = self.quoted["ikraft"].get(sfs, {})
+        days = (known.get(f"{acts[-1]} {name}") or law.begins.get(acts[-1]) or known.get(acts[-1])) if acts else [""]
+        if gone and added and int(added[:4]) > int(self.then[:4]):
+            sign, note = "*", f"infördes senare, genom SFS {added}"
+        elif gone:
             sign, note = "-", f"upphävd genom SFS {gone[1]}, den äldre lydelsen visas inte"
-        elif days and max(days) <= self.then:
+        elif days and max(days) <= self.then or not days and int(acts[-1][:4]) <= int(self.then[:4]) - 5:
             sign, note = "=", "inte ändrad därefter"
         elif added and int(added[:4]) >= int(self.then[:4]):
             sign, note = "*", f"infördes senare, genom SFS {added}"
@@ -513,6 +522,14 @@ class Builder(h.Builder):
         dated = f"{sfs}{sign}#{name}"
         self.external[dated] = [row[0], f"{row[1]}, {note}", *row[2:]]
         return dated
+
+    def line(self, text, row, own, day, context):
+        """Ett intervall omfattar inte paragrafer som infördes senare."""
+        out = []
+        for start, words, ids in super().line(text, row, own, day, context):
+            then = [x for x in ids if "*#" not in x]
+            out.append((start, words, then or ids))
+        return out
 
     def older(self, sfs, name, day):
         """(från, SFS, text, länk, till) för paragrafens lydelse den dagen, ur de egna arkiven."""

@@ -5,6 +5,8 @@
 ### Tillagt
 
 - 2026-12-25. Menyn har fått posten **Lexikon** med sidan [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer). Den samlar 52 myndigheter, domstolar, EU-organ, internationella organ och branschorganisationer på bankområdet med kort beskrivning och länk till respektive webbplats. Aktörerna går att söka fram på namn och förkortning.
+- 2026-12-25. Paragrafer i andra lagar som har upphävts eller ändrats sedan förarbetet skrevs visas i den lydelse som gällde då, även när de tidigare visades i nuvarande lydelse eller helt utan äldre text. Rutan anger proposition, betänkande eller SFS-tryck och om paragrafen är upphävd. En hänvisning till flera paragrafer omfattar inte paragrafer som infördes senare.
+- 2026-12-25. Rättat: 7 kap. 11 § i 1987 års lag om ekonomiska föreningar visades med fel text i hänvisningar från 2004. Paragrafen handlade då om styrelsens upplysningsplikt. 25 kap. 9 och 10 §§ lagen om värdepappersmarknaden visades i en för gammal lydelse för den 2 augusti 2017.
 - 2026-12-25. Den dagliga källkontrollen omfattar även de författningar som böckerna och översikterna bygger på utan att de har en egen läsare: lagen (2014:966) om kapitalbuffertar, lagen (2014:967), förordningen (2014:993) och FFFS 2014:1, 2018:16 och 2023:13. Larmet anger vilka texter som behöver läsas om.
 - 2026-12-25. FAQ anger fler texter som är AI-genererade eller saknar uppgift om hur de har kommit till, och datum för läroböckerna om IRK och ÖUP.
 - 2026-12-25. Hänvisningen till SOU 1972:15 s. 123 i prop. 2016/17:180 avsnitt 5.2 har fått förhandsvisning. Texten är hämtad från lagen.nu.
