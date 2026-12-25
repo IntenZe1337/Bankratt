@@ -392,6 +392,11 @@ class Authorities(unittest.TestCase):
         self.assertIn("Riskbaserat: Pelare 2-vägledning har ändrats", fault)
         self.assertIn("ny länk Metod (https://www.fi.se/metod-2027.pdf)", fault)
         self.assertIn("Läs om: Boken, vägledning", fault)
+        # FI:s server skriver ibland ut sidans eget språk. Ett annat språk är en ny länk.
+        for link in ("/metod-2026.pdf?language=sv", "/metod-2026.pdf"):
+            self.assertEqual(self.capital(self.page(link=link)), [])
+        [fault] = self.capital(self.page(link="/metod-2026.pdf?language=en"))
+        self.assertIn("ny länk Metod", fault)
         [fault] = self.capital(self.page("FI beslutar"))
         self.assertIn("har ändrats", fault)
         self.assertEqual(len(self.capital(self.page() + self.page("a", "/b"))), 1)
