@@ -201,6 +201,36 @@ class Runner(unittest.TestCase):
         result, code, pauses, _ = self.run_checks({"A": flaky, "B": lambda *_: []})
         self.assertEqual((result, code, pauses), ({"A": [], "B": []}, 0, [1, 2]))
 
+    def test_silent_host_is_skipped_but_tried_again_next_round(self):
+        calls, rounds = [], []
+
+        def fetch(url):
+            calls.append(url)
+            if "nere" in url and len(rounds) < 1:
+                raise requests.exceptions.ConnectTimeout("svarar inte")
+            return b""
+
+        def check(url):
+            return lambda day, fetch: fetch(url) and []
+
+        checks = {f"N{n}": check(f"https://nere.se/{n}") for n in range(5)}
+        checks["U"] = check("https://uppe.se/")
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            first = bevaka.run(checks, "2026-12-25", fetch, waits=(0,))
+        # Två försök räcker. Alla fem är ändå okontrollerade, den andra värden inte.
+        self.assertEqual(len([url for url in calls if "nere" in url]), 2)
+        self.assertTrue(
+            all(isinstance(first[f"N{n}"], bevaka.Unread) for n in range(5))
+        )
+        self.assertNotIsInstance(first["U"], bevaka.Unread)
+        calls.clear()
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            again = bevaka.run(
+                checks, "2026-12-25", fetch, waits=(0, 1), pause=rounds.append
+            )
+        self.assertFalse(any(isinstance(v, bevaka.Unread) for v in again.values()))
+        self.assertEqual(len([url for url in calls if "nere" in url]), 2 + 5)
+
     def test_faults_do_not_hide_each_other(self):
         def down(day, fetch):
             raise requests.exceptions.Timeout("svarar inte")
