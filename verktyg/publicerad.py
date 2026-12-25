@@ -1,6 +1,7 @@
 """Vänta tills webbplatsen visar samma filer som arbetskopian. Ändrar ingenting.
 
 Kör från projektroten: python verktyg/publicerad.py
+En läsare jämförs med: python verktyg/publicerad.py --rot ../oup-lasare
 """
 
 import argparse
@@ -13,41 +14,49 @@ from urllib.error import URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-__version__ = "2026.12.23"
+__version__ = "2026.12.25"
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = "https://intenze1337.github.io/bankrattsportalen/"
+OWNER = "https://intenze1337.github.io/"
+# Dokumentation, tester och verktyg används inte av webbläsaren.
+KINDS = {".md", ".py", ".yml", ".txt", ".csv", ".gitignore", ".nojekyll"}
+FOLDERS = {".github", "dokument", "granskning", "tester", "tests", "tools", "verktyg"}
 
 
-def files():
-    """Filer som webbläsaren hämtar. Dokumentation och verktyg ingår inte."""
+def files(root):
+    """Filer som webbläsaren kan hämta."""
     names = subprocess.run(
-        ["git", "ls-files", "-z"], cwd=ROOT, check=True, capture_output=True
+        ["git", "ls-files", "-z"], cwd=root, check=True, capture_output=True
     ).stdout.decode("utf8")
-    kinds = {".html", ".js", ".css", ".svg"}
-    return sorted(n for n in names.split("\0") if Path(n).suffix in kinds)
+    return sorted(
+        name
+        for name in names.split("\0")
+        if name
+        and (path := Path(name)).parts[0] not in FOLDERS
+        and (path.suffix or path.name) not in KINDS
+    )
 
 
-def differs(site, name, mark):
+def differs(root, site, name, mark):
     request = Request(
         f"{site}{quote(name)}?kontroll={mark}", headers={"Cache-Control": "no-cache"}
     )
     try:
         with urlopen(request, timeout=30) as answer:
-            return answer.read() != (ROOT / name).read_bytes()
+            return answer.read() != (root / name).read_bytes()
     except (URLError, TimeoutError, ConnectionError):
         return True
 
 
-def main(site, minutes):
-    left, stop = files(), time.monotonic() + minutes * 60
+def main(root, site, minutes):
+    left, stop = files(root), time.monotonic() + minutes * 60
     count = len(left)
     if not count:
         raise ValueError("Inga filer att jämföra")
     while True:
         mark = int(time.time())
         with ThreadPoolExecutor(6) as pool:
-            result = list(pool.map(lambda name: differs(site, name, mark), left))
+            result = list(pool.map(lambda n: differs(root, site, n, mark), left))
         left = [name for name, wrong in zip(left, result) if wrong]
         if not left:
             print(f"Publicerat: {count} filer stämmer på {site}")
@@ -61,7 +70,9 @@ def main(site, minutes):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser()
-    cli.add_argument("url", nargs="?", default=SITE, help="Publicerad rotadress")
+    cli.add_argument("url", nargs="?", help="Publicerad rotadress")
+    cli.add_argument("--rot", type=Path, default=ROOT, help="Kodförrådets mapp")
     cli.add_argument("--minuter", type=float, default=12)
     args = cli.parse_args()
-    sys.exit(main(args.url, args.minuter))
+    folder = args.rot.resolve()
+    sys.exit(main(folder, args.url or f"{OWNER}{folder.name}/", args.minuter))

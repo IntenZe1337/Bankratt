@@ -4,13 +4,15 @@ Till [översikten](../README.md).
 
 ## Tester och publicering
 
-GitHub Pages visar grenen `gh-pages`. Varje ändring på main testas av arbetsflödet [Tester](https://github.com/IntenZe1337/bankrattsportalen/actions/workflows/tester.yml). När alla tester är gröna flyttar jobbet **Publicera** `gh-pages` till samma commit och jämför sedan den publicerade sidan med den testade versionen, fil för fil. Faller ett test publiceras ingenting, och sidan ligger kvar i sin tidigare version.
+GitHub Pages visar grenen `gh-pages`. Varje ändring på main testas av arbetsflödet [Tester](https://github.com/IntenZe1337/bankrattsportalen/actions/workflows/tester.yml). När alla tester är gröna flyttar jobbet **Publicera** `gh-pages` till samma commit. Det jämför sedan den publicerade sidan med den testade versionen, fil för fil, och öppnar några sidor i Chromium och WebKit på bred och smal skärm. Faller ett test publiceras ingenting, och sidan ligger kvar i sin tidigare version. Skärmbilderna finns i körningen under **skarmbilder**.
+
+De tre läsarna publiceras på samma sätt. Deras tester finns i respektive kodförråd och anropar det gemensamma arbetsflödet [publicera.yml](../.github/workflows/publicera.yml) här. En ändring i det gäller därför alla fyra. Spärren kräver att varje kodförråd visar `gh-pages` under Settings, Pages. Visar det main publiceras en ändring även om ett test faller.
 
 - **Att slå ihop till main är att publicera.** Vänta med en ändring som gäller från ett visst datum tills den dagen.
 - Flytta inte `gh-pages` för hand. Då kringgås testerna.
 - Har main fått en nyare version under tiden publiceras bara den.
 - Faller ett test på grund av ett tillfälligt fel: välj **Re-run failed jobs** i körningen. Publiceringen fortsätter när testerna är gröna.
-- Är **Publicera** röd: läs loggen. Antingen har `gh-pages` commits som saknas på main eller så visar sidan inte den nya versionen i tid. Kontrollera sidan med `python verktyg/publicerad.py`.
+- Är **Publicera** röd: läs loggen. Antingen har `gh-pages` commits som saknas på main, visar sidan inte den nya versionen i tid eller går en sida inte att öppna som väntat. Kontrollera sidan med `python verktyg/publicerad.py`.
 - För att återställa en tidigare version: ångra ändringen med `git revert` i en ny pull request. Skriv inte om historiken.
 
 Tester som ingår i Tester:
