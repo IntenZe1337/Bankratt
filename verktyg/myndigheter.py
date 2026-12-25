@@ -11,7 +11,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import sys
-from urllib.parse import urljoin
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from zipfile import BadZipFile
 
 from bs4 import BeautifulSoup
@@ -46,6 +46,13 @@ def soup(url, fetch):
     return BeautifulSoup(fetch(url).decode("utf-8-sig"), "html.parser")
 
 
+def address(href):
+    """FI:s server lägger ibland till sidans eget språk i länkarna. Målet är detsamma."""
+    url = urlsplit(urljoin(FI, href))
+    query = [pair for pair in parse_qsl(url.query, True) if pair != ("language", "sv")]
+    return urlunsplit(url._replace(query=urlencode(query)))
+
+
 def sections(fetch):
     """Avsnitten på FI:s sida med kontrollsumma för texten och alla länkar."""
     result = {}
@@ -57,7 +64,7 @@ def sections(fetch):
         )
         part = compact(next(above).text)
         links = {
-            urljoin(FI, a["href"]): compact(a.text)
+            address(a["href"]): compact(a.text)
             for a in body.select("a[href]")
             if compact(a.text)
         }
