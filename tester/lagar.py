@@ -7,8 +7,12 @@ import http.server
 import json
 from pathlib import Path
 import re
+import sys
 import threading
 from playwright.sync_api import sync_playwright, expect
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "verktyg"))
+import oppna  # noqa: E402
 
 
 __version__ = "2026.12.23.post1"
@@ -22,6 +26,46 @@ class TestServer(http.server.ThreadingHTTPServer):
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *_):
         pass
+
+
+def check_opening(browser):
+    """Ett tillfälligt serverfel prövas om. En fil som saknas ger fel direkt."""
+    asked = []
+
+    class Unsteady(Handler):
+        def do_GET(self):
+            asked.append(self.path)
+            status, body = 200, b""
+            if self.path in ("/", "/saknas"):
+                script = "/borta.js" if self.path == "/saknas" else "/a.js"
+                body = f"<main>Text som syns</main><script src={script}></script>"
+                body = body.encode()
+            elif self.path == "/borta.js":
+                status = 404
+            elif self.path == "/a.js" and asked.count("/a.js") <= down:
+                status = 503
+            self.send_response(status)
+            kind = "text/javascript" if self.path.endswith(".js") else "text/html"
+            self.send_header("Content-Type", kind)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    server = TestServer(("127.0.0.1", 0), Unsteady)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    root = f"http://127.0.0.1:{server.server_port}/"
+    for path, down, count, fault in (
+        ("", 1, 1, None),
+        ("", 9, 2, "Svar 503"),
+        ("saknas", 0, 0, "Svar 404"),
+    ):
+        asked.clear()
+        pauses = []
+        faults = oppna.check(browser, root + path, "main", "smal", pause=pauses.append)
+        assert len(pauses) == count, (path, down, pauses)
+        assert any(fault in x for x in faults) if fault else not faults, faults
+    server.shutdown()
+    print("Kontroll av publicerad sida OK", browser.browser_type.name, flush=True)
 
 
 def check_theme(browser, url):
@@ -1398,13 +1442,16 @@ def cited_preparations(browser, url):
           if (rader[key]||own.has(text)) for (const m of text.matchAll(/§§?|\b[Aa]rtik(?:el|larna) \d|\(\d{4}:\d+\)/g))
             if (m[0]!=='(2004:297)'&&!(rader[key]||[]).some(([at,p])=>at<=m.index&&m.index<at+p.length))
               open.push(text.slice(Math.max(0,m.index-30),m.index+30));
-          for (const [at,phrase,ids] of rader[key]||[]) {
-            used.add(key);
-            if (at<end||!text.startsWith(phrase,at)) bad.push(key+' '+phrase);
-            end=at+phrase.length;
-            for (const id of ids) {
-              const [name,act]=id.includes('#')?[id]:id.split('@');
-              if (!(act?history[name]?.[act]?.extract:utdrag[id]?.[2]||history[name])) bad.push(key+' '+id);
+          // Samma text kan stå i flera förarbeten. Då har varje dag sina egna mål: nyckel@dag.
+          for (const row of Object.keys(rader).filter(x=>x===key||x.startsWith(key+'@'))) {
+            used.add(row); end=0;
+            for (const [at,phrase,ids] of rader[row]) {
+              if (at<end||!text.startsWith(phrase,at)) bad.push(row+' '+phrase);
+              end=at+phrase.length;
+              for (const id of ids) {
+                const [name,act]=id.includes('#')?[id]:id.split('@');
+                if (!(act?history[name]?.[act]?.extract:utdrag[id]?.[2]||history[name])) bad.push(row+' '+id);
+              }
             }
           }
         }
@@ -1609,6 +1656,7 @@ if __name__ == "__main__":
                 if engine == "chrome"
                 else pw.webkit.launch()
             )
+            check_opening(b)
             check_theme(b, root)
             bank_rules(b, root)
             references(b, root)

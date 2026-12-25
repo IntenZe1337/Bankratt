@@ -107,8 +107,8 @@
       const archive='lagar/'+slug+'.kallor.js?v='+meta.hash+'-202612190219';
       async function load(url) { if (!await script(url)) await script(url+'&retry=1'); }
       // Länkar till andra rättskällor. Lagtexten kan läsas även om filen inte går att hämta.
-      const links='lagar/hanvisningar.js?v=20261225130000';
-      const cited='lagar/forarbeten.js?v=20261225130000';
+      const links='lagar/hanvisningar.js?v=20261225190000';
+      const cited='lagar/forarbeten.js?v=20261225190000';
       await Promise.all([load(main),meta.historyOnly&&load(archive),!window.bankrattHanvisningar&&load(links),
         !window.bankrattForarbeten&&load(cited)]);
       if (!data[slug]) throw Error('Kunde inte hämta lagtexten. Ladda om sidan eller öppna originalet.');
@@ -775,7 +775,9 @@
   }
   function citedText(node,text,ed,id,from=0,to=text.length,act='') {
     const source=window.bankrattForarbeten,i=editions.indexOf(ed);
-    const refs=(i<0?[]:source?.rader[ed.meta.slug+'/'+textMark(text)]||[]).filter(([at,phrase])=>text.startsWith(phrase,at));
+    const mark=ed.meta.slug+'/'+textMark(text),day=act&&ed.archive?.history?.[id]?.[act]?.effective;
+    // Samma lagtext kan ha gällt från flera dagar. Länkarna följer den dag som visas.
+    const refs=(i<0?[]:source?.rader[mark+'@'+day]||source?.rader[mark]||[]).filter(([at,phrase])=>text.startsWith(phrase,at));
     let pos=from;
     for (const [at,phrase,ids] of i<0||!source?[]:withParts(text,refs,act?ownWording(ed,id,act):()=>undefined)) {
       if (at<pos || at+phrase.length>to) continue;

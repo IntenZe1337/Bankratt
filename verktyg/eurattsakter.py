@@ -8,7 +8,7 @@ import urllib.request
 from lxml import etree, html
 
 BASE = "https://publications.europa.eu/resource/celex/"
-# Konsoliderad utgåva som visas. Övriga akter visas i den publicerade lydelsen.
+# Konsoliderad utgåva som visas. Av övriga akter visas den senaste utgåvan som gäller.
 SOURCE = {
     "32013R0575": "02013R0575-20260626",
     "32013L0036": "02013L0036-20260711",
@@ -21,6 +21,70 @@ SOURCE = {
     "32002L0087": "02002L0087-20240109",
     "32001L0024": "02001L0024-20140702",
 }
+# Lagarna låser vissa rättsakter till en viss lydelse. {lag: {akt: [(från, utgåva, paragrafer eller None för hela lagen)]}}
+# Utgåvan är den sista som innehåller den angivna ändringsakten men inga senare ändringar av akten.
+LOCKED = {
+    "2004:297": {
+        # 1 kap. 5 § LBF: enligt 2014/59/EU, (EU) 2019/878, (EU) 2019/2034 och (EU) 2024/1619.
+        "32013L0036": [
+            ("2016-02-01", "02013L0036-20150101", None),
+            ("2020-12-29", "02013L0036-20201229", None),
+            ("2021-06-26", "02013L0036-20210628", None),
+            ("2026-07-01", "02013L0036-20260711", None),
+            ("2027-01-11", "02013L0036-20270111", None),
+        ],
+        # Den ursprungliga lydelsen.
+        "32014L0059": [("2016-02-01", "32014L0059", None)],
+        "32013R0575": [("2015-05-01", "02013R0575-20130628", ("K15P1a@2015:184",))],
+        # Enligt förordning 806/2014/EU och direktiv (EU) 2022/2464.
+        "32010R1093": [("2016-02-01", "02010R1093-20140819", ("K6aP10", "K15bP5"))],
+        "32006L0043": [("2024-07-01", "02006L0043-20230105", ("K12P8a", "K12P8g"))],
+    },
+    "2014:968": {
+        # 1 kap. 2 § och därefter 1 § tillsynslagen: enligt (EU) 2019/878, (EU) 2019/2034 och (EU) 2024/1619.
+        "32013L0036": [
+            ("2020-12-29", "02013L0036-20201229", None),
+            ("2021-06-26", "02013L0036-20210628", None),
+            ("2026-07-01", "02013L0036-20260711", None),
+            ("2027-01-11", "02013L0036-20270111", None),
+        ],
+        # Ursprunglig lydelse, från 2030 enligt (EU) 2023/2864.
+        "32019L2034": [("2021-06-26", "32019L2034", None), ("2030-01-10", "02019L2034-20240109", None)],
+        "32002L0087": [("2014-08-02", "32002L0087", ("K1P11", "K1aP5"))],
+        "32014L0065": [("2027-01-11", "02014L0065-20240328", ("K1aP57",))],
+        "32014L0059": [("2020-12-29", "02014L0059-20200107", ("K7P5",))],
+    },
+}
+
+
+def locked(sfs, code, row, day):
+    """Utgåvan som lagen låser akten till den dagen, annars None."""
+    rows = [x for x in LOCKED.get(sfs, {}).get(code, []) if x[0] <= day and (not x[2] or row in x[2] or row.split("@")[0] in x[2])]
+    return rows[-1][1] if rows else None
+
+
+# Hänvisningar som avser en annan utgåva än den som gällde dagen: (akt, från, till, utgåva, bestämmelser, paragraf).
+MEANT = [
+    # 15 kap. 1 a § första stycket 5, 6 och 9 LBF tillämpas på överträdelser efter den 27 juni 2021 (SFS 2020:1209).
+    ("32013R0575", "2020-12-29", "2020-12-29", "02013R0575-20210629", r"92|430\.1|430\.2|430a", "K15P1a"),
+    # Prop. 2020/21:36 avser direktivet i lydelsen enligt (EU) 2019/878.
+    ("32013L0036", "2020-12-28", "2020-12-28", "02013L0036-20201229", r".*", None),
+    # Värdepappersbolagsreglerna tillämpas från den 26 juni 2021 men ingår först i utgåvorna från den 28 och 29 juni.
+    ("32013L0036", "2021-06-25", "2021-06-27", "02013L0036-20210628", r".*", None),
+    ("32013R0575", "2021-06-26", "2021-06-28", "02013R0575-20210629", r"4\..*|h\|prt_I\b.*", None),
+    # Prop. 2025/26:253 avser direktivet i lydelsen enligt (EU) 2024/1619, även det som tillämpas från 2027.
+    ("32013L0036", "2026-06-30", "2027-01-10", "02013L0036-20270111", r"(?:21c|47|48)(?:[. ].*)?", None),
+]
+
+
+def meant(code, ref, day, row=None):
+    """Utgåvan som hänvisningen avser enligt MEANT, annars None."""
+    for act, first, last, name, refs, only in MEANT:
+        if act == code and first <= day <= last and re.fullmatch(refs, ref) and (not only or row and row.split("@")[0] == only):
+            return name
+    return None
+
+
 ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV']
 WORD={'ETT':'I','EN':'I','FÖRSTA':'I','ONE':'I','TVÅ':'II','ANDRA':'II','TWO':'II','TRE':'III','THREE':'III','FYRA':'IV','FOUR':'IV',
  'FEM':'V','FIVE':'V','SEX':'VI','SIX':'VI','SJU':'VII','SEVEN':'VII','ÅTTA':'VIII','EIGHT':'VIII','NIO':'IX','NINE':'IX','TIO':'X','TEN':'X'}
@@ -173,19 +237,19 @@ def readable(rows):
     return "\n".join(text for _, text in rows)
 
 
+# Kopplingen mellan akt och konsolidering saknas för en del utgåvor. Celexnumret finns för alla.
 EDITIONS = """PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
 SELECT DISTINCT ?c WHERE {
-  ?a cdm:resource_legal_id_celex "%s"^^<http://www.w3.org/2001/XMLSchema#string> .
-  ?w cdm:act_consolidated_consolidates_resource_legal ?a .
-  ?w cdm:resource_legal_id_celex ?c
+  ?w cdm:resource_legal_id_celex ?c .
+  FILTER(STRSTARTS(STR(?c), "0%s-"))
 } ORDER BY ?c"""
 
 
 def editions(code, cache):
     """Publikationsbyråns konsoliderade utgåvor av en akt, äldst först."""
-    path = cache / f"{code}.utgavor.json"
+    path = cache / f"{code}.konsolideringar.json"
     if not path.exists():
-        query = urllib.parse.urlencode({"query": EDITIONS % code, "format": "application/sparql-results+json"})
+        query = urllib.parse.urlencode({"query": EDITIONS % code[1:], "format": "application/sparql-results+json"})
         request = urllib.request.Request(
             "https://publications.europa.eu/webapi/rdf/sparql?" + query, headers={"User-Agent": "curl/8.5"}
         )
@@ -196,31 +260,58 @@ def editions(code, cache):
     return json.loads(path.read_text("utf-8"))
 
 
+PARSED = {}
+
+
+def parsed(source, cache):
+    """Utgåvans titel, enheter och rubriker, eller OSError när den inte kan hämtas."""
+    if source in ABSENT:
+        raise OSError(source)
+    if source not in PARSED:
+        try:
+            path = fetch(source, cache)
+        except OSError:
+            ABSENT.add(source)
+            raise
+        title, units, titles, heads = segment(lines(path))
+        if not title:
+            meta = re.search(r'<meta name="DC.description" content="([^"]*)', path.read_text("utf-8", "replace"))
+            title = html.fromstring("<p>" + meta[1] + "</p>").text_content().strip() if meta else ""
+        PARSED[source] = title, units, titles, heads
+    return PARSED[source]
+
+
+def readable_edition(name, cache):
+    """Utgåvan finns som text med artiklar. En del äldre finns hos publikationsbyrån bara som PDF."""
+    try:
+        return "1" in parsed(name, cache)[1]
+    except OSError:
+        return False
+
+
 class Texts:
-    def __init__(self, cache, source=None):
-        """source anger vilken utgåva som visas av en akt, om den inte är den i SOURCE."""
-        self.cache, self.acts = cache, {}
-        self.source = SOURCE if source is None else source
+    def __init__(self, cache, source=None, day=None):
+        """source anger vilken utgåva som visas av en akt, om den inte är den i SOURCE.
+
+        Med day visas av övriga akter den senaste utgåvan som gäller den dagen.
+        """
+        self.cache, self.acts, self.day = cache, {}, day
+        self.source = dict(SOURCE if source is None else source)
+
+    def current(self, code):
+        """Utgåvan som visas av akten."""
+        if self.day and code not in self.source:
+            past = [x for x in editions(code, self.cache) if x[-8:] <= self.day.replace("-", "")]
+            self.source[code] = next((x for x in reversed(past) if readable_edition(x, self.cache)), code)
+        return self.source.get(code, code)
 
     def load(self, code):
         if code not in self.acts:
-            source = self.source.get(code, code)
-            if source in ABSENT:
-                raise OSError(source)
-            try:
-                path = fetch(source, self.cache)
-            except OSError:
-                ABSENT.add(source)
-                raise
-            title, units, titles, heads = segment(lines(path))
-            if not title:
-                meta = re.search(r'<meta name="DC.description" content="([^"]*)', path.read_text("utf-8", "replace"))
-                title = html.fromstring("<p>" + meta[1] + "</p>").text_content().strip() if meta else ""
-            self.acts[code] = title, units, titles, heads
+            self.acts[code] = parsed(self.current(code), self.cache)
         return self.acts[code]
 
     def state(self, code):
-        source = self.source.get(code, code)
+        source = self.current(code)
         if source[0] == "0":
             return f"{source[-8:-4]}-{source[-4:-2]}-{source[-2:]}"
         return "lydelse enligt EUT"
@@ -255,7 +346,7 @@ class Texts:
         """En numrerad ändringspunkt i en ändringsakt, där citerade artiklar bryter upp indelningen."""
         if not article.isdigit() or not point.isdigit():
             return None
-        rows = lines(fetch(self.source.get(code, code), self.cache))
+        rows = lines(fetch(self.current(code), self.cache))
         at, wanted, out = 0, 1, []
         while at < len(rows) and not (wanted > int(article)):
             if re.fullmatch(rf"Artikel {wanted}", rows[at][2]) and re.search("ti-art|title-article", rows[at][1]):
@@ -277,7 +368,7 @@ class Texts:
             title, units, titles, heads = self.load(code)
         except OSError:
             return None
-        source = self.source.get(code, code)
+        source = self.current(code)
         url = "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:" + source
         reader = {"32013R0575": "crr", "32013L0036": "dcrd"}.get(code) if source == SOURCE.get(code) else None
         if not ref:
@@ -311,7 +402,7 @@ class Texts:
             return None
         rows, path = units[parts[1]], [p for p in parts[2].split(".") if p]
         for level in path:
-            rows = cut(rows, level) or level == path[0] and self.amendment(code, parts[1], level)
+            rows = cut(rows, level) or level == path[0] and (unnumbered(rows, level) or self.amendment(code, parts[1], level))
             if not rows:
                 return None
         if parts[4]:
@@ -341,6 +432,15 @@ def opening(text, limit=2500):
     if len(text) <= limit:
         return text
     return text[: text.rindex("\n", 0, limit)] + "\n[…]"
+
+
+def unnumbered(rows, level):
+    """Första punkten när utgåvan har tappat siffran 1 men fortsätter med punkt 2."""
+    if level != "1" or not cut(rows, "2"):
+        return None
+    body = [row for row in rows if row[0] != -1]
+    end = next(i for i, (_, t) in enumerate(body) if re.match(r"2\.\s", t))
+    return body[:end] or None
 
 
 def cut(rows, mark):
