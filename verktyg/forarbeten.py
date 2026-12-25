@@ -472,7 +472,7 @@ class Builder(h.Builder):
         acts = re.findall(r"(?:Lag|Förordning|Kungörelse) \((\d{4}:\d+)\)", row[2])
         added = self.quoted["nya"].get(sfs, {}).get(name)
         gone = re.fullmatch(r"Har upphävts genom \w+ \((\d{4}:\d+)\)\.", row[2])
-        days = law.begins.get(acts[-1]) if acts else [""]
+        days = (law.begins.get(acts[-1]) or self.quoted["ikraft"].get(sfs, {}).get(acts[-1])) if acts else [""]
         if gone:
             sign, note = "-", f"upphävd genom SFS {gone[1]}, den äldre lydelsen visas inte"
         elif days and max(days) <= self.then:

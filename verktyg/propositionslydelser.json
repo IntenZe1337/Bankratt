@@ -1,5 +1,5 @@
 {
- "om": "Äldre lydelser. prop anger den proposition som återger lydelsen: i spalten Nuvarande lydelse eller som förslag som riksdagen antog. Texten är hämtad ur propositionen eller ur lagen.nu och jämförd med propositionen. Saknas prop är texten hämtad från lagen.nu utan sådan jämförelse. sfs är den senaste ändringen, annars författningen själv. days är de dagar då lydelsen är belagd. nya anger den ändring som införde en paragraf som inte fanns tidigare.",
+ "om": "Äldre lydelser. prop anger den proposition som återger lydelsen: i spalten Nuvarande lydelse eller som förslag som riksdagen antog. Texten är hämtad ur propositionen eller ur lagen.nu och jämförd med propositionen. Saknas prop är texten hämtad från lagen.nu utan sådan jämförelse. sfs är den senaste ändringen, annars författningen själv. days är de dagar då lydelsen är belagd. nya anger den ändring som införde en paragraf som inte fanns tidigare. ikraft anger ikraftträdandet enligt ändringsregistret på lagen.nu när riksdagens text saknar det.",
  "nya": {
   "1987:667": {
    "K7P11": "2016:108"
@@ -40,6 +40,490 @@
    "K8P57a": "2020:1106"
   }
  },
+ "ikraft": {
+  "1930:173": {
+   "2022:931": [
+    "2022-10-01"
+   ]
+  },
+  "1942:740": {
+   "2016:546": [
+    "2016-07-01"
+   ],
+   "2013:663": [
+    "2013-10-01"
+   ],
+   "2002:440": [
+    "2002-07-01"
+   ],
+   "1988:610": [
+    "1988-07-01"
+   ],
+   "2022:791": [
+    "2022-07-01"
+   ],
+   "2017:176": [
+    "2017-04-01"
+   ],
+   "2022:316": [
+    "2022-06-01"
+   ],
+   "2021:1107": [
+    "2022-01-01"
+   ]
+  },
+  "1949:105": {
+   "2018:1801": [
+    "2019-01-01"
+   ]
+  },
+  "1949:381": {
+   "2004:422": [
+    "2004-07-01"
+   ]
+  },
+  "1971:291": {
+   "1994:436": [
+    "1994-07-01",
+    "1994-10-01"
+   ]
+  },
+  "1972:262": {
+   "2006:599": [
+    "2006-08-18"
+   ]
+  },
+  "1975:1385": {
+   "1997:365": [
+    "1997-07-01"
+   ],
+   "2004:1183": [
+    "2005-01-01"
+   ],
+   "2003:685": [
+    "2004-01-01"
+   ],
+   "2001:885": [
+    "2002-01-01"
+   ]
+  },
+  "1982:713": {
+   "2010:1524": [
+    "2011-01-01"
+   ]
+  },
+  "1984:387": {
+   "2014:588": [
+    "2015-01-01"
+   ]
+  },
+  "1986:223": {
+   "2009:434": [
+    "2009-06-30"
+   ],
+   "1990:456": [
+    "1990-07-01"
+   ],
+   "2009:798": [
+    "2010-02-15"
+   ],
+   "2014:630": [
+    "2015-01-01"
+   ],
+   "2003:246": [
+    "2003-07-01"
+   ],
+   "2017:734": [
+    "2018-01-01"
+   ],
+   "1993:611": [
+    "1993-07-01"
+   ]
+  },
+  "1987:617": {
+   "1996:746": [
+    "1996-07-01"
+   ],
+   "1992:1613": [
+    "1993-01-01"
+   ],
+   "1995:1001": [
+    "1996-01-01"
+   ],
+   "2001:820": [
+    "2002-01-01"
+   ],
+   "1997:116": [
+    "1997-07-01"
+   ],
+   "2000:38": [
+    "2000-03-01"
+   ],
+   "1991:1768": [
+    "1992-01-01"
+   ],
+   "2001:968": [
+    "2002-01-01"
+   ],
+   "2000:68": [
+    "2000-03-10"
+   ],
+   "1997:557": [
+    "1997-07-01"
+   ],
+   "1999:1126": [
+    "2000-01-01"
+   ]
+  },
+  "1987:619": {
+   "2004:304": [
+    "2004-07-01"
+   ],
+   "2004:975": [
+    "2005-01-01"
+   ],
+   "1992:1614": [
+    "1993-01-01"
+   ]
+  },
+  "1987:667": {
+   "2016:1336": [
+    "2017-04-01"
+   ],
+   "2008:3": [
+    "2008-02-15"
+   ],
+   "1999:1094": [
+    "2000-01-01"
+   ],
+   "2010:1513": [
+    "2011-01-01"
+   ],
+   "2003:865": [
+    "2004-01-01"
+   ],
+   "2016:108": [
+    "2016-07-01"
+   ],
+   "2006:400": [
+    "2007-01-01"
+   ],
+   "2004:305": [
+    "2004-07-01"
+   ],
+   "2008:596": [
+    "2008-11-01"
+   ]
+  },
+  "1991:980": {
+   "2013:564": [
+    "2013-07-22"
+   ],
+   "2007:535": [
+    "2007-11-01"
+   ],
+   "2017:680": [
+    "2017-08-02",
+    "2018-01-03"
+   ],
+   "2026:779": [
+    "2026-12-05"
+   ]
+  },
+  "1991:981": {
+   "2004:309": [
+    "2004-07-01"
+   ],
+   "2005:913": [
+    "2006-01-01"
+   ],
+   "1994:2015": [
+    "1995-01-01",
+    "1996-01-01"
+   ],
+   "2006:603": [
+    "2006-08-18"
+   ]
+  },
+  "1992:160": {
+   "2024:539": [
+    "2024-08-15"
+   ],
+   "2014:842": [
+    "2014-08-02"
+   ]
+  },
+  "1992:1610": {
+   "1997:453": [
+    "1997-07-01"
+   ],
+   "2000:821": [
+    "2002-01-01"
+   ],
+   "1994:2018": [
+    "1995-01-01"
+   ],
+   "1997:118": [
+    "1997-07-01"
+   ],
+   "2000:41": [
+    "2000-03-01"
+   ],
+   "2001:172": [
+    "2001-06-01"
+   ]
+  },
+  "1992:830": {
+   "2004:312": [
+    "2004-07-01"
+   ]
+  },
+  "1994:2004": {
+   "2006:536": [
+    "2006-07-01"
+   ]
+  },
+  "1995:1560": {
+   "2018:803": [
+    "2018-07-01"
+   ]
+  },
+  "1995:1570": {
+   "2006:608": [
+    "2006-08-18"
+   ],
+   "2004:977": [
+    "2005-01-01"
+   ],
+   "2004:318": [
+    "2004-07-01"
+   ],
+   "2014:976": [
+    "2014-08-02"
+   ],
+   "2014:845": [
+    "2014-08-02"
+   ],
+   "2018:1670": [
+    "2019-01-01"
+   ]
+  },
+  "1998:1479": {
+   "2024:834": [
+    "2024-11-08"
+   ],
+   "2025:172": [
+    "2025-04-01"
+   ]
+  },
+  "1999:1078": {
+   "2017:437": [
+    "2017-07-01"
+   ]
+  },
+  "1999:158": {
+   "2018:808": [
+    "2018-07-01"
+   ]
+  },
+  "2001:883": {
+   "2024:355": [
+    "2024-07-01"
+   ]
+  },
+  "2002:149": {
+   "2006:541": [
+    "2006-07-01"
+   ]
+  },
+  "2002:444": {
+   "2018:1311": [
+    "2018-09-01"
+   ],
+   "2017:334": [
+    "2017-07-01"
+   ],
+   "2020:15": [
+    "2020-03-01"
+   ]
+  },
+  "2003:148": {
+   "2009:399": [
+    "2009-07-01"
+   ]
+  },
+  "2004:329": {
+   "2026:1084": [
+    "2026-07-01"
+   ]
+  },
+  "2004:46": {
+   "2014:486": [
+    "2014-08-01"
+   ]
+  },
+  "2004:575": {
+   "2005:935": [
+    "2006-01-01"
+   ],
+   "2005:680": [
+    "2005-10-07"
+   ],
+   "2006:740": [
+    "2006-07-01"
+   ]
+  },
+  "2005:551": {
+   "2022:1647": [
+    "2023-01-31"
+   ],
+   "2006:486": [
+    "2006-07-01"
+   ],
+   "2020:613": [
+    "2020-09-03"
+   ]
+  },
+  "2006:1371": {
+   "2011:884": [
+    "2011-12-31"
+   ],
+   "2012:196": [
+    "2012-05-15"
+   ],
+   "2013:578": [
+    "2013-07-22"
+   ],
+   "2014:490": [
+    "2014-08-01"
+   ],
+   "2007:570": [
+    "2007-11-01"
+   ]
+  },
+  "2006:451": {
+   "2007:568": [
+    "2007-11-01"
+   ]
+  },
+  "2006:531": {
+   "2019:760": [
+    "2019-12-15"
+   ]
+  },
+  "2007:528": {
+   "2023:94": [
+    "2023-03-23"
+   ],
+   "2018:328": [
+    "2018-05-25"
+   ],
+   "2016:895": [
+    "2016-11-01"
+   ],
+   "2024:1285": [
+    "2025-01-17"
+   ],
+   "2016:627": [
+    "2016-07-01"
+   ],
+   "2026:1066": [
+    "2026-07-01"
+   ],
+   "2015:1032": [
+    "2016-02-01"
+   ],
+   "2022:192": [
+    "2022-04-01"
+   ],
+   "2025:633": [
+    "2025-07-01"
+   ]
+  },
+  "2009:400": {
+   "2014:259": [
+    "2014-06-01"
+   ],
+   "2020:908": [
+    "2020-12-01"
+   ]
+  },
+  "2009:93": {
+   "2017:676": [
+    "2018-01-01"
+   ]
+  },
+  "2014:1102": {
+   "2019:193": [
+    "2019-05-01"
+   ]
+  },
+  "2014:966": {
+   "2026:1071": [
+    "2026-07-01"
+   ],
+   "2021:482": [
+    "2021-06-26"
+   ]
+  },
+  "2014:993": {
+   "2026:1088": [
+    "2026-07-01"
+   ]
+  },
+  "2015:1016": {
+   "2017:706": [
+    "2018-01-03"
+   ],
+   "2026:1073": [
+    "2026-07-01",
+    "2027-01-11"
+   ]
+  },
+  "2017:630": {
+   "2022:1537": [
+    "2023-01-01"
+   ],
+   "2024:125": [
+    "2024-07-01"
+   ],
+   "2021:903": [
+    "2021-11-10"
+   ]
+  },
+  "2017:900": {
+   "2025:582": [
+    "2025-07-02"
+   ]
+  },
+  "2018:672": {
+   "2022:1648": [
+    "2023-01-31"
+   ],
+   "2018:1401": [
+    "2018-08-01"
+   ],
+   "2018:1692": [
+    "2019-01-01"
+   ],
+   "2018:1160": [
+    "2019-01-01"
+   ]
+  },
+  "2022:666": {
+   "2023:227": [
+    "2023-06-01"
+   ]
+  },
+  "2023:910": {
+   "2026:222": [
+    "2026-04-01"
+   ],
+   "2025:1578": [
+    "2026-01-01"
+   ]
+  }
+ },
  "1942:740": {
   "K23P21": [
    {
@@ -72,6 +556,19 @@
     "prop": "2024/25:175",
     "url": "https://data.riksdagen.se/dokument/HC03175.pdf#page=6",
     "text": "Den som inte är anhållen eller häktad är inte skyldig att stanna kvar för förhör längre än sex timmar. Är det av synnerlig vikt, att den som kan misstänkas för brottet är tillgänglig för fortsatt förhör, är han skyldig att stanna kvar ytterligare sex timmar.\nDen som är under femton år är inte skyldig att stanna kvar för förhör längre än tre timmar. Om det är av synnerlig vikt för utredningen, är den hörde skyldig att kvarstanna ytterligare tre timmar.\nSedan förhöret avslutats eller tiden, då den hörde är skyldig att stanna kvar, utgått, får han omedelbart avlägsna sig. Utan synnerliga skäl får det inte krävas att han infinner sig till nytt förhör tidigare än tolv timmar därefter.\nDen som kan misstänkas för brottet får tas i förvar under den tid han är skyldig att stanna kvar, om det är nödvändigt med hänsyn till ändamålet med ingripandet, ordning eller säkerhet."
+   }
+  ]
+ },
+ "1949:105": {
+  "K2P14": [
+   {
+    "days": [
+     "2018-07-01"
+    ],
+    "sfs": "1982:939",
+    "prop": "",
+    "url": "https://lagen.nu/1949:105/konsolidering/2002:1049",
+    "text": "Begäran att få taga del av allmän handling göres hos myndighet som förvarar handlingen.\nBegäran prövas av myndighet som angives i första stycket. Om särskilda skäl föranleda det, får dock i bestämmelse som avses i 2 § andra stycket föreskrivas att prövningen vid tillämpningen av bestämmelsen skall ankomma på annan myndighet. I fråga om handling som är av synnerlig betydelse för rikets säkerhet kan även genom förordning föreskrivas att endast viss myndighet får pröva frågan om utlämnande. I de nu nämnda fallen skall begäran om utlämnande genast hänskjutas till behörig myndighet.\nMyndighet får inte på grund av att någon begär att få taga del av allmän handling efterforska vem han är eller vilket syfte han har med sin begäran i större utsträckning än som behövs för att myndigheten skall kunna pröva om hinder föreligger mot att handlingen lämnas ut."
    }
   ]
  },
@@ -275,6 +772,19 @@
    }
   ]
  },
+ "1975:1385": {
+  "K15P2": [
+   {
+    "days": [
+     "2004-07-01"
+    ],
+    "sfs": "1998:760",
+    "prop": "2003/04:156",
+    "url": "https://data.riksdagen.se/dokument/GR03156.pdf#page=14",
+    "text": "En revisor, lekmannarevisor eller särskild granskare är ersättningsskyldig enligt de grunder som anges i 1 §. Han skall även ersätta skada som uppsåtligen eller av oaktsamhet vållas av hans medhjälpare. I fall som avses i 10 kap. 40 § svarar dock revisorn endast för skada på grund av oriktiga uppgifter som han eller hans medhjälpare har haft skälig anledning att anta var oriktiga.\nOm ett registrerat revisionsbolag är revisor eller särskild granskare, är det detta bolag och den för revisionen eller granskningen huvudansvarige som är ersättningsskyldiga."
+   }
+  ]
+ },
  "1981:131": {
   "P4": [
    {
@@ -324,6 +834,17 @@
   ]
  },
  "1987:619": {
+  "K4aP14": [
+   {
+    "days": [
+     "2004-07-01"
+    ],
+    "sfs": "2004:304",
+    "prop": "2003/04:157",
+    "url": "https://data.riksdagen.se/dokument/GR03157.pdf#page=15",
+    "text": "Om revisorerna vid sin granskning funnit att en styrelseledamot har företagit någon åtgärd eller gjort sig skyldig till någon försummelse, som kan föranleda ersättningsskyldighet, skall det anmärkas i berättelsen. Detsamma gäller om revisorn vid granskningen har funnit att en styrelseledamot på annat sätt handlat i strid med denna lag, lagen (1995:1559) om årsredovisning i kreditinstitut och värdepappersbolag, lagen (2004:297) om bank- och finansieringsrörelse eller mot reglementet.\nRevisionsberättelsen skall även innehålla ett uttalande i frågan om ansvarsfrihet för styrelseledamöterna. Revisorerna kan även i övrigt i berättelsen anteckna de upplysningar som de önskar meddela huvudmännen."
+   }
+  ],
   "K4aP15": [
    {
     "days": [
@@ -465,6 +986,17 @@
     "prop": "2007/08:15",
     "url": "https://data.riksdagen.se/dokument/GV0315.pdf#page=14",
     "text": "Den övertagande föreningen eller, vid kombination, den äldsta av de överlåtande föreningarna ska ansöka om tillstånd att verkställa fusionsplanen. Ansökan ska göras hos Bolagsverket. Den ska ges in inom en månad efter det att fusionsplanen har blivit gällande i samtliga föreningar och senast två år efter det att uppgift om att planen har registrerats har kungjorts.\nFöljande handlingar ska fogas till ansökan:\n1. en kopia av fusionsplanen,\n2. intyg från de överlåtande föreningarnas styrelser eller verkställande direktörer om att föreningarnas kända borgenärer har underrättats enligt 10 §, och\n3. en kopia av protokollet från en föreningsstämma som avses i 7 §.\nOm sökanden inte har bifogat de handlingar som anges i andra stycket, ska Bolagsverket förelägga denne att avhjälpa bristen. Om sökanden inte gör detta, ska ansökan avvisas."
+   }
+  ],
+  "K12P12": [
+   {
+    "days": [
+     "2008-02-15"
+    ],
+    "sfs": "2008:3",
+    "prop": "2007/08:15",
+    "url": "https://data.riksdagen.se/dokument/GV0315.pdf#page=133",
+    "text": "Bolagsverket ska avslå en ansökan enligt 11 § om\n1. fusionsplanen inte har godkänts i behörig ordning eller till sitt innehåll strider mot lag eller annan författning eller mot stadgarna, eller\n2. fusionen har förbjudits enligt konkurrenslagen (1993:20) eller enligt rådets förordning (EG) nr 139/2004 av den 20 januari 2004 om kontroll av företagskoncentrationer eller om prövning av fusionen pågår enligt konkurrenslagen eller den nämnda förordningen.\nOm ansökan inte kan beviljas på grund av att prövning pågår enligt konkurrenslagen eller enligt rådets förordning (EG) nr 139/2004 och prövningen kan antas bli avslutad inom kort tid, får Bolagsverket förklara tillståndsfrågan vilande under högst sex månader."
    }
   ],
   "K12P14": [
@@ -611,6 +1143,17 @@
     "text": "Verkställande direktören har alltid rätt att företräda föreningen och teckna dess firma beträffande sådana åtgärder som enligt 6 § ankommer på honom."
    }
   ],
+  "K6P7a": [
+   {
+    "days": [
+     "2016-06-17"
+    ],
+    "sfs": "2016:432",
+    "prop": "2015/16:162",
+    "url": "https://data.riksdagen.se/dokument/H303162.pdf#page=39",
+    "text": "Revisionsutskottet ska, utan att det påverkar styrelsens ansvar och uppgifter i övrigt,\n1. övervaka föreningens finansiella rapportering samt lämna rekommendationer och förslag för att säkerställa rapporteringens tillförlitlighet,\n2. med avseende på den finansiella rapporteringen övervaka effektiviteten i föreningens interna kontroll, internrevision och riskhantering,\n3. hålla sig informerat om revisionen av årsredovisningen och koncernredovisningen samt om slutsatserna av Revisorsnämndens kvalitetskontroll,\n4. informera styrelsen om resultatet av revisionen och om på vilket sätt revisionen bidrog till den finansiella rapporteringens tillförlitlighet samt om vilken funktion utskottet har haft,\n5. granska och övervaka revisorns opartiskhet och självständighet och då särskilt uppmärksamma om revisorn tillhandahåller föreningen andra tjänster än revision, och\n6. biträda vid upprättandet av förslag till föreningsstämmans beslut om revisorsval.\nOm föreningen har en valberedning som medlemmarna har ett betydande inflytande i, får föreningen ge valberedningen i uppgift att i stället för revisionsutskottet lämna ett förslag till föreningsstämman om val av revisor."
+   }
+  ],
   "K7P17": [
    {
     "days": [
@@ -632,6 +1175,17 @@
     "prop": "2008/09:135",
     "url": "https://data.riksdagen.se/dokument/GW03135.pdf#page=28",
     "text": "Revisorerna skall för varje räkenskapsår avge en revisionsberättelse till föreningsstämman. Berättelsen skall överlämnas till föreningens styrelse senast två veckor före den ordinarie föreningsstämman. Revisorerna skall inom samma tid till styrelsen återlämna de redovisningshandlingar som har överlämnats till dem.\nRevisionsberättelsen skall innehålla ett uttalande om huruvida årsredovisningen har upprättats i överensstämmelse med tillämplig årsredovisningslag. Innehåller inte årsredovisningen sådana upplysningar som skall lämnas enligt tillämplig årsredovisningslag, skall revisorerna ange detta och lämna behövliga upplysningar i sin berättelse, om det kan ske.\nHar revisorerna vid sin granskning funnit att någon åtgärd eller försummelse som kan föranleda ersättningsskyldighet ligger en styrelseledamot eller verkställande direktören till last eller att en styrelseledamot eller verkställande direktören på annat sätt har handlat i strid mot tillämplig årsredovisningslag eller mot stadgarna, skall det anmärkas i berättelsen. Revisionsberättelsen skall även innehålla ett uttalande i frågan om ansvarsfrihet för styrelseledamöterna och verkställande direktören. Revisorerna kan även i övrigt i berättelsen anteckna de upplysningar som de önskar meddela medlemmarna.\nI revisionsberättelsen skall också anmärkas om revisorerna funnit att föreningen inte har fullgjort sin skyldighet\n1. att göra skatteavdrag enligt skattebetalningslagen (1997:483),\n2. att anmäla sig för registrering enligt 3 kap. 2 § skattebetalningslagen,\n3. att lämna skattedeklaration enligt 10 kap. 9, 9 a eller 10 § skattebetalningslagen, eller\n4. att i rätt tid betala skatter och avgifter som omfattas av 1 kap. 1, 1 b och 2 §§ skattebetalningslagen.\nRevisionsberättelsen skall innehålla särskilda uttalanden om fastställande av balansräkningen och resultaträkningen samt om det förslag till dispositioner beträffande föreningens vinst eller förlust som har lagts fram i förvaltningsberättelsen.\nI en moderförening skall revisorerna avge en särskild revisionsberättelse beträffande koncernen. Härvid skall första- tredje och femte styckena tillämpas.\nOm anmälan har gjorts enligt 8 § tredje eller femte stycket, skall revisor till revisionsberättelsen foga avskrift av anmälningen."
+   }
+  ],
+  "K8P13c": [
+   {
+    "days": [
+     "2016-06-17"
+    ],
+    "sfs": "2016:432",
+    "prop": "2015/16:162",
+    "url": "https://data.riksdagen.se/dokument/H303162.pdf#page=46",
+    "text": "I samband med en koncernrevision avseende en ekonomisk förening vars överlåtbara värdepapper är upptagna till handel på en reglerad marknad ska revisorn bedöma och utvärdera det revisionsarbete som har utförts av revisorer i de övriga koncernföretagen. Revisorn ska se till att han eller hon kan få tillgång till dokumentation av det revisionsarbete som är relevant för koncernrevisionen.\nOm revisorn är förhindrad att göra den bedömning och utvärdering som avses i första stycket, ska han eller hon utföra kompletterande revisionsarbete avseende dotterföretagen eller vidta andra lämpliga åtgärder. Revisorn ska också underrätta Revisorsnämnden om hindret."
    }
   ],
   "K8P16": [
@@ -755,7 +1309,8 @@
   "K7P1": [
    {
     "days": [
-     "2018-01-01"
+     "2018-01-01",
+     "2026-07-01"
     ],
     "sfs": "2016:1308",
     "prop": "2025/26:124",
@@ -904,6 +1459,19 @@
    }
   ]
  },
+ "1995:1560": {
+  "K10P1": [
+   {
+    "days": [
+     "2018-06-30"
+    ],
+    "sfs": "2013:452",
+    "prop": "2017/18:235",
+    "url": "https://data.riksdagen.se/dokument/H503235.pdf#page=44",
+    "text": "Beslut som Finansinspektionen eller registreringsmyndigheten meddelar enligt denna lag får överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätten."
+   }
+  ]
+ },
  "1995:1570": {
   "K11P1": [
    {
@@ -914,6 +1482,17 @@
     "prop": "2020/21:173",
     "url": "https://data.riksdagen.se/dokument/H803173.pdf#page=504",
     "text": "En styrelseledamot eller delegat, som när han eller hon fullgör sitt uppdrag uppsåtligen eller av oaktsamhet skadar en medlemsbank, ska ersätta skadan. Detsamma gäller när skadan tillfogas en medlem eller någon annan genom överträdelse av denna lag, Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och värdepappersföretag och om ändring av förordning (EU) nr 648/2012, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag, lagen (2014:966) om kapitalbuffertar, tillämplig lag om årsredovisning, lagen (2004:297) om bank- och finansieringsrörelse eller bankens stadgar."
+   }
+  ],
+  "K7aP14": [
+   {
+    "days": [
+     "2004-07-01"
+    ],
+    "sfs": "2004:318",
+    "prop": "2003/04:157",
+    "url": "https://data.riksdagen.se/dokument/GR03157.pdf#page=15",
+    "text": "Om revisorerna vid sin granskning funnit att en styrelseledamot har företagit någon åtgärd eller gjort sig skyldig till någon försummelse, som kan föranleda ersättningsskyldighet, skall det anmärkas i berättelsen. Detsamma gäller om revisorn vid granskningen har funnit att en styrelseledamot på annat sätt handlat i strid med denna lag, lagen (1995:1559) om årsredovisning i kreditinstitut och värdepappersbolag, lagen (2004:297) om bank- och finansieringsrörelse eller mot stadgarna.\nRevisionsberättelsen skall även innehålla ett uttalande i frågan om ansvarsfrihet för styrelseledamöterna. Revisorerna kan även i övrigt i berättelsen anteckna de upplysningar som de önskar meddela medlemmarna."
    }
   ],
   "K7aP15": [
@@ -1006,6 +1585,17 @@
     "prop": "2017/18:235",
     "url": "https://data.riksdagen.se/dokument/H503235.pdf#page=49",
     "text": "Finansinspektionens beslut enligt denna lag och förordningen om värdepapperscentraler får överklagas till allmän förvaltningsdomstol. Beslut i ärenden som avses i 9 kap. 6 § andra stycket, 9 och 20 §§ denna lag och i 20 § första stycket 5 förvaltningslagen (1986:223) får dock inte överklagas.\nPrövningstillstånd krävs vid överklagande till kammarrätten.\nFinansinspektionen får bestämma att ett beslut om förbud eller föreläggande enligt 9 kap. 6 och 14 §§ eller om återkallelse enligt 9 kap. 15 § första stycket ska gälla omedelbart."
+   }
+  ],
+  "K8P2a": [
+   {
+    "days": [
+     "2025-03-31"
+    ],
+    "sfs": "2024:834",
+    "prop": "2023/24:144",
+    "url": "https://data.riksdagen.se/dokument/HB03144.pdf#page=106",
+    "text": "En svensk värdepapperscentral och ett kontoförande institut är skyldiga att lämna ut uppgifter om enskildas förhållanden till företaget om det\n1. under en utredning enligt bestämmelserna om förundersökning i brottmål begärs av undersökningsledaren,\n2. under en utredning om självständigt förverkande begärs av åklagaren,\n3. i ett ärende om rättslig hjälp i brottmål begärs av åklagaren på framställning av en annan stat eller en mellanfolklig domstol, eller\n4. i ett ärende om erkännande och verkställighet av en europeisk utredningsorder begärs av åklagaren.\nUppgifterna ska lämnas ut utan dröjsmål och i elektronisk form.\nBestämmelser om skyldighet för värdepapperscentraler och kontoförande institut att lämna uppgifter till överförmyndaren finns i 16 kap. 10 a § föräldrabalken.\nRegeringen eller den myndighet som regeringen bestämmer får meddela föreskrifter om hur uppgifter enligt första stycket ska lämnas."
    }
   ]
  },
@@ -1130,6 +1720,15 @@
     "prop": "2017/18:174",
     "url": "https://data.riksdagen.se/dokument/H503174.pdf#page=9",
     "text": "Till fängelse i högst två år döms den som samlar in, tillhandahåller eller tar emot pengar eller annan egendom i syfte att egendomen ska användas eller med vetskap om att den är avsedd att användas\n1. för att begå särskilt allvarlig brottslighet, eller\n2. av en person eller en sammanslutning av personer som begår särskilt allvarlig brottslighet eller gör sig skyldig till försök, förberedelse, stämpling eller medverkan till sådan brottslighet.\nOm brott som anges i första stycket är grovt, döms till fängelse i lägst sex månader och högst sex år. Vid bedömningen av om brottet är grovt ska det särskilt beaktas om brottet utgjort ett led i en verksamhet som bedrivits i större omfattning eller annars varit av särskilt farlig art.\nI ringa fall ska det inte dömas till ansvar."
+   },
+   {
+    "days": [
+     "2020-01-01"
+    ],
+    "sfs": "2018:1311",
+    "prop": "2019/20:36",
+    "url": "https://data.riksdagen.se/dokument/H70336.pdf#page=8",
+    "text": "Till fängelse i högst två år döms den som samlar in, tillhandahåller eller tar emot pengar eller annan egendom i syfte att egendomen ska användas eller med vetskap om att den är avsedd att användas\n1. för att begå eller annars medverka till särskilt allvarlig brottslighet eller försök, förberedelse eller stämpling till sådan brottslighet, eller\n2. av en person eller en sammanslutning av personer som begår särskilt allvarlig brottslighet eller gör sig skyldig till försök, förberedelse, stämpling eller medverkan till sådan brottslighet.\nOm brott som anges i första stycket är grovt, döms till fängelse i lägst sex månader och högst sex år. Vid bedömningen av om brottet är grovt ska det särskilt beaktas om brottet utgjort ett led i en verksamhet som bedrivits i större omfattning eller annars varit av särskilt farlig art.\nI ringa fall ska det inte dömas till ansvar."
    }
   ],
   "P4": [
@@ -1295,6 +1894,15 @@
     "prop": "2003/04:112",
     "url": "https://data.riksdagen.se/dokument/GR03112.pdf#page=9",
     "text": "Om Bolagsverket finner att det inte finns något hinder mot en ansökan enligt 11 §, skall verket kalla bolagets borgenärer. Kallelsen skall innehålla ett föreläggande för den som motsätter sig flyttningen av säte att senast viss dag skriftligen anmäla detta till verket.\nKallelsen skall ske genom kungörelse i Post- och Inrikes Tidningar. Bolagsverket skall skicka en särskild underrättelse om kallelsen till Skatteverket och till kronofogdemyndigheten i den region där bolaget har sitt säte."
+   },
+   {
+    "days": [
+     "2006-01-01"
+    ],
+    "sfs": "2005:680",
+    "prop": "2005/06:200",
+    "url": "https://data.riksdagen.se/dokument/GT03200.pdf#page=101",
+    "text": "Om Bolagsverket finner att det inte finns något hinder mot en ansökan enligt 11 §, skall verket kalla bolagets borgenärer. Kallelsen skall innehålla ett föreläggande för den som motsätter sig flyttningen av säte att senast viss dag skriftligen anmäla detta till verket. Bolagsverket skall dock inte kalla de borgenärer, vilkas anspråk avser en fordran på lön eller annan ersättning som omfattas av lönegaranti enligt lönegarantilagen (1992:497).\nKallelsen skall ske genom kungörelse i Post- och Inrikes Tidningar. Bolagsverket skall skicka en särskild underrättelse om kallelsen till Skatteverket och till kronofogdemyndigheten i den region där bolaget har sitt säte."
    }
   ],
   "P15": [
@@ -1794,6 +2402,17 @@
     "prop": "2024/25:135",
     "url": "https://data.riksdagen.se/dokument/HC03135.pdf#page=68",
     "text": "Om en konkurs avslutas med överskott eller läggs ned efter frivillig uppgörelse eller om egendomen i konkursboet återställs till bolaget till följd av att ackord har fastställts, skall allmän domstol i samband med att konkursen avslutas besluta att bolaget skall gå i likvidation. Ett sådant beslut gäller omedelbart.\nVar bolaget i likvidation när det försattes i konkurs, skall likvidationen fortsätta enligt 44 §, om konkursen avslutas på det sätt som anges i första stycket."
+   }
+  ],
+  "K27P3": [
+   {
+    "days": [
+     "2006-01-01"
+    ],
+    "sfs": "2005:551",
+    "prop": "2005/06:135",
+    "url": "https://data.riksdagen.se/dokument/GT03135.pdf#page=6",
+    "text": "Bolagsverket skall genast kungöra i Post- och Inrikes Tidningar vad som har registrerats i aktiebolagsregistret. Beslut om konkurs eller företagsrekonstruktion skall dock inte kungöras enligt denna lag.\nEn kungörelse som avser en ändring i ett förhållande som tidigare har förts in i registret skall endast ange ändringens art."
    }
   ],
   "K29P1": [
@@ -2355,6 +2974,15 @@
     "prop": "2018/19:150",
     "url": "https://data.riksdagen.se/dokument/H603150.pdf#page=96",
     "text": "Finansinspektionen ska, i den utsträckning som följer av Sveriges medlemskap i Europeiska unionen, i sin tillsynsverksamhet samarbeta och utbyta information med\n1. andra behöriga myndigheter,\n2. Europeiska värdepappers- och marknadsmyndigheten,\n3. Europeiska systemrisknämnden,\n4. Europeiska centralbanken,\n5. byrån för samarbete mellan energitillsynsmyndigheter (Acer),\n6. offentliga organ som har behörighet för tillsyn över spotmarknader och auktionsmarknader,\n7. behöriga myndigheter, registerförvaltare och andra offentliga organ som har uppdrag att utöva tillsyn enligt Europaparlamentets och rådets direktiv 2003/87/EG, i lydelsen enligt Europaparlamentets och rådets förordning (EU) nr 421/2014, och\n8. offentliga organ som är ansvariga för tillsyn, förvaltning och reglering av fysiska jordbruksmarknader enligt Europaparlamentets och rådets förordning (EU) nr 1308/2013 av den 17 december 2013 om upprättande av en samlad marknadsordning för jordbruksprodukter och om upphävande av rådets förordningar (EEG) nr 922/72, (EEG) nr 234/79, (EG) nr 1037/2001 och (EG) nr 1234/2007."
+   },
+   {
+    "days": [
+     "2026-06-30"
+    ],
+    "sfs": "2020:1210",
+    "prop": "2025/26:253",
+    "url": "https://data.riksdagen.se/dokument/HD03253.pdf#page=59",
+    "text": "Finansinspektionen ska, i den utsträckning som följer av Sveriges medlemskap i Europeiska unionen, i sin tillsynsverksamhet samarbeta och utbyta information med\n1. andra behöriga myndigheter,\n2. Europeiska värdepappers- och marknadsmyndigheten,\n3. Europeiska systemrisknämnden,\n4. Europeiska centralbanken,\n5. byrån för samarbete mellan energitillsynsmyndigheter (Acer),\n6. offentliga organ som har behörighet för tillsyn över spotmarknader och auktionsmarknader,\n7. behöriga myndigheter, registerförvaltare och andra offentliga organ som har uppdrag att utöva tillsyn enligt Europaparlamentets och rådets direktiv 2003/87/EG, i lydelsen enligt Europaparlamentets och rådets förordning (EU) nr 421/2014,\n8. offentliga organ som är ansvariga för tillsyn, förvaltning och reglering av fysiska jordbruksmarknader enligt Europaparlamentets och rådets förordning (EU) nr 1308/2013 av den 17 december 2013 om upprättande av en samlad marknadsordning för jordbruksprodukter och om upphävande av rådets förordningar (EEG) nr 922/72, (EEG) nr 234/79, (EG) nr 1037/2001 och (EG) nr 1234/2007, och\n9. offentliga organ inom EES som avses i artikel 56 första stycket h i kapitaltäckningsdirektivet.\nFinansinspektionen får, i den utsträckning som följer av artikel 58a i kapitaltäckningsdirektivet, i sin tillsynsverksamhet samarbeta och utbyta information med\n1. Internationella valutafonden,\n2. Världsbanken,\n3. Banken för internationell betalningsutjämning, och\n4. Rådet för finansiell stabilitet."
    }
   ],
   "K24P3": [
@@ -2446,6 +3074,15 @@
     "prop": "2013/14:228",
     "url": "https://data.riksdagen.se/dokument/H103228.pdf#page=81",
     "text": "Tillstånd att driva värdepappersrörelse ska ges ett svenskt aktiebolag, om\n1. bolaget har sitt huvudkontor i Sverige,\n2. bolagsordningen inte strider mot denna lag eller någon annan författning,\n3. det finns skäl att anta att den planerade verksamheten kommer att drivas enligt bestämmelserna i denna lag och andra författningar som reglerar bolagets verksamhet,\n4. den som har eller kan förväntas komma att få ett kvalificerat innehav i bolaget bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett värdepappersbolag,\n5. den som ska ingå i styrelsen för bolaget eller vara verkställande direktör i det, eller vara ersättare för någon av dem, har tillräcklig insikt och erfarenhet för att delta i ledningen av ett värdepappersbolag och även i övrigt är lämplig för en sådan uppgift, och\n6. bolaget uppfyller de villkor i övrigt som anges i denna lag.\nTillstånd att driva sidoverksamhet enligt 2 kap. 3 § första stycket ska ges ett värdepappersbolag, om det finns särskilda skäl och verksamheten kan komma att underlätta rörelsen."
+   },
+   {
+    "days": [
+     "2026-06-30"
+    ],
+    "sfs": "2014:985",
+    "prop": "2025/26:253",
+    "url": "https://data.riksdagen.se/dokument/HD03253.pdf#page=57",
+    "text": "Tillstånd att driva värdepappersrörelse ska ges ett svenskt aktiebolag, om\n1. bolaget har sitt huvudkontor i Sverige,\n2. bolagsordningen inte strider mot denna lag eller någon annan författning,\n3. det finns skäl att anta att den planerade verksamheten kommer att drivas enligt bestämmelserna i denna lag och andra författningar som reglerar bolagets verksamhet,\n4. den som har eller kan förväntas komma att få ett kvalificerat innehav i bolaget bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett värdepappersbolag,\n5. den som ska ingå i styrelsen för bolaget eller vara verkställande direktör i det, eller vara ersättare för någon av dem, har tillräcklig insikt och erfarenhet för att delta i ledningen av ett värdepappersbolag och även i övrigt är lämplig för en sådan uppgift,\n6. styrelsen i sin helhet har tillräcklig kunskap och erfarenhet för att leda bolaget, och\n7. bolaget uppfyller de villkor i övrigt som anges i denna lag.\nTillstånd att driva sidoverksamhet enligt 2 kap. 3 § första stycket ska ges ett värdepappersbolag, om det finns särskilda skäl och verksamheten kan komma att underlätta rörelsen."
    }
   ],
   "K3P6": [
@@ -2457,6 +3094,15 @@
     "prop": "2017/18:216",
     "url": "https://data.riksdagen.se/dokument/H503216.pdf#page=631",
     "text": "Ett värdepappersbolag skall när verksamheten påbörjas ha ett startkapital som vid tidpunkten för beslut om tillstånd motsvarar\n1. minst 5 000 000 euro om bolagets verksamhet skall innefatta mottagande av medel på konto enligt 2 kap. 2 § första stycket 8,\n2. minst 730 000 euro om bolaget skall driva verksamhet som avses i 2 kap. 1 § 3, 6 och 8,\n3. minst 125 000 euro om inte högre belopp krävs enligt 1 eller 2, och\n4. minst 50 000 euro om bolaget skall driva enbart verksamhet som avses i 2 kap. 1 § 1 eller 5 och inte kommer att inneha kunders medel eller värdepapper.\nEtt värdepappersbolag som avses i första stycket 4 får som ett alternativ till startkapital ha\n1. en ansvarsförsäkring med ett försäkringsbelopp om motsvarande minst 1 000 000 euro per skadeståndskrav och minst 1 500 000 euro per år för samtliga skadeståndskrav,\n2. en garanti eller liknande utfästelse som ger ett motsvarande skydd, eller\n3. en kombination av startkapital och försäkring eller garanti eller liknande utfästelse som ger ett motsvarande skydd.\nOm värdepappersbolaget är registrerat som försäkringsförmedlare enligt 2 kap. 3 § lagen (2005:405) om försäkringsförmedling, gäller dock i stället för första stycket 4 att bolaget skall ha ett startkapital som motsvarar minst 25 000 euro eller ha en ansvarsförsäkring eller en garanti eller liknande utfästelse som täcker den skadeståndsskyldighet som kan uppkomma till följd av verksamheten. Antingen skall försäkringsbeloppet uppgå till motsvarande minst 500 000 euro per skadeståndskrav och minst 750 000 euro per år för samtliga skadeståndskrav eller skall bolaget ha en kombination av startkapital och försäkring eller garanti eller liknande utfästelse som ger ett motsvarande skydd."
+   },
+   {
+    "days": [
+     "2022-03-31"
+    ],
+    "sfs": "2021:480",
+    "prop": "2020/21:173",
+    "url": "https://data.riksdagen.se/dokument/H803173.pdf#page=247",
+    "text": "Ett värdepappersbolag ska ha ett startkapital som vid tidpunkten för beslut om tillstånd motsvarar\n1. minst 5 000 000 euro om bolagets verksamhet ska innefatta mottagande av medel på konto enligt 2 kap. 2 § första stycket 8,\n2. minst 750 000 euro om bolaget ska driva verksamhet som avses i 2 kap. 1 § 3 eller 6,\n3. minst 150 000 euro om inte högre belopp krävs enligt 1 eller 2, och\n4. minst 75 000 euro om bolaget ska driva enbart verksamhet som avses i 2 kap. 1 § 1, 2, 4, 5 eller 7 och inte kommer att inneha kunders medel eller värdepapper.\nStartkapitalet ska för värdepappersbolag som avses i första stycket 1 vara sammansatt enligt artikel 72 i tillsynsförordningen. För övriga värdepappersbolag ska startkapitalet vara sammansatt enligt artikel 9 i värdepappersbolagsförordningen."
    }
   ],
   "K3P7": [
@@ -2818,6 +3464,17 @@
     "text": "Finansinspektionen får, i syfte att motverka en systemrisk som kan medföra allvarliga konsekvenser för stabiliteten i det finansiella systemet och den reala ekonomin i Sverige, besluta att institut för alla eller vissa av sina exponeringar på individuell nivå, undergruppsnivå och gruppnivå ska ha en systemriskbuffert.\nSystemriskbufferten får inte användas för att täcka makrotillsyns- eller systemrisker som täcks av\n1. ett kapitalbaskrav enligt tillsynsförordningen, eller\n2. en kapitalbuffert enligt 5 eller 6 kap. denna lag."
    }
   ],
+  "K4P3": [
+   {
+    "days": [
+     "2026-06-30"
+    ],
+    "sfs": "2020:1212",
+    "prop": "2025/26:253",
+    "url": "https://data.riksdagen.se/dokument/HD03253.pdf#page=76",
+    "text": "Finansinspektionen får efter det att ESRB har underrättats enligt artikel 133.9 i kapitaltäckningsdirektivet fastställa ett systemriskbuffertvärde som för en exponering\n1. inte överstiger 3 procent, om förutsättningarna enligt artikel 133.10 i samma direktiv är uppfyllda,\n2. överstiger 3 procent men inte 5 procent, om förutsättningarna enligt artikel 133.11 i samma direktiv är uppfyllda, eller\n3. överstiger 5 procent, om förutsättningarna enligt artikel 133.12 i samma direktiv är uppfyllda.\nI systemriskbuffertvärdet enligt första stycket 1 ska ett buffertvärde som har erkänts enligt 7 § inte räknas med."
+   }
+  ],
   "K8P3": [
    {
     "days": [
@@ -2852,6 +3509,17 @@
   ]
  },
  "2014:993": {
+  "P14": [
+   {
+    "days": [
+     "2026-06-30"
+    ],
+    "sfs": "2020:1218",
+    "prop": "",
+    "url": "https://lagen.nu/2014:993/konsolidering/2020:1218",
+    "text": "När Finansinspektionen beslutar om en systemriskbuffert\n1. ska inspektionen beakta att bufferten inte får medföra oproportionella negativa effekter på hela eller delar av det finansiella systemet i andra länder inom EES eller i EES som helhet och inte heller får utgöra eller skapa ett hinder för den inre marknadens funktion,\n2. tillämpas artikel 133.7 i kapitaltäckningsdirektivet.\nFinansinspektionen ska minst en gång vartannat år göra en översyn av systemriskbufferten."
+   }
+  ],
   "P16": [
    {
     "days": [
@@ -2872,6 +3540,15 @@
     "prop": "",
     "url": "https://lagen.nu/2014:993/konsolidering/2014:993",
     "text": "Finansinspektionen får meddela närmare föreskrifter om\n1. vad ansökningar enligt tillsynsförordningen, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag och lagen (2014:966) om kapitalbuffertar ska innehålla och vilka handlingar som samtidigt ska ges in till inspektionen,\n2. sådana exponeringar som avses i 4 kap. 7 § lagen om kapitalbuffertar,\n3. att vissa uppgifter som enligt 6 kap. 1 § lagen om särskild tillsyn över kreditinstitut och värdepappersbolag ska lämnas till Finansinspektionen i stället ska lämnas till Statistiska centralbyrån,\n4. fastställandet av ett kontracykliskt buffertriktvärde och ett kontracykliskt buffertvärde enligt 7 kap. 1 § lagen om kapitalbuffertar,\n5. sådana exponeringar som avses i 7 kap. 4 § lagen om kapitalbuffertar,\n6. fastställandet av ett kontracykliskt buffertvärde för kreditexponeringar i ett land utanför EES enligt 7 kap. 5 § lagen om kapitalbuffertar, och\n7. erkännande av andra medlemsstaters kortare övergångsperiod för den kontracykliska kapitalbufferten enligt 5 § lagen (2014:967) om införande av lagen (2014:966) om kapitalbuffertar."
+   },
+   {
+    "days": [
+     "2026-06-30"
+    ],
+    "sfs": "2021:509",
+    "prop": "",
+    "url": "https://lagen.nu/2014:993/konsolidering/2025:215",
+    "text": "Finansinspektionen får meddela närmare föreskrifter om\n1. vad ansökningar enligt tillsynsförordningen, värdepappersbolagsförordningen, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag och lagen (2014:966) om kapitalbuffertar ska innehålla och vilka handlingar som samtidigt ska ges in till inspektionen,\n2. sådana exponeringar som avses i 4 kap. 7 § lagen om kapitalbuffertar,\n3. att vissa uppgifter som enligt artiklarna 394, 415, 416, 430-430b och 451 i tillsynsförordningen och 6 kap. 1 § lagen om särskild tillsyn över kreditinstitut och värdepappersbolag ska lämnas till Finansinspektionen i stället ska lämnas till Statistiska centralbyrån,\n4. fastställandet av ett kontracykliskt buffertriktvärde och ett kontracykliskt buffertvärde enligt 7 kap. 1 § lagen om kapitalbuffertar,\n5. sådana exponeringar som avses i 7 kap. 4 § lagen om kapitalbuffertar,\n6. fastställandet av ett kontracykliskt buffertvärde för kreditexponeringar i ett land utanför EES enligt 7 kap. 5 § lagen om kapitalbuffertar, och\n7. erkännande av andra medlemsstaters kortare övergångsperiod för den kontracykliska kapitalbufferten enligt 5 § lagen (2014:967) om införande av lagen (2014:966) om kapitalbuffertar."
    }
   ],
   "P3": [
@@ -2883,6 +3560,15 @@
     "prop": "",
     "url": "https://lagen.nu/2014:993/konsolidering/2015:181",
     "text": "Finansinspektionen ska på sin webbplats tillhandahålla\n1. de lagar och andra författningar och allmänna råd som har beslutats för att genomföra kapitaltäckningsdirektivet,\n2. information om i vilken utsträckning de valmöjligheter som finns i kapitaltäckningsdirektivet har utnyttjats,\n3. de allmänna kriterier och metoder som tillämpas vid översyns- och utvärderingsprocessen enligt 9 §,\n4. sammanställda statistiska uppgifter om antalet institut, kapitalkrav och andra centrala aspekter som rör tillsynen över institut,\n5. sådan information enligt artikel 144 i kapitaltäckningsdirektivet som rör tillämpningen av vissa bestämmelser i tillsynsförordningen, och\n6. den information som ska offentliggöras enligt artiklarna 68, 131.12, 133.16 och 143.1 d i kapitaltäckningsdirektivet."
+   },
+   {
+    "days": [
+     "2026-06-30"
+    ],
+    "sfs": "2021:507",
+    "prop": "",
+    "url": "https://lagen.nu/2014:993/konsolidering/2021:509",
+    "text": "Finansinspektionen ska på sin webbplats tillhandahålla\n1. de lagar och andra författningar och allmänna råd som har beslutats för att genomföra kapitaltäckningsdirektivet och värdepappersbolagsdirektivet,\n2. information om i vilken utsträckning de valmöjligheter som finns i kapitaltäckningsdirektivet, värdepappersbolagsförordningen och värdepappersbolagsdirektivet har utnyttjats,\n3. de allmänna kriterier och metoder som tillämpas vid översyns- och utvärderingsprocessen enligt 9 §,\n4. sammanställda statistiska uppgifter om antalet kreditinstitut och värdepappersbolag, kapitalkrav och andra centrala aspekter som rör tillsynen över sådana företag,\n5. sådan information enligt artikel 144 i kapitaltäckningsdirektivet som rör tillämpningen av vissa bestämmelser i tillsynsförordningen,\n6. den information som ska offentliggöras enligt artiklarna 68, 131.12, 133.13 och 143.1 d i kapitaltäckningsdirektivet, och\n7. den information som ska offentliggöras enligt artikel 20 i värdepappersbolagsdirektivet."
    }
   ],
   "P7": [
@@ -2905,6 +3591,15 @@
     "prop": "",
     "url": "https://lagen.nu/2014:993/konsolidering/2020:1218",
     "text": "Finansinspektionen ska i sin tillsyn följa de bestämmelser om översyns- och utvärderingsprocess som finns i artiklarna 97-101 i kapitaltäckningsdirektivet.\nOm Finansinspektionen beslutar om särskilda kapitalbaskrav enligt 2 kap. 1 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag, gäller förutsättningarna enligt artikel 104a.2 och 104a.3 i kapitaltäckningsdirektivet."
+   },
+   {
+    "days": [
+     "2026-06-30"
+    ],
+    "sfs": "2025:215",
+    "prop": "",
+    "url": "https://lagen.nu/2014:993/konsolidering/2025:215",
+    "text": "Finansinspektionen ska i sin tillsyn följa bestämmelserna om\n1. översyns- och utvärderingsprocessen i artiklarna 97-101 i kapitaltäckningsdirektivet och artikel 36 i värdepappersbolagsdirektivet, och\n2. betydande filialer i artikel 51.1 och 51.2 i kapitaltäckningsdirektivet.\nOm Finansinspektionen beslutar om särskilda kapitalbaskrav enligt 2 kap. 1 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag, gäller förutsättningarna enligt artikel 104a.2 och 104a.3 i kapitaltäckningsdirektivet."
    }
   ]
  },
