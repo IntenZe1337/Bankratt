@@ -5,13 +5,13 @@
 
 Portal för juridiskt arbete och lärande inom svensk och europeisk bankrätt: [intenze1337.github.io/bankrattsportalen](https://intenze1337.github.io/bankrattsportalen/)
 
-[Rättskällor](https://intenze1337.github.io/bankrattsportalen/) · [Ämnesområden](https://intenze1337.github.io/bankrattsportalen/#amnesomraden) · [Läroböcker](https://intenze1337.github.io/bankrattsportalen/#larobocker) · [FAQ](https://intenze1337.github.io/bankrattsportalen/#faq)
+[Rättskällor](https://intenze1337.github.io/bankrattsportalen/) · [Ämnesområden](https://intenze1337.github.io/bankrattsportalen/#amnesomraden) · [Läroböcker](https://intenze1337.github.io/bankrattsportalen/#larobocker) · [Lexikon](https://intenze1337.github.io/bankrattsportalen/#aktorer) · [FAQ](https://intenze1337.github.io/bankrattsportalen/#faq)
 
 ## Kodförråd
 
 | Kodförråd | Innehåll |
 |---|---|
-| bankrattsportalen | Startsida, sökning, ämnesområden, FAQ, FFFS-register, jämförelsevy, tre läroböcker om Åbanken samt lagläsaren för LBF och förvaltningslagen |
+| bankrattsportalen | Startsida, sökning, ämnesområden, lexikon, FAQ, FFFS-register, jämförelsevy, tre läroböcker om Åbanken samt lagläsaren för LBF och förvaltningslagen |
 | [tillsynslagen-lasare](https://github.com/IntenZe1337/tillsynslagen-lasare) | Lag (2014:968), historiska lydelser, förarbeten och parallelluppställningar |
 | [crr-rts-lasare](https://github.com/IntenZe1337/crr-rts-lasare) | CRR, CRD, tekniska standarder, EBA:s och ECB:s texter om IRK samt läroboken om IRK |
 | [oup-lasare](https://github.com/IntenZe1337/oup-lasare) | EBA:s riktlinjer om ÖUP och läroboken om ÖUP |
