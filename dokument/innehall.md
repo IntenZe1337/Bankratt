@@ -10,7 +10,7 @@ Den 13 december 2026 fick Bankrätt tre ingångar till samma publicerade innehå
 - Rättskällor är startsidan för både rotadressen och `#rattskallor`. Katalogen visas direkt under sökningen. Användarhjälp och uppgifter om förteckningarnas omfattning finns i FAQ. Rättskällorna ordnas efter källtyp. Varje post visar bara namnet som länk. EU-förordningar anges med rättsaktstyp och nummer, till exempel Delegerad förordning (EU) nr 529/2014, och ordnas efter år och nummer. Skriv ”nr” bara när det ingår i rättsaktens titel. Undantaget är tillsynsförordningen (CRR). En kort beskrivning av ämnet står i `data-topic` och visas i sökträffarna. Nummer finns kvar i sökindexet. Lägg inga ämnes- eller paragrafgenvägar under namnen. Tillsynslagen är gemensam för flera ämnen. Lagar, EU-rättsakter och riktlinjer på startsidan har samma grundtypografi och läsfärger som LBF. Länkar till de 15 texter som delas med IRK använder `portal=bankratt`. IRK har kvar sin egen startsida och sina läsinställningar.
 - [Kompletterande IRK-källor](https://intenze1337.github.io/bankrattsportalen/#irk-kallor) leder till utgivarna. Här skiljs regler och beslut från myndighetsuttalanden, EBA:s frågesvar och regelförslag. Externa länkar ingår inte i jämförelsevyn. [FAQ om IRK](https://intenze1337.github.io/bankrattsportalen/#faq-irk-status) förklarar källornas rättsliga betydelse.
 - Läroböcker samlar fem böcker. IRK (10 avsnitt) och ÖUP (21 avsnitt) förvaltas i sina moduler. De tre böckerna om Åbanken har var sin innehållsförteckning i portalen och en gemensam läsare.
-- Lexikon samlar uppslagssidor. [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer) är den första. Se [Lexikon](#lexikon).
+- Lexikon samlar uppslagssidorna [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer) och [Begrepp](https://intenze1337.github.io/bankrattsportalen/#begrepp). Se [Lexikon](#lexikon).
 - FAQ samlar vanliga frågor i fem kategorier. Frågorna finns i `index.html` och kan läsas utan JavaScript. Varje fråga har ett stabilt id för sökning och direktlänkar, exempelvis [Var hittar jag regeringens överväganden?](https://intenze1337.github.io/bankrattsportalen/#faq-overvaganden). Lagläsaren har också en egen FAQ med källor för den valda lagen.
 
 ÖUP har tre ingångar. [EBA:s riktlinjer om ÖUP](https://intenze1337.github.io/oup-lasare/#eba-gl-2026-06) ligger under Rättskällor, [processens fyra delar](https://intenze1337.github.io/bankrattsportalen/#oup-delar) under Ämnesområden och [Så fungerar ÖUP](https://intenze1337.github.io/bankrattsportalen/#book-oup) under Läroböcker. Text, läsfunktioner och bok publiceras fortfarande från `oup-lasare`. Behåll adresserna för äldre länkar, punkter, citat och jämförelser.
@@ -27,13 +27,25 @@ Sökningen körs lokalt. Ljust läge är förvalt oavsett systemtema. Startsidan
 
 ## Lexikon
 
-Varje uppslagssida är en egen vy i `index.html` med klassen `lexikon`. Menyposten Lexikon leder till Aktörer och är markerad i alla vyer med den klassen. Uppgifterna ligger i en `dl` per grupp, med en `div` per post. Tillkommer fler sidor behövs en växlare överst i vyn.
+Varje uppslagssida är en egen vy i `index.html` med klassen `lexikon`. Menyposten Lexikon leder till Aktörer och är markerad i alla vyer med den klassen. Uppgifterna ligger i en `dl` per grupp, med en `div` per post. Växlaren överst leder mellan sidorna. Lägg till en ny sida i växlaren i samtliga vyer.
 
 [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer) omfattar inte banker eller andra företag under tillsyn. Varje aktör har ett beständigt id, till exempel [`aktor-eba`](https://intenze1337.github.io/bankrattsportalen/#aktor-eba). Ändra inte id:t om aktören byter namn. Äldre namn och sökord står i `data-keywords`. Svenska namn på EU-organ och internationella organ följer EU-rättsakternas svenska text. Saknas ett sådant namn anges det engelska.
 
 Kontroll den 25 december 2026. Svenska myndigheters uppgifter är jämförda med deras instruktioner och med lagen (2022:1568) om Sveriges riksbank, konsumentkreditlagen (2026:1011), lagen (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism, förordningen (2024:1367) om en samordningsfunktion och 17 kap. 1 § LBF. EU-myndigheternas är jämförda med förordningarna (EU) nr 1092/2010, 1093/2010, 1094/2010, 1095/2010, 1024/2013 och 806/2014 samt (EU) 2024/1620. Övriga bygger på aktörernas egna webbplatser.
 
 Uppdatera efter den 1 januari 2027: Myndigheten för redovisning och revision ersätter Revisorsinspektionen enligt förordningen (2026:2215) och tar över Bokföringsnämndens uppgifter. Ta bort upplysningen om övergången och byt länk när den nya webbplatsen finns.
+
+[Begrepp](https://intenze1337.github.io/bankrattsportalen/#begrepp) förklarar termer i elva grupper. Varje begrepp har ett beständigt id, till exempel [`begrepp-lcr`](https://intenze1337.github.io/bankrattsportalen/#begrepp-lcr), och minst en källänk. Förklaringen är en kort omskrivning, inte ett citat. Det ska framgå när innehållet kommer från riktlinjer eller praxis och inte från bindande regler. Engelska namn och förkortningar står i `dt span`, övriga sökord i `data-keywords`, åtskilda med komma. Länka till översikterna och till Aktörer i stället för att upprepa deras innehåll.
+
+Kontroll den 25 december 2026 mot CRR i lydelsen den 26 juni 2026 och CRD i lydelsen den 11 juli 2026. De artiklar som nämns har samma text i CRR per den 1 januari 2027 och i CRD per den 11 januari 2027. Svenska lagar är jämförda med riksdagens text samma dag. Övriga källor är bland annat FFFS 2010:7, 2014:1 och 2018:16, EBA/GL/2026/06, delegerad förordning (EU) 2015/61 och förordningarna (EU) nr 1093/2010 och (EU) 2017/2402.
+
+Se över följande begrepp när reglerna ändras:
+
+- Insättningsgaranti: beloppet bestäms i Riksgäldens föreskrifter RGKFS 2025:2. De bevakas inte.
+- Kapitalgolv: andelen höjs stegvis till 2030 enligt artikel 465 CRR.
+- Tredjelandsfilial: ta bort upplysningen om ikraftträdandet efter den 11 januari 2027.
+- Primärkapital: 1 kap. 2 § lagen (2014:966) hänvisar till artikel 4.1.101 CRR, som avser försäkringsföretag. Förklaringen bygger därför på artikel 25 CRR.
+- Lagen (2007:528) om värdepappersmarknaden, sparbankslagen (1987:619) och författningssamlingsförordningen (1976:725) bevakas inte.
 
 ## Kapitaltäckning
 

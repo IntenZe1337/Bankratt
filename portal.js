@@ -190,6 +190,12 @@
     return [link.firstChild.textContent.trim() + (short ? ' (' + short.textContent + ')' : ''),
       'Aktörer · ' + item.closest('section').querySelector('h2').textContent, '#' + item.id, item.dataset.keywords];
   });
+  // Sista fältet rymmer termens förkortningar, engelska namn och synonymer, åtskilda med komma.
+  const concepts = Array.from(document.querySelectorAll('#begrepp dl > div'), item => {
+    const term = item.querySelector('dt');
+    return [term.firstChild.textContent.trim(), 'Begrepp · ' + item.closest('section').querySelector('h2').textContent,
+      '#' + item.id, [term.querySelector('span')?.textContent, item.dataset.keywords].filter(Boolean).join(', ')];
+  });
   const sources = Array.from(document.querySelectorAll('.source'), a => [
     a.getAttribute('aria-label') || a.textContent, a.dataset.topic || a.dataset.ref, a.href,
     a.dataset.keywords, a.dataset.ref
@@ -359,11 +365,14 @@
     if (article) return byEnd('#crr-' + article[1]);
     if (/^\d+$/.test(q)) return [];
     const exact = links.filter(x => normalize(x[0]) === q);
-    if (exact.length) return exact;
-    return links.filter(([name, sub, , extra='']) => {
+    const terms = concepts.filter(([name, , , names]) => [name, ...names.split(',')].some(x => normalize(x) === q));
+    if (exact.length) return [...exact, ...terms];
+    const others = [...links, ...concepts].filter(item => {
+      const [name, sub, , extra=''] = item;
       const haystack = normalize([name,sub,extra].join(' '));
-      return q.split(' ').every(word => haystack.includes(word));
+      return !terms.includes(item) && q.split(' ').every(word => haystack.includes(word));
     });
+    return [...terms, ...others];
   }
 
   const versions=select('#versions');

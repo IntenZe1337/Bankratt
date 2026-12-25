@@ -4,7 +4,11 @@
 
 ### Tillagt
 
+- 2026-12-25. Lexikon har fått sidan [Begrepp](https://intenze1337.github.io/bankrattsportalen/#begrepp). Den förklarar 112 begrepp i elva grupper, från företagsformer och kapitalbas till resolution och regelverkets delar, med länk till källan bakom varje förklaring. Begreppen går att söka fram på svenskt namn, engelskt namn och förkortning. En växlare överst leder mellan Aktörer och Begrepp.
+- 2026-12-25. Den dagliga källkontrollen omfattar även författningar som Begrepp bygger på: lagarna 1995:1571, 2003:1223, 2015:1016 och 2026:226 samt FFFS 2010:7.
 - 2026-12-25. Menyn har fått posten **Lexikon** med sidan [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer). Den samlar 52 myndigheter, domstolar, EU-organ, internationella organ och branschorganisationer på bankområdet med kort beskrivning och länk till respektive webbplats. Aktörerna går att söka fram på namn och förkortning.
+- 2026-12-25. Paragrafer i andra lagar som har upphävts eller ändrats sedan förarbetet skrevs visas i den lydelse som gällde då, även när de tidigare visades i nuvarande lydelse eller helt utan äldre text. Rutan anger proposition, betänkande eller SFS-tryck och om paragrafen är upphävd. En hänvisning till flera paragrafer omfattar inte paragrafer som infördes senare.
+- 2026-12-25. Rättat: 7 kap. 11 § i 1987 års lag om ekonomiska föreningar visades med fel text i hänvisningar från 2004. Paragrafen handlade då om styrelsens upplysningsplikt. 25 kap. 9 och 10 §§ lagen om värdepappersmarknaden visades i en för gammal lydelse för den 2 augusti 2017.
 - 2026-12-25. Den dagliga källkontrollen omfattar även de författningar som böckerna och översikterna bygger på utan att de har en egen läsare: lagen (2014:966) om kapitalbuffertar, lagen (2014:967), förordningen (2014:993) och FFFS 2014:1, 2018:16 och 2023:13. Larmet anger vilka texter som behöver läsas om.
 - 2026-12-25. FAQ anger fler texter som är AI-genererade eller saknar uppgift om hur de har kommit till, och datum för läroböckerna om IRK och ÖUP.
 - 2026-12-25. Hänvisningen till SOU 1972:15 s. 123 i prop. 2016/17:180 avsnitt 5.2 har fått förhandsvisning. Texten är hämtad från lagen.nu.
@@ -112,6 +116,7 @@
 
 ### Rättat
 
+- 2026-12-25. Källkontrollen av förordningen (2014:993) omfattar även de första paragraferna. Tidigare jämfördes texten först från en hänvisning längre ned.
 - 2026-12-25. Boken om kapitaltäckning anger att Riksbanken fastställer det kontracykliska buffertvärdet sedan den 1 april 2026 (SFS 2026:228). Tidigare stod att FI gör det.
 - 2026-12-25. Översikten Tillstånd anger att alla banker och kreditmarknadsföretag ska lämna uppgifter till FI när ledningen ändras (9 § FFFS 2023:13). Tidigare nämndes bara stora instituts anmälan 30 arbetsdagar i förväg.
 - 2026-12-25. Sökningen visar CRD i lydelsen från den 11 januari 2027 först från och med den dagen.

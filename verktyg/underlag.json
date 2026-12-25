@@ -1,11 +1,28 @@
 {
   "sfs": {
+    "1995:1571": {
+      "name": "Lag om insättningsgaranti",
+      "version": "2026:1061",
+      "sha256": "5031618914efe82be1f8e9b6900bfc86a9da64b3e67998465daed2fb8619f450",
+      "texts": [
+        "Lexikon, Begrepp: insättningsgaranti"
+      ]
+    },
+    "2003:1223": {
+      "name": "Lag om utgivning av säkerställda obligationer",
+      "version": "2026:627",
+      "sha256": "d4b1c801efd62fc5d2c4dd0cc8559b26e97422d44270d6a00867af4276b4cc7a",
+      "texts": [
+        "Lexikon, Begrepp: säkerställd obligation"
+      ]
+    },
     "2014:966": {
       "name": "Lag om kapitalbuffertar",
       "version": "2026:1071",
       "sha256": "6ec5639beccc4898ce5dda32ae7301ae911dcb668ae044882ea4dd5a8a7d8ad8",
       "texts": [
         "Översikten Kapitaltäckning, kapitalbuffertar",
+        "Lexikon, Begrepp: företag, risker och kapitalbuffertar",
         "Boken om kapitaltäckning, buffert och helhet",
         "ÖUP-boken (oup-lasare), utfall och underskridanden"
       ]
@@ -22,14 +39,42 @@
     "2014:993": {
       "name": "Förordning om särskild tillsyn och kapitalbuffertar",
       "version": "2026:1093",
-      "sha256": "b5d740499a6143209f474e0755c7c1eea623bcfb09aa272751052abe572a4d4e",
+      "sha256": "88fd8291047ec6514cca4d0b69837e6cd20adf36c5bb876c93ba6d32837b9ffa",
       "texts": [
         "Boken om kapitaltäckning, golv",
         "ÖUP-boken (oup-lasare), processens fyra delar"
       ]
+    },
+    "2015:1016": {
+      "name": "Lag om resolution",
+      "version": "2026:1073",
+      "sha256": "9f4652203c163fb2adecfe3d7103599cd6a0c1e1b1d08911c14c4049892d84d0",
+      "texts": [
+        "Lexikon, Begrepp: återhämtning och resolution"
+      ]
+    },
+    "2026:226": {
+      "name": "Lag om begränsning av bostadskrediter",
+      "version": "2026:1028",
+      "sha256": "fb5c9a0c7b938ad0b88f69a10ff8f97976dc9891d46afe8f9b957489394c8c5a",
+      "texts": [
+        "Lexikon, Begrepp: belåningsgrad, bolånetak och amorteringskrav"
+      ]
     }
   },
   "fffs": {
+    "2010:7": {
+      "name": "Finansinspektionens föreskrifter om hantering och offentliggörande av likviditetsrisker för kreditinstitut och värdepappersbolag",
+      "amendments": [
+        "2014:21",
+        "2021:16",
+        "2023:3",
+        "2026:13"
+      ],
+      "texts": [
+        "Lexikon, Begrepp: likviditetsrisk"
+      ]
+    },
     "2014:1": {
       "name": "Finansinspektionens föreskrifter och allmänna råd om styrning, riskhantering och kontroll i kreditinstitut",
       "amendments": [
@@ -41,7 +86,8 @@
         "2026:15"
       ],
       "texts": [
-        "Boken om styrning, alla kapitel"
+        "Boken om styrning, alla kapitel",
+        "Lexikon, Begrepp: uppdragsavtal, riskaptit, riskkultur och kontrollfunktion"
       ]
     },
     "2018:16": {
@@ -51,7 +97,8 @@
         "2026:34"
       ],
       "texts": [
-        "Boken om styrning, alla kapitel"
+        "Boken om styrning, alla kapitel",
+        "Lexikon, Begrepp: riskaptit och kreditrisk"
       ]
     },
     "2023:13": {
