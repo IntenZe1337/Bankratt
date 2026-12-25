@@ -291,7 +291,7 @@ window.bankBooks.kapital = [
     example: 'Anta ett kombinerat buffertkrav på 3,5 procent, alltså 3,5 miljarder vid TREA 100. Det är ett räkneantagande för Åbanken. Av kapitalet återstår 12 − 10 = 2 till bufferten. Underskottet är 1,5. De två miljarderna behövs alltså redan för bufferten.',
     takeaway: 'Dra först bort kapitalet som pelare 1 och 2 kräver. Pröva sedan om kvarvarande CET1 räcker till bufferten.',
     sources: [
-      ['2–3, 6 och 8 kap. lagen (2014:966) om kapitalbuffertar', 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2014966-om-kapitalbuffertar_sfs-2014-966/'],
+      ['2–3, 6 och 8 kap. lagen (2014:966) om kapitalbuffertar', 'buffertlagen:2:1'],
       ['2 kap. 3 § tillsynslagen · Vid buffertunderskott', 'tl:2:3'],
       ['CRD art. 141 · Utdelningsrestriktioner', 'crd:141'],
       ['CRR art. 92.1 · Kapitalkvalitet i pelare 1', 'crr:92']
@@ -404,7 +404,7 @@ window.bankBooks.kapital = [
       ['CRR art. 92 · Parallella minimikrav', 'crr:92'],
       ['CRR art. 429 · Exponeringsmåttet', 'crr:429'],
       ['2 kap. 1–1 d §§ tillsynslagen · Krav och vägledning', 'tl:2:1'],
-      ['2 och 8 kap. lagen (2014:966) om kapitalbuffertar', 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2014966-om-kapitalbuffertar_sfs-2014-966/'],
+      ['2 och 8 kap. lagen (2014:966) om kapitalbuffertar', 'buffertlagen:2:1'],
       ['FI · Faktiskt kärnprimärkapitalutrymme', 'https://www.fi.se/sv/regler/hitta-regler/bank/kapitalkrav/']
     ],
     recall: [

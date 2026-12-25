@@ -11,7 +11,7 @@ Portal för juridiskt arbete och lärande inom svensk och europeisk bankrätt: [
 
 | Kodförråd | Innehåll |
 |---|---|
-| bankrattsportalen | Startsida, sökning, ämnesområden, lexikon, FAQ, FFFS-register, jämförelsevy, tre läroböcker om Åbanken samt lagläsaren för LBF och förvaltningslagen |
+| bankrattsportalen | Startsida, sökning, ämnesområden, lexikon, FAQ, FFFS-register, jämförelsevy, tre läroböcker om Åbanken samt lagläsaren för LBF, buffertlagen och förvaltningslagen |
 | [tillsynslagen-lasare](https://github.com/IntenZe1337/tillsynslagen-lasare) | Lag (2014:968), historiska lydelser, förarbeten och parallelluppställningar |
 | [crr-rts-lasare](https://github.com/IntenZe1337/crr-rts-lasare) | CRR, CRD, tekniska standarder, EBA:s och ECB:s texter om IRK samt läroboken om IRK |
 | [oup-lasare](https://github.com/IntenZe1337/oup-lasare) | EBA:s riktlinjer om ÖUP och läroboken om ÖUP |
@@ -24,7 +24,7 @@ Portalen är statisk: HTML, CSS och JavaScript utan ramverk och byggsteg. Nya sv
 |---|---|
 | [Tester, publicering och källbevakning](dokument/drift.md) | slå ihop och publicera en ändring eller utreda ett larm |
 | [Innehåll och navigering](dokument/innehall.md) | ändra startsidan, en ämnesöversikt eller FAQ, eller se när en översikt senast kontrollerades |
-| [Lagläsaren](dokument/lagar.md) | uppdatera LBF eller förvaltningslagen eller lägga till en lag |
+| [Lagläsaren](dokument/lagar.md) | uppdatera LBF, buffertlagen eller förvaltningslagen eller lägga till en lag |
 | [Föreskrifter och förvaltningslagen](dokument/foreskrifter.md) | uppdatera FFFS-registret eller förvaltningslagens arkiv |
 | [Sökning och sökindex](dokument/sokindex.md) | prova uppslag, bygga om indexet eller åtgärda ett fel i testet |
 | [Läroböcker](dokument/larobocker.md) | ändra de tre böckerna om Åbanken |

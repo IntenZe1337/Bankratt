@@ -61,9 +61,9 @@ class LawText(unittest.TestCase):
         return bevaka.compare_text(text, self.data, day)
 
     def test_unchanged(self):
-        for slug in ("lbf", "fl"):
+        for slug in ("lbf", "buffertlagen", "fl"):
             data = load(slug)
-            self.assertIsNone(bevaka.compare_text(source(data), data, "2026-12-23"))
+            self.assertIsNone(bevaka.compare_text(source(data), data, "2026-12-25"))
 
     def test_known_change_may_be_consolidated_on_the_day_or_later(self):
         for day in ("2027-01-01", "2027-01-11", "2030-01-10"):
@@ -124,11 +124,11 @@ class PortalLinks(unittest.TestCase):
         found = 0
         for path in [ROOT / "index.html", *ROOT.glob("*.js")]:
             code = path.read_text(encoding="utf-8")
-            links = re.findall(r"lagar\.html#(lbf|fl)/(K?\w*P\d+[a-z]?)(?![\w@])", code)
+            links = re.findall(r"lagar\.html#(lbf|buffertlagen|fl)/(K?\w*P\d+[a-z]?)(?![\w@])", code)
             links += [
                 (slug, (f"K{chapter}" if chapter else "") + "P" + number)
                 for slug, chapter, number in re.findall(
-                    r"'(lbf|fl):(?:(\d+[a-z]?):)?(\d+[a-z]?)'", code
+                    r"'(lbf|buffertlagen|fl):(?:(\d+[a-z]?):)?(\d+[a-z]?)'", code
                 )
             ]
             for slug, key in links:
@@ -269,6 +269,26 @@ class LawSources(unittest.TestCase):
         result = self.check(lambda text: text.replace(old, new))
         self.assertIn("12 kap. 8 d §", result["riksdagen"][0])
         self.assertNotIsInstance(result["riksdagen"], bevaka.Unread)
+
+    def test_register_from_reserve_source(self):
+        """Posterna skrivs olika. Nummer och ikraftträdande ska ändå stämma."""
+        path = ROOT / "verktyg/buffertlagen.lag.json"
+        cfg = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(cfg["reserv"], "lagen.nu")
+        known = load("buffertlagen")["records"]
+
+        def check(records):
+            with (
+                patch.object(bevaka, "register", lambda *_: records),
+                patch.object(bevaka, "page", lambda *_: None),
+            ):
+                return bevaka.amendments(cfg, "2026-12-25", None)
+
+        titled = {act: dict(post, title="Lag") for act, post in known.items()}
+        self.assertEqual(check(titled), [])
+        self.assertIn("2027:5", check(titled | {"2027:5": {"start": ""}})[0])
+        late = titled | {"2026:1071": dict(titled["2026:1071"], start="2027-01-01")}
+        self.assertIn("Ändrade registerposter: SFS 2026:1071", check(late)[0])
 
     def test_government_stays_unchecked(self):
         for name in ("Regeringskansliet", "ändringsregistret"):

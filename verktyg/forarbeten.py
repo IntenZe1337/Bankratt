@@ -668,7 +668,7 @@ def main():
                 if kind == "kommentar":
                     spans = [(x[0], x[0] + len(x[1])) for x in hits]
                     hits += [x for x in lone(build, flat) if not any(a < x[0] + len(x[1]) and x[0] < b for a, b in spans)]
-                fixed = list(h.singles(build, flat, own.sfs))
+                fixed = list(h.singles(build, flat, own))
                 if prop:
                     # Avsnitt som läsaren själv öppnar i kommentaren behöver ingen länk till.
                     opened = {a for a, _, _ in reasons["refs"].get(where, [0, []])[1]}

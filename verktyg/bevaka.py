@@ -151,7 +151,15 @@ def government(cfg, day, fetch):
 
 def amendments(cfg, day, fetch):
     records = register(page(f"{RK}sfsr?bet={cfg['sfs']}", fetch), cfg["sfs"])
-    return compare_register(records, portal(cfg)["records"])
+    known = portal(cfg)["records"]
+    if cfg.get("reserv"):
+        # Registret är hämtat via reservkällan, som skriver posterna på annat sätt.
+        # Ändringarnas nummer och ikraftträdande ska ändå stämma.
+        records, known = (
+            {act: record["start"] for act, record in posts.items()}
+            for posts in (records, known)
+        )
+    return compare_register(records, known)
 
 
 # Varje källa prövas för sig. Svarar en inte redovisas de andra ändå.

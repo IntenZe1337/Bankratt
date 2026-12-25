@@ -12,9 +12,10 @@ from datetime import date
 import requests
 from bs4 import BeautifulSoup
 
+import lagennu
 from lydelser import group, merge, verify
 
-__version__ = "2026.12.23"
+__version__ = "2026.12.25"
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "lagar"
@@ -240,6 +241,14 @@ def levels(row):
     return [p for p in parts if parts.count(p) == 1]
 
 
+def registered():
+    """Registret som läsaren använder i dag."""
+    code = (OUT / "register.js").read_text("utf8")
+    return json.loads(
+        code.removeprefix("window.bankrattLagar = ").removesuffix(";\n")
+    )
+
+
 def saved(slug):
     """Senaste importen, eller None för en ny lag."""
     path = OUT / (slug + ".js")
@@ -247,14 +256,10 @@ def saved(slug):
         return None
     prefix = f"window.bankrattData.{slug} = "
     data = json.loads(path.read_text("utf8").removeprefix(prefix).removesuffix(";\n"))
-    register = (OUT / "register.js").read_text("utf8")
-    laws = json.loads(
-        register.removeprefix("window.bankrattLagar = ").removesuffix(";\n")
-    )
     for row in data["rows"]:
         # Definitionerna räknas fram på nytt i build.
         row.pop("terms", None)
-    return dict(data, dates=laws[slug]["dates"])
+    return dict(data, dates=registered()[slug]["dates"])
 
 
 def editions(cfg, chapters, rows, records, stored, day):
@@ -291,16 +296,23 @@ def build(cfg, cache, stored=None, day=None):
     rk = "https://rkrattsbaser.gov.se/"
     full, index = rk + "sfst?bet=" + sfs, rk + "sfsr?bet=" + sfs
     rd = source(data, cache, "data.html")
-    govt = source(full, cache, "rk2.html")
-    reg = source(index, cache, "rk.html")
-    site = source(cfg["url"], cache, "rd.html")
+    if cfg.get("reserv"):
+        # Regeringskansliets databas svarar inte. Riksdagens ankare är desamma
+        # i öppna data som på webbplatsen.
+        require(cfg["reserv"] == "lagen.nu", "Okänd reservkälla")
+        doc = lagennu.load(sfs, cache)
+        official, records = lagennu.fulltext(doc), lagennu.register(doc, sfs)
+        site, pages = rd, (rd,)
+    else:
+        govt = source(full, cache, "rk2.html")
+        records = register(source(index, cache, "rk.html"), sfs)
+        site = source(cfg["url"], cache, "rd.html")
+        official, pages = govt.select_one(".body-text").text, (rd, govt, site)
     version = "t.o.m. SFS " + cfg["version"]
-    for doc in (rd, govt, site):
+    for doc in pages:
         require(version in compact(doc.text), "Kontrollera ny SFS-version")
-    records = register(reg, sfs)
     require(list(records)[-1] == cfg["version"], "Kontrollera ändringsregistret")
     body = rd.select_one(".sfstoc").find_next_sibling("div")
-    official = govt.select_one(".body-text").text
     # Samma fras kan avse ett helt intervall i en lag utan kapitel.
     references = dict(cfg.get("references", {}))
     for key, ranges in cfg.get("referenceRanges", {}).items():
@@ -375,6 +387,9 @@ def build(cfg, cache, stored=None, day=None):
         related=cfg.get("related", {}),
         checksum=checksum,
     )
+    if cfg.get("reserv"):
+        # Visas under Källor och FAQ så att läsaren ser varifrån texten kommer.
+        payload["reserve"] = cfg["reserv"]
     code = (
         "window.bankrattData."
         + slug
@@ -474,6 +489,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser()
     cli.add_argument("--cache", type=Path, help="Rotkatalog med källfiler per lag")
     cli.add_argument("--check", action="store_true", help="Kontrollera utan att skriva")
+    cli.add_argument("--lag", help="Bara lagen med denna nyckel, till exempel fl")
     args = cli.parse_args()
     today = date.today().isoformat()
     catalog, files = {}, {}
@@ -483,6 +499,9 @@ if __name__ == "__main__":
         config = json.loads(path.read_text(encoding="utf-8"))
         slug = config["slug"]
         require(re.fullmatch("[a-z][a-z0-9]*", slug) and slug not in catalog, slug)
+        if args.lag and slug != args.lag:
+            catalog[slug] = registered()[slug]
+            continue
         catalog[slug], files[slug + ".js"] = build(
             config,
             args.cache / slug if args.cache else None,
@@ -495,7 +514,7 @@ if __name__ == "__main__":
         + json.dumps(catalog, ensure_ascii=False, indent=1)
         + ";\n"
     )
-    require(catalog, "Inga konfigurationer hittades")
+    require(len(files) > 1, "Ingen konfiguration hittades")
     if args.check:
         for filename, code in files.items():
             require(
