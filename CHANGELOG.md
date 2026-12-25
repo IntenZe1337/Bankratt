@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- 2026-12-25. Ytterligare omkring 180 äldre lydelser visas i förhandsvisningen av hänvisningar i förarbetena. Rutan anger proposition och sida, eller lagen.nu när lydelsen inte har kunnat jämföras med en proposition. För en paragraf som infördes senare anges det.
 - 2026-12-24. Äldre lydelser av paragrafer i bland annat aktiebolagslagen, lagen om värdepappersmarknaden och 1987 års lag om ekonomiska föreningar visas i förhandsvisningen av hänvisningar i förarbetena. Texten är hämtad ur spalten Nuvarande lydelse i propositionerna. Rutan anger propositionen och länkar till sidan.
 - 2026-12-24. Omkring 930 hänvisningar till i LBF och förvaltningslagen har fått förhandsvisning: stycken och punkter ("första stycket 2", "punkt 5"), sidor i äldre propositioner, avsnitt, skäl och EU-beslut. Ett stycke i den egna paragrafen visas i den lydelse som texten handlar om. Propositionernas sidor visas ordagrant ur riksdagens original. I kommentarerna till fusionsreglerna hänvisar prop. 2021/22:286 till prop. 1997/98:186, som inte har de sidorna. Rutan visar prop. 1997/98:166 med en upplysning om det.
 - 2026-12-24. Testet `tester/olankade.py` söker igenom lagtext, SFS-utdrag och förarbeten efter hänvisningar utan länk.
@@ -103,6 +104,7 @@
 
 ### Rättat
 
+- 2026-12-25. Den äldre lydelsen av 23 kap. 46 § och 29 kap. 2 § aktiebolagslagen i förhandsvisningen är rättad. Texten kom från propositioner som återger paragraferna ofullständigt eller med skrivfel.
 - 2026-12-23. Lagläsaren visar rätt rubrik för varje lydelse och bara en paragraf när ett upphävt nummer har återanvänts.
 
 - 2026-12-23. `foreskrifter.py --check` anger vilka poster som avviker och larmar inte när en känd föreskrift träder i kraft.
