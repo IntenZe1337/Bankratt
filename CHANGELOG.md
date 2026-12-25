@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- 2026-12-25. Menyn har fått posten **Lexikon** med sidan [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer). Den samlar 52 myndigheter, domstolar, EU-organ, internationella organ och branschorganisationer på bankområdet med kort beskrivning och länk till respektive webbplats. Aktörerna går att söka fram på namn och förkortning.
 - 2026-12-25. Den dagliga källkontrollen omfattar även de författningar som böckerna och översikterna bygger på utan att de har en egen läsare: lagen (2014:966) om kapitalbuffertar, lagen (2014:967), förordningen (2014:993) och FFFS 2014:1, 2018:16 och 2023:13. Larmet anger vilka texter som behöver läsas om.
 - 2026-12-25. FAQ anger fler texter som är AI-genererade eller saknar uppgift om hur de har kommit till, och datum för läroböckerna om IRK och ÖUP.
 - 2026-12-25. Hänvisningen till SOU 1972:15 s. 123 i prop. 2016/17:180 avsnitt 5.2 har fått förhandsvisning. Texten är hämtad från lagen.nu.
@@ -68,6 +69,8 @@
 ### Ändrat
 
 - 2027-01-11. Texten om utländska banker under Tillstånd beskriver de nya reglerna om tredjelandsfilialer som gällande. Den tar även upp de löpande kraven i 5 b kap. tillsynslagen.
+
+- 2026-12-25. FAQ anger vilka rättskällor som byter lydelse automatiskt. CRD gör det från den 11 januari 2027.
 
 - 2026-12-24. EU-förordningarna under Rättskällor anges med rättsaktstyp och nummer, till exempel Delegerad förordning (EU) 2022/439, och är ordnade efter år. Tillsynsförordningen (CRR) behåller sitt namn. Sökningen visar vad varje förordning handlar om och hittar även hela beteckningen.
 
