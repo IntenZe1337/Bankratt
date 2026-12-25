@@ -1,11 +1,9 @@
 {
- "om": "Äldre lydelser. prop anger den proposition som återger lydelsen: i spalten Nuvarande lydelse eller som förslag som riksdagen antog. Texten är hämtad ur propositionen eller ur lagen.nu och jämförd med propositionen. Saknas prop är texten hämtad från lagen.nu utan sådan jämförelse. sfs är den senaste ändringen, annars författningen själv. days är de dagar då lydelsen är belagd. nya anger den ändring som införde en paragraf som inte fanns tidigare. ikraft anger ikraftträdandet enligt ändringsregistret på lagen.nu när riksdagens text saknar det.",
+ "om": "Äldre lydelser. prop anger den proposition, eller det betänkande, som återger lydelsen: i spalten Nuvarande lydelse eller som förslag som riksdagen antog. Texten är hämtad ur propositionen eller ur lagen.nu och jämförd med propositionen. Saknas prop är texten hämtad från lagen.nu utan sådan jämförelse. sfs är den senaste ändringen, annars författningen själv. days är de dagar då lydelsen är belagd. nya anger den ändring som införde en paragraf som inte fanns tidigare. ikraft anger ikraftträdandet enligt ändringsregistret på lagen.nu när riksdagens text saknar det; anges även paragrafen gäller datumet bara den.",
  "nya": {
-  "1987:667": {
-   "K7P11": "2016:108"
-  },
   "2004:297": {
-   "K6P2b": "2016:893"
+   "K6P2b": "2016:893",
+   "K6P2c": "2024:1284"
   },
   "2004:575": {
    "P11a": "2008:8"
@@ -25,7 +23,8 @@
    "K23P45c": "2022:1647",
    "K23P45d": "2022:1647",
    "K23P45e": "2022:1647",
-   "K23P48a": "2022:1647"
+   "K23P48a": "2022:1647",
+   "K23P21a": "2008:12"
   },
   "2006:595": {
    "P16a": "2008:10"
@@ -382,6 +381,9 @@
    ],
    "2020:613": [
     "2020-09-03"
+   ],
+   "2005:812": [
+    "2006-01-01"
    ]
   },
   "2006:1371": {
@@ -478,6 +480,9 @@
    "2026:1073": [
     "2026-07-01",
     "2027-01-11"
+   ],
+   "2026:1073 K2P1": [
+    "2026-07-01"
    ]
   },
   "2017:630": {
@@ -521,6 +526,11 @@
    ],
    "2025:1578": [
     "2026-01-01"
+   ]
+  },
+  "2004:297": {
+   "2004:444": [
+    "2004-07-01"
    ]
   }
  },
@@ -566,8 +576,8 @@
      "2018-07-01"
     ],
     "sfs": "1982:939",
-    "prop": "",
-    "url": "https://lagen.nu/1949:105/konsolidering/2002:1049",
+    "prop": "1981/82:37",
+    "url": "https://data.riksdagen.se/dokument/G50337.pdf#page=2",
     "text": "Begäran att få taga del av allmän handling göres hos myndighet som förvarar handlingen.\nBegäran prövas av myndighet som angives i första stycket. Om särskilda skäl föranleda det, får dock i bestämmelse som avses i 2 § andra stycket föreskrivas att prövningen vid tillämpningen av bestämmelsen skall ankomma på annan myndighet. I fråga om handling som är av synnerlig betydelse för rikets säkerhet kan även genom förordning föreskrivas att endast viss myndighet får pröva frågan om utlämnande. I de nu nämnda fallen skall begäran om utlämnande genast hänskjutas till behörig myndighet.\nMyndighet får inte på grund av att någon begär att få taga del av allmän handling efterforska vem han är eller vilket syfte han har med sin begäran i större utsträckning än som behövs för att myndigheten skall kunna pröva om hinder föreligger mot att handlingen lämnas ut."
    }
   ]
@@ -713,8 +723,8 @@
      "2018-07-01"
     ],
     "sfs": "2016:1138",
-    "prop": "",
-    "url": "https://lagen.nu/1971:289/konsolidering/2018:415",
+    "prop": "2016/17:27",
+    "url": "https://data.riksdagen.se/dokument/H40327.pdf#page=5",
     "text": "Om det i lag eller annan författning föreskrivs att talan ska väckas vid eller beslut överklagas till allmän förvaltningsdomstol, ska det göras vid en förvaltningsrätt.\nEtt beslut ska överklagas till den förvaltningsrätt inom vars domkrets ärendet först prövats, om det inte för ett visst slag av mål föreskrivs annat i lag eller förordning.\nFörekommer det vid mer än en förvaltningsrätt flera mål som har nära samband med varandra, får målen handläggas vid en av förvaltningsrätterna om det kan göras utan avsevärd olägenhet för någon part.\nEn förvaltningsrätt får, om det finns särskilda skäl och det kan göras utan avsevärd olägenhet för någon part, lämna över ett mål till en annan förvaltningsrätt som handlägger sådana mål.\nEn förvaltningsrätt som är migrationsdomstol får också, om det behövs av hänsyn till domstolens handläggningstider och det kan göras utan avsevärd olägenhet för någon part, lämna över ett eller flera av domstolens mål till en annan domstol som handlägger sådana mål.\nRegeringen kan med stöd av 8 kap. 7 § regeringsformen meddela närmare föreskrifter om överlämnande av mål mellan förvaltningsrätter."
    }
   ]
@@ -805,9 +815,9 @@
      "2004-07-01"
     ],
     "sfs": "1991:848",
-    "prop": "",
-    "url": "https://lagen.nu/1981:774/konsolidering/2004:479",
-    "text": "Verkställighet får under de förutsättningar som anges i detta kapitel äga rum på grund av följande exekutionstitlar:\n1. domstols dom, utslag eller beslut,\n2. förlikning som är stadfäst av domstol,\n3. godkänt strafföreläggande eller godkänt föreläggande av ordningsbot,\n4. skiljedom,\n5. förbindelse angående underhållsbidrag,\n6. förvaltningsmyndighets beslut som enligt särskild föreskrift får verkställas,\n7. handling som enligt särskild föreskrift får läggas till grund för verkställighet.\n8. kronofogdemyndighets utslag eller beslut i mål om betalningsföreläggande eller handräckning.\nVad som i balken sägs om dom gäller, om ej annat föreskrivs, i tillämpliga delar även domstols utslag eller beslut samt kronofogdemyndighets utslag eller beslut i mål om betalningsföreläggande eller handräckning."
+    "prop": "1990/91:126",
+    "url": "https://data.riksdagen.se/dokument/GE03126.pdf#page=5",
+    "text": "Verkställighet får under de förutsättningar som anges i detta kapitel äga rum på grund av följande exekutionstitlar:\n1. domstols dom, utslag eller beslut,\n2. förlikning som är stadfäst av domstol,\n3. godkänt strafföreläggande eller godkänt föreläggande av ordningsbot,\n4. skiljedom,\n5. förbindelse angående underhållsbidrag,\n6. förvaltningsmyndighets beslut som enligt särskild föreskrift får verkställas,\n7. handling som enligt särskild föreskrift får läggas till grund för verkställighet,\n8. kronofogdemyndighets utslag eller beslut i mål om betalningsföreläggande eller handräckning.\nVad som i balken sägs om dom gäller, om ej annat föreskrivs, i tillämpliga delar även domstols utslag eller beslut samt kronofogdemyndighets utslag eller beslut i mål om betalningsföreläggande eller handräckning."
    },
    {
     "days": [
@@ -1011,6 +1021,28 @@
     "text": "Om Bolagsverket finner att det inte finns något hinder mot en ansökan enligt 11 §, ska verket kalla de överlåtande föreningarnas borgenärer. Verket ska dock inte kalla borgenärer, vilkas anspråk avser en fordran på lön, pension eller annan ersättning som omfattas av lönegaranti enligt lönegarantilagen (1992:497)\nKallelsen ska innehålla ett föreläggande för den som vill motsätta sig ansökan att senast viss dag skriftligen anmäla detta. Föreläggandet ska innehålla en upplysning om att han eller hon annars anses ha medgett ansökan.\nBolagsverket ska skyndsamt kungöra kallelsen i Post- och Inrikes Tidningar. Verket ska vidare skicka en särskild underrättelse om kallelsen till Skatteverket."
    }
   ],
+  "K12P27": [
+   {
+    "days": [
+     "2008-02-15"
+    ],
+    "sfs": "2008:3",
+    "prop": "2007/08:15",
+    "url": "https://data.riksdagen.se/dokument/GV0315.pdf#page=19",
+    "text": "En revisor som avses i 26 § ska vara en auktoriserad eller godkänd revisor eller ett registrerat revisionsbolag. Om inte annat framgår av stadgarna, ska revisorn utses av föreningsstämman i respektive förening. Är någon särskild revisor inte utsedd, ska granskningen i stället utföras av föreningens revisorer, om de har de kvalifikationer som anges i första meningen.\nFör en revisor som har utsetts att utföra granskning enligt 26 § gäller bestämmelserna i 8 kap. 15 § och 16 § andra och tredje styckena."
+   }
+  ],
+  "K12P28": [
+   {
+    "days": [
+     "2008-02-15"
+    ],
+    "sfs": "2008:3",
+    "prop": "2007/08:15",
+    "url": "https://data.riksdagen.se/dokument/GV0315.pdf#page=20",
+    "text": "Styrelsen, den verkställande direktören och revisorn i en förening som ska delta i den gränsöverskridande fusionen ska ge varje revisor som utför granskning enligt 26 § tillfälle att verkställa granskningen i den omfattning som denne anser vara nödvändig. De ska också lämna de upplysningar och den hjälp som begärs. Samma skyldighet har en revisor som utför granskning enligt 26 § mot övriga sådana revisorer."
+   }
+  ],
   "K12P29": [
    {
     "days": [
@@ -1031,6 +1063,17 @@
     "prop": "2015/16:4",
     "url": "https://data.riksdagen.se/dokument/H3034.pdf#page=55",
     "text": "Den som Bolagsverket utser att utföra granskning enligt 29 § första stycket 2 ska vara en auktoriserad eller godkänd revisor eller ett registrerat revisionsbolag. I fråga om granskningen och innehållet i den rapport som upprättas gäller i tillämpliga delar bestämmelserna i 26 § och 27 § andra stycket."
+   }
+  ],
+  "K12P32": [
+   {
+    "days": [
+     "2008-02-15"
+    ],
+    "sfs": "2008:3",
+    "prop": "2007/08:15",
+    "url": "https://data.riksdagen.se/dokument/GV0315.pdf#page=21",
+    "text": "Vid en gränsöverskridande fusion ska, om minst fem procent av de röstberättigade i den övertagande föreningen begär det, fusionsplanen underställas även föreningsstämman i den föreningen. En sådan begäran ska göras inom två veckor från det att uppgift om att fusionsplanen har registrerats har kungjorts enligt 15 kap. 2 §. Stämman får hållas tidigast två veckor efter det att uppgift om fusionsplanens registrering har kungjorts."
    }
   ],
   "K12P33": [
@@ -1067,15 +1110,26 @@
     "text": "Vid en fusion enligt 41 eller 42 § ska de bestämmelser som anges i 22 § tillämpas, dock med följande avvikelser.\n1. Fusionsplanen behöver inte innehålla sådana uppgifter som avses i 24 § första stycket 2, 3 och 5.\n2. Bestämmelserna om revisorsgranskning i 26-30 §§ och om föreningsstämmans prövning av fusionsplanen i 7 § ska inte tillämpas.\n3. I fråga om arten av fusionens rättsverkningar gäller vad som sägs i 21 § fjärde stycket 1 och 2 i stället för vad som sägs i 18 § första stycket 1-4.\nVad som sägs om överlåtande förening i detta kapitel ska vid tillämpningen på en fusion enligt 41 eller 42 § gälla bolaget."
    }
   ],
+  "K12P6": [
+   {
+    "days": [
+     "2004-07-01"
+    ],
+    "sfs": "1997:367",
+    "prop": "2005/06:200",
+    "url": "https://data.riksdagen.se/dokument/GT03200.pdf#page=57",
+    "text": "Senast två månader efter det att avtalet om fusion har registrerats skall såväl överlåtande som övertagande föreningar ansöka om tillstånd att verkställa avtalet. Ansökan skall göras hos rätten i den ort där den överlåtande eller, vid fusion enligt 3 §, den övertagande föreningens styrelse har sitt säte. Vid ansökningshandlingen skall fogas bevis att fusionsavtalet har registrerats och en förteckning över den eller de överlåtande föreningarnas kända borgenärer med angivande av deras postadresser.\nRätten skall kalla den eller de överlåtande föreningarnas borgenärer, såväl kända som okända, med föreläggande för den som vill bestrida ansökningen att senast viss dag skriftligen hos rätten anmäla detta vid påföljd att han annars anses ha medgett ansökningen. Kallelsen skall skyndsamt kungöras genom rättens försorg i Post- och Inrikes Tidningar. Kronofogdemyndigheten i regionen och alla kända borgenärer skall underrättas särskilt genom rättens försorg.\nTillstånd skall meddelas, om ansökningen inte bestrids eller om de borgenärer som bestrider den får full betalning eller betryggande säkerhet för sina fordringar. Om den rätt som tillkommer innehavare av pensionsfordran finns bestämmelser i 23 § andra stycket lagen (1967:531) om tryggande av pensionsutfästelse m. m.\nEn borgenär som samtidigt är gäldenär i samma rättsförhållande skall inte tas upp i förteckningen över föreningens kända borgenärer. Han skall inte heller kallas av rätten och har inte rätt till betalning eller säkerhet enligt tredje stycket."
+   }
+  ],
   "K12P7": [
    {
     "days": [
      "2004-07-01"
     ],
     "sfs": "1987:667",
-    "prop": "",
-    "url": "https://lagen.nu/1987:667/konsolidering/2004:305",
-    "text": "Rätten skall underrätta överlåtande förenings registreringsmyndighet om ansökan om tillstånd att verkställa fusionsavtalet och om lagakraftvunnet beslut som har meddelats med anledning av ansökningen.\nNär ett lagakraftvunnet beslut om tillstånd att verkställa fusionsavtalet har registrerats, anses fusionen genomförd och överlåtande förening upplöst. Överlåtande förenings medlemmar blir då medlemmar i den övertagande föreningen, om inte uppsägning har skett enligt 4 § andra stycket. Samtidigt övergår överlåtande förenings tillgångar och skulder med undantag av skadeståndsanspråk enligt 13 kap. 1--3 §§ till den övertagande föreningen.\nRegistreringsmyndigheten skall förklara att frågan om fusion har fallit, om ansökan om rättens tillstånd inte har gjorts inom föreskriven tid eller om rätten genom lagakraftvunnet beslut har avslagit ansökningen.\nÄven om en förening anses upplöst enligt andra stycket, kan en tiondel av samtliga röstberättigade hos styrelsen påkalla föreningsstämma för att behandla frågan huruvida talan skall väckas enligt 13 kap. 5 §. Därvid tillämpas 7 kap. 7 § andra meningen. Om stämman beslutar att väcka talan, skall den samtidigt förordna att föreningen skall träda i likvidation. Beträffande genomförandet av likvidationen tillämpas 11 kap. Likvidatorerna behöver dock inte söka kallelse på okända borgenärer."
+    "prop": "1986/87:7",
+    "url": "https://data.riksdagen.se/dokument/GA037.pdf#page=32",
+    "text": "Rätten skall underrätta överlåtande förenings registreringsmyndighet om ansökan om tillstånd att verkställa fusionsavtalet och om lagakraftvunnet beslut som har meddelats med anledning av ansökningen.\nNär ett lagakraftvunnet beslut om tillstånd att verkställa fusionsavtalet har registrerats, anses fusionen genomförd och överlåtande förening upplöst. Överlåtande förenings medlemmar blir då medlemmar i den övertagande föreningen, om inte uppsägning har skett enligt 4 § andra stycket. Samtidigt övergår överlåtande förenings tillgångar och skulder med undantag av skadeståndsanspråk enligt 13 kap. 1–3 §§ till den övertagande föreningen.\nRegistreringsmyndigheten skall förklara att frågan om fusion har fallit, om ansökan om rättens tillstånd inte har gjorts inom föreskriven tid eller om rätten genom lagakraftvunnet beslut har avslagit ansökningen.\nÄven om en förening anses upplöst enligt andra stycket, kan en tiondel av samtliga röstberättigade hos styrelsen påkalla föreningsstämma för att behandla frågan huruvida talan skall väckas enligt 13 kap. 5 §. Därvid tillämpas 7 kap. 7 § andra meningen. Om stämman beslutar att väcka talan, skall den samtidigt förordna att föreningen skall träda i likvidation. Beträffande genomförandet av likvidationen tillämpas 11 kap. Likvidatorerna behöver dock inte söka kallelse på okända borgenärer."
    }
   ],
   "K12P8": [
@@ -1152,6 +1206,17 @@
     "prop": "2015/16:162",
     "url": "https://data.riksdagen.se/dokument/H303162.pdf#page=39",
     "text": "Revisionsutskottet ska, utan att det påverkar styrelsens ansvar och uppgifter i övrigt,\n1. övervaka föreningens finansiella rapportering samt lämna rekommendationer och förslag för att säkerställa rapporteringens tillförlitlighet,\n2. med avseende på den finansiella rapporteringen övervaka effektiviteten i föreningens interna kontroll, internrevision och riskhantering,\n3. hålla sig informerat om revisionen av årsredovisningen och koncernredovisningen samt om slutsatserna av Revisorsnämndens kvalitetskontroll,\n4. informera styrelsen om resultatet av revisionen och om på vilket sätt revisionen bidrog till den finansiella rapporteringens tillförlitlighet samt om vilken funktion utskottet har haft,\n5. granska och övervaka revisorns opartiskhet och självständighet och då särskilt uppmärksamma om revisorn tillhandahåller föreningen andra tjänster än revision, och\n6. biträda vid upprättandet av förslag till föreningsstämmans beslut om revisorsval.\nOm föreningen har en valberedning som medlemmarna har ett betydande inflytande i, får föreningen ge valberedningen i uppgift att i stället för revisionsutskottet lämna ett förslag till föreningsstämman om val av revisor."
+   }
+  ],
+  "K7P11": [
+   {
+    "days": [
+     "2004-07-01"
+    ],
+    "sfs": "1987:667",
+    "prop": "1986/87:7",
+    "url": "https://data.riksdagen.se/dokument/GA037.pdf#page=12",
+    "text": "Styrelsen och verkställande direktören skall, om någon medlem begär det och styrelsen finner att det kan ske utan väsentlig nackdel för föreningen, på föreningsstämman lämna upplysningar om förhållanden som kan inverka på bedömningen av föreningens årsredovisning och dess ställning i övrigt eller av ett ärende på stämman. Ingår föreningen i en koncern, avser upplysningsplikten även föreningens förhållande till andra koncernföretag samt, om föreningen är moderförening, koncernredovisning liksom sådana förhållanden som kan inverka på bedömningen av dotterföretagens ställning.\nKan en begärd upplysning lämnas endast med stöd av uppgifter som inte är tillgängliga på stämman, skall upplysningen inom två veckor därefter hållas skriftligen tillgänglig hos föreningen för medlemmarna samt översändas till varje medlem som har begärt upplysningen.\nFinner styrelsen att en begärd upplysning inte kan lämnas till medlemmarna utan väsentlig nackdel för föreningen, skall upplysningen i stället på medlemmens begäran lämnas till föreningens revisorer inom två veckor därefter. Revisorerna skall inom en månad efter stämman till styrelsen skriftligen yttra sig om huruvida den begärda upplysningen har lämnats till dem samt huruvida upplysningen enligt deras mening borde ha föranlett ändring i revisionsberättelsen eller, beträffande moderförening, i koncernrevisionsberättelsen, liksom huruvida upplysningen i övrigt ger anledning till erinran. Om så är fallet, skall ändringen eller erinringen anges i yttrandet. Styrelsen skall hålla revisorernas yttrande tillgängligt hos föreningen för medlemmarna samt översända yttrandet i avskrift till varje medlem som har begärt upplysningen."
    }
   ],
   "K7P17": [
@@ -1257,6 +1322,15 @@
     "prop": "2016/17:162",
     "url": "https://data.riksdagen.se/dokument/H403162.pdf#page=159",
     "text": "Ett moderföretag till ett värdepappersinstitut som har tillstånd enligt 2 kap. 1 § 4 lagen (2007:528) om värdepappersmarknaden behöver inte lägga samman sitt innehav av aktier med innehav av aktier som värdepappersinstitutet förvaltar för enskilda kunder, om värdepappersinstitutet\n1. bara får utnyttja rösträtten för aktierna enligt skriftliga instruktioner eller ser till att individuella portföljförvaltningstjänster utförs oberoende av alla andra tjänster och i enlighet med 8 kap. 1, 10 och 21–23 §§ lagen om värdepappersmarknaden, och\n2. utnyttjar rösträtten för aktierna oberoende av moderföretaget.\nFörsta stycket ska också tillämpas på ett moderföretag till ett utländskt värdepappersföretag som avses i 4 kap. 1 § lagen om värdepappersmarknaden som har tillstånd att tillhandahålla sådan portföljförvaltning som avses i artikel 4.1.9 i Europaparlamentets och rådets direktiv 2004/39/EG av den 21 april 2004 om marknader för finansiella instrument och om ändring av rådets direktiv 85/611/EEG och 93/6/EEG och Europaparlamentets och rådets direktiv 2000/12/EG samt upphävande av rådets direktiv 93/22/EEG, senast ändrat genom Europaparlamentets och rådets direktiv 2008/10/EG, i fråga om aktier som värdepappersföretaget förvaltar för enskilda kunder. Detsamma gäller aktier som förvaltas av ett motsvarande utländskt värdepappersföretag som inte har säte i en stat inom EES."
+   },
+   {
+    "days": [
+     "2018-01-01"
+    ],
+    "sfs": "2015:958",
+    "prop": "2016/17:162",
+    "url": "https://data.riksdagen.se/dokument/H403162.pdf#page=159",
+    "text": "Ett moderföretag till ett värdepappersinstitut som har tillstånd enligt 2 kap. 1 § 4 lagen (2007:528) om värdepappersmarknaden behöver inte lägga samman sitt innehav av aktier med innehav av aktier som värdepappersinstitutet förvaltar för enskilda kunder, om värdepappersinstitutet\n1. bara får utnyttja rösträtten för aktierna enligt skriftliga instruktioner eller ser till att individuella portföljförvaltningstjänster utförs oberoende av alla andra tjänster och i enlighet med 8 kap. 1, 10 och 21–23 §§ lagen om värdepappersmarknaden, och\n2. utnyttjar rösträtten för aktierna oberoende av moderföretaget.\nFörsta stycket ska också tillämpas på ett moderföretag till ett utländskt värdepappersföretag som avses i 4 kap. 1 § lagen om värdepappersmarknaden som har tillstånd att tillhandahålla sådan portföljförvaltning som avses i artikel 4.1.9 i Europaparlamentets och rådets direktiv 2004/39/EG av den 21 april 2004 om marknader för finansiella instrument och om ändring av rådets direktiv 85/611/EEG och 93/6/EEG och Europaparlamentets och rådets direktiv 2000/12/EG samt upphävande av rådets direktiv 93/22/EEG, senast ändrat genom Europaparlamentets och rådets direktiv 2008/10/EG, i fråga om aktier som värdepappersföretaget förvaltar för enskilda kunder. Detsamma gäller aktier som förvaltas av ett motsvarande utländskt värdepappersföretag som inte har säte i en stat inom EES."
    }
   ],
   "K4P2": [
@@ -1304,6 +1378,17 @@
     "prop": "2015/16:120",
     "url": "https://data.riksdagen.se/dokument/H303120.pdf#page=13",
     "text": "För övervakningen av att bestämmelserna i denna lag, lagen (2000:1087) om anmälningsskyldighet för vissa innehav av finansiella instrument, lagen (2005:377) om straff för marknadsmissbruk vid handel med finansiella instrument, prospektförordningen och lagen (2006:451) om offentliga uppköpserbjudanden på aktiemarknaden följs, får Finansinspektionen begära att\n1. ett företag eller någon annan tillhandahåller uppgifter, handlingar eller annat,\n2. den som förväntas kunna lämna upplysningar i saken inställer sig till förhör på tid och plats som inspektionen bestämmer.\nFörsta stycket gäller inte i den utsträckning uppgiftslämnandet skulle strida mot den i lag reglerade tystnadsplikten för advokater.\nVid tillämpningen av 2, 2 b och 4 kap. gäller inte första stycket 2.\nOm en begäran från en utländsk myndighet enligt 6 § avser en fråga som rör reglering som motsvarar den i 2, 2 b eller 4 kap., gäller inte första stycket 2."
+   }
+  ],
+  "K6P3b": [
+   {
+    "days": [
+     "2017-08-02"
+    ],
+    "sfs": "2017:680",
+    "prop": "2016/17:162",
+    "url": "https://data.riksdagen.se/dokument/H403162.pdf#page=161",
+    "text": "För en överträdelse som anges i 3 a § första stycket 1–5 ska sanktionsavgiften fastställas till lägst 50 000 kronor och högst 10 miljoner kronor.\nFör en överträdelse som anges i 3 a § första stycket 6 ska sanktionsavgiften fastställas till lägst 15 000 kronor och högst det högsta av\n1. för en juridisk person:\na) ett belopp som per den 26 november 2013 i kronor motsvarade tio miljoner euro,\nb) fem procent av den juridiska personens omsättning eller, i förekommande fall, motsvarande omsättning på koncernnivå närmast föregående räkenskapsår, eller\nc) två gånger den vinst som den juridiska personen gjort till följd av regelöverträdelsen, om beloppet går att fastställa.\n2. för en fysisk person:\na) ett belopp som per den 26 november 2013 i kronor motsvarade två miljoner euro, eller\nb) två gånger den vinst som den fysiska personen gjort till följd av regelöverträdelsen, om beloppet går att fastställa.\nFör en överträdelse som anges i 3 a § första stycket 7 ska sanktionsavgiften fastställas enligt andra stycket 1.\nOm överträdelsen som anges i 3 a § första stycket 6 eller 7 har skett under den juridiska personens första verksamhetsår eller om uppgifter om omsättningen annars saknas eller är bristfälliga, får omsättningen uppskattas."
    }
   ],
   "K7P1": [
@@ -1444,6 +1529,28 @@
   ]
  },
  "1995:1559": {
+  "K8P5": [
+   {
+    "days": [
+     "2004-07-01",
+     "2006-01-01"
+    ],
+    "sfs": "1995:1591",
+    "prop": "2007/08:35",
+    "url": "https://data.riksdagen.se/dokument/GV0335.pdf#page=13",
+    "text": "En bank och ett hypoteksinstitut skall ge in bestyrkta kopior av årsredovisningen och revisionsberättelsen för det förflutna räkenskapsåret till registreringsmyndigheten så snart det kan ske efter det att balansräkningen och resultaträkningen blivit fastställda.\nPå kopian av årsredovisningen som ges in till registreringsmyndigheten skall en styrelseledamot teckna bevis om att balansräkningen och resultaträkningen har fastställts med uppgift om fastställelsedagen. Beviset skall även innehålla uppgift om stämmans beslut beträffande bankens eller institutets vinst eller förlust."
+   },
+   {
+    "days": [
+     "2018-07-01",
+     "2021-01-01"
+    ],
+    "sfs": "2009:35",
+    "prop": "2008/09:71",
+    "url": "https://data.riksdagen.se/dokument/GW0371.pdf#page=117",
+    "text": "En bank och ett hypoteksinstitut ska ge in bestyrkta kopior av årsredovisningen och revisionsberättelsen för det förflutna räkenskapsåret till registreringsmyndigheten inom en månad efter det att balansräkningen och resultaträkningen blivit fastställda.\nPå kopian av årsredovisningen ska en styrelseledamot eller den verkställande direktören teckna bevis om att balansräkningen och resultaträkningen har fastställts. Uppgift ska också lämnas om fastställelsedagen. Beviset ska även innehålla uppgift om stämmans beslut när det gäller bankens eller institutets vinst eller förlust.\nMed en bestyrkt kopia jämställs vid tillämpningen av denna lag ett elektroniskt original."
+   }
+  ],
   "K8P8": [
    {
     "days": [
@@ -1536,8 +1643,8 @@
      "2006-01-01"
     ],
     "sfs": "1995:1571",
-    "prop": "",
-    "url": "https://lagen.nu/1995:1571/konsolidering/2004:320",
+    "prop": "1995/96:60",
+    "url": "https://data.riksdagen.se/dokument/GJ0360.html",
     "text": "En insättning omfattas av garantin, om insättningen finns hos ett svenskt institut här i landet eller hos en filial i ett annat EES-land till ett svenskt institut.\nNämnden får besluta att garantin också skall omfatta insättningar som finns hos\n1. en filial i ett land utanför EES till ett svenskt institut, eller\n2. en filial här i landet till ett utländskt institut.\nBeslut enligt andra stycket meddelas efter ansökan av institutet."
    },
    {
@@ -1639,8 +1746,8 @@
      "2009-07-15"
     ],
     "sfs": "2000:31",
-    "prop": "",
-    "url": "https://lagen.nu/1999:1078/konsolidering/2003:1135",
+    "prop": "1999/2000:23",
+    "url": "https://data.riksdagen.se/dokument/GN0323.html",
     "text": "Principerna för värdering av tillgångar, avsättningar och skulder skall anges.\nFör poster i balansräkningen som avser tillgångar, avsättningar eller skulder i annan valuta än redovisningsvalutan skall anges enligt vilka principer beloppen har räknats om till redovisningsvalutan."
    }
   ],
@@ -1665,6 +1772,17 @@
     "url": "https://data.riksdagen.se/dokument/GX03235.pdf#page=142",
     "text": "För varje skuldpost i balansräkningen eller i sådana noter som avses i 3 kap. 4 § fjärde stycket 2 årsredovisningslagen (1995:1554) skall den del som förfaller till betalning senare än ett år efter balansdagen anges."
    }
+  ],
+  "K6P9": [
+   {
+    "days": [
+     "2009-07-15"
+    ],
+    "sfs": "1999:1078",
+    "prop": "1998/99:130",
+    "url": "https://data.riksdagen.se/dokument/GM03130.html",
+    "text": "Om företaget har ändrat redovisningsprinciper, skall upplysning lämnas om detta. Skälen för ändringen skall anges."
+   }
   ]
  },
  "1999:1309": {
@@ -1677,6 +1795,19 @@
     "prop": "2017/18:235",
     "url": "https://data.riksdagen.se/dokument/H503235.pdf#page=52",
     "text": "Beslut av Finansinspektionen enligt denna lag får överklagas till allmän förvaltningsdomstol. Beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223) får dock inte överklagas.\nPrövningstillstånd krävs vid överklagande till kammarrätten. Inspektionen får bestämma att ett beslut om återkallelse enligt 16 § ska gälla omedelbart."
+   }
+  ]
+ },
+ "1999:158": {
+  "P33": [
+   {
+    "days": [
+     "2018-06-30"
+    ],
+    "sfs": "2007:1434",
+    "prop": "2017/18:235",
+    "url": "https://data.riksdagen.se/dokument/H503235.pdf#page=50",
+    "text": "Garantimyndighetens beslut enligt denna lag får överklagas hos allmän förvaltningsdomstol. Detta gäller dock inte beslut i ärenden som avses i 20 § första stycket 5 förvaltningslagen (1986:223).\nPrövningstillstånd krävs vid överklagande till kammarrätt."
    }
   ]
  },
@@ -1758,20 +1889,7 @@
    }
   ]
  },
- "2004:297": {
-  "K6P2c": [
-   {
-    "days": [
-     "2020-12-28",
-     "2022-03-31"
-    ],
-    "sfs": "2016:893",
-    "prop": "2024/25:44",
-    "url": "https://data.riksdagen.se/dokument/HC0344.pdf#page=25",
-    "text": "En anställd hos ett kreditinstitut som har gjort en anmälan till Finansinspektionen eller Europeiska värdepappers- och marknadsmyndigheten om misstänkta överträdelser av bestämmelser som gäller för verksamheten får inte göras ansvarig för att ha åsidosatt någon tystnadsplikt, om anmälaren hade anledning att anta att en överträdelse hade skett.\nDetsamma gäller om en anställd har gjort en anmälan via det rapporteringssystem som avses i 2 a §."
-   }
-  ]
- },
+ "2004:297": {},
  "2004:299": {
   "P1": [
    {
@@ -1782,6 +1900,19 @@
     "prop": "2002/03:139",
     "url": "https://data.riksdagen.se/dokument/GQ03139.pdf#page=50",
     "text": "Denna lag innehåller bestämmelser om sådan inlåningsverksamhet som andra företag än institut enligt lagen (1995:1571) om insättningsgaranti får driva.\nLagen gäller inte för inlåningsverksamhet för vilken det skall upprättas prospekt enligt aktiebolagslagen (1975:1385), försäkringsrörelselagen (1982:713), lagen (1991:980) om handel med finansiella instrument, lagen (1992:543) om börs- och clearingverksamhet eller motsvarande utländska bestämmelser."
+   }
+  ]
+ },
+ "2004:329": {
+  "K5P1": [
+   {
+    "days": [
+     "2006-01-01"
+    ],
+    "sfs": "2004:329",
+    "prop": "",
+    "url": "https://lagen.nu/2004:329/konsolidering/2004:708#K5P1",
+    "text": "Finansinspektionen skall för bankaktiebolag och kreditmarknadsbolag pröva frågor om tillstånd som avses i 2 kap. 1 § samt 8 kap. 8, 26 och 31 §§ aktiebolagslagen (1975:1385)."
    }
   ]
  },
@@ -1927,6 +2058,27 @@
     "url": "https://data.riksdagen.se/dokument/GR03112.pdf#page=11",
     "text": "I fråga om europabolag som har ett sådant förvaltningssystem som avses i artiklarna 43-45 i SE- förordningen (monistiskt organiserade europabolag) skall, om inte annat följer av SE-förordningen, bestämmelserna i aktiebolagslagen (1975:1385) och andra författningar om styrelsen eller dess ledamöter tillämpas på förvaltningsorganet eller dess ledamöter. Detta gäller dock inte bestämmelserna i lagen (1987:1245) om styrelserepresentation för de privatanställda."
    }
+  ],
+  "P5a": [
+   {
+    "days": [
+     "2006-08-18"
+    ],
+    "sfs": "2006:598",
+    "prop": "2005/06:150",
+    "url": "https://data.riksdagen.se/dokument/GT03150.pdf#page=77",
+    "text": "Skatteverket får motsätta sig att ett aktiebolag deltar i bildandet av ett europabolag genom fusion, om\n1. europabolaget enligt fusionsförslaget skall ha sitt säte i en annan stat än Sverige,\n2. motsättandet är motiverat av hänsyn till allmänintresset,\n3. verket har beslutat om revision hos bolaget, och\n4. det finns skäl att anta att revisionen skulle försvåras avsevärt av fusionen.\nFinansinspektionen får, i fråga om ett aktiebolag som står under Finansinspektionens tillsyn, motsätta sig att bolaget deltar i bildandet av ett europabolag genom fusion, om de förutsättningar som anges i första stycket 1 och 2 föreligger.\nSkatteverket och Finansinspektionen skall meddela ett sådant beslut som avses i första och andra styckena inom två månader från den dag då uppgifter om fusionen offentliggjordes enligt artikel 21 i SE-förordningen. Myndigheterna får inte meddela ett beslut om att bolaget inte får delta i fusionen utan att bolaget först har fått tillfälle att yttra sig."
+   },
+   {
+    "days": [
+     "2008-02-15",
+     "2009-07-15"
+    ],
+    "sfs": "2008:8",
+    "prop": "2007/08:15",
+    "url": "https://data.riksdagen.se/dokument/GV0315.pdf#page=31",
+    "text": "Finansinspektionen får, i fråga om ett aktiebolag som står under inspektionens tillsyn, motsätta sig att bolaget deltar i bildandet av ett europabolag genom fusion, om\n1. europabolaget enligt fusionsförslaget ska ha sitt säte i en annan stat än Sverige, och\n2. motsättandet är motiverat av hänsyn till allmänintresset.\nFinansinspektionen ska meddela ett sådant beslut som avses i första stycket inom två månader från den dag då uppgifter om fusionen offentliggjordes enligt artikel 21 i SE-förordningen. Inspektionen får inte meddela ett beslut om att bolaget inte får delta i fusionen utan att bolaget först har fått tillfälle att yttra sig."
+   }
   ]
  },
  "2005:551": {
@@ -2043,6 +2195,21 @@
     "text": "Bolagsverket skall avslå en ansökan enligt 20 § om\n1. fusionsplanen inte har godkänts i behörig ordning eller till sitt innehåll strider mot lag eller annan författning eller mot bolagsordningen,\n2. fusionen har förbjudits enligt konkurrenslagen (1993:20) eller enligt rådets förordning (EG) nr 139/2004 av den 20 januari 2004 om kontroll av företagskoncentrationer eller om prövning av fusionen pågår enligt konkurrenslagen eller den nämnda förordningen, eller\n3. vid kombination, revisorsyttrandena enligt 11 § inte utvisar att de överlåtande bolagens sammanlagda verkliga värde för det övertagande bolaget uppgår till minst aktiekapitalet i detta.\nOm ansökan inte kan beviljas på grund av att prövning pågår enligt konkurrenslagen eller enligt rådets förordning (EG) nr 139/2004 och prövningen kan antas bli avslutad inom kort tid, får Bolagsverket förklara tillståndsfrågan vilande under högst sex månader."
    }
   ],
+  "K23P21a": [
+   {
+    "days": [
+     "2008-02-15",
+     "2009-07-15",
+     "2013-07-15",
+     "2014-08-01",
+     "2023-01-31"
+    ],
+    "sfs": "2008:12",
+    "prop": "2007/08:15",
+    "url": "https://data.riksdagen.se/dokument/GV0315.pdf#page=15",
+    "text": "Under den tid som Bolagsverkets handläggning av en ansökan enligt 20 § pågår får Skatteverket besluta om att det under en viss tid om högst tolv månader föreligger hinder mot verkställande av fusionsplanen. Tiden får förlängas, om det finns särskilda skäl. Förlängning får endast ske med tre månader i taget. Så länge Skatteverkets beslut gäller, ska Bolagsverkets handläggning av ansökan enligt 20 § vila.\nSkatteverket får besluta enligt första stycket endast om\n1. det är motiverat av hänsyn till allmänintresset,\n2. verket har beslutat om revision hos bolaget, och\n3. det finns skäl att anta att revisionen skulle försvåras avsevärt av fusionen."
+   }
+  ],
   "K23P22": [
    {
     "days": [
@@ -2092,6 +2259,18 @@
     "prop": "2004/05:85",
     "url": "https://data.riksdagen.se/dokument/GS0385.pdf#page=146",
     "text": "Moderbolaget skall ansöka om tillstånd att verkställa fusionsplanen. Ansökan skall göras hos Bolagsverket. Den skall ges in tidigast en och senast två månader efter det att den har blivit gällande hos moderbolaget.\nFöljande handlingar skall fogas till ansökan:\n1. en kopia av fusionsplanen,\n2. intyg från bolagens styrelser eller verkställande direktörer om att bolagens kända borgenärer har underrättats enligt 32 § och, i sådana fall som avses i 30 § andra stycket, att samtliga aktieägare i moderbolaget har undertecknat fusionsplanen, och\n3. i förekommande fall, en kopia av protokollet från bolagsstämma som avses i 31 §.\nVid handläggningen av tillståndsärendet gäller bestämmelserna i 20 § tredje stycket samt 21 § första stycket 1 och 22-24 §§. Därvid skall vad som sägs om överlåtande bolag avse dotterbolag och vad som sägs om övertagande bolag avse moderbolag."
+   }
+  ],
+  "K23P36": [
+   {
+    "days": [
+     "2008-02-15",
+     "2009-07-15"
+    ],
+    "sfs": "2008:12",
+    "prop": "2007/08:15",
+    "url": "https://data.riksdagen.se/dokument/GV0315.pdf#page=40",
+    "text": "Ett svenskt aktiebolag får delta i en fusion med en motsvarande juridisk person med hemvist i en annan stat inom Europeiska ekonomiska samarbetsområdet än Sverige (gränsöverskridande fusion). En juridisk person ska anses ha sådant hemvist, om den har bildats enligt lagstiftningen i en stat inom Europeiska ekonomiska samarbetsområdet och har sitt säte, sitt huvudkontor eller sin huvudsakliga verksamhet inom detta område.\nFör en gränsöverskridande fusion gäller följande bestämmelser i detta kapitel:\n1 § om vad en fusion innebär,\n2 § om fusionsvederlag,\n4 § om fusion när överlåtande bolag har gått i likvidation,\n5 § om särskilda rättighetshavares ställning,\n37 och 38 §§ om fusionsplanen,\n39 § om styrelseredogörelse,\n10 § om kompletterande information,\n11–13, 40 och 41 §§ om revisorsgranskning av fusionsplanen,\n14 § första stycket och 42 § om registrering av fusionsplanen,\n15 § första och andra styckena samt tredje stycket första meningen om när fusionsplanen ska underställas bolagsstämman,\n43 § om tillhandahållande av fusionsplanen,\n17 § om majoritetskrav m.m.,\n18 § om när frågan om fusion faller,\n44 § om villkorat beslut om godkännande av fusionsplanen,\n19 § om underrättelse till bolagets kända borgenärer,\n20–21 a och 45 §§ om ansökan om tillstånd att verkställa fusionsplanen,\n22 § om kallelse på bolagens borgenärer,\n23 § om när Bolagsverket ska lämna tillstånd till verkställande av fusionsplanen,\n24 § om när allmän domstol ska lämna tillstånd till verkställande av fusionsplanen,\n46 § om utfärdande av fusionsintyg,\n47 och 48 §§ om registrering av fusionen,\n26 och 49 §§ om fusionens rättsverkningar,\n27 § om när frågan om fusion faller, varvid vad som i den paragrafen sägs om 25 § ska avse 48 §,\n50 § om särskilt bokslut, och\n51 § om absorption av helägt dotterbolag."
    }
   ],
   "K23P38": [
@@ -2478,6 +2657,17 @@
     "text": "Ett aktiebolag bildas av en eller flera stiftare. En stiftare skall vara\n1. en fysisk person som är bosatt inom Europeiska ekonomiska samarbetsområdet,\n2. en svensk juridisk person, eller\n3. en juridisk person som har bildats enligt lagstiftningen i en stat inom Europeiska ekonomiska samarbetsområdet och som har sitt säte, sitt huvudkontor eller sin huvudsakliga verksamhet inom detta område.\nHandelsbolag eller motsvarande juridiska personer som har bildats enligt lagstiftningen i en stat inom Europeiska ekonomiska samarbetsområdet får vara stiftare endast om varje obegränsat ansvarig bolagsman är bosatt inom detta område.\nBolagsverket kan för ett särskilt fall tillåta annan än den som har angetts i första och andra styckena att vara stiftare."
    }
   ],
+  "K31P1": [
+   {
+    "days": [
+     "2006-01-01"
+    ],
+    "sfs": "2005:551",
+    "prop": "2004/05:85",
+    "url": "https://data.riksdagen.se/dokument/GS0385.pdf#page=175",
+    "text": "Bolagsverkets beslut i tillståndsärenden enligt 2 kap. 1 § tredje stycket, 8 kap. 9 §, 30 § eller 37 § andra stycket samt 9 kap. 15 § får överklagas hos regeringen."
+   }
+  ],
   "K7P34": [
    {
     "days": [
@@ -2800,6 +2990,17 @@
     "url": "https://data.riksdagen.se/dokument/H503185.pdf#page=161",
     "text": "I fråga om europakooperativ som har ett sådant förvaltningssystem som avses i artiklarna 42–44 i SCE-förordningen (monistiskt organiserade europakooperativ) skall, om inte annat följer av annan författning eller av SCE-förordningen, bestämmelserna i lagen (1987:667) om ekonomiska föreningar och andra författningar om styrelsen eller dess ledamöter tillämpas på förvaltningsorganet eller dess ledamöter."
    }
+  ],
+  "P6": [
+   {
+    "days": [
+     "2006-08-18"
+    ],
+    "sfs": "2006:595",
+    "prop": "2005/06:150",
+    "url": "https://data.riksdagen.se/dokument/GT03150.pdf#page=9",
+    "text": "Skatteverket får motsätta sig att en ekonomisk förening deltar i bildandet av ett europakooperativ genom fusion, om\n1. europakooperativet enligt fusionsförslaget skall ha sitt säte i en annan stat än Sverige,\n2. motsättandet är motiverat av hänsyn till allmänintresset,\n3. verket har beslutat om revision hos föreningen, och\n4. det finns skäl att anta att revisionen skulle försvåras avsevärt av fusionen.\nFinansinspektionen får, i fråga om en ekonomisk förening som står under Finansinspektionens tillsyn, motsätta sig att föreningen deltar i bildandet av ett europakooperativ genom fusion, om de förutsättningar som anges i första stycket 1 och 2 föreligger.\nSkatteverket och Finansinspektionen skall meddela ett sådant beslut som avses i första och andra styckena inom två månader från den dag då fusionsförslaget offentliggjordes enligt artikel 24 i SCE-förordningen. Myndigheterna får inte meddela ett beslut om att föreningen inte får delta i fusionen utan att föreningen först har fått tillfälle att yttra sig."
+   }
   ]
  },
  "2007:528": {
@@ -2874,11 +3075,12 @@
   "K1P4b": [
    {
     "days": [
-     "2018-01-03"
+     "2018-01-03",
+     "2021-06-25"
     ],
     "sfs": "2017:679",
-    "prop": "2020/21:24",
-    "url": "https://data.riksdagen.se/dokument/H80324.pdf#page=9",
+    "prop": "2016/17:162",
+    "url": "https://data.riksdagen.se/dokument/H403162.pdf#page=28",
     "text": "I denna lag betyder\nanknutet ombud: en fysisk eller juridisk person som har träffat avtal med ett svenskt värdepappersinstitut eller ett utländskt värdepappersföretag som hör hemma inom EES om att för bara detta instituts eller företags räkning\n1. marknadsföra investerings- eller sidotjänster,\n2. ta emot eller vidarebefordra instruktioner eller order avseende investeringstjänster eller finansiella instrument,\n3. placera finansiella instrument, eller\n4. tillhandahålla investeringsrådgivning avseende dessa instrument eller tjänster,\nbehörig myndighet: i Sverige Finansinspektionen och i särskilt angivna fall Bolagsverket och i övrigt en utländsk myndighet som har behörighet att utöva tillsyn över utländska värdepappersföretag och företag som driver en reglerad marknad eller annan motsvarande marknad eller som har behörighet att utöva tillsyn över emittenter vars överlåtbara värdepapper är upptagna till handel på en reglerad marknad,\nbörs: ett svenskt aktiebolag eller en svensk ekonomisk förening som har fått tillstånd enligt denna lag att driva en eller flera reglerade marknader,\nclearingdeltagare: den som får delta i clearingverksamheten hos en clearingorganisation,\nclearingorganisation: ett företag som har fått tillstånd enligt 19 kap. eller Europaparlamentets och rådets förordning (EU) nr 648/2012,\nemittent: i fråga om aktier aktiebolaget och i fråga om annat finansiellt instrument utgivaren eller utfärdaren av instrumentet,\ngodkänd rapporteringsmekanism (ARM-leverantör): en fysisk eller juridisk person som har tillstånd att för värdepappersinstituts räkning rapportera uppgifter om transaktioner till behöriga myndigheter eller Europeiska värdepappers- och marknadsmyndigheten,\ngodkänt publiceringsarrangemang (APA-leverantör): en fysisk eller juridisk person som har tillstånd att för värdepappersinstituts räkning publicera rapporter om värdepappershandeln enligt artiklarna 20 och 21 i förordningen om marknader för finansiella instrument,\nhandelsplats: en reglerad marknad, en multilateral handelsplattform (MTF-plattform) eller en organiserad handelsplattform (OTF-plattform),\nhandelsplattform: en MTF-plattform eller en OTF-plattform,\nkreditinstitut: en bank, ett kreditmarknadsföretag eller ett utländskt bank- eller kreditföretag som driver bank- eller finansieringsrörelse från filial i Sverige,\nleverantör av datarapporteringstjänster: en godkänd rapporteringsmekanism (ARM-leverantör), ett godkänt publiceringsarrangemang (APA-leverantör) eller en tillhandahållare av konsoliderad handelsinformation (CTP-leverantör),\nmarknadsgarant: en person som på fortlöpande basis åtagit sig att på finansiella marknader handla för egen räkning genom att köpa och sälja finansiella instrument med utnyttjande av egna tillgångar till priser som fastställts av denne,\nmarknadsoperatör: en börs eller en eller flera juridiska personer i ett annat land inom EES som driver en eller flera reglerade marknader,\nMTF-plattform: ett multilateralt system inom EES som sammanför flera tredjeparters köp- och säljintressen i finansiella instrument – inom systemet och i enlighet med icke skönsmässiga regler – så att det leder till ett kontrakt,\nOTF-plattform: ett multilateralt system inom EES som inte är en reglerad marknad eller en MTF-plattform, och inom vilket flera tredjeparters köp- och säljintressen i obligationer, strukturerade finansiella produkter, utsläppsrätter eller derivat kan interagera inom systemet så att det leder till ett kontrakt,\nprofessionell kund: en sådan kund som avses i 9 kap. 4 eller 5 §,\nreglerad marknad: ett multilateralt system inom EES som sammanför eller möjliggör sammanförande av ett flertal köp- och säljintressen i finansiella instrument från tredjepart – regelmässigt, inom systemet och i enlighet med icke skönsmässiga regler – så att det leder till ett kontrakt,\nstatlig emittent: någon av följande som emitterar skuldinstrument:\n1. Europeiska unionen,\n2. en stat inom EES, inbegripet förvaltningar, organ eller en särskild funktion i staten,\n3. när det gäller en federal stat inom EES, en delstat i federationen,\n4. en särskild funktion för flera stater inom EES,\n5. en internationell finansinstitution som etablerats av minst två stater inom EES och vars mål är att ordna finansiering och tillhandahålla finansiellt bistånd till de stater som har eller riskerar att få allvarliga finansieringsproblem, och\n6. Europeiska investeringsbanken,\nsystematisk internhandlare: ett värdepappersinstitut som i en organiserad, frekvent, systematisk och väsentlig omfattning handlar för egen räkning när det utför kundorder utanför en reglerad marknad eller en handelsplattform utan att utnyttja ett multilateralt system,\ntillhandahållare av konsoliderad handelsinformation (CTP-leverantör): en fysisk eller juridisk person som har tillstånd för att samla in rapporter om handeln med de finansiella instrument som anges i artiklarna 6, 7, 10, 12, 13, 20 och 21 i förordningen om marknader för finansiella instrument från handelsplatser och från en eller flera APA-leverantörer samt konsolidera rapporterna till ett kontinuerligt elektroniskt informationsflöde med uppgifter om priser och volymer per finansiellt instrument,\ntillväxtmarknad för små och medelstora företag: en MTF-plattform som är registrerad som en tillväxtmarknad för små och medelstora företag hos Finansinspektionen enligt 11 kap. 13–15 §§ eller hos en behörig myndighet i ett annat land inom EES,\nutländskt kreditinstitut: ett kreditinstitut enligt 1 kap. 5 § första stycket 21 lagen (2004:297) om bank- och finansieringsrörelse,\nutländskt värdepappersföretag: ett utländskt företag som i hemlandet har tillstånd att driva värdepappersrörelse,\nvärdepappersbolag: ett svenskt aktiebolag som har fått tillstånd enligt denna lag att driva värdepappersrörelse och som inte är ett bankaktiebolag eller ett kreditmarknadsbolag enligt lagen om bank- och finansieringsrörelse,\nvärdepapperscentral: en värdepapperscentral enligt definitionen i artikel 2.1.1 i förordningen om värdepapperscentraler, och\nvärdepappersinstitut: ett värdepappersbolag, ett svenskt kreditinstitut som har fått tillstånd enligt denna lag att driva värdepappersrörelse eller ett utländskt företag som driver värdepappersrörelse från filial i Sverige eller genom att använda anknutna ombud etablerade i Sverige."
    }
   ],
@@ -2946,11 +3148,12 @@
    },
    {
     "days": [
-     "2020-12-28"
+     "2020-12-28",
+     "2021-06-25"
     ],
     "sfs": "2017:679",
-    "prop": "2020/21:24",
-    "url": "https://data.riksdagen.se/dokument/H80324.pdf#page=14",
+    "prop": "2016/17:162",
+    "url": "https://data.riksdagen.se/dokument/H403162.pdf#page=126",
     "text": "Värdepappersinstitut, börser, svenska leverantörer av datarapporteringstjänster, clearingorganisationer samt sådana utländska företag som har tillstånd att driva en reglerad marknad från filial i Sverige ska lämna Finansinspektionen upplysningar om sin verksamhet och därmed sammanhängande omständigheter enligt föreskrifter som meddelats med stöd av lagen.\nVärdepappersinstitut, börser och sådana utländska företag som har tillstånd att driva en reglerad marknad från filial i Sverige ska lämna Finansinspektionen sådana upplysningar om emittenter som har samband med kontrollen av att emittenterna fullgör sin informationsskyldighet enligt artikel 17 i marknadsmissbruksförordningen enligt föreskrifter som meddelats med stöd av lagen.\nFöretagen ska, utöver det som anges i första och andra styckena, lämna Finansinspektionen de upplysningar som inspektionen begär.\nFinansinspektionen får även begära sådana upplysningar som avses i första och tredje styckena av personer som är anställda hos de företag som avses i första stycket samt av personer som är anställda i företag som avses i 6 kap. 1 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag."
    }
   ],
@@ -2996,15 +3199,26 @@
     "text": "Tillstånd ska ges till förvärv som avses i 1 §, om förvärvaren bedöms lämplig att utöva ett väsentligt inflytande över ledningen av ett värdepappersbolag, en börs eller en clearingorganisation och det kan antas att det tilltänkta förvärvet är ekonomiskt sunt. Hänsyn ska tas till förvärvarens sannolika påverkan på verksamheten i värdepappersbolaget, börsen eller clearingorganisationen.\nVid bedömningen enligt första stycket ska förvärvarens anseende och kapitalstyrka beaktas. Det ska också beaktas\n1. om den som till följd av förvärvet kommer att ingå i styrelsen för värdepappersbolaget, börsen eller clearingorganisationen eller vara verkställande direktör i detta företag, eller vara ersättare för någon av dem, har tillräcklig insikt och erfarenhet för att delta i ledningen av ett värdepappersbolag, en börs eller en clearingorganisation och även i övrigt är lämplig för en sådan uppgift,\n2. om det finns skäl att anta att förvärvaren kommer att motverka att värdepappersbolagets, börsens eller clearingorganisationens rörelse drivs på ett sätt som är förenligt med denna lag och andra författningar som reglerar företagets verksamhet, och\n3. om det finns skäl att anta att förvärvet har samband med eller kan öka risken för\na) penningtvätt enligt 1 kap. 5 § 6 lagen (2009:62) om åtgärder mot penningtvätt och finansiering av terrorism, eller\nb) brott enligt 2 § 2, 3 § eller 4 § lagen (2002:444) om straff för finansiering av särskilt allvarlig brottslighet i vissa fall, såvitt avser brott enligt 2 § lagen (2003:148) om straff för terroristbrott.\nOm det är fråga om ett värdepappersbolag och förvärvaren är ett finansiellt holdingföretag eller ett blandat finansiellt holdingföretag ska det vid bedömningen av förvärvarens anseende särskilt beaktas om dess ledning uppfyller de krav som ställs på ledningen i ett sådant företag enligt 9 kap. 13 § lagen (2006:1371) om kapitaltäckning och stora exponeringar respektive 5 kap. 16 § lagen (2006:531) om särskild tillsyn över finansiella konglomerat.\nOm förvärvet av aktier i ett värdepappersbolag skulle leda till nära förbindelser mellan bolaget och någon annan, ska tillstånd ges bara om förbindelserna inte hindrar en effektiv tillsyn av bolaget."
    }
   ],
+  "K25P1": [
+   {
+    "days": [
+     "2021-06-25"
+    ],
+    "sfs": "2017:679",
+    "prop": "2016/17:162",
+    "url": "https://data.riksdagen.se/dokument/H403162.pdf#page=133",
+    "text": "Om ett svenskt värdepappersinstitut, en börs, en svensk leverantör av datarapporteringstjänster eller en svensk clearingorganisation har åsidosatt sina skyldigheter enligt denna lag, andra författningar som reglerar företagets verksamhet, företagets bolagsordning, stadgar eller reglemente eller interna instruktioner som har sin grund i en författning som reglerar företagets verksamhet, ska Finansinspektionen ingripa.\nFinansinspektionen ska då utfärda ett föreläggande att inom viss tid begränsa eller minska riskerna i rörelsen i något avseende, begränsa eller helt underlåta utdelning eller räntebetalningar eller vidta någon annan åtgärd för att komma till rätta med situationen, meddela ett förbud att verkställa beslut eller genom att göra en anmärkning. Om överträdelsen är allvarlig, ska företagets tillstånd återkallas eller, om det är tillräckligt, varning meddelas.\nFinansinspektionen ska även ingripa genom att utfärda ett föreläggande i enlighet med andra stycket om det är sannolikt att ett värdepappersbolag inom tolv månader inte längre kommer att uppfylla sina skyldigheter enligt denna lag eller andra författningar som reglerar bolagets verksamhet."
+   }
+  ],
   "K25P10": [
    {
     "days": [
      "2017-08-02"
     ],
-    "sfs": "2015:186",
+    "sfs": "2017:678",
     "prop": "2016/17:162",
     "url": "https://data.riksdagen.se/dokument/H403162.pdf#page=16",
-    "text": "När sanktionsavgiftens storlek fastställs, ska särskild hänsyn tas till sådana omständigheter som anges i 1 b och 1 c §§, samt till företagets eller den fysiska personens finansiella ställning och, om det går att fastställa, den vinst som företaget eller den fysiska personen erhållit till följd av regelöverträdelsen eller de kostnader som undvikits."
+    "text": "När sanktionsavgiftens storlek fastställs, ska särskild hänsyn tas till sådana omständigheter som anges i 1 b och 1 c §§, samt till företagets eller den fysiska personens finansiella ställning och, om det går att fastställa, den vinst som företaget eller den fysiska personen gjort till följd av regelöverträdelsen."
    }
   ],
   "K25P4": [
@@ -3023,10 +3237,10 @@
     "days": [
      "2017-08-02"
     ],
-    "sfs": "2015:186",
-    "prop": "2016/17:162",
-    "url": "https://data.riksdagen.se/dokument/H403162d2.pdf#page=657",
-    "text": "Sanktionsavgiften för ett svenskt värdepappersinstitut, en börs eller en svensk clearingorganisation ska fastställas till högst\n1. tio procent av företagets omsättning närmast föregående räkenskapsår,\n2. två gånger den vinst som företaget erhållit till följd av regelöverträdelsen, om beloppet går att fastställa, eller\n3. två gånger de kostnader som företaget undvikit till följd av regelöverträdelsen, om beloppet går att fastställa.\nSanktionsavgiften får inte bestämmas till ett lägre belopp än 5 000 kronor. Om överträdelsen har skett under företagets första verksamhetsår eller om uppgifter om omsättningen annars saknas eller är bristfälliga, får den uppskattas.\nFör värdepappersinstitut får avgiften inte vara så stor att institutet därefter inte uppfyller kraven i 8 kap. 3 § denna lag eller 6 kap. 1 § lagen (2004:297) om bank- och finansieringsrörelse."
+    "sfs": "2017:678",
+    "prop": "bet. 2016/17:FiU35",
+    "url": "https://data.riksdagen.se/dokument/H401FiU35.pdf#page=256",
+    "text": "Sanktionsavgiften för ett svenskt värdepappersinstitut, en börs eller en svensk clearingorganisation ska fastställas till högst det högsta av\n1. ett belopp som per den 2 juli 2014 i kronor motsvarade fem miljoner euro,\n2. tio procent av företagets omsättning eller, i förekommande fall, motsvarande omsättning på koncernnivå närmast föregående räkenskapsår, eller\n3. två gånger den vinst som företaget gjort till följd av regelöverträdelsen, om beloppet går att fastställa.\nSanktionsavgiften får inte bestämmas till ett lägre belopp än 5 000 kronor. Om överträdelsen har skett under företagets första verksamhetsår eller om uppgifter om omsättningen annars saknas eller är bristfälliga, får omsättningen uppskattas.\nFör värdepappersinstitut får avgiften inte vara så stor att institutet därefter inte uppfyller kraven i 8 kap. 3 § denna lag eller 6 kap. 1 § lagen (2004:297) om bank- och finansieringsrörelse."
    }
   ],
   "K26P1": [
@@ -3509,17 +3723,6 @@
   ]
  },
  "2014:993": {
-  "P14": [
-   {
-    "days": [
-     "2026-06-30"
-    ],
-    "sfs": "2020:1218",
-    "prop": "",
-    "url": "https://lagen.nu/2014:993/konsolidering/2020:1218",
-    "text": "När Finansinspektionen beslutar om en systemriskbuffert\n1. ska inspektionen beakta att bufferten inte får medföra oproportionella negativa effekter på hela eller delar av det finansiella systemet i andra länder inom EES eller i EES som helhet och inte heller får utgöra eller skapa ett hinder för den inre marknadens funktion,\n2. tillämpas artikel 133.7 i kapitaltäckningsdirektivet.\nFinansinspektionen ska minst en gång vartannat år göra en översyn av systemriskbufferten."
-   }
-  ],
   "P16": [
    {
     "days": [
@@ -3540,15 +3743,6 @@
     "prop": "",
     "url": "https://lagen.nu/2014:993/konsolidering/2014:993",
     "text": "Finansinspektionen får meddela närmare föreskrifter om\n1. vad ansökningar enligt tillsynsförordningen, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag och lagen (2014:966) om kapitalbuffertar ska innehålla och vilka handlingar som samtidigt ska ges in till inspektionen,\n2. sådana exponeringar som avses i 4 kap. 7 § lagen om kapitalbuffertar,\n3. att vissa uppgifter som enligt 6 kap. 1 § lagen om särskild tillsyn över kreditinstitut och värdepappersbolag ska lämnas till Finansinspektionen i stället ska lämnas till Statistiska centralbyrån,\n4. fastställandet av ett kontracykliskt buffertriktvärde och ett kontracykliskt buffertvärde enligt 7 kap. 1 § lagen om kapitalbuffertar,\n5. sådana exponeringar som avses i 7 kap. 4 § lagen om kapitalbuffertar,\n6. fastställandet av ett kontracykliskt buffertvärde för kreditexponeringar i ett land utanför EES enligt 7 kap. 5 § lagen om kapitalbuffertar, och\n7. erkännande av andra medlemsstaters kortare övergångsperiod för den kontracykliska kapitalbufferten enligt 5 § lagen (2014:967) om införande av lagen (2014:966) om kapitalbuffertar."
-   },
-   {
-    "days": [
-     "2026-06-30"
-    ],
-    "sfs": "2021:509",
-    "prop": "",
-    "url": "https://lagen.nu/2014:993/konsolidering/2025:215",
-    "text": "Finansinspektionen får meddela närmare föreskrifter om\n1. vad ansökningar enligt tillsynsförordningen, värdepappersbolagsförordningen, lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag och lagen (2014:966) om kapitalbuffertar ska innehålla och vilka handlingar som samtidigt ska ges in till inspektionen,\n2. sådana exponeringar som avses i 4 kap. 7 § lagen om kapitalbuffertar,\n3. att vissa uppgifter som enligt artiklarna 394, 415, 416, 430-430b och 451 i tillsynsförordningen och 6 kap. 1 § lagen om särskild tillsyn över kreditinstitut och värdepappersbolag ska lämnas till Finansinspektionen i stället ska lämnas till Statistiska centralbyrån,\n4. fastställandet av ett kontracykliskt buffertriktvärde och ett kontracykliskt buffertvärde enligt 7 kap. 1 § lagen om kapitalbuffertar,\n5. sådana exponeringar som avses i 7 kap. 4 § lagen om kapitalbuffertar,\n6. fastställandet av ett kontracykliskt buffertvärde för kreditexponeringar i ett land utanför EES enligt 7 kap. 5 § lagen om kapitalbuffertar, och\n7. erkännande av andra medlemsstaters kortare övergångsperiod för den kontracykliska kapitalbufferten enligt 5 § lagen (2014:967) om införande av lagen (2014:966) om kapitalbuffertar."
    }
   ],
   "P3": [
@@ -3560,15 +3754,6 @@
     "prop": "",
     "url": "https://lagen.nu/2014:993/konsolidering/2015:181",
     "text": "Finansinspektionen ska på sin webbplats tillhandahålla\n1. de lagar och andra författningar och allmänna råd som har beslutats för att genomföra kapitaltäckningsdirektivet,\n2. information om i vilken utsträckning de valmöjligheter som finns i kapitaltäckningsdirektivet har utnyttjats,\n3. de allmänna kriterier och metoder som tillämpas vid översyns- och utvärderingsprocessen enligt 9 §,\n4. sammanställda statistiska uppgifter om antalet institut, kapitalkrav och andra centrala aspekter som rör tillsynen över institut,\n5. sådan information enligt artikel 144 i kapitaltäckningsdirektivet som rör tillämpningen av vissa bestämmelser i tillsynsförordningen, och\n6. den information som ska offentliggöras enligt artiklarna 68, 131.12, 133.16 och 143.1 d i kapitaltäckningsdirektivet."
-   },
-   {
-    "days": [
-     "2026-06-30"
-    ],
-    "sfs": "2021:507",
-    "prop": "",
-    "url": "https://lagen.nu/2014:993/konsolidering/2021:509",
-    "text": "Finansinspektionen ska på sin webbplats tillhandahålla\n1. de lagar och andra författningar och allmänna råd som har beslutats för att genomföra kapitaltäckningsdirektivet och värdepappersbolagsdirektivet,\n2. information om i vilken utsträckning de valmöjligheter som finns i kapitaltäckningsdirektivet, värdepappersbolagsförordningen och värdepappersbolagsdirektivet har utnyttjats,\n3. de allmänna kriterier och metoder som tillämpas vid översyns- och utvärderingsprocessen enligt 9 §,\n4. sammanställda statistiska uppgifter om antalet kreditinstitut och värdepappersbolag, kapitalkrav och andra centrala aspekter som rör tillsynen över sådana företag,\n5. sådan information enligt artikel 144 i kapitaltäckningsdirektivet som rör tillämpningen av vissa bestämmelser i tillsynsförordningen,\n6. den information som ska offentliggöras enligt artiklarna 68, 131.12, 133.13 och 143.1 d i kapitaltäckningsdirektivet, och\n7. den information som ska offentliggöras enligt artikel 20 i värdepappersbolagsdirektivet."
    }
   ],
   "P7": [
@@ -3580,26 +3765,6 @@
     "prop": "",
     "url": "https://lagen.nu/2014:993/konsolidering/2014:993",
     "text": "Finansinspektionen ska underrätta Europeiska kommissionen, Europeiska systemrisknämnden, Europeiska bankmyndigheten och Europeiska unionens råd i den utsträckning som följer av kapitaltäckningsdirektivet."
-   }
-  ],
-  "P9": [
-   {
-    "days": [
-     "2020-12-29"
-    ],
-    "sfs": "2020:1218",
-    "prop": "",
-    "url": "https://lagen.nu/2014:993/konsolidering/2020:1218",
-    "text": "Finansinspektionen ska i sin tillsyn följa de bestämmelser om översyns- och utvärderingsprocess som finns i artiklarna 97-101 i kapitaltäckningsdirektivet.\nOm Finansinspektionen beslutar om särskilda kapitalbaskrav enligt 2 kap. 1 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag, gäller förutsättningarna enligt artikel 104a.2 och 104a.3 i kapitaltäckningsdirektivet."
-   },
-   {
-    "days": [
-     "2026-06-30"
-    ],
-    "sfs": "2025:215",
-    "prop": "",
-    "url": "https://lagen.nu/2014:993/konsolidering/2025:215",
-    "text": "Finansinspektionen ska i sin tillsyn följa bestämmelserna om\n1. översyns- och utvärderingsprocessen i artiklarna 97-101 i kapitaltäckningsdirektivet och artikel 36 i värdepappersbolagsdirektivet, och\n2. betydande filialer i artikel 51.1 och 51.2 i kapitaltäckningsdirektivet.\nOm Finansinspektionen beslutar om särskilda kapitalbaskrav enligt 2 kap. 1 § lagen (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag, gäller förutsättningarna enligt artikel 104a.2 och 104a.3 i kapitaltäckningsdirektivet."
    }
   ]
  },
@@ -3660,6 +3825,15 @@
    }
   ],
   "K2P1": [
+   {
+    "days": [
+     "2016-02-01"
+    ],
+    "sfs": "2015:1016",
+    "prop": "2015/16:106",
+    "url": "https://data.riksdagen.se/dokument/H303106.pdf#page=21",
+    "text": "I denna lag avses med\nanmält avvecklingssystem: ett avvecklingssystem som ett land inom EES har anmält till Europeiska värdepappers- och marknadsmyndigheten eller till Eftas övervakningsmyndighet,\nbankdag: en dag som inte är en lördag, en söndag, midsommarafton, julafton eller nyårsafton eller en allmän helgdag,\nbehörig myndighet: i Sverige Finansinspektionen och i fråga om övriga länder inom EES en behörig myndighet enligt definitionen i artikel 4.1.40 i tillsynsförordningen, inbegripet Europeiska centralbanken när det gäller de särskilda uppgifter som den tilldelas genom rådets förordning (EU) nr 1024/2013 av den 15 oktober 2013 om tilldelning av särskilda uppgifter till Europeiska centralbanken i fråga om politiken för tillsyn över kreditinstitut, i den ursprungliga lydelsen,\nberörd myndighet: i Sverige Finansinspektionen och i fråga om övriga länder inom EES, den myndighet som länderna identifierat enligt artikel 61.2 i krishanteringsdirektivet,\nbetydande filial: en filial som är betydande enligt artikel 51.1 i kapitaltäckningsdirektivet,\nblandat finansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.21 i tillsynsförordningen,\nblandat finansiellt moderholdingföretag inom EES: ett inom EES etablerat blandat finansiellt holdingföretag som inte självt är ett dotterföretag till ett\na) institut eller ett EES-institut som auktoriserats i något land inom EES, eller\nb) annat blandat finansiellt holdingföretag eller ett finansiellt holdingföretag som är etablerat i något land inom EES,\ndotterföretag: ett dotterföretag enligt artikel 4.1.16 i tillsynsförordningen,\nEES: Europeiska ekonomiska samarbetsområdet,\nEES-filial: en filial till ett tredjelandsinstitut som är etablerad i ett land inom EES,\nEES-institut: ett institut enligt artikel 4.1.3 i tillsynsförordningen som är hemmahörande i ett annat land inom EES än Sverige,\nfilial: en filial enligt artikel 4.1.17 i tillsynsförordningen,\nfinansiellt holdingföretag: ett holdingföretag enligt artikel 4.1.20 i tillsynsförordningen,\nfinansiellt institut: ett företag enligt artikel 4.1.26 i tillsynsförordningen,\nfinansieringsplan: en plan enligt artikel 107 i krishanteringsdirektivet,\nfinansiellt moderholdingföretag inom EES: ett inom EES etablerat finansiellt holdingföretag som inte självt är ett dotterföretag till ett\na) institut eller ett EES-institut som auktoriserats i något land inom EES, eller\nb) annat finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i något land inom EES,\nfinansieringsarrangemang: ett arrangemang för finansiering av kostnader för resolution som upprättats av ett land inom EES enligt artikel 100 i krishanteringsdirektivet,\nförordningen om resolutionsavgifter: Europeiska kommissionens delegerade förordning (EU) 2015/63 om komplettering av Europaparlamentets och rådets direktiv 2014/59 av den 21 oktober 2014 avseende förhandsbidrag till finansieringsarrangemang för resolution,\ngaranterad insättning: en insättning som omfattas av insättningsgarantin enligt 4 § lagen (1995:1571) om insättningsgaranti,\ngruppbaserad: som är gjord på grundval av den konsoliderade situationen enligt artikel 4.1.47 i tillsynsförordningen,\ngränsöverskridande koncern: en koncern med moder- och dotterföretag i flera länder inom EES,\nholdingföretag med blandad verksamhet: ett holdingföretag enligt artikel 4.1.22 i tillsynsförordningen,\ninstitut: kreditinstitut och värdepappersbolag,\nkapitalbas: detsamma som avses i artikel 72 i tillsynsförordningen,\nkapitaltäckningsdirektivet: Europaparlamentets och rådets direktiv 2013/36/EU av den 26 juni 2013 om behörighet att utöva verksamhet i kreditinstitut och om tillsyn av kreditinstitut och värdepappersföretag, om ändring av direktiv 2002/87/EG och om upphävande av direktiv 2006/48/EG och 2006/49/EG, i lydelsen enligt Europaparlamentets och rådets direktiv 2014/59/EU,\nkoncern: ett moderföretag och dess dotterföretag,\nkoncernresolutionsordning: en plan enligt artikel 91.6 i krishanteringsdirektivet,\nkreditinstitut: banker och kreditmarknadsföretag enligt lagen (2004:297) om bank- och finansieringsrörelse,\nkrisavvärjande åtgärd:\na) en åtgärd för att undanröja väsentliga brister eller väsentliga hinder för återhämtning enligt 6 a kap. 6 och 7 §§ lagen om bank- och finansieringsrörelse och 8 a kap. 7 och 8 §§ lagen (2007:528) om värdepappersmarknaden,\nb) en åtgärd för att undanröja eller minska väsentliga hinder för rekonstruktion eller avveckling enligt 3 kap. 3–5 och 12–24 §§,\nc) en åtgärd som enligt beslut av Finansinspektionen är en krisavvärjande åtgärd enligt 15 kap. 2 c § lagen om bank- och finansieringsrörelse eller 25 kap. 2 c § lagen om värdepappersmarknaden,\nd) ett beslut av Finansinspektionen om att tillsätta en tillfällig förvaltare enligt 15 a kap. lagen om bank- och finansieringsrörelse eller 25 a kap. lagen om värdepappersmarknaden, eller\ne)nedskrivning eller konvertering av relevanta kapitalinstrument enligt 6 kap.,\nkrishanteringsdirektivet: Europaparlamentets och rådets direktiv 2014/59/EU av den 15 maj 2014 om inrättande av en ram för återhämtning och resolution av kreditinstitut och värdepappersföretag och om ändring av rådets direktiv 82/891/EEG och Europaparlamentets och rådets direktiv 2001/24/EG, 2002/47/EG, 2004/25/EG, 2005/56/EG, 2007/36/EG, 2011/35/EU, 2012/30/EU och 2013/36/EU samt Europaparlamentets och rådets förordningar (EU) nr 1093/2010 och (EU) nr 648/2012, i den ursprungliga lydelsen,\nkritisk verksamhet: en tjänst eller en transaktion som, om den upphörde, sannolikt skulle leda till en allvarlig störning i det finansiella systemet,\nkvalificerad insättning: en insättning enligt lagen om insättningsgaranti som inte är undantagen enligt 4 b eller 5 § i den lagen,\nkärnprimärkapitalinstrument: kapitalinstrument som uppfyller villkoren i artiklarna 28.1–28.4, 29.1–29.5 eller 31.1 i tillsynsförordningen,\nmoderföretag: ett moderföretag enligt artikel 4.1.15 a i tillsynsförordningen,\nmoderföretag inom EES: ett moderinstitut inom EES, ett finansiellt moderholdingföretag inom EES eller ett blandat finansiellt moderholdingföretag inom EES,\nmoderföretag i tredjeland: ett moderinstitut, ett finansiellt moderholdingföretag eller ett blandat finansiellt moderholdingföretag som är hemmahörande i ett land utanför EES,\nmoderinstitut inom EES: ett institut eller ett EES-institut som är ett moderföretag och som inte självt är ett dotterföretag till ett\na) annat institut eller ett EES-institut, eller\nb) finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i något land inom EES,\nrelevanta kapitalinstrument: övriga primärkapitalinstrument och supplementärkapitalinstrument,\nresolutionsförfarande i tredjeland: en åtgärd som enligt rätten i ett land utanför EES syftar till att hantera en kris i ett tredjelandsinstitut eller i ett moderföretag i tredjeland, om åtgärden är jämförbar med sådana resolutionsåtgärder som får vidtas enligt denna lag i fråga om ändamål och förväntat resultat,\nresolutionskollegium: ett resolutionskollegium enligt artikel 88 i krishanteringsdirektivet,\nresolutionsåtgärd: någon av de åtgärder som anges i 12 kap. 1 §,\nsamordnande berörd myndighet: den berörda myndigheten i samma land inom EES som den samordnande tillsynsmyndigheten,\nsamordnande resolutionsmyndighet: resolutionsmyndigheten i samma land inom EES som den samordnande tillsynsmyndigheten,\nsamordnande tillsynsmyndighet: en behörig myndighet som ansvarar för att utöva gruppbaserad tillsyn av moderinstitut inom EES och av institut som kontrolleras av finansiella moderholdingföretag inom EES eller blandade finansiella moderholdingföretag inom EES,\nsupplementärkapitalinstrument: kapitalinstrument och efterställda lån som uppfyller villkoren i artikel 63 i tillsynsförordningen,\ntillsynsförordningen: Europaparlamentets och rådets förordning (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och värdepappersföretag och om ändring av förordning (EU) nr 648/2012,\ntillsynskollegium: ett tillsynskollegium enligt artikel 116 i kapitaltäckningsdirektivet,\ntredjelandsinstitut: ett företag som har sitt huvudkontor i ett land utanför EES och som skulle vara ett institut om det var hemmahörande inom EES,\nvärdepappersbolag: ett svenskt aktiebolag som har tillstånd att driva värdepappersrörelse enligt lagen om värdepappersmarknaden, om det har tillstånd\na) för någon av de tjänster som anges i 2 kap. 1 § 3, 6, 7 och 8 den lagen,\nb) att som sidotjänst förvara finansiella instrument för kunders räkning och ta emot medel med redovisningsskyldighet enligt 2 kap. 2 § första stycket 1 den lagen, eller\nc) att som sidotjänst ta emot kunders medel på konto för att underlätta värdepappersrörelsen enligt 2 kap. 2 § första stycket 8 den lagen, och\növriga primärkapitalinstrument: kapitalinstrument som uppfyller villkoren i artikel 52.1 i tillsynsförordningen."
+   },
    {
     "days": [
      "2018-08-01"
