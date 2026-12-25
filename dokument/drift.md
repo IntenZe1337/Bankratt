@@ -45,7 +45,7 @@ Varje källa prövas för sig, så att en källa som inte svarar inte döljer re
 | Källorna stämmer med portalen | En källa avviker. Sammanfattningen anger källa och paragraf, nummer eller avgörande. |
 | Alla källor kunde kontrolleras | En källa gick inte att läsa. Dess innehåll är okontrollerat, inte ändrat. |
 
-Inga filer ändras. Källfel prövas om efter två och tio minuter. Beslutade ändringar som redan finns i portalen godtas i källans text från och med ikraftträdandet, men inte tidigare. `importera.py --check` prövar dessutom att en ny import skulle ge samma filer.
+Inga filer ändras. Källfel prövas om efter två och tio minuter. En värd som två gånger i samma omgång inte har gått att ansluta till hoppas över till nästa omgång, så att jämförelsen med övriga källor hinner redovisas. Beslutade ändringar som redan finns i portalen godtas i källans text från och med ikraftträdandet, men inte tidigare. `importera.py --check` prövar dessutom att en ny import skulle ge samma filer.
 
 **Underlaget** omfattar lagen (2014:966) om kapitalbuffertar, lagen (2014:967), förordningen (2014:993), lagarna 1995:1571, 2003:1223, 2015:1016 och 2026:226 samt FFFS 2010:7, 2014:1, 2018:16 och 2023:13. Bara lagen (2014:966) finns i lagläsaren, och där jämförs den dessutom paragraf för paragraf. Larmet anger vilka texter som ska läsas om. Rätta texterna mot originalet, uppdatera datumen i FAQ och kör därefter `python verktyg/underlag.py --skriv`. Lägg till en författning i filen när en text börjar bygga på den.
 
