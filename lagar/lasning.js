@@ -107,8 +107,8 @@
       const archive='lagar/'+slug+'.kallor.js?v='+meta.hash+'-202612190219';
       async function load(url) { if (!await script(url)) await script(url+'&retry=1'); }
       // Länkar till andra rättskällor. Lagtexten kan läsas även om filen inte går att hämta.
-      const links='lagar/hanvisningar.js?v=20261224140000';
-      const cited='lagar/forarbeten.js?v=20261224160000';
+      const links='lagar/hanvisningar.js?v=20261225015000';
+      const cited='lagar/forarbeten.js?v=20261225015300';
       await Promise.all([load(main),meta.historyOnly&&load(archive),!window.bankrattHanvisningar&&load(links),
         !window.bankrattForarbeten&&load(cited)]);
       if (!data[slug]) throw Error('Kunde inte hämta lagtexten. Ladda om sidan eller öppna originalet.');
@@ -696,8 +696,8 @@
       const url=new URL(x[3],location.protocol==='file:'?'https://intenze1337.github.io/':new URL('../',location.href));
       if (/^#(crr|dcrd)-/.test(url.hash)) url.searchParams.set('portal','bankratt');
       const href=url.href;
-      const original=/riksdagen\.se$/.test(url.hostname)?'Läs hos riksdagen':/europa\.eu$/.test(url.hostname)?'Läs i EUR-Lex':'';
-      if (x===whole) return {id,title:x[0]+' · '+x[1],text:x[2],href,original};
+      const original=/riksdagen\.se$/.test(url.hostname)?'Läs hos riksdagen':/regeringen\.se$/.test(url.hostname)?'Läs hos regeringen':/europa\.eu$/.test(url.hostname)?'Läs i EUR-Lex':/svenskforfattningssamling\.se$/.test(url.hostname)?'Läs i SFS':'';
+      if (x===whole) return {id,title:[x[0],x[1]].filter(Boolean).join(' · '),text:x[2],href,original};
       return {id,title:x[0]+' · '+x[1]+' · utdrag',text:x[2]+' …',href};
     });
   }
@@ -714,11 +714,71 @@
     for (let n=0;n<text.length;n++) h=Math.imul(h^text.charCodeAt(n),16777619);
     return text.length+'-'+(h>>>0);
   }
-  function citedText(node,text,ed,id,from=0,to=text.length) {
+  // Stycken och punkter. "4 § första stycket 2" blir en länk. Ett stycke eller en punkt utan
+  // paragraf hör till den egna paragrafen, om inte orden runt om anger en annan bestämmelse.
+  const ordinal='(?:första|andra|tredje|fjärde|femte|sjätte|sjunde|åttonde|nionde|tionde|sista)';
+  const numeral='\\d+(?!\\d)(?:[a-z](?![a-zåäö])| (?!i [a-zåäö])[a-z](?![a-zåäö]))?';
+  const several='(?:[–-]|, | och | eller | samt | respektive )';
+  const numerals=numeral+'(?:'+several+numeral+'(?! ?(?:§|kap\\.)))*';
+  const paragraphs=ordinal+'(?:'+several+ordinal+')* styck(?:et|ena|en)(?![a-zåäö])'+
+    '(?: (?:punkt(?:en|erna)? )?'+numerals+'(?! ?(?:§|kap\\.|januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december))(?![\\d:/.]\\d))?'+
+    '(?: '+ordinal+' (?:meningen|strecksatsen))?';
+  const points='punkt(?:en|erna)? '+numerals+'(?![\\d:/])';
+  const attached=new RegExp('^,? (?:'+paragraphs+'|'+points+')','i');
+  const detached=new RegExp('(?<![\\wåäö])(?:'+paragraphs+'|'+points+')','gi');
+  // refs är [läge, fras, mål]. own(tidigare) ger målet för den egna paragrafen.
+  function withParts(text,refs,own) {
+    const out=[];
+    refs.forEach(([at,phrase,ids],n)=>{
+      let end=at+phrase.length;
+      if (/(?:§|\d|\d ?[a-z]|styck(?:et|ena))$/.test(phrase) && !/\d[:/]\d+$/.test(phrase)) {
+        const tail=attached.exec(text.slice(end,refs[n+1]?.[0]??text.length));
+        if (tail) end+=tail[0].length;
+      }
+      out.push([at,text.slice(at,end),ids]);
+    });
+    const stop=ref=>ref[0]+ref[1].length;
+    for (const m of text.matchAll(detached)) {
+      const at=m.index,end=at+m[0].length;
+      if (out.some(ref=>ref[0]<end && at<stop(ref))) continue;
+      const next=out.find(ref=>ref[0]>=end),last=out.filter(ref=>stop(ref)<=at).at(-1);
+      const before=last?text.slice(stop(last),at):text.slice(0,at),after=text.slice(end);
+      const joined=last && /styck(?:et|ena)/.test(last[1]) &&
+        /^(?: \d+(?: ?[a-z])?(?:[–-]\d+)?)?(?:, samt|,| och| eller| samt) $/.test(before);
+      let ids;
+      // "4 kap. 1 § första stycket och femte stycket i lagen": båda gäller 4 kap. 1 §.
+      if (next && !(joined && !/§|artik/i.test(next[1])) && /^,? i (?:den |samma |definitionen i )?$/.test(text.slice(end,next[0]))) ids=next[2];
+      else if (/^ i lagrådsremissen/.test(after)) continue;
+      else if (last && (joined || /^ samma (?:paragraf|artikel)/.test(after))) ids=last[2];
+      // "Vid tillämpning av 23 kap. 11 § aktiebolagslagen ska vad som där sägs i första stycket 2 om ..."
+      else if (/^ om /.test(after) &&
+        /(?:^|[.\n]\s*)Vid tillämpning(?:en)? av [^\n]* ska(?:ll)? (?:det|vad) som (?:där )?(?:sägs|anges) i $/.test(text.slice(0,at)))
+        ids=out.filter(ref=>stop(ref)<=at && ref[1].includes('§')).at(-1)?.[2];
+      // Ett lagrum utan länk får inte ge stycket ett mål i den egna paragrafen.
+      else if (!/(?:§|artik(?:el|eln|larna|lar) [\da-z.,–\- ]{1,60}) $/.test(before)) 
+        ids=own(/(?:nuvarande|hittillsvarande) $/i.test(before) || /^(?:, [^.]*,)? (?:tas bort|slopas|upphävs|upphör)/.test(after));
+      if (!ids) continue;
+      out.push([at,m[0],ids]);
+      out.sort((a,b)=>a[0]-b[0]);
+    }
+    return out;
+  }
+  // Den egna paragrafen i lydelsen enligt en ändring, eller i lydelsen före den.
+  function ownWording(ed,id,act) {
+    const history=ed.archive?.history||{},info=history[id]?.[act];
+    if (!info) return ()=>undefined;
+    const start=info.effective||ed.archive.sources[act].sortDate;
+    const name=info.from||id;
+    const prior=Object.entries(history[name]||{}).filter(([,x])=>x.extract && !x.superseded && x.effective && x.effective<start)
+      .sort((a,b)=>a[1].effective.localeCompare(b[1].effective)).at(-1);
+    return earlier=>earlier?prior&&[name+'@'+prior[0]]:info.extract?[id+'@'+act]:undefined;
+  }
+  function citedText(node,text,ed,id,from=0,to=text.length,act='') {
     const source=window.bankrattForarbeten,i=editions.indexOf(ed);
+    const refs=(i<0?[]:source?.rader[ed.meta.slug+'/'+textMark(text)]||[]).filter(([at,phrase])=>text.startsWith(phrase,at));
     let pos=from;
-    for (const [at,phrase,ids] of i<0?[]:source?.rader[ed.meta.slug+'/'+textMark(text)]||[]) {
-      if (at<pos || at+phrase.length>to || !text.startsWith(phrase,at)) continue;
+    for (const [at,phrase,ids] of i<0||!source?[]:withParts(text,refs,act?ownWording(ed,id,act):()=>undefined)) {
+      if (at<pos || at+phrase.length>to) continue;
       const items=crossItems(ids,i,source.utdrag);
       if (!items.every(Boolean)) continue;
       const b=crossButton(phrase,ids,items,i,ed.byId.has(id)?id:states[i].id);
@@ -730,14 +790,19 @@
     return node;
   }
   function fillLine(parent,line,r,i,n,start=0) {
-    const ed=editions[i], refs=ed.archive?.refs, tokens=[];
+    const ed=editions[i], refs=ed.archive?.refs, tokens=[], found=[];
     const added=window.bankrattHanvisningar;
     const rowkey=r.id+(r.from?'@'+r.from:'');
     for (const [row,offset,phrase,ids] of [...refs?.matches[rowkey]||[],...added?.matches[ed.meta.slug]?.[rowkey]||[]]) {
       if (row!==n || offset<start || !line.startsWith(phrase,offset)) continue;
-      if (tokens.some(t=>t.pos<offset+phrase.length && t.pos+t.text.length>offset)) continue;
+      if (found.some(([at,words])=>at<offset+phrase.length && at+words.length>offset)) continue;
       const items=crossItems(ids,i,added?.external);
-      if (!items.length || items.some(x=>!x)) continue;
+      if (items.length && items.every(Boolean)) found.push([offset,phrase,ids]);
+    }
+    found.sort((a,b)=>a[0]-b[0]);
+    for (const [offset,phrase,ids] of withParts(line,found,()=>r.chapter==='overgang'?undefined:[r.id])) {
+      const items=crossItems(ids,i,added?.external);
+      if (offset<start) continue;
       const b=crossButton(phrase,ids,items,i,r.id);
       tokens.push({pos:offset,text:phrase,b});
     }
@@ -929,7 +994,7 @@
     if (store(pin,{...entry,quote:item})) saved();
   }
   function appendLaw(node,ed,r,act,info) {
-    node.append(citedText(tag('p',null,'quote archiveText'),info.extract,ed,r.id));
+    node.append(citedText(tag('p',null,'quote archiveText'),info.extract,ed,r.id,0,info.extract.length,act));
     for (const note of info.footnotes||[]) node.append(tag('p','Not '+note,'source-note'));
     node.append(excerptActions(ed,r,act,'sfs'));
   }
@@ -958,7 +1023,7 @@
   let reasonId=0;
   function commentText(key,c,ed,id) {
     const node=tag('p',null,'quote archiveText'),index=window.bankrattOvervaganden;
-    const ref=index?.refs[key];
+    const ref=index?.refs[key],act=key.split('/').slice(2,-1).join('/');
     let pos=0;
     if (ref && ref[0]===c.prop) for (const [start,phrase,nums] of ref[1]) {
       // Vid ändrat källunderlag ska originaltexten stå kvar utan gissade länkar.
@@ -978,13 +1043,13 @@
       cite.className='reason-cite';
       cite.setAttribute('aria-expanded','false');
       cite.setAttribute('aria-controls',panel.id);
-      citedText(node,c.text,ed,id,pos,start).append(cite);
+      citedText(node,c.text,ed,id,pos,start,act).append(cite);
       pos=start+phrase.length;
       const suffix=c.text.slice(pos).match(/^[.,)\]]*/)[0];
       node.append(suffix,panel);
       pos+=suffix.length;
     }
-    return citedText(node,c.text,ed,id,pos);
+    return citedText(node,c.text,ed,id,pos,c.text.length,act);
   }
   // Markera även sökfraser som korsar en avsnittslänk utan att ersätta knappen.
   function markExcerpt(node,ranges) {

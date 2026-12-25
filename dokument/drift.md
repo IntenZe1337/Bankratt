@@ -19,6 +19,7 @@ Tester som ingår i Tester:
 |---|---|
 | `tester/bevakning.py` och `tester/importen.py` | Källbevakningens och importens regler, utan nät |
 | `tester/lagar.py` | Lagläsaren i Chrome och WebKit |
+| `tester/olankade.py` | Hänvisningar i lagtext och förarbeten som saknar länk |
 | `tester/bocker.py` | Läroböckerna i Chromium och WebKit |
 | `tester/sokindex.py` | Sökindexet och länkarna mot de tre läsarna, se [Sökning och sökindex](sokindex.md#test-mot-läsarna) |
 
@@ -30,9 +31,12 @@ Arbetsflödet [Källkontroll](https://github.com/IntenZe1337/bankrattsportalen/a
 
 - lagtexten i LBF och FL med Regeringskansliets och riksdagens text, var för sig,
 - ändringsregistret med Regeringskansliets, så att nya SFS-nummer upptäcks,
-- FFFS-registret med FI:s uttag för Bank och kredit och de sex originaltrycken i `EXTRA`.
+- FFFS-registret med FI:s uttag för Bank och kredit och de sex originaltrycken i `EXTRA`,
+- de författningar som böckerna och översikterna bygger på med lydelsen i `verktyg/underlag.json`.
 
 Vid en avvikelse blir körningen röd, och sammanfattningen anger källa och paragraf eller nummer. Inga filer ändras. Källfel prövas om efter två och tio minuter. Beslutade ändringar som redan finns i portalen godtas i källans text från och med ikraftträdandet, men inte tidigare. `importera.py --check` prövar dessutom att en ny import skulle ge samma filer.
+
+**Underlaget** omfattar lagen (2014:966) om kapitalbuffertar, lagen (2014:967), förordningen (2014:993) och FFFS 2014:1, 2018:16 och 2023:13. De saknar egen läsare. Larmet anger vilka texter som ska läsas om. Rätta texterna mot originalet, uppdatera datumen i FAQ och kör därefter `python verktyg/underlag.py --skriv`. Lägg till en författning i filen när en text börjar bygga på den. Rättspraxis, FI:s metodpromemorior och EBA:s tabeller över vilka myndigheter som följer riktlinjerna bevakas inte. Kontrollera dem för hand.
 
 Nya lagar i `verktyg/*.lag.json` bevakas automatiskt. Förarbeten ingår inte. Övriga källor bevakas i sina egna kodförråd:
 

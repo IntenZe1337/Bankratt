@@ -1100,6 +1100,22 @@ window.bankrattHanvisningar = {
     ],
     [
      0,
+     436,
+     "beslut nr 716/2009/EG",
+     [
+      "32009D0716#"
+     ]
+    ],
+    [
+     0,
+     493,
+     "beslut 2009/78/EG",
+     [
+      "32009D0078#"
+     ]
+    ],
+    [
+     0,
      560,
      "förordning 806/2014/EU",
      [
@@ -1595,6 +1611,14 @@ window.bankrattHanvisningar = {
      "förordning (EU) nr 537/2014",
      [
       "32014R0537#"
+     ]
+    ],
+    [
+     0,
+     248,
+     "beslut 2005/909/EG",
+     [
+      "32005D0909#"
      ]
     ]
    ],
@@ -3006,6 +3030,14 @@ window.bankrattHanvisningar = {
      "förordning (EU) nr 537/2014",
      [
       "32014R0537#"
+     ]
+    ],
+    [
+     0,
+     258,
+     "beslut 2005/909/EG",
+     [
+      "32005D0909#"
      ]
     ]
    ],
@@ -4843,6 +4875,14 @@ window.bankrattHanvisningar = {
      [
       "2004:298#"
      ]
+    ],
+    [
+     0,
+     88,
+     "lagen (2004:297)",
+     [
+      "K1P1"
+     ]
     ]
    ],
    "T2006-612": [
@@ -4946,6 +4986,14 @@ window.bankrattHanvisningar = {
    "T2022-804": [
     [
      2,
+     124,
+     "punkt 3 eller 4 i övergångsbestämmelserna till lagen (2022:803)",
+     [
+      "2022:803#overgang"
+     ]
+    ],
+    [
+     2,
      201,
      "lagen (2003:1223)",
      [
@@ -5030,6 +5078,14 @@ window.bankrattHanvisningar = {
    "T2025-599": [
     [
      1,
+     78,
+     "punkt 2 i ikraftträdande- och övergångsbestämmelserna till lagen (2025:596)",
+     [
+      "2025:596#overgang"
+     ]
+    ],
+    [
+     1,
      171,
      "lagen (2014:275)",
      [
@@ -5108,6 +5164,24 @@ window.bankrattHanvisningar = {
      "offentlighets- och sekretesslagen (2009:400)",
      [
       "2009:400#"
+     ]
+    ]
+   ],
+   "P32": [
+    [
+     6,
+     58,
+     "8 kap.",
+     [
+      "1974:152#K8"
+     ]
+    ],
+    [
+     6,
+     65,
+     "regeringsformen",
+     [
+      "1974:152#"
      ]
     ]
    ],
@@ -5232,6 +5306,18 @@ window.bankrattHanvisningar = {
    "lydelse t.o.m. SFS 2026:1056",
    "Vad som gäller om tystnadsplikt i verksamheten hos svenska kreditinstitut, betalningsinstitut, institut för elektroniska pengar, värdepappersbolag och företag som med tillstånd driver verksamhet enligt lagen (2016:1024) om verksamhet med bostadskrediter och vissa andra konsumentkrediter, hindrar inte att uppgifter om lämnade krediter, betalningsförsummelser och kreditmissbruk utväxlas för kreditupplysningsändamål inom en krets som utgörs av dessa företag samt sådana företag som har tillstånd av Integritetsskyddsmyndigheten enligt 3 § första stycket.\nI den krets som anges i första stycket ingår även utländska kreditinstitut som avses i 4 kap. 1, 2, 4 och 6 §§ lagen (2004:297) om bank- och finansieringsrörelse, utländska företag som avses i 3 kap. 26 och 27 §§ lagen (2010:751) om betaltjänster, utländska företag som avses i 3 kap. 26-28 §§ lagen (2011:755) om elektroniska pengar, utländska företag som avses i 4 kap. 1 och 4 §§ lagen (2007:528) om värdepappersmarknaden och utländska företag som avses i 1 kap. 3 § lagen om verksamhet med bostadskrediter och vissa andra konsumentkrediter.\nBestämmelser om användningen av uppgifter om betalningsförsummelser och kreditmissbruk finns även i 7 §.\nLag (2026:1013).",
    "https://data.riksdagen.se/dokument/sfs-1973-1173.html#P5a"
+  ],
+  "1974:152#": [
+   "Kungörelse (1974:152) om beslutad ny regeringsform",
+   "lydelse t.o.m. SFS 2026:1895",
+   "1 § All offentlig makt i Sverige utgår från folket.\nDen svenska folkstyrelsen bygger på fri åsiktsbildning och på allmän och lika rösträtt. Den förverkligas genom ett representativt och parlamentariskt statsskick och genom kommunal självstyrelse.\nDen offentliga makten utövas under lagarna.\n\nKapitel\n1 kap. Statsskickets grunder\n2 kap. Grundläggande fri- och rättigheter\n3 kap. Riksdagen\n4 kap. Riksdagsarbetet\n5 kap. Statschefen\n6 kap. Regeringen\n7 kap. Regeringsarbetet\n8 kap. Lagar och andra föreskrifter\n9 kap. Finansmakten\n10 kap. Internationella förhållanden\n11 kap. Rättskipningen\n12 kap. Förvaltningen\n13 kap. Kontrollmakten\n14 kap. Kommunerna\n15 kap. Krig och krigsfara\n16 kap. Allvarliga fredstida krissituationer",
+   "https://data.riksdagen.se/dokument/sfs-1974-152.html#K1P1"
+  ],
+  "1974:152#K8": [
+   "8 kap. Lagar och andra föreskrifter · kungörelse (1974:152) om beslutad ny regeringsform",
+   "kapitlets innehåll, lydelse t.o.m. SFS 2026:1895",
+   "1 §\nFöreskrifter som meddelas genom lag: 2 §\nFöreskrifter som meddelas av regeringen: 3–8 §§\nFöreskrifter som meddelas av andra än riksdagen och regeringen: 9–13 §§\nStiftande av grundlag och riksdagsordningen: 14–17 §§\nÄndring och upphävande av lag: 18 §\nUtfärdande och kungörande av föreskrifter: 19 §\nLagrådet: 20–22 §§",
+   "https://data.riksdagen.se/dokument/sfs-1974-152.html#K8P1"
   ],
   "1986:223#": [
    "Förvaltningslag (1986:223)",
@@ -7009,6 +7095,18 @@ window.bankrattHanvisningar = {
    "För finansiering av terrorism eller särskilt allvarlig brottslighet döms den som samlar in, tar emot eller tillhandahåller pengar eller annan egendom i avsikt att egendomen ska användas eller med vetskap om att den är avsedd att användas\n1. för att begå eller på annat sätt medverka till\na) terroristbrott eller försök, förberedelse eller stämpling till terroristbrott, eller\nb) särskilt allvarlig brottslighet eller brott som avses i 4 a eller 5 § eller någon av 7-10 §§, eller\n2. av\na) en person som begår eller på annat sätt medverkar till terroristbrott eller särskilt allvarlig brottslighet eller gör sig skyldig till försök, förberedelse eller stämpling till terroristbrott eller särskilt allvarlig brottslighet,\nb) en terroristorganisation, eller\nc) en sammanslutning av personer som begår eller på annat sätt medverkar till särskilt allvarlig brottslighet eller gör sig skyldiga till försök, förberedelse eller stämpling till särskilt allvarlig brottslighet.\nStraffet är fängelse i högst tre år.\nOm brottet är grovt, döms till fängelse i lägst ett och högst sex år. Vid bedömningen av om brottet är grovt ska det särskilt beaktas om gärningen\n1. har avsett brottslighet som innefattar fara för flera människoliv eller för egendom av särskild betydelse,\n2. har ingått som ett led i en verksamhet som har bedrivits i större omfattning,\n3. har avsett betydande värde, eller\n4. på annat sätt har varit av särskilt farlig art.\nRinga fall utgör inte brott. Lag (2023:227).",
    "https://data.riksdagen.se/dokument/sfs-2022-666.html#P6"
   ],
+  "2022:803#overgang": [
+   "Punkterna 3 och 4 i övergångsbestämmelserna till lag (2022:803) om ändring i lagen (2003:1223) om utgivning av säkerställda obligationer",
+   "enligt SFS 2022:803",
+   "3. Äldre bestämmelser gäller fortfarande för en säkerställd obligation som har getts ut före ikraftträdandet. För en sådan obligation tillämpas dock den nya 3 kap. 16 § första stycket och, för överträdelser som sker efter ikraftträdandet, 5 kap. 3 § i dess nya lydelse.\n4. Äldre bestämmelser gäller också för en sådan säkerställd obligation som avses i artikel 30.2 i Europaparlamentets och rådets direktiv (EU) 2019/2162 av den 27 november 2019 om utgivning av säkerställda obligationer och offentlig tillsyn över säkerställda obligationer samt om ändring av direktiven 2009/65/EG och 2014/59/EU, i den ursprungliga lydelsen, under förutsättning att utgivningsvolymen inte utökas efter den 8 juli 2024 och den säkerställda obligationen uppfyller kraven i leden a–d i samma artikel. För en sådan obligation tillämpas dock den nya 3 kap. 16 § första stycket och, för överträdelser som sker efter ikraftträdandet, 5 kap. 3 § i dess nya lydelse.",
+   "https://svenskforfattningssamling.se/sites/default/files/sfs/2022-06/SFS2022-803.pdf"
+  ],
+  "2025:596#overgang": [
+   "Punkt 2 i ikraftträdande- och övergångsbestämmelserna till lag (2025:596) om upphävande av lagen (2014:275) om viss verksamhet med konsumentkrediter",
+   "enligt SFS 2025:596",
+   "2. Den upphävda lagen gäller till utgången av juli 2026 för företag som före ikraftträdandet hade tillstånd eller som undantogs från tillståndsplikt enligt den lagen. Om ett sådant företag före utgången av juli 2026 har gett in en ansökan om tillstånd för bank- eller finansieringsrörelse till Finansinspektionen, gäller dock den upphävda lagen för det företaget till dess att ansökan har prövats slutligt.",
+   "https://svenskforfattningssamling.se/sites/default/files/sfs/2025-05/SFS2025-596.pdf"
+  ],
   "2026:226#": [
    "Lag (2026:226) om begränsning av bostadskrediter",
    "lydelse t.o.m. SFS 2026:1028",
@@ -7207,6 +7305,12 @@ window.bankrattHanvisningar = {
    "Artikel 1\nTillämpningsområde\n1. I detta direktiv finns föreskrifter om åtgärder som skall samordna medlemsstaternas lagar och andra författningar samt uppförandekoder och andra arrangemang, inklusive arrangemang som fastställs av organisationer som officiellt bemyndigats att reglera marknaderna (nedan kallade ”regler”), som avser uppköpserbjudanden av värdepapper i bolag som lyder under lagstiftning i medlemsstaterna, om alla dessa värdepapper eller några av dem är upptagna till handel på en reglerad marknad i den mening som avses i rådets direktiv 93/22/EEG (11) i en eller flera medlemsstater (nedan kallad ”reglerad marknad”).\n2. Detta direktiv skall inte tillämpas på uppköpserbjudanden avseende värdepapper som utfärdas av bolag vars verksamhet utgörs av kollektiv investering av kapital från allmänheten och som tillämpar principen om riskspridning och vars andelar på innehavarens begäran återköps eller inlöses, direkt eller indirekt, med medel från bolagens tillgångar. Åtgärder som vidtas av sådana bolag för att säkerställa att börsvärdet av andelarna i dem inte betydligt avviker från bolagens nettotillgångsvärde skall jämställas med sådant återköp eller sådan inlösen.\n3. Detta direktiv skall inte tillämpas på uppköpserbjudanden av värdepapper som emitterats av medlemsstaternas centralbanker.",
    "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32004L0025"
   ],
+  "32005D0909#": [
+   "KOMMISSIONENS BESLUT av den 14 december 2005 om upprättandet av en expertgrupp för att bistå kommissionen med rådgivning och underlätta samarbete mellan offentliga tillsynssystem för lagstadgade revisorer och revisionsföretag (2005/909/EG)",
+   "lydelse enligt EUT",
+   "Artikel 1\nEn expertgrupp benämnd Europeiska gruppen av tillsynsorgan för revisorer (nedan kallad ”gruppen”) inrättas härmed av kommissionen.",
+   "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32005D0909"
+  ],
   "32005L0056#": [
    "EUROPAPARLAMENTETS OCH RÅDETS DIREKTIV 2005/56/EG av den 26 oktober 2005 om gränsöverskridande fusioner av bolag med begränsat ansvar (Text av betydelse för EES)",
    "lydelse enligt EUT",
@@ -7242,6 +7346,18 @@ window.bankrattHanvisningar = {
    "lydelse enligt EUT",
    "Artikel 1\nSyfte och räckvidd\n1. I detta direktiv fastställs krav med avseende på utnyttjande av vissa aktieägarrättigheter som är kopplade till aktier med rösträtt vid bolagsstämmor i bolag, som har sitt säte i en medlemsstat och vilkas aktier är upptagna till handel på en reglerad marknad belägen i eller med verksamhet inom en medlemsstat.\n2. Den medlemsstat som är behörig att reglera frågor som omfattas av detta direktiv skall vara den medlemsstat i vilken bolaget har sitt säte och hänvisningar till ”tillämplig lagstiftning” utgör hänvisningar till denna medlemsstats lagstiftning.\n3. Medlemsstaterna får från detta direktiv undanta följande typer av bolag:\na) Företag för kollektiva investeringar i den mening som avses i artikel 1.2 i rådets direktiv 85/611/EEG av den 20 december 1985 om samordning av lagar och andra författningar som avser företag för kollektiva investeringar i överlåtbara värdepapper (fondföretag) (7).\nb) Företag vilkas enda syfte är kollektiva investeringar av offentligt kapital, och som tillämpar principen om riskspridning och inte eftersträvar rättslig eller administrativ kontroll över någon av emittenterna av företagens underliggande investeringar, förutsatt att dessa företag för kollektiva investeringar har tillstånd och står under tillsyn av behöriga myndigheter och att de har ett förvaringsinstitut som utövar uppgifter som motsvarar dem som anges i direktiv 85/611/EEG.\nc) Kooperativa sammanslutningar.",
    "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32007L0036"
+  ],
+  "32009D0078#": [
+   "KOMMISSIONENS BESLUT av den 23 januari 2009 om inrättande av kommittén för europeiska banktillsynsmyndigheter (Text av betydelse för EES) (2009/78/EG)",
+   "lydelse enligt EUT",
+   "Artikel 1\nEn oberoende rådgivande grupp på banktillsynsområdet inom gemenskapen, kommittén för europeiska banktillsynsmyndigheter, CEBS, (nedan kallad kommittén) inrättas härmed.",
+   "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32009D0078"
+  ],
+  "32009D0716#": [
+   "EUROPAPARLAMENTETS OCH RÅDETS BESLUT nr 716/2009/EG av den 16 september 2009 om inrättande av ett gemenskapsprogram till stöd för särskild verksamhet på området finansiella tjänster, finansiell rapportering och revision",
+   "lydelse enligt EUT",
+   "Artikel 1\nSyfte och tillämpningsområde\nEtt gemenskapsprogram (nedan kallat programmet) inrättas härmed för perioden från och med den 1 januari 2010 till och med den 31 december 2013 för att stödja verksamheten i organ som bidrar till att uppnå målen för gemenskapspolitiken i fråga om tillsynskonvergens och samarbete på området finansiella tjänster samt i fråga om finansiell rapportering och revision.",
+   "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32009D0716"
   ],
   "32009L0065#": [
    "EUROPAPARLAMENTETS OCH RÅDETS DIREKTIV 2009/65/EG av den 13 juli 2009 om samordning av lagar och andra författningar som avser företag för kollektiva investeringar i överlåtbara värdepapper (fondföretag) (omarbetning) (Text av betydelse för EES)",

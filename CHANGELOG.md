@@ -4,6 +4,14 @@
 
 ### Tillagt
 
+- 2026-12-25. Den dagliga källkontrollen omfattar även de författningar som böckerna och översikterna bygger på utan att de har en egen läsare: lagen (2014:966) om kapitalbuffertar, lagen (2014:967), förordningen (2014:993) och FFFS 2014:1, 2018:16 och 2023:13. Larmet anger vilka texter som behöver läsas om.
+- 2026-12-25. FAQ anger fler texter som är AI-genererade eller saknar uppgift om hur de har kommit till, och datum för läroböckerna om IRK och ÖUP.
+- 2026-12-25. Hänvisningen till SOU 1972:15 s. 123 i prop. 2016/17:180 avsnitt 5.2 har fått förhandsvisning. Texten är hämtad från lagen.nu.
+- 2026-12-25. Ytterligare omkring 180 äldre lydelser visas i förhandsvisningen av hänvisningar i förarbetena. Rutan anger proposition och sida, eller lagen.nu när lydelsen inte har kunnat jämföras med en proposition. För en paragraf som infördes senare anges det.
+- 2026-12-24. Äldre lydelser av paragrafer i bland annat aktiebolagslagen, lagen om värdepappersmarknaden och 1987 års lag om ekonomiska föreningar visas i förhandsvisningen av hänvisningar i förarbetena. Texten är hämtad ur spalten Nuvarande lydelse i propositionerna. Rutan anger propositionen och länkar till sidan.
+- 2026-12-24. Omkring 930 hänvisningar till i LBF och förvaltningslagen har fått förhandsvisning: stycken och punkter ("första stycket 2", "punkt 5"), sidor i äldre propositioner, avsnitt, skäl och EU-beslut. Ett stycke i den egna paragrafen visas i den lydelse som texten handlar om. Propositionernas sidor visas ordagrant ur riksdagens original. I kommentarerna till fusionsreglerna hänvisar prop. 2021/22:286 till prop. 1997/98:186, som inte har de sidorna. Rutan visar prop. 1997/98:166 med en upplysning om det.
+- 2026-12-24. Testet `tester/olankade.py` söker igenom lagtext, SFS-utdrag och förarbeten efter hänvisningar utan länk.
+- 2026-12-24. De hänvisningar i förarbetena till LBF och förvaltningslagen och i LBF:s övergångsbestämmelser som saknade förhandsvisning har fått det. Andra lagar och EU-rättsakter visas i lydelsen vid propositionens tid när den finns hos utgivaren. Annars anges vilken lydelse som visas och om paragrafen har ändrats därefter.
 - 2026-12-24. Hänvisningar i författningskommentarer, propositionsutdrag och äldre SFS-utdrag till LBF och förvaltningslagen kan förhandsvisas på samma sätt som i lagtexten. En paragraf i den egna lagen visas i den lydelse som gällde vid ändringen. Läspositionen finns kvar när rutan stängs.
 - 2026-12-24. Alla hänvisningar i LBF och förvaltningslagen till andra paragrafer, kapitel, lagar och EU-rättsakter kan förhandsvisas. Texten är hämtad från riksdagen och EU:s publikationsbyrå och visas med lydelse och länk till originalet. Upphävda lagar är märkta.
 
@@ -101,6 +109,11 @@
 
 ### Rättat
 
+- 2026-12-25. Boken om kapitaltäckning anger att Riksbanken fastställer det kontracykliska buffertvärdet sedan den 1 april 2026 (SFS 2026:228). Tidigare stod att FI gör det.
+- 2026-12-25. Översikten Tillstånd anger att alla banker och kreditmarknadsföretag ska lämna uppgifter till FI när ledningen ändras (9 § FFFS 2023:13). Tidigare nämndes bara stora instituts anmälan 30 arbetsdagar i förväg.
+- 2026-12-25. Sökningen visar CRD i lydelsen från den 11 januari 2027 först från och med den dagen.
+
+- 2026-12-25. Den äldre lydelsen av 23 kap. 46 § och 29 kap. 2 § aktiebolagslagen i förhandsvisningen är rättad. Texten kom från propositioner som återger paragraferna ofullständigt eller med skrivfel.
 - 2026-12-23. Lagläsaren visar rätt rubrik för varje lydelse och bara en paragraf när ett upphävt nummer har återanvänts.
 
 - 2026-12-23. `foreskrifter.py --check` anger vilka poster som avviker och larmar inte när en känd föreskrift träder i kraft.

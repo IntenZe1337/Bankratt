@@ -40,11 +40,36 @@ NAMED = {
     "lagen om värdepappersmarknaden": "2007:528",
     "lagen om europabolag": "2004:575",
     "lagen om europakooperativ": "2006:595",
+    "regeringsformen": "1974:152",
 }
 # Paragrafer vars kapitel anges tidigare i meningen. Granskade mot lagtexten.
 REVIEWED = {
     ("K11P1", "31-34 §§"): "10",
     ("K11P1", "35 och 36 §§"): "10",
+}
+# Övergångsbestämmelser i andra författningar, ordagrant ur utgivarens SFS-tryck:
+# (rad, text som länkas): (nyckel, [beteckning, lydelse, text, länk]).
+SFS_PRINT = "https://svenskforfattningssamling.se/sites/default/files/sfs/"
+TRANSITIONS = {
+    ("T2022-804", "punkt 3 eller 4 i övergångsbestämmelserna till lagen (2022:803)"): (
+        "2022:803#overgang",
+        [
+            "Punkterna 3 och 4 i övergångsbestämmelserna till lag (2022:803) om ändring i lagen (2003:1223) om utgivning av säkerställda obligationer",
+            "enligt SFS 2022:803",
+            "3. Äldre bestämmelser gäller fortfarande för en säkerställd obligation som har getts ut före ikraftträdandet. För en sådan obligation tillämpas dock den nya 3 kap. 16 § första stycket och, för överträdelser som sker efter ikraftträdandet, 5 kap. 3 § i dess nya lydelse.\n"
+            "4. Äldre bestämmelser gäller också för en sådan säkerställd obligation som avses i artikel 30.2 i Europaparlamentets och rådets direktiv (EU) 2019/2162 av den 27 november 2019 om utgivning av säkerställda obligationer och offentlig tillsyn över säkerställda obligationer samt om ändring av direktiven 2009/65/EG och 2014/59/EU, i den ursprungliga lydelsen, under förutsättning att utgivningsvolymen inte utökas efter den 8 juli 2024 och den säkerställda obligationen uppfyller kraven i leden a–d i samma artikel. För en sådan obligation tillämpas dock den nya 3 kap. 16 § första stycket och, för överträdelser som sker efter ikraftträdandet, 5 kap. 3 § i dess nya lydelse.",
+            SFS_PRINT + "2022-06/SFS2022-803.pdf",
+        ],
+    ),
+    ("T2025-599", "punkt 2 i ikraftträdande- och övergångsbestämmelserna till lagen (2025:596)"): (
+        "2025:596#overgang",
+        [
+            "Punkt 2 i ikraftträdande- och övergångsbestämmelserna till lag (2025:596) om upphävande av lagen (2014:275) om viss verksamhet med konsumentkrediter",
+            "enligt SFS 2025:596",
+            "2. Den upphävda lagen gäller till utgången av juli 2026 för företag som före ikraftträdandet hade tillstånd eller som undantogs från tillståndsplikt enligt den lagen. Om ett sådant företag före utgången av juli 2026 har gett in en ansökan om tillstånd för bank- eller finansieringsrörelse till Finansinspektionen, gäller dock den upphävda lagen för det företaget till dess att ansökan har prövats slutligt.",
+            SFS_PRINT + "2025-05/SFS2025-596.pdf",
+        ],
+    ),
 }
 # Beteckningar som LBF själv definierar, och två förordningar som förkortas i 10 och 12 kap.
 EU_NAMED = {
@@ -68,7 +93,7 @@ LAW = re.compile(
     r"(?P<name>(?:[Oo]ffentlighets- och )?[A-Za-zÅÄÖåäö-]*(?:lagen|balken|förordningen|kungörelsen))\s*\((?P<sfs>\d{4}:\d+)(?:\)| om )"
     r"|(?<![\w-])(?P<bare>"
     + "|".join(NAMED)
-    + r")(?!\s*\()(?![\w-])"
+    + r")(?!\s*\(\d)(?![\w-])"
     r"|(?<![\w-])(?P<back>samma lag|den lagen|nämnda lag)(?![\w-])"
 )
 EU = re.compile(
@@ -120,6 +145,28 @@ def plain(fragment):
     return "\n".join(line for line in lines if line)
 
 
+MONTHS = "januari februari mars april maj juni juli augusti september oktober november december".split()
+
+
+def begins(page):
+    """{SFS-nummer: dagarna då författningen trädde i kraft} ur övergångsbestämmelserna."""
+    text = html.unescape(re.sub(r"<[^>]+>", " ", page.split('name="overgang"')[-1]))
+    text = re.sub(r"\s+", " ", text)
+    out = {}
+    for m in re.finditer(r"(?<![\d(])(\d{4}:\d+) (?:1\. )?(?:Denna|Lagen|Kungörelsen|Förordningen)(?=( .{0,500}))", text):
+        first = re.split(r"\. (?=[A-ZÅÄÖ])|\. \d+\. | \d{4}:\d+ ", m[2])[0]
+        if " i kraft " not in first:
+            continue
+        days = [
+            f"{d[3]}-{MONTHS.index(d[2]) + 1:02d}-{int(d[1]):02d}"
+            for d in re.finditer(r"(\d{1,2}) (\w+) (\d{4})", first.split(" i kraft ", 1)[1])
+            if d[2] in MONTHS
+        ]
+        if days:
+            out.setdefault(m[1], days)
+    return out
+
+
 class Law:
     """En författning i riksdagens konsoliderade fulltext."""
 
@@ -131,6 +178,7 @@ class Law:
         # En upphävd författning visas i sin sista lydelse och märks ut.
         ended = re.search(r"<b>Upphävd</b>:\s*(\d{4}-\d\d-\d\d)", page)
         self.state = f"upphävd {ended[1]}, sista lydelse" if ended else "lydelse t.o.m. SFS " + self.latest
+        self.begins = begins(page)
         body = page
         if '<div class="sfstoc">' in page:
             body = page.split('<div class="sfstoc">')[-1]
@@ -174,6 +222,27 @@ class Law:
                 (begin and begin[1], stop and stop[1], text)
             )
 
+        self.part()
+
+    def part(self):
+        """Dela en paragraf som riksdagens text har fogat ihop med nästa: "… Rubrik 33 § Ett beslut …"."""
+        for name in list(self.order):
+            m = re.fullmatch(r"(K\w+P|P)(\d+)", name)
+            following = m and f"{m[1]}{int(m[2]) + 1}"
+            if not m or following in self.rows or len(self.rows[name]) > 1:
+                continue
+            begin, stop, text = self.rows[name][0]
+            joint = re.search(rf"\n[A-ZÅÄÖ][^.\n]{{0,120}} {int(m[2]) + 1} § (?=[A-ZÅÄÖ])", text)
+            if not joint:
+                continue
+            self.rows[name] = [(begin, stop, text[: joint.start()])]
+            self.rows[following] = [(begin, stop, text[joint.end() :])]
+            self.order.insert(self.order.index(name) + 1, following)
+            self.anchors[following] = self.anchors[name]
+            for rows in self.chapters.values():
+                if ("p", name) in rows:
+                    rows.insert(rows.index(("p", name)) + 1, ("p", following))
+
     def at(self, name, day):
         """Lydelsen en viss dag. En kommande bestämmelse returneras med sitt datum."""
         rows = self.rows.get(name, [])
@@ -204,8 +273,11 @@ def spread(numbers, order, chapter):
     return out
 
 
-def names(sfs, short):
-    return f"{short} ({sfs})" if short else sfs
+def number(name):
+    """K1aP2b skrivs 1 a kap. 2 b §."""
+    chapter, section = re.fullmatch(r"(?:K(\w+?))?P(\w+)", name).groups()
+    spaced = lambda x: re.sub(r"(\d)([a-z])", r"\1 \2", x)
+    return (spaced(chapter) + " kap. " if chapter else "") + spaced(section) + " §"
 
 
 class Builder:
@@ -241,13 +313,9 @@ class Builder:
         later = begin and begin > self.day
         ident = f"{sfs}#{name}" + ("@" + begin if later else "")
         if ident not in self.external:
-            match = re.fullmatch(r"(?:K(\w+?))?P(\w+)", name)
-            number = re.sub(r"(\d)([a-z])", r"\1 \2", match[2]) + " §"
-            if match[1]:
-                number = re.sub(r"(\d)([a-z])", r"\1 \2", match[1]) + " kap. " + number
             state = "träder i kraft " + begin if later else law.state
             self.external[ident] = [
-                f"{number} {self.name(sfs)}",
+                f"{number(name)} {self.name(sfs)}",
                 state,
                 text,
                 self.href(sfs, name, begin if later else None),
@@ -408,6 +476,12 @@ class Builder:
             if ids and all(ids):
                 out.append((m.start(), m[0].rstrip(), ids))
         self.eu_line(text, out, context)
+        for (name, phrase), (ident, card) in TRANSITIONS.items():
+            if row["id"] == name and phrase in text:
+                self.external[ident] = card
+                start = text.index(phrase)
+                out = [x for x in out if not start <= x[0] < start + len(phrase)]
+                out.append((start, phrase, [ident]))
         return out
 
     def eu_line(self, text, out, context):
@@ -478,6 +552,19 @@ class Builder:
                 i += 1
 
 
+DECISION = re.compile(r"beslut (?:nr )?(?:(\d{1,3})/(\d{4})|(\d{4})/(\d+))/E[GU]\b")
+
+
+def singles(build, text, sfs):
+    """EU-beslut med nummer och den egna lagen med SFS-nummer."""
+    for m in DECISION.finditer(text):
+        ident = build.eu_target(f"3{m[2] or m[3]}D{int(m[1] or m[4]):04}", "")
+        if ident:
+            yield m.start(), m[0], [ident]
+    for m in re.finditer(rf"lagen \({sfs}\)", text):
+        yield m.start(), m[0], ["K1P1" if sfs == "2004:297" else "P1"]
+
+
 def load():
     """Läs lagarnas data som läsaren gör."""
     code = (
@@ -531,7 +618,7 @@ def main():
             context, rows = {}, []
             for n, text in enumerate(row["text"].split("\n")):
                 taken = [(o, o + len(p)) for i, o, p, _ in old.get(name, []) if i == n]
-                for start, phrase, ids in sorted(build.line(text, row, own, day, context), key=lambda x: (x[0], -len(x[1]))):
+                for start, phrase, ids in sorted(build.line(text, row, own, day, context) + list(singles(build, text, own.sfs)), key=lambda x: (x[0], -len(x[1]))):
                     if any(a < start + len(phrase) and start < b for a, b in taken):
                         continue
                     ids = list(dict.fromkeys(ids))

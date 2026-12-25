@@ -2,7 +2,8 @@
 
 Lagtexten jämförs med dagens text hos både Regeringskansliet och riksdagen.
 Ändringar som portalen redan känner till får föras in i källans text från och med
-ikraftträdandet, men inte tidigare. FFFS jämförs med FI:s register.
+ikraftträdandet, men inte tidigare. FFFS jämförs med FI:s register. Författningar som
+böckerna och översikterna bygger på jämförs med lydelsen i underlag.json.
 """
 
 import argparse
@@ -19,10 +20,11 @@ import requests
 from bs4 import BeautifulSoup
 
 import foreskrifter
+import underlag
 from importera import OUT, ROOT, compact, normalize, register
 from lydelser import DAY, headings
 
-__version__ = "2026.12.23.post1"
+__version__ = "2026.12.25"
 
 RK = "https://rkrattsbaser.gov.se/"
 # Tillfälliga källfel prövas om efter två och tio minuter.
@@ -188,7 +190,7 @@ def configured():
         cfg = json.loads(path.read_text(encoding="utf-8"))
         checks[cfg["name"]] = lambda day, fetch, cfg=cfg: law(cfg, day, fetch)
     checks["FFFS, Bank och kredit"] = regulations
-    return checks
+    return checks | underlag.checks()
 
 
 if __name__ == "__main__":

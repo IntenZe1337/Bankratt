@@ -1,6 +1,8 @@
 """Läs EU-rättsakter i publikationsbyråns HTML och ta fram enskilda bestämmelser."""
 
+import json
 import re
+import urllib.parse
 import urllib.request
 
 from lxml import etree, html
@@ -25,6 +27,9 @@ WORD={'ETT':'I','EN':'I','FÖRSTA':'I','ONE':'I','TVÅ':'II','ANDRA':'II','TWO':
 LEVELS=['prt','tis','cpt','sct','sbs']
 HEAD=re.compile(r'^(DEL|PART|AVDELNING|TITLE|KAPITEL|CHAPTER|AVSNITT|SECTION|UNDERAVSNITT|SUB-?SECTION)\s+([IVX]+[A-Z]?|\d+[A-Z]?|[A-ZÅÄÖ]+)\b\.?\s*(.*)$',re.I)
 KIND={'DEL':'prt','PART':'prt','AVDELNING':'tis','TITLE':'tis','KAPITEL':'cpt','CHAPTER':'cpt','AVSNITT':'sct','SECTION':'sct','UNDERAVSNITT':'sbs','SUBSECTION':'sbs','SUB-SECTION':'sbs'}
+
+# Utgåvor som inte gick att hämta i den här körningen.
+ABSENT = set()
 
 def fetch(celex,cache):
     path=cache/f'{celex}.html'
@@ -168,13 +173,45 @@ def readable(rows):
     return "\n".join(text for _, text in rows)
 
 
+EDITIONS = """PREFIX cdm: <http://publications.europa.eu/ontology/cdm#>
+SELECT DISTINCT ?c WHERE {
+  ?a cdm:resource_legal_id_celex "%s"^^<http://www.w3.org/2001/XMLSchema#string> .
+  ?w cdm:act_consolidated_consolidates_resource_legal ?a .
+  ?w cdm:resource_legal_id_celex ?c
+} ORDER BY ?c"""
+
+
+def editions(code, cache):
+    """Publikationsbyråns konsoliderade utgåvor av en akt, äldst först."""
+    path = cache / f"{code}.utgavor.json"
+    if not path.exists():
+        query = urllib.parse.urlencode({"query": EDITIONS % code, "format": "application/sparql-results+json"})
+        request = urllib.request.Request(
+            "https://publications.europa.eu/webapi/rdf/sparql?" + query, headers={"User-Agent": "curl/8.5"}
+        )
+        with urllib.request.urlopen(request, timeout=60) as reply:
+            rows = json.load(reply)["results"]["bindings"]
+        names = [row["c"]["value"] for row in rows]
+        path.write_text(json.dumps([x for x in names if x.startswith("0" + code[1:] + "-")]), "utf-8")
+    return json.loads(path.read_text("utf-8"))
+
+
 class Texts:
-    def __init__(self, cache):
+    def __init__(self, cache, source=None):
+        """source anger vilken utgåva som visas av en akt, om den inte är den i SOURCE."""
         self.cache, self.acts = cache, {}
+        self.source = SOURCE if source is None else source
 
     def load(self, code):
         if code not in self.acts:
-            path = fetch(SOURCE.get(code, code), self.cache)
+            source = self.source.get(code, code)
+            if source in ABSENT:
+                raise OSError(source)
+            try:
+                path = fetch(source, self.cache)
+            except OSError:
+                ABSENT.add(source)
+                raise
             title, units, titles, heads = segment(lines(path))
             if not title:
                 meta = re.search(r'<meta name="DC.description" content="([^"]*)', path.read_text("utf-8", "replace"))
@@ -183,7 +220,7 @@ class Texts:
         return self.acts[code]
 
     def state(self, code):
-        source = SOURCE.get(code, code)
+        source = self.source.get(code, code)
         if source[0] == "0":
             return f"{source[-8:-4]}-{source[-4:-2]}-{source[-2:]}"
         return "lydelse enligt EUT"
@@ -214,15 +251,35 @@ class Texts:
             return [".".join([*a[:-1], str(n)]) for n in range(int(a[-1]) + 1, int(b[-1]) + 1)]
         return [last]
 
+    def amendment(self, code, article, point):
+        """En numrerad ändringspunkt i en ändringsakt, där citerade artiklar bryter upp indelningen."""
+        if not article.isdigit() or not point.isdigit():
+            return None
+        rows = lines(fetch(self.source.get(code, code), self.cache))
+        at, wanted, out = 0, 1, []
+        while at < len(rows) and not (wanted > int(article)):
+            if re.fullmatch(rf"Artikel {wanted}", rows[at][2]) and re.search("ti-art|title-article", rows[at][1]):
+                wanted += 1
+            at += 1
+        number = 1
+        for depth, cls, text in rows[at:]:
+            if text == f"Artikel {wanted}" and re.search("ti-art|title-article", cls):
+                break
+            if re.match(rf"{number}\. (?:I |Artik|Följande|Punkt|Bilag|Rubrik|Kapitel|Avdelning)", text):
+                number += 1
+            if number - 1 == int(point):
+                out.append([depth, text])
+        return out or None
+
     def card(self, code, ref):
         """[beteckning, lydelse, text, länk] eller None när målet inte finns."""
         try:
             title, units, titles, heads = self.load(code)
         except OSError:
             return None
-        source = SOURCE.get(code, code)
+        source = self.source.get(code, code)
         url = "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:" + source
-        reader = {"32013R0575": "crr", "32013L0036": "dcrd"}.get(code)
+        reader = {"32013R0575": "crr", "32013L0036": "dcrd"}.get(code) if source == SOURCE.get(code) else None
         if not ref:
             text = opening(readable(units.get("1", [])))
             if not title:
@@ -237,12 +294,24 @@ class Texts:
             if reader:
                 url = f"crr-rts-lasare/#{reader}-h-" + ref[2:]
             return [f"{body[0][1]} · {self.short(code)}", self.state(code), readable(body[1:]), url]
-        parts = re.match(r"(\d+[a-z]*)((?:\.\d+[a-z]?)*)(?: (\w+) stycket)?(?: (?:led(?:en)? )?([a-z]))?$", ref)
+        part = re.fullmatch(r"b([IVX]*) ([A-Z])", ref)
+        if part:
+            body = annex(units.get("b" + part[1], []), part[2])
+            name = f"Bilaga {part[1]}".strip()
+            return body and [f"{name}, avsnitt {part[2]}, till {self.short(code)}", self.state(code), "\n".join(body), url]
+        whole = re.fullmatch(r"s(\d+)|b([IVX]+|0)", ref)
+        if whole:
+            # Skäl N eller en hel bilaga.
+            if ref not in units:
+                return None
+            name = f"Skäl {whole[1]}" if whole[1] else f"Bilaga {whole[2]}".replace(" 0", "")
+            return [f"{name} {'i' if whole[1] else 'till'} {self.short(code)}", self.state(code), opening(readable(units[ref]), 6000), url]
+        parts = re.match(r"(\d+[a-z]*)((?:\.\d+[a-z]?)*)(?: (\w+) stycket)?(?: (?:led(?:en)? )?([a-z]{1,2}))?$", ref)
         if not parts or parts[1] not in units:
             return None
         rows, path = units[parts[1]], [p for p in parts[2].split(".") if p]
         for level in path:
-            rows = cut(rows, level)
+            rows = cut(rows, level) or level == path[0] and self.amendment(code, parts[1], level)
             if not rows:
                 return None
         if parts[4]:
@@ -255,6 +324,16 @@ class Texts:
                 path = ["1", *path]
             url = f"crr-rts-lasare/#{reader}-" + "-".join([parts[1], *path])
         return [f"Artikel {ref} i {self.short(code)}", self.state(code), readable(rows), url]
+
+
+def annex(rows, section):
+    """Raderna i ett avsnitt av en bilaga, eller None."""
+    heads = [(i, m[1].upper()) for i, (_, t) in enumerate(rows) if (m := re.fullmatch(r"(?i)avsnitt ([A-Z])", t.strip()))]
+    start = next((i for i, x in heads if x == section), None)
+    if start is None:
+        return None
+    end = next((i for i, _ in heads if i > start), len(rows))
+    return [t for _, t in rows[start + 1 : end]]
 
 
 def opening(text, limit=2500):
