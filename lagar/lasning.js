@@ -108,7 +108,7 @@
       async function load(url) { if (!await script(url)) await script(url+'&retry=1'); }
       // Länkar till andra rättskällor. Lagtexten kan läsas även om filen inte går att hämta.
       const links='lagar/hanvisningar.js?v=20261225015000';
-      const cited='lagar/forarbeten.js?v=20261225015000';
+      const cited='lagar/forarbeten.js?v=20261225015300';
       await Promise.all([load(main),meta.historyOnly&&load(archive),!window.bankrattHanvisningar&&load(links),
         !window.bankrattForarbeten&&load(cited)]);
       if (!data[slug]) throw Error('Kunde inte hämta lagtexten. Ladda om sidan eller öppna originalet.');

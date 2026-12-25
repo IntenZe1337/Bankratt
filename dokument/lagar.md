@@ -61,7 +61,7 @@ Stycken och punkter länkas av `withParts` i `lagar/lasning.js` när texten visa
 - Det gäller även andra lagar och EU-rättsakter när lydelsen finns hos utgivaren. `verktyg/aldre-lydelser.json` anger SFS-trycken. Annars visas riksdagens lydelse, och rutan anger om paragrafen har ändrats sedan dess. SFS-tryck från tiden före april 2018 har inte hämtats. I stället används `verktyg/propositionslydelser.json` med 287 lydelser. De flesta är jämförda med en proposition, och rutan länkar till sidan. Femton kommer från lagen.nu utan sådan jämförelse, och det står i rutan. En post gäller bara de dagar som står i `days`. `ikraft` anger ikraftträdandet när riksdagens text saknar det. `nya` anger när en paragraf infördes, om den inte fanns vid den tid som texten handlar om.
 - Hänvisningar som bara kan förstås i sitt sammanhang och skrivfel i källan står i `GIVEN` efter läsning mot originalet. En rad som inte längre används stoppar skriptet.
 - Kortnamn som BRL, LFV, ABL och FL tolkas efter propositionens tid i `SHORT` och `EU_SHORT`.
-- Kontrollen 2026-12-24 omfattar 4 752 länkar i 1 127 texter. En hänvisning är inte länkad: SOU 1972:15, som inte finns hos riksdagen.
+- Kontrollen 2026-12-25 omfattar 4 824 länkar i 1 139 texter. Ingen hänvisning saknar länk. SOU 1972:15 är hämtad från lagen.nu, eftersom riksdagen inte har den.
 - Höj versionen på `lagar/forarbeten.js` i `lagar/lasning.js` när filen har byggts om.
 
 ### Lägga till en lag

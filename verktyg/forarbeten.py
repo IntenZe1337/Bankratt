@@ -137,6 +137,7 @@ def names(slug, day):
 # Egna paragrafer visas i lydelsen den dagen, eller i den angivna. En rad som inte används är ett fel.
 CRD, CRD_2006, BRRD, CSRD = "32013L0036", "32006L0048", "32014L0059", "32022L2464"
 GIVEN = [
+    ("(prop. 1973:90 s. 233, jfr ⟦SOU 1972:15 s. 123⟧)", [["förslag", "SOU 1972:15#s. 123"]], ""),
     ("startkapital: det kapital som definieras i ⟦artikel 57 a⟧ och ⟦b⟧ i Europaparlamentets", [[CRD_2006, "57 a"], [CRD_2006, "57 b"]], ""),
     ("och ⟦lagen (2014:000) om särskild tillsyn över kreditinstitut och värdepappersbolag⟧", [["2014:968", ""]], "propositionen skriver 2014:000"),
     ("20, 24–26 samt ⟦avsnitt A i bilagan⟧ till krishanteringsdirektivet", [["32014L0059", "b A"]], ""),
@@ -234,6 +235,32 @@ GIVEN = [
 
 # Texter ur propositionernas lagförslag, lästa mot riksdagens PDF.
 PROPOSALS = {
+    "SOU 1972:15#s. 123": [
+        "SOU 1972:15 s. 123",
+        "utdrag ur Grundlagberedningens kommentar till 1 kap. 7 § i förslaget till regeringsform, inte gällande rätt, hämtat från lagen.nu",
+        "Ordet ”myndighet” begagnas i förslaget så att det inte omfattar riksdagen eller de kommunala beslutande församlingarna "
+        "(landstingen och kommunfullmäktige) men väl övriga statliga och kommunala organ. Regeringen är således en myndighet. "
+        "Även domstolarna betraktas som myndigheter i denna vidsträckta mening av ordet. Andra myndigheter än domstolarna "
+        "betecknas förvaltningsmyndigheter. Ehuru regeringen förestår den statliga förvaltningen och själv i viss mån fullgör "
+        "förvaltningsuppgifter, betecknas den i förslaget, närmast av tekniska skäl, inte som förvaltningsmyndighet. Även "
+        "domstolarna fullgör i vissa hänseenden förvaltningsuppgifter.\nGrundlagberedningen avser inte att från begreppet "
+        "myndighet utesluta sådana organ som utövar offentlig makt utan att formellt vara organiserade i offentligrättsliga "
+        "former. Principiellt är varje organ som utövar offentlig makt en myndighet. Då det gäller att dra gränsen kring "
+        "begreppet myndighet torde man kunna hämta ledning i begreppet ”myndighetsutövning”, som har blivit definierat i 3 § "
+        "första stycket förvaltningslagen (1971:290) och motiven till denna föreskrift (prop. 1971:30 del 2 s. 331). Med "
+        "myndighetsutövning menas i föreskriften ”utövning av befogenhet att för enskild bestämma om förmån, rättighet, "
+        "skyldighet, disciplinär bestraffning eller annat jämförbart förhållande”. Innebörden av begreppet har också diskuterats "
+        "i motiven till ett förslag till skadeståndslag som nyligen har lagts fram för riksdagen (prop. 1972:5 s. 311, 498, "
+        "622).\nSom myndighet kan alltså enligt förslaget betraktas också organ med en formellt privaträttslig status men med "
+        "uppgifter att i ett eller annat hänseende ombesörja myndighetsutövning i den angivna meningen. Ingenting hindrar att "
+        "ett och samma organ i ett hänseende kan vara myndighet i denna mening och i övrigt ett privat organ. Det måste betonas "
+        "att gränserna härvidlag är oklara.\nDen här angivna innebörden av begreppet myndighet är naturlig med tanke på att RF är "
+        "en grundlag. En av grundlagens uppgifter är att ge grundläggande regler om formerna för utövning av statlig makt. Bleve "
+        "det möjligt att anförtro utövningen av statlig makt åt organ som inte betraktades som myndigheter, så skulle de "
+        "garantier och de kontrollmedel som grundlagen anvisar kunna förlora i räckvidd. Man kan här jämföra med tolkningen av "
+        "begreppet myndighet i 2 kap. TF om allmänna handlingars offentlighet (se t. ex. RÅ 1968 nr 42).",
+        "https://lagen.nu/sou/1972:15#sid126",
+    ],
     "prop 2013/14:86#1998:1479 K2P5a": [
         "2 kap. 5 a § lagen (1998:1479) om kontoföring av finansiella instrument",
         "ny den 1 augusti 2014, text enligt prop. 2013/14:86 s. 114 som riksdagen antog utan ändring (bet. 2013/14:CU26)",
