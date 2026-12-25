@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- 2026-12-25. Hänvisningen till SOU 1972:15 s. 123 i prop. 2016/17:180 avsnitt 5.2 har fått förhandsvisning. Texten är hämtad från lagen.nu.
 - 2026-12-25. Ytterligare omkring 180 äldre lydelser visas i förhandsvisningen av hänvisningar i förarbetena. Rutan anger proposition och sida, eller lagen.nu när lydelsen inte har kunnat jämföras med en proposition. För en paragraf som infördes senare anges det.
 - 2026-12-24. Äldre lydelser av paragrafer i bland annat aktiebolagslagen, lagen om värdepappersmarknaden och 1987 års lag om ekonomiska föreningar visas i förhandsvisningen av hänvisningar i förarbetena. Texten är hämtad ur spalten Nuvarande lydelse i propositionerna. Rutan anger propositionen och länkar till sidan.
 - 2026-12-24. Omkring 930 hänvisningar till i LBF och förvaltningslagen har fått förhandsvisning: stycken och punkter ("första stycket 2", "punkt 5"), sidor i äldre propositioner, avsnitt, skäl och EU-beslut. Ett stycke i den egna paragrafen visas i den lydelse som texten handlar om. Propositionernas sidor visas ordagrant ur riksdagens original. I kommentarerna till fusionsreglerna hänvisar prop. 2021/22:286 till prop. 1997/98:186, som inte har de sidorna. Rutan visar prop. 1997/98:166 med en upplysning om det.

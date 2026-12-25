@@ -16,9 +16,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 # (del av läsaren, sammanhang med träffen inom ⟦ ⟧, skäl)
-UNDANTAG = [
-    (r"fl avsnitt 2016/17:180/5\.2", r"⟦SOU 1972:15⟧", "Utredningen finns inte hos riksdagen"),
-]
+UNDANTAG = []
 # Läsarens egna funktioner används för texten. Bara testets kopia av skriptet öppnas.
 KROK = "window.prov={edition,article,citedText,commentText,set:(s,e)=>{states=[s];editions=[e]}};\n"
 SAMLA = r"""slug=>{
