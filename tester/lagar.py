@@ -221,6 +221,51 @@ def check_actors(page, click):
     click('nav a[href="#rattskallor"]')
 
 
+def check_concepts(page, click):
+    """Begreppen nås från växlaren, sökrutan och med direktlänk och har alltid källa."""
+    loc = page.locator
+    click('nav a[href="#aktorer"]')
+    click('#aktorer .lexikon-switch a[href="#begrepp"]')
+    expect(loc(".view:visible")).to_have_id("begrepp")
+    expect(loc('nav a[aria-current="page"]')).to_have_text("Lexikon")
+    expect(loc('.lexikon-switch:visible [aria-current="page"]')).to_have_text("Begrepp")
+    expect(loc("h1")).to_have_text("Begrepp")
+    expect(loc(".eyebrow")).to_have_text("Lexikon")
+    assert loc("#begrepp dl > div").evaluate_all("""rows=>rows.length>100 &&
+      new Set(rows.map(r=>r.id)).size===rows.length &&
+      new Set(rows.map(r=>r.querySelector('dt').firstChild.textContent.trim())).size===rows.length &&
+      rows.every(r=>/^begrepp-[a-z0-9-]+$/.test(r.id) && r.querySelector('dd p').textContent &&
+        r.querySelector('.refs a[href]'))""")
+    # Interna länkar ska leda till något som finns på sidan.
+    assert loc('#begrepp a[href^="#"]').evaluate_all(
+        "aa=>aa.length>20 && aa.every(a=>document.getElementById(a.hash.slice(1)))"
+    )
+    assert loc(".lexikon-groups a").count() == loc("#begrepp > section").count()
+    click(".lexikon-groups li:last-child a")
+    expect(loc("#begrepp > section").last).to_be_in_viewport()
+    for query, target in (
+        ("LCR", "#begrepp-lcr"),
+        ("liquidity coverage ratio", "#begrepp-lcr"),
+        ("Fallissemang", "#begrepp-fallissemang"),
+        ("default", "#begrepp-fallissemang"),
+        ("MREL", "#begrepp-mrel"),
+    ):
+        page.fill("#q", query)
+        expect(loc("#hits a").first).to_have_attribute("href", target)
+    # Ett avsnitt i översikterna kommer före begreppet med samma namn.
+    page.fill("#q", "Kapitalbas")
+    expect(loc("#hits a").nth(0)).to_have_attribute("href", "#kapitalbas")
+    expect(loc("#hits a").nth(1)).to_have_attribute("href", "#begrepp-kapitalbas")
+    page.fill("#q", "MREL")
+    click("#hits a")
+    expect(loc("#begrepp-mrel dd")).to_be_in_viewport()
+    page.reload()
+    expect(loc("#begrepp-mrel dd")).to_be_in_viewport()
+    click('.lexikon-switch:visible a[href="#aktorer"]')
+    expect(loc(".view:visible")).to_have_id("aktorer")
+    click('nav a[href="#rattskallor"]')
+
+
 def check_ecb(page, crr):
     """PDF-sidor, kapitelbundna punkter och ämnen har skilda mål i ECB-guiden."""
     links = page.locator("#hits a")
@@ -470,12 +515,14 @@ def run(browser, url, width):
     expect(loc(".view:visible")).to_have_id("rattskallor")
     check_portal_faq(page, click)
     check_actors(page, click)
+    check_concepts(page, click)
     page.evaluate("""localStorage.setItem('irk-test','test')""")
     for route in [
         "amnesomraden",
         "rattskallor",
         "larobocker",
         "aktorer",
+        "begrepp",
         "faq",
         "tillstand",
         "kapitaltackning",

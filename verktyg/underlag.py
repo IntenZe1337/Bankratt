@@ -32,7 +32,8 @@ def fingerprint(html, sfs):
     text = compact(BeautifulSoup(html.decode("utf-8-sig"), "html.parser").text)
     if f"({sfs})" not in text[:400]:
         raise ValueError(f"Sidan visar inte SFS {sfs}")
-    start = re.search(r"\b1 (?:kap\.|§)", text)
+    # Rubriken står ibland tätt intill första paragrafen: "bestämmelser1 §".
+    start = re.search(r"(?<!\d)1 (?:kap\.|§)", text)
     if not start:
         raise ValueError(f"Författningstexten saknas för SFS {sfs}")
     head, body = text[: start.start()], text[start.start() :]
