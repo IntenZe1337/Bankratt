@@ -296,6 +296,13 @@ class Sources(unittest.TestCase):
         [fault] = self.check(self.page("1 kap. Buffertar 1 § FI beslutar."))
         self.assertIn("utan ny ändringsförfattning", fault)
 
+    def test_first_section_after_heading(self):
+        first, second = (
+            underlag.fingerprint(self.page(f"Inledning1 § {text} 2 § Mer."), "2014:966")
+            for text in ("Lagen gäller banker.", "Lagen gäller alla.")
+        )
+        self.assertNotEqual(first["sha256"], second["sha256"])
+
     def test_wrong_page(self):
         for page in (b"<p>Tillf\xc3\xa4lligt fel</p>", self.page("Texten saknas")):
             with self.assertRaises(ValueError):
