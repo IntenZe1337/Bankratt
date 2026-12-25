@@ -107,7 +107,7 @@
       const archive='lagar/'+slug+'.kallor.js?v='+meta.hash+'-202612190219';
       async function load(url) { if (!await script(url)) await script(url+'&retry=1'); }
       // Länkar till andra rättskällor. Lagtexten kan läsas även om filen inte går att hämta.
-      const links='lagar/hanvisningar.js?v=20261225015000';
+      const links='lagar/hanvisningar.js?v=20261225130000';
       const cited='lagar/forarbeten.js?v=20261225114000';
       await Promise.all([load(main),meta.historyOnly&&load(archive),!window.bankrattHanvisningar&&load(links),
         !window.bankrattForarbeten&&load(cited)]);
@@ -480,7 +480,7 @@
     function adjacent(step) { go(ed.sections.get(chapters[idx+step])[0].id,i); }
     prev.disabled=idx===0; next.disabled=idx===chapters.length-1;
     const group=tag('div',null,'versions');
-    if (ed.meta.dates.length===1) version.title='Kontrollerad lydelse. Se Historik och kommentar för äldre lydelser.';
+    if (ed.meta.dates.length===1) version.title='Kontrollerad lydelse.'+(ed.archive?' Se Historik och kommentar för äldre lydelser.':'');
     group.append(version,prev,next);
     bar.append(caption,group);
     const box=tag('div',null,'scroll');
@@ -1513,7 +1513,7 @@
     const add=input.oninput();
     const n=ed.archive?.counts;
     openWithFaq(ed,'Förarbeten · '+ed.meta.abbr,anchor('Öppna ändringsregistret ↗',ed.doc.register),
-      n?mode:tag('p','Paragrafkommentarer har inte kunnat läsas in för denna utgåva.'),input,list);
+      n?mode:tag('p',ed.meta.historyOnly?'Paragrafkommentarer har inte kunnat läsas in för denna utgåva.':'Författningskommentarer och äldre lydelser ingår inte för den här lagen. Läs dem i propositionerna.'),input,list);
     if (selected>=0 && add) {
       for (let k=25;k<=selected;k+=25) add(k);
       list.querySelector('[data-hit="'+selected+'"]')?.focus();
@@ -1562,25 +1562,30 @@
       item.append(tag('summary',title),...answers.map(text=>tag('p',text)));
       faq.append(item);
     }
-    question('Vad är skillnaden mellan laglydelse och kommentar?',
+    // En lag utan arkiv saknar kommentarer och historik. Då behövs inte frågorna om dem.
+    const archived=!!ed.meta.historyOnly;
+    if (archived) question('Vad är skillnaden mellan laglydelse och kommentar?',
       'Laglydelsen i historiken är ett utdrag ur den utfärdade författningen i Svensk författningssamling (SFS). Författningskommentaren är ett utdrag ur propositionen och beskriver regeringens förslag. Den antagna texten kan skilja sig från förslaget.');
-    question('Hur kopplas en kommentar till rätt paragraf?',
+    if (archived) question('Hur kopplas en kommentar till rätt paragraf?',
       'Läsaren jämför normalt rubriker i SFS och propositionen automatiskt. I äldre eller avvikande tryck har enskilda textställen kontrollerats särskilt. Följ länken till PDF-sidan för att läsa hela sammanhanget.');
-    question('Varför får jag flera träffar på samma kommentar?',
+    if (archived) question('Varför får jag flera träffar på samma kommentar?',
       'En gemensam kommentar gäller flera paragrafer. Sökningen i förarbeten räknar varje kombination av utdrag och paragrafnummer som en träff.');
-    question('Var hittar jag regeringens överväganden?',
+    if (archived) question('Var hittar jag regeringens överväganden?',
       'Välj ett understruket avsnittsnummer i kommentaren. Då visas en länk till avsnittet i propositionen och ibland ett kort utdrag. Välj numret igen för att fälla ihop avsnittet.');
     question('Vad visar datumen i lagläsaren?',
       'Läsaren öppnar den lydelse som gäller i dag enligt det kontrollerade underlaget. Du kan också välja äldre lydelser och beslutade ändringar. Lagstiftning efter kontrolldatumet kan ändra utfallet.',
-      'Historiken visar originalutdrag per paragrafnummer. Ett nummer kan ha använts för olika bestämmelser. Kontrollera numreringen och övergångsbestämmelserna i originalet. Äldre regler kan fortfarande vara tillämpliga.');
+      archived?'Historiken visar originalutdrag per paragrafnummer. Ett nummer kan ha använts för olika bestämmelser. Kontrollera numreringen och övergångsbestämmelserna i originalet. Äldre regler kan fortfarande vara tillämpliga.':
+        'Lydelser från tiden före '+dayText(ed.meta.dates[0])+' ingår inte. Äldre regler kan fortfarande vara tillämpliga. Kontrollera övergångsbestämmelserna.');
     question('Vilka förarbeten ingår?',
-      'Förteckningen följer Regeringskansliets ändringsregister. Om paragrafen saknar en avslutande ändringsnot visas grundförfattningens förarbeten. Dokumenten gäller hela författningen och behöver inte nämna den valda paragrafen. Kommentarerna är ett urval.',
+      'Förteckningen följer Regeringskansliets ändringsregister. Om paragrafen saknar en avslutande ändringsnot visas grundförfattningens förarbeten. Dokumenten gäller hela författningen och behöver inte nämna den valda paragrafen.'+(archived?' Kommentarerna är ett urval.':''),
       ...(n?[ed.meta.abbr+' · '+n.SFS+' författningar · '+Object.keys(ed.doc.links).filter(k=>k.includes('/')).length+
         ' propositioner · '+n['betänkanden']+' betänkanden · '+n.skrivelser+' skrivelser.',
         'Läsaren visar '+n.unika+' olika kommentarutdrag ur '+n.propositioner+' propositioner. De är kopplade till '+
         n['kommenterade nummer']+' paragrafnummer med totalt '+n.kommentarutdrag+' kopplingar.']:[]));
     question('Varifrån kommer lagtexten?',
-      'Bankrätt är en fristående lästjänst. Den sammanställda lagtexten kommer från Regeringskansliet och riksdagen. Radbrytningar och avstavningar har anpassats för skärm.');
+      'Bankrätt är en fristående lästjänst. Den sammanställda lagtexten kommer från '+(ed.doc.reserve?
+        'riksdagen och från '+ed.doc.reserve+', som återger Regeringskansliets databas. Gällande paragrafer är jämförda med de tryckta ändringarna i Svensk författningssamling eller, när de är oförändrade, med lagförslaget i propositionen.':
+        'Regeringskansliet och riksdagen.')+' Radbrytningar och avstavningar har anpassats för skärm.');
     faq.append(tag('h3',ed.meta.name),tag('p',reviewText(ed),'source-note'),
       anchor('Riksdagens lagtext ↗',ed.meta.url),anchor('Regeringskansliets fulltext ↗',ed.doc.full),
       anchor('Ändringsregistret ↗',ed.doc.register),anchor('Svensk författningssamling ↗','https://svenskforfattningssamling.se/'),

@@ -4,6 +4,8 @@
 
 ### Tillagt
 
+- 2026-12-25. [Buffertlagen](https://intenze1337.github.io/bankrattsportalen/lagar.html#buffertlagen), lagen (2014:966) om kapitalbuffertar, finns i lagläsaren med sökning, länkade hänvisningar och förarbetsförteckning. Böckerna, Lexikon och översikten om kapitaltäckning länkar dit. Texten är hämtad från riksdagen och lagen.nu och jämförd med Svensk författningssamling och propositionen, eftersom Regeringskansliets databas inte svarar. Författningskommentarer och äldre lydelser ingår inte.
+- 2026-12-25. En hänvisning till flera led, till exempel artikel 26.1 b-e, visar alla led. Skrivfel i utgivarens text anges i rutan.
 - 2026-12-25. Rättat: övningen om ägargränser i boken om tillstånd angav att inget tillstånd behövdes när ett bolag ökar från 50 till 51 procent. Banken blir då dotterföretag, vilket är en egen grund för tillstånd enligt 14 kap. 1 § LBF. Övningen visar även när ett dotterföretagsförhållande upphör.
 - 2026-12-25. Hela sökindexet kan byggas om ur läsarna. Tidigare saknades underlaget för IRK-läsarens mål. Led i EBA:s fokusrutor hittas både med "led a" och "punkt a".
 - 2026-12-25. Den publicerade sidan öppnas i Chromium och WebKit efter varje publicering. Kontrollen är gemensam för portalen och de tre läsarna, som publiceras först när deras tester är gröna.

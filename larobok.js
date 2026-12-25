@@ -84,7 +84,7 @@
   function sourceHref(ref) {
     const [type, a, b] = ref.split(':');
     if (type === 'https') return ref;
-    if (type === 'lbf') return 'lagar.html#lbf/K' + a + 'P' + b;
+    if (type === 'lbf' || type === 'buffertlagen') return 'lagar.html#' + type + '/K' + a + 'P' + b;
     const base = 'https://intenze1337.github.io/';
     if (type === 'tl') return base + 'tillsynslagen-lasare/#K' + a + 'P' + b;
     return base + 'crr-rts-lasare/?portal=bankratt#' + (type === 'crd' ? 'dcrd-' : 'crr-') + a;

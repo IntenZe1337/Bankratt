@@ -1,0 +1,62 @@
+{
+ "slug": "buffertlagen",
+ "example": "7:1",
+ "name": "Lagen (2014:966) om kapitalbuffertar",
+ "abbr": "Buffertlagen",
+ "sfs": "2014:966",
+ "version": "2026:1071",
+ "base": "2026-12-25",
+ "checked": "2026-12-25",
+ "reserv": "lagen.nu",
+ "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2014966-om-kapitalbuffertar_sfs-2014-966/",
+ "chapters": 12,
+ "rows": 52,
+ "hyphenation": [
+  "kapitaltäck-ningsdirektivet"
+ ],
+ "related": {
+  "K1P2": [
+   [
+    "Punkt 10 hänvisar till försäkringsföretagens primärkapital (Solvens II). Bankernas definieras i artikel 25 CRR",
+    "https://intenze1337.github.io/crr-rts-lasare/?portal=bankratt#crr-25"
+   ]
+  ],
+  "K2P1": [
+   [
+    "Kapitalbuffertar",
+    "./#kapitalbuffertar"
+   ]
+  ],
+  "K6P1": [
+   [
+    "Kontracyklisk kapitalbuffert",
+    "./#begrepp-kontracyklisk-buffert"
+   ]
+  ],
+  "K8P1": [
+   [
+    "Kapitalbuffertar",
+    "./#kapitalbuffertar"
+   ]
+  ]
+ },
+ "links": {
+  "2013/14:228": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/forstarkta-kapitaltackningsregler_h103228/",
+  "2017/18:5": "https://data.riksdagen.se/dokument/H5035.html",
+  "2017/18:235": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/foljdandringar-till-ny-forvaltningslag_h503235/",
+  "2017/18:292": "https://data.riksdagen.se/dokument/H503292.html",
+  "2020/21:36": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/andringar-i-regelverket-om-kapitaltackning_h80336/",
+  "2020/21:173": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/nya-kapitaltackningsregler-for-vardepappersbolag_h803173/",
+  "2023/24:65": "https://data.riksdagen.se/dokument/HB0365.html",
+  "2025/26:119": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/utveckling-av-makrotillsynsomradet_hd03119/",
+  "2025/26:253": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/proposition/eus-bankpaket_hd03253/",
+  "2018:855": "https://svenskforfattningssamling.se/doc/2018855.html",
+  "2018:1957": "https://svenskforfattningssamling.se/doc/20181957.html",
+  "2020:1212": "https://svenskforfattningssamling.se/doc/20201212.html",
+  "2021:482": "https://svenskforfattningssamling.se/doc/2021482.html",
+  "2024:390": "https://svenskforfattningssamling.se/doc/2024390.html",
+  "2026:228": "https://svenskforfattningssamling.se/doc/2026228.html",
+  "2026:1071": "https://svenskforfattningssamling.se/doc/20261071.html"
+ },
+ "references": {}
+}

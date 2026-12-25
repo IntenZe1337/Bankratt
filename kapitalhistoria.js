@@ -137,7 +137,7 @@
       links: [
         ['Prop. 2013/14:228, s. 1 om den nya buffertlagen', prop2014],
         ['1 § lagen (2014:967) om införande av lagen om kapitalbuffertar', riks + 'lag-2014967-om-inforande-av-lagen-2014966-om_sfs-2014-967/'],
-        ['7 kap. 1–8 §§ lagen (2014:966) om kapitalbuffertar', riks + 'lag-2014966-om-kapitalbuffertar_sfs-2014-966/'],
+        ['7 kap. 1–8 §§ lagen (2014:966) om kapitalbuffertar', 'lagar.html#buffertlagen/K7P1'],
         ['SFS 2026:228 om Riksbankens ansvar från den 1 april 2026', 'https://svenskforfattningssamling.se/sites/default/files/sfs/2026-03/SFS2026-228.pdf'],
         ['FI, Tillämpning av den kontracykliska kapitalbufferten, s. 4 om sänkningen 2020', 'https://fi.se/contentassets/4f41f48b00674f42bbd543461080d09f/principer-tillampning-kontracyklisk-kapitalbuffert.pdf#page=4']
       ]
