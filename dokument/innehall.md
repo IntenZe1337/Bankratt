@@ -33,7 +33,7 @@ Varje uppslagssida är en egen vy i `index.html` med klassen `lexikon`. Menypost
 
 Kontroll den 25 december 2026. Svenska myndigheters uppgifter är jämförda med deras instruktioner och med lagen (2022:1568) om Sveriges riksbank, konsumentkreditlagen (2026:1011), lagen (2017:630) om åtgärder mot penningtvätt och finansiering av terrorism, förordningen (2024:1367) om en samordningsfunktion och 17 kap. 1 § LBF. EU-myndigheternas är jämförda med förordningarna (EU) nr 1092/2010, 1093/2010, 1094/2010, 1095/2010, 1024/2013 och 806/2014 samt (EU) 2024/1620. Övriga bygger på aktörernas egna webbplatser.
 
-Uppdatera efter den 1 januari 2027: Myndigheten för redovisning och revision ersätter Revisorsinspektionen enligt förordningen (2026:2215) och tar över Bokföringsnämndens uppgifter. Ta bort upplysningen om övergången och byt länk när den nya webbplatsen finns.
+Myndigheten för redovisning och revision ersatte Revisorsinspektionen den 1 januari 2027 enligt förordningen (2026:2215). Bokföringsnämnden är sedan dess ett särskilt beslutsorgan inom myndigheten (6 §). Länken leder till Revisorsinspektionens webbplats. Byt den när den nya myndighetens adress kan beläggas.
 
 [Begrepp](https://intenze1337.github.io/bankrattsportalen/#begrepp) förklarar termer i elva grupper. Varje begrepp har ett beständigt id, till exempel [`begrepp-lcr`](https://intenze1337.github.io/bankrattsportalen/#begrepp-lcr), och minst en källänk. Förklaringen är en kort omskrivning, inte ett citat. Det ska framgå när innehållet kommer från riktlinjer eller praxis och inte från bindande regler. Engelska namn och förkortningar står i `dt span`, övriga sökord i `data-keywords`, åtskilda med komma. Länka till översikterna och till Aktörer i stället för att upprepa deras innehåll.
 
