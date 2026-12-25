@@ -192,6 +192,9 @@
           return [label,'crd2027-'+id.slice(5)];
         return [label,id];
       });
+      // Från den 11 januari 2027 visas den nya CRD-lydelsen först.
+      if (!dated && window.bankrattIdag()>='2027-01-11')
+        selected.sort((a,b)=>b[1].startsWith('crd2027-')-a[1].startsWith('crd2027-'));
       return selected.filter(([,id])=>!dated||id.startsWith('crd2027-')===(dated[1]==='2027-01-11'))
         .map(([label,id])=>{
           if (id.startsWith('crr-')) {

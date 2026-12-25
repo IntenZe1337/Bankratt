@@ -125,7 +125,8 @@
       title: 'Mars 2020 · Varför sänkte FI ett kapitalkrav när risken ökade?',
       text: [
         'När pandemin bröt ut förlorade många företag intäkter. Löner och hyror skulle fortfarande betalas. Om banker drog in krediter samtidigt kunde även företag som skulle klara en kort nedgång tvingas stänga. Det skulle i sin tur kunna ge bankerna ännu större förluster.',
-        'Den svenska lagen om kapitalbuffertar trädde i kraft 2014. En av buffertarna, den kontracykliska, låter FI bygga upp en marginal under goda år och frigöra den när ekonomin behöver krediter. FI sänkte det svenska buffertvärdet från 2,5 till 0 procent med verkan från den 16 mars 2020. Bankerna fick större handlingsutrymme med det kapital de redan hade.',
+        'Den svenska lagen om kapitalbuffertar trädde i kraft 2014. En av buffertarna, den kontracykliska, byggs upp under goda år och kan frigöras när ekonomin behöver krediter. År 2020 bestämde FI nivån och sänkte det svenska buffertvärdet från 2,5 till 0 procent med verkan från den 16 mars. Bankerna fick större handlingsutrymme med det kapital de redan hade.',
+        'Sedan den 1 april 2026 är det Riksbanken som beräknar riktvärdet och vid behov fastställer buffertvärdet. FI ska få tillfälle att yttra sig först. Det är fortfarande FI som kan ingripa när en enskild bank inte uppfyller ett buffertkrav.',
         'En myndighet kan alltså sänka själva buffertkravet för att frigöra kapital i hela ekonomin. När en enskild bank förlorar pengar ligger däremot kravet normalt kvar. Ett underskott kan då begränsa bankens utdelning.'
       ],
       review: [
@@ -136,6 +137,8 @@
       links: [
         ['Prop. 2013/14:228, s. 1 om den nya buffertlagen', prop2014],
         ['1 § lagen (2014:967) om införande av lagen om kapitalbuffertar', riks + 'lag-2014967-om-inforande-av-lagen-2014966-om_sfs-2014-967/'],
+        ['7 kap. 1–8 §§ lagen (2014:966) om kapitalbuffertar', riks + 'lag-2014966-om-kapitalbuffertar_sfs-2014-966/'],
+        ['SFS 2026:228 om Riksbankens ansvar från den 1 april 2026', 'https://svenskforfattningssamling.se/sites/default/files/sfs/2026-03/SFS2026-228.pdf'],
         ['FI, Tillämpning av den kontracykliska kapitalbufferten, s. 4 om sänkningen 2020', 'https://fi.se/contentassets/4f41f48b00674f42bbd543461080d09f/principer-tillampning-kontracyklisk-kapitalbuffert.pdf#page=4']
       ]
     },
