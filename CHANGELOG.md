@@ -4,6 +4,11 @@
 
 ### Tillagt
 
+- 2026-12-25. Rättat: övningen om ägargränser i boken om tillstånd angav att inget tillstånd behövdes när ett bolag ökar från 50 till 51 procent. Banken blir då dotterföretag, vilket är en egen grund för tillstånd enligt 14 kap. 1 § LBF. Övningen visar även när ett dotterföretagsförhållande upphör.
+- 2026-12-25. Hela sökindexet kan byggas om ur läsarna. Tidigare saknades underlaget för IRK-läsarens mål. Led i EBA:s fokusrutor hittas både med "led a" och "punkt a".
+- 2026-12-25. Den publicerade sidan öppnas i Chromium och WebKit efter varje publicering. Kontrollen är gemensam för portalen och de tre läsarna, som publiceras först när deras tester är gröna.
+- 2026-12-25. Källkontrollen bevakar rättspraxis: EU-domstolens förhandsavgöranden om CRR och CRD och svenska avgöranden om tillsynslagen, buffertlagen, LBF, CRR, CRD och pelare 2-vägledning. Den bevakar även FI:s sida om kapitalkrav, FI:s metodpromemorior för pelare 2 och FI:s besked om EBA:s riktlinjer. Larmet anger vilka texter som behöver läsas om.
+- 2026-12-25. Källkontrollen jämför LBF och förvaltningslagen med riksdagen även när Regeringskansliets databas inte svarar. Källor som inte kunde läsas redovisas som okontrollerade i ett eget jobb och blandas inte ihop med avvikelser.
 - 2026-12-25. Lexikon har fått sidan [Begrepp](https://intenze1337.github.io/bankrattsportalen/#begrepp). Den förklarar 112 begrepp i elva grupper, från företagsformer och kapitalbas till resolution och regelverkets delar, med länk till källan bakom varje förklaring. Begreppen går att söka fram på svenskt namn, engelskt namn och förkortning. En växlare överst leder mellan Aktörer och Begrepp.
 - 2026-12-25. Den dagliga källkontrollen omfattar även författningar som Begrepp bygger på: lagarna 1995:1571, 2003:1223, 2015:1016 och 2026:226 samt FFFS 2010:7.
 - 2026-12-25. Menyn har fått posten **Lexikon** med sidan [Aktörer](https://intenze1337.github.io/bankrattsportalen/#aktorer). Den samlar 52 myndigheter, domstolar, EU-organ, internationella organ och branschorganisationer på bankområdet med kort beskrivning och länk till respektive webbplats. Aktörerna går att söka fram på namn och förkortning.

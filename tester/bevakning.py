@@ -1,13 +1,17 @@
 """Prova källbevakningen mot kända och påhittade källändringar. Kräver inget nät."""
 
 from contextlib import redirect_stderr, redirect_stdout
+from hashlib import sha256
 import io
 import json
+import os
 from pathlib import Path
 import re
 import sys
 import unittest
+from unittest.mock import patch
 
+from openpyxl import Workbook
 import requests
 from bs4 import BeautifulSoup
 
@@ -16,6 +20,8 @@ sys.path.insert(0, str(ROOT / "verktyg"))
 
 import bevaka  # noqa: E402
 import foreskrifter  # noqa: E402
+import myndigheter  # noqa: E402
+import praxis  # noqa: E402
 import underlag  # noqa: E402
 
 __version__ = "2026.12.25"
@@ -169,7 +175,14 @@ class Regulations(unittest.TestCase):
 class Runner(unittest.TestCase):
     def run_checks(self, checks):
         pauses, log = [], io.StringIO()
-        with redirect_stdout(log), redirect_stderr(log):
+        # Provets påhittade resultat ska inte hamna i körningens sammanfattning.
+        names = {"GITHUB_ACTIONS", "GITHUB_STEP_SUMMARY", "GITHUB_OUTPUT"}
+        clean = {k: v for k, v in os.environ.items() if k not in names}
+        with (
+            patch.dict(os.environ, clean, clear=True),
+            redirect_stdout(log),
+            redirect_stderr(log),
+        ):
             result = bevaka.run(
                 checks, "2026-12-23", waits=(0, 1, 2), pause=pauses.append
             )
@@ -199,15 +212,67 @@ class Runner(unittest.TestCase):
         result, code, _, log = self.run_checks(checks)
         self.assertEqual(code, 1)
         self.assertEqual(result["C"], ["Ny SFS"])
-        for text in ("svarar inte", "ny sidmall", "Ny SFS", "**D**: stämmer"):
+        for text in ("svarar inte", "ny sidmall", "Ny SFS"):
             self.assertIn(text, log)
+        wrong, rest = log.split("### Avviker")[1].split("### Kunde inte kontrolleras")
+        unread, right = rest.split("### Stämmer")
+        for part, names in ((wrong, "C"), (unread, "AB"), (right, "D")):
+            self.assertEqual(re.findall(r"\*\*(.)\*\*", part), list(names))
 
-    def test_every_law_is_watched(self):
+    def test_unread_source_is_not_reported_as_correct(self):
+        def down(day, fetch):
+            raise requests.exceptions.Timeout("svarar inte")
+
+        _, code, _, log = self.run_checks({"A": down, "B": lambda *_: []})
+        self.assertEqual(code, 2)
+        self.assertNotIn("Avviker", log)
+        self.assertNotIn("**A**", log.split("### Stämmer")[1])
+
+    def test_every_law_is_watched_in_every_source(self):
         register = (ROOT / "lagar/register.js").read_text(encoding="utf-8")
         names = re.findall(r'^  "name": "(.+)"', register, re.M)
         self.assertGreaterEqual(len(names), 2)
-        others = {"FFFS, Bank och kredit", *underlag.checks()}
-        self.assertEqual({*names, *others}, set(bevaka.configured()))
+        laws = {f"{name}, {source}" for name in names for source in bevaka.SOURCES}
+        others = {"FFFS, Bank och kredit"}
+        for part in (underlag, myndigheter, praxis):
+            others |= set(part.checks())
+        self.assertEqual(laws | others, set(bevaka.configured()))
+
+
+class LawSources(unittest.TestCase):
+    """Riksdagen redovisas även när Regeringskansliet inte svarar."""
+
+    cfg = json.loads((ROOT / "verktyg/lbf.lag.json").read_text(encoding="utf-8"))
+
+    def check(self, change=lambda text: text):
+        text = change(source(load("lbf")))
+        page = f"""<p>Ändrad: t.o.m. SFS {self.cfg["version"]}</p>
+          <div class="sfstoc"></div><div>{text}</div>"""
+
+        def fetch(url):
+            if url.startswith(bevaka.RK):
+                raise requests.exceptions.ConnectTimeout("svarar inte")
+            return page.encode()
+
+        checks = {
+            name: lambda day, fetch, check=check: check(self.cfg, day, fetch)
+            for name, check in bevaka.SOURCES.items()
+        }
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            return bevaka.run(checks, "2026-12-23", fetch, waits=(0,))
+
+    def test_riksdagen_is_compared(self):
+        result = self.check()
+        self.assertEqual(result["riksdagen"], [])
+        self.assertNotIsInstance(result["riksdagen"], bevaka.Unread)
+        old, new = "Revisorsinspektionen om hindret", "Någon annan om hindret"
+        result = self.check(lambda text: text.replace(old, new))
+        self.assertIn("12 kap. 8 d §", result["riksdagen"][0])
+        self.assertNotIsInstance(result["riksdagen"], bevaka.Unread)
+
+    def test_government_stays_unchecked(self):
+        for name in ("Regeringskansliet", "ändringsregistret"):
+            self.assertIsInstance(self.check()[name], bevaka.Unread)
 
 
 class Sources(unittest.TestCase):
@@ -251,6 +316,107 @@ class Sources(unittest.TestCase):
         text = "\n".join(underlag.regulations(rows, known))
         self.assertIn("FFFS 2014:1 har ändrats genom FFFS 2027:1. Läs om:", text)
         self.assertIn("FFFS 2018:16 är upphävd", text)
+
+
+class Authorities(unittest.TestCase):
+    """FI:s sida om kapitalkrav och EBA:s samlade tabell."""
+
+    known = {"texts": ["Boken, vägledning"]}
+
+    def page(self, text="FI tar fram", link="/metod-2026.pdf"):
+        box = (
+            '<div class="collapsed-section"><a class="toggle">{}</a>'
+            '<div><h2>Mellanrubrik</h2><p>{} <a href="{}">Metod</a></p></div></div>'
+        )
+        boxes = [box.format(f"Avsnitt {n}", "Text", "/x") for n in range(5)]
+        last = box.format("Pelare 2-vägledning", text, link)
+        return f"<main><h2>Riskbaserat</h2>{''.join(boxes)}{last}</main>".encode()
+
+    def capital(self, page):
+        old = myndigheter.sections(lambda url: self.page())
+        return myndigheter.capital(self.known | {"sections": old}, lambda url: page)
+
+    def test_capital_page(self):
+        self.assertEqual(self.capital(self.page()), [])
+        [fault] = self.capital(self.page(link="/metod-2027.pdf"))
+        self.assertIn("Riskbaserat: Pelare 2-vägledning har ändrats", fault)
+        self.assertIn("ny länk Metod (https://www.fi.se/metod-2027.pdf)", fault)
+        self.assertIn("Läs om: Boken, vägledning", fault)
+        [fault] = self.capital(self.page("FI beslutar"))
+        self.assertIn("har ändrats", fault)
+        self.assertEqual(len(self.capital(self.page() + self.page("a", "/b"))), 1)
+        with self.assertRaises(ValueError):
+            self.capital(b"<main>Tillf\xc3\xa4lligt fel</main>")
+
+    def test_documents(self):
+        known = {"/a.pdf": {"name": "Metoden", "texts": ["Boken"]}}
+        known["/a.pdf"]["sha256"] = sha256(b"a").hexdigest()
+        self.assertEqual(myndigheter.documents(known, lambda url: b"a"), [])
+        [fault] = myndigheter.documents(known, lambda url: b"b")
+        self.assertIn("Metoden har ändrats hos FI", fault)
+
+    def guidelines(self, answer, head="SE"):
+        book, output = Workbook(), io.BytesIO()
+        for row in (
+            [None, "GL / Rec No.", "FI", head],
+            [None, "EBA/GL/2026/05", "Y", answer],
+        ):
+            book.active.append(row)
+        book.save(output)
+        page = b'<a href="/files/Master%20Summary%20(2).xlsx?x=1">Download</a>'
+
+        def fetch(url):
+            return output.getvalue() if ".xlsx" in url else page
+
+        known = {"EBA/GL/2026/05": {"answer": "IC", "texts": ["Rutan"]}}
+        return myndigheter.guidelines(known, fetch)
+
+    def test_guidelines(self):
+        self.assertEqual(self.guidelines("IC "), [])
+        [fault] = self.guidelines("Y")
+        self.assertIn("är nu: följer. Tidigare: avser att följa. Läs om: Rutan", fault)
+        self.assertIn("inget besked", self.guidelines(None)[0])
+        with self.assertRaises(ValueError):
+            self.guidelines("Y", head="Sweden")
+
+
+class CaseLaw(unittest.TestCase):
+    known = {"name": "LBF", "known": ["dom/hfd/2012:24"], "texts": ["Boken"]}
+
+    def check(self, *keys, by_source=("dv",), known=None):
+        def fetch(url):
+            rows = [{"uri": praxis.SITE + key} for key in keys]
+            answer = {
+                "by_source": dict.fromkeys(by_source, 1),
+                "total": len(rows),
+                "citations": rows,
+                "label": "HFD 2027 ref. 1",
+                "source_url": "https://example.org/dom",
+                "artifact": {"court_namn": "HFD", "avgorandedatum": "2027-02-01"},
+            }
+            return json.dumps(answer).encode()
+
+        return praxis.compare("svenska", "2004:297", known or self.known, fetch)
+
+    def test_new_case(self):
+        self.assertEqual(self.check("dom/hfd/2012:24"), [])
+        [fault] = self.check("dom/hfd/2012:24", "dom/hfd/2027:1")
+        self.assertIn("HFD 2027 ref. 1, 2027-02-01, https://example.org/dom", fault)
+        self.assertIn("Läs om: Boken", fault)
+        first = self.check("dom/hfd/2027:1", known=self.known | {"known": []})
+        self.assertEqual(len(first), 1)
+
+    def test_changed_address(self):
+        known = self.known | {"known": ["dom/hfd/2012:24", "dom/hfd/1-27/2027-02-01"]}
+        faults = self.check("dom/hfd/2012:24", "dom/hfd/2027:1", known=known)
+        self.assertEqual(len(faults), 2)
+        self.assertIn("dom/hfd/1-27/2027-02-01", faults[1])
+
+    def test_incomplete_answer(self):
+        with self.assertRaises(ValueError):
+            self.check()
+        with self.assertRaises(ValueError):
+            self.check("dom/hfd/2012:24", by_source=())
 
 
 if __name__ == "__main__":

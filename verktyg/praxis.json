@@ -1,0 +1,96 @@
+{
+  "svenska": {
+    "2014:968": {
+      "name": "lagen (2014:968) om särskild tillsyn",
+      "known": [],
+      "texts": [
+        "Tillsynslagens läsare, anmärkningar",
+        "ÖUP-boken (oup-lasare)",
+        "Boken om kapitaltäckning"
+      ]
+    },
+    "2014:966": {
+      "name": "lagen (2014:966) om kapitalbuffertar",
+      "known": [],
+      "texts": [
+        "Översikten Kapitaltäckning",
+        "Boken om kapitaltäckning, buffert",
+        "ÖUP-boken (oup-lasare), underskridanden"
+      ]
+    },
+    "2004:297": {
+      "name": "LBF",
+      "known": [
+        "dom/hfd/2012:12",
+        "dom/hfd/2012:24",
+        "dom/hfd/2013:74",
+        "dom/hfd/2016:6",
+        "dom/mod/2016:9",
+        "dom/nja/2022s781"
+      ],
+      "texts": [
+        "Översikten Tillstånd",
+        "Boken om tillstånd",
+        "Boken om styrning"
+      ]
+    },
+    "32013R0575": {
+      "name": "CRR",
+      "known": [
+        "dom/hfd/2020:43"
+      ],
+      "texts": [
+        "Boken om kapitaltäckning",
+        "IRK-boken (crr-rts-lasare)"
+      ]
+    },
+    "32013L0036": {
+      "name": "CRD",
+      "known": [],
+      "texts": [
+        "Översikterna Tillstånd och Kapitaltäckning",
+        "ÖUP-boken (oup-lasare)"
+      ]
+    }
+  },
+  "fraser": {
+    "pelare 2-vägledning": {
+      "name": "pelare 2-vägledning",
+      "known": [],
+      "texts": [
+        "ÖUP-boken (oup-lasare), Vilket beslut behöver FI fatta",
+        "Boken om kapitaltäckning, vägledning"
+      ]
+    }
+  },
+  "eu": {
+    "32013R0575": {
+      "name": "CRR",
+      "known": [
+        "62017CJ0052",
+        "62017CJ0215",
+        "62018CJ0686",
+        "62022CJ0207",
+        "62022CJ0427"
+      ],
+      "texts": [
+        "Boken om kapitaltäckning",
+        "IRK-boken (crr-rts-lasare)"
+      ]
+    },
+    "32013L0036": {
+      "name": "CRD",
+      "known": [
+        "62016CJ0594",
+        "62017CJ0052",
+        "62017CJ0219",
+        "62021CJ0045",
+        "62022CJ0207"
+      ],
+      "texts": [
+        "Översikterna Tillstånd och Kapitaltäckning",
+        "ÖUP-boken (oup-lasare)"
+      ]
+    }
+  }
+}

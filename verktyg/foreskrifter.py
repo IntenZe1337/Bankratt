@@ -13,7 +13,7 @@ from uuid import uuid4
 import requests
 from bs4 import BeautifulSoup
 
-__version__ = "2026.12.23"
+__version__ = "2026.12.25"
 
 OUT = Path(__file__).resolve().parents[1] / "foreskrifter-data.js"
 HOST = "https://www.fi.se"
@@ -75,10 +75,14 @@ EXTRA = {
 }
 
 
+# EBA avvisar bibliotekets förvalda namn. Namnet är allmänt och röjer inget projekt.
+HEADERS = {"User-Agent": "kallkontroll/1.0"}
+
+
 def fetch(url):
     for attempt in range(3):
         try:
-            response = requests.get(url, timeout=20)
+            response = requests.get(url, timeout=20, headers=HEADERS)
             response.raise_for_status()
             return response.content
         except requests.exceptions.RequestException as exc:

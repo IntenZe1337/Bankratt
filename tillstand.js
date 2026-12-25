@@ -134,7 +134,7 @@ window.bankBooks.tillstand = [
     question: 'Vem ska kontakta FI när aktier byter ägare?',
     scene: 'Mira har efter tillstånd köpt 12 procent i Åbanken. Hon vill köpa ytterligare åtta procentenheter av Leo, som äger 25 procent. Här ger alla aktier samma rösträtt. Leo utgår från att Miras ansökan sköter allt.',
     body: [
-      'Gör en rad för varje part. För köparen jämför du innehavet före och efter affären. Den som ökar ett kvalificerat innehav så att det når eller passerar 20, 30 eller 50 procent av kapitalet eller rösterna behöver nytt tillstånd före köpet. Det gäller också när ökningen gör banken till dotterföretag.',
+      'Gör en rad för varje part. För köparen jämför du innehavet före och efter affären. Den som ökar ett kvalificerat innehav så att det når eller passerar 20, 30 eller 50 procent av kapitalet eller rösterna behöver nytt tillstånd före köpet. Det gäller också när ökningen gör banken till dotterföretag. Så blir det till exempel när ett bolag går från 50 till 51 procent av rösterna, trots att ingen ny procentgräns nås.',
       'På säljarens rad skriver du i stället när beslutet att sälja fattas. En ägare som beslutar att avyttra ett kvalificerat innehav eller minska det så att en relevant gräns underskrids ska skriftligen underrätta FI. Vid en minskning spelar skillnaden mellan att hamna på gränsen och att gå under den roll.',
       'Den tredje raden gäller Åbanken. När banken får kännedom om ett genomfört förvärv eller en avyttring som omfattas av reglerna ska den snarast anmäla händelsen till FI. Bankaktiebolaget ska dessutom årligen anmäla sina kvalificerade ägare och innehavens storlek.'
     ],
@@ -143,7 +143,10 @@ window.bankBooks.tillstand = [
     sources: [
       ['14 kap. 1 § LBF', 'lbf:14:1'],
       ['14 kap. 3 § LBF', 'lbf:14:3'],
-      ['14 kap. 4 § LBF', 'lbf:14:4']
+      ['14 kap. 4 § LBF', 'lbf:14:4'],
+      ['1 kap. 5 § LBF · Koncern', 'lbf:1:5'],
+      ['1 kap. 11 § aktiebolagslagen (2005:551) · Dotterföretag', 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/aktiebolagslag-2005551_sfs-2005-551/#K1P11'],
+      ['CRD art. 25 · Anmälan vid avyttring', 'crd:25']
     ],
     recall: ['Vad betyder det att landa på exakt 30 procent från var sitt håll?', 'Köparen som går från 29 till 30 procent når en tillståndsgräns. Säljaren som går från 31 till 30 procent har ännu inte underskridit den gränsen. Anta att kapital och röster följs åt och att inga andra trösklar berörs.'],
     quiz: [

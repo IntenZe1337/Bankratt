@@ -16,15 +16,17 @@ Exempel på uppslag, hur indexet byggs och hur det testas mot läsarna. Till [ö
 - Förarbetena kan filtreras på nummer och sökas med ord eller fras inom citationstecken i kommentaren eller SFS-utdraget. Kommentarer till förslag hålls åtskilda från antagen rätt. Vid saknad koppling ger förteckningen vägen till hela dokumentet. Noter i SFS-utdrag hör till trycket. Källskillnader visas utanför lagcitatet.
 - Spara citat och anteckningar via respektive lagrum eller utdrag. Sparat har Word-export samt säkerhetskopia i JSON. Vid spärrad lokal filåtkomst går det att klistra in säkerhetskopian. Exporten av citat tar inte med egna anteckningar. Spara inga skyddade uppgifter.
 
-## Byggkontroll av index
+## Bygg om och kontrollera index
 
-Följande kommandon från portalroten använder granskade källpaket utanför den publika katalogen. Utelämna `--check` endast när indexet ska skrivas om. För modulindexet ska alla sju daterade IRK-index ligga i samma mapp och `eba-sidor.json` bredvid CRD-jämförelsen.
+Kör från portalroten. De tre läsarnas kodförråd ska ligga bredvid portalens, eller anges med `--lasare MAPP`. Med `--check` jämförs indexet utan att skrivas om.
 
 ```text
-python verktyg/moduler.py ../irk-bevis/index-20260626.json ../oup-lasare/index.html ../tillsynslagen-lasare/data.js ../crr-rts-lasare/data/crd-2027-01-11.json --check
+python verktyg/moduler.py --check
 python verktyg/euoriginal.py ../kallor/eur --check
 python verktyg/eut.py ../kallor/eur --check
 ```
+
+`moduler.py` läser allt ur läsarna. `verktyg/irkindex.py` öppnar IRK-läsaren i Chromium, byter mellan de sju CRR-lydelserna och hämtar varje mål med den beteckning som läsaren använder i citat. Inget annat underlag behövs. De två andra kommandona använder granskade originalfiler utanför den publika katalogen.
 
 `lagar/lbf.kallor.js` är ett separat underlag som kontrolleras mot lagens kontrollsumma. Efter ny import ska SFS-tryck, hänvisningar, utdrag och motivkopplingar stämmas av igen. `historyOnly` anger historiska paragrafnummer utanför aktuell förteckning. När fältet finns läser webbversionen automatiskt in `lagar/<nyckel>.kallor.js`. En tom lista är tillåten. Utelämna fältet på lagar som saknar ett eget kontrollerat arkiv.
 
@@ -40,4 +42,4 @@ python verktyg/eut.py ../kallor/eur --check
 
 Provet spärrar publiceringen och körs dessutom [varje morgon](https://github.com/IntenZe1337/bankrattsportalen/actions/workflows/sokindex.yml), eftersom läsarna kan ändras utan att portalen gör det. Det jämför mål och beteckningar, inte lagtextens ordalydelse. Den kontrolleras av källbevakningen.
 
-Vid en avvikelse: utred först om läsaren eller indexet är rätt. Bygg sedan om indexet med `moduler.py` enligt ovan. Underlaget för IRK, `index-ÅÅÅÅMMDD.json`, finns inte i något av kodförråden och måste tas fram på nytt om IRK-läsarens mål har ändrats.
+Vid en avvikelse: utred först om läsaren eller indexet är rätt. Bygg sedan om indexet med `python verktyg/moduler.py` och höj versionsnumret för `lagar/moduler.js` i `index.html`.

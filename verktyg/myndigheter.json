@@ -1,0 +1,132 @@
+{
+  "fi": {
+    "texts": [
+      "Boken om kapitaltäckning",
+      "ÖUP-boken (oup-lasare), kapitalkrav"
+    ],
+    "sections": {
+      "Det riskbaserade kapitalkravet: Minimikrav, pelare 1": {
+        "sha256": "f4651e9006d042b5e6f34b3fefe12e2e9da4cbb768049e2367a68517405999cf",
+        "links": {}
+      },
+      "Det riskbaserade kapitalkravet: Pelare 2-krav": {
+        "sha256": "208e2cc3e9036f8a044f4e2b9b39013eb4260a20681c14b3a6edd6b566cdf6c3",
+        "links": {
+          "https://www.fi.se/sv/publicerat/sarskilda-pm-beslut/2023/fortydligande-i-pm-om-uppdaterad-pelare-2-metod-for-bedomning-av-aterflodesrisk-vid-vardepapperisering/": "Pelare 2-metod för bedömning av återflödesrisk vid värdepapperisering",
+          "https://www.fi.se/sv/publicerat/sarskilda-pm-beslut/2024/uppdaterad-metod-for-att-bedoma-sarskilt-kapitalbaskrav-for-marknadsrisker-utanfor-handelslagret/": "Uppdaterad metod för att bedöma särskilt kapitalbaskrav för marknadsrisker utanför handelslagret",
+          "https://www.fi.se/sv/publicerat/sarskilda-pm-beslut/2022/fi-presenterar-ny-pelare-2-metod-for-pensionsrisk-i-kreditinstitut/": "FI presenterar ny pelare 2-metod för pensionsrisk i kreditinstitut",
+          "https://www.fi.se/sv/publicerat/sarskilda-pm-beslut/2020/pelare-2-metod-for-bedomning-av-kapitalpaslag-for-kreditrelaterad-koncentrationsrisk/": "Pelare 2-metod för bedömning av kapitalpåslag för kreditrelaterad koncentrationsrisk"
+        }
+      },
+      "Det riskbaserade kapitalkravet: Det kombinerade buffertkravet": {
+        "sha256": "53a99c736880f4eadc5df7d271102b5732b96d7fceb0eca333050f16a012746e",
+        "links": {}
+      },
+      "Det riskbaserade kapitalkravet: Pelare 2-vägledning": {
+        "sha256": "305d5aa4e6adf6d47d243109944a606202707a49e30dba048ba3e9f4e413bab7",
+        "links": {
+          "https://www.fi.se/contentassets/fe6819ea1106490cb986a85bff6dd03d/kalibrering-kanslighetsbaserade-stresstestet-oup-2026.pdf": "Kalibrering av det känslighetsbaserade stresstestet i ÖUP 2026",
+          "https://www.fi.se/sv/publicerat/sarskilda-pm-beslut/2023/uppdaterad-ansats-for-att-bedoma-pelare-2-vagledning-for-svenska-banker/": "Uppdaterad ansats för att bedöma pelare 2-vägledning för svenska banker"
+        }
+      },
+      "Det riskbaserade kapitalkravet: Övrigt": {
+        "sha256": "1fa0baa4c10b87497c88afb34d9482cbf89bcaeff98079db572eed1e17b8f295",
+        "links": {
+          "https://www.fi.se/sv/publicerat/nyheter/2023/nya-riskviktsgolv-for-banklan-till-kommersiella-fastigheter/": "Nya riskviktsgolv för banklån till kommersiella fastigheter",
+          "https://www.fi.se/sv/publicerat/sarskilda-pm-beslut/2023/fi-forlanger-riskviktsgolv-for-svenska-bolaneexponeringar/": "FI förlänger riskviktsgolv för svenska bolåneexponeringar"
+        }
+      },
+      "Bruttosoliditetskravet: Minimikrav för bruttosoliditet": {
+        "sha256": "db87dee2cd52afa4758ed9c9604bbbfa4a456f6a6f568b471c67e8a83a01419f",
+        "links": {}
+      },
+      "Bruttosoliditetskravet: Pelare 2-krav": {
+        "sha256": "bad9c037e1185b9e00dd5f72b8016c97bc99ccd63d2a9d927e06ee944f5e88d3",
+        "links": {}
+      },
+      "Bruttosoliditetskravet: Pelare 2-vägledning": {
+        "sha256": "705b10b9ceca9770cf06488973d2dddd71be4ee03d5adbf02ed62d1d5ed5a4ec",
+        "links": {}
+      }
+    }
+  },
+  "documents": {
+    "https://www.fi.se/contentassets/f0c66baa139849afbf41953d0eca752b/beslutspm-uppdaterad-p2g-metod.pdf": {
+      "name": "Metoden för pelare 2-vägledning (dnr 23-9797)",
+      "sha256": "42f87f308fb81ad49cbce244e023bdd898809fd6f27508d91cf742f80c04491c",
+      "texts": [
+        "Boken om kapitaltäckning, riskbaserade krav, vägledning och övningar",
+        "ÖUP-boken (oup-lasare), kapitalkrav och processens övningar"
+      ]
+    },
+    "https://www.fi.se/contentassets/fe6819ea1106490cb986a85bff6dd03d/kalibrering-kanslighetsbaserade-stresstestet-oup-2026.pdf": {
+      "name": "Kalibreringen av stresstestet i ÖUP 2026 (dnr 26-559)",
+      "sha256": "9ec6480d2784116108c749152db21b7a05381e04d125954680c999ae646d9c29",
+      "texts": [
+        "Boken om kapitaltäckning, vägledning",
+        "ÖUP-boken (oup-lasare), kapitalkrav"
+      ]
+    },
+    "https://www.fi.se/contentassets/8946a99aad884de6a7bfc3bb2b914e06/pelare-2-metod-kapitalpaslag-koncentrationsrisk.pdf": {
+      "name": "Metoden för kreditrelaterad koncentrationsrisk",
+      "sha256": "7a3ca72fe94fecdebc8d1558f72bfabfdd01344f0f19b766d8c3970e48ed5d89",
+      "texts": [
+        "ÖUP-boken (oup-lasare), kapitalkrav"
+      ]
+    }
+  },
+  "eba": {
+    "EBA/GL/2016/07": {
+      "answer": "Y",
+      "texts": [
+        "ECB-guidens svenska avsnitt (crr-rts-lasare)"
+      ]
+    },
+    "EBA/GL/2017/16": {
+      "answer": "Y",
+      "texts": [
+        "ECB-guidens svenska avsnitt (crr-rts-lasare), skattning av kreditrisk"
+      ]
+    },
+    "EBA/GL/2019/03": {
+      "answer": "Y",
+      "texts": [
+        "ECB-guidens svenska avsnitt (crr-rts-lasare), skattning av kreditrisk"
+      ]
+    },
+    "EBA/GL/2020/05": {
+      "answer": "Y",
+      "texts": [
+        "ECB-guidens svenska avsnitt (crr-rts-lasare)"
+      ]
+    },
+    "EBA/GL/2021/05": {
+      "answer": "",
+      "texts": [
+        "ECB-guidens principer om intern styrning (crr-rts-lasare)",
+        "Hovringsrutorna i ÖUP-riktlinjerna (oup-lasare)"
+      ]
+    },
+    "EBA/GL/2021/06": {
+      "answer": "N",
+      "texts": [
+        "Hovringsrutorna i ÖUP-riktlinjerna (oup-lasare)",
+        "Hovringsrutorna till kommentaren om ledningsprövning (tillsynslagen-lasare)"
+      ]
+    },
+    "EBA/GL/2026/05": {
+      "answer": "Y",
+      "texts": [
+        "ECB-guidens svenska avsnitt (crr-rts-lasare), fallissemang",
+        "IRK-läsarens rad om status och temakartan"
+      ]
+    },
+    "EBA/GL/2026/06": {
+      "answer": "Y",
+      "texts": [
+        "ÖUP-boken (oup-lasare)",
+        "ÖUP-läsarens inledning"
+      ]
+    }
+  }
+}
