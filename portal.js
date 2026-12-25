@@ -45,17 +45,19 @@
     if (target === select('main') && follow) return;
     const view = target?.closest('.view') || select('#rattskallor');
     const inGuide = view.classList.contains('guide');
+    const inLexikon = view.classList.contains('lexikon');
+    const entry = inGuide ? 'amnesomraden' : inLexikon ? 'aktorer' : view.id;
     select('.crumb').hidden = !inGuide;
     select('.eyebrow').hidden = inGuide;
     for (const section of views) section.hidden = section !== view;
     for (const link of menu) {
-      if (link.hash === '#' + (inGuide ? 'amnesomraden' : view.id)) link.setAttribute('aria-current', 'page');
+      if (link.hash === '#' + entry) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     const label = view.getAttribute('aria-label');
     heading.textContent = label;
     select('.eyebrow').textContent = view.id === 'faq' ? 'FAQ' :
-      view.id === 'larobocker' ? 'Fördjupning' : 'Svensk rätt och EU-rätt';
+      view.id === 'larobocker' ? 'Fördjupning' : inLexikon ? 'Lexikon' : 'Svensk rätt och EU-rätt';
     document.title = label + ' · Bankrätt';
     close();
     if (target && target !== view && view.contains(target)) {
@@ -85,7 +87,7 @@
   // WebKit kan återställa rullningsläget efter att en direktlänk har öppnat ett avsnitt.
   const initialHash = location.hash;
   const initialSection = document.getElementById(initialHash.slice(1));
-  if (initialSection?.matches('.guide [id], #faq details') && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+  if (initialSection?.matches('.guide [id], .lexikon [id], #faq details') && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
     window.addEventListener('pageshow', () => {
       requestAnimationFrame(() => requestAnimationFrame(() => {
         if (location.hash !== initialHash || !initialSection.getClientRects().length) return;
@@ -181,8 +183,13 @@
   // Sök bara i publicerat innehåll. Områden under uppbyggnad saknar länkar.
   const navigation = [...views, ...document.querySelectorAll('.shelf')].map(section => [
     section.getAttribute('aria-label') || section.querySelector('h2').textContent,
-    'Bankrätt', '#' + section.id
+    section.classList.contains('lexikon') ? 'Lexikon' : 'Bankrätt', '#' + section.id, section.dataset.keywords
   ]);
+  const actors = Array.from(document.querySelectorAll('#aktorer dl > div'), item => {
+    const link = item.querySelector('dt a'), short = link.querySelector('span');
+    return [link.firstChild.textContent.trim() + (short ? ' (' + short.textContent + ')' : ''),
+      'Aktörer · ' + item.closest('section').querySelector('h2').textContent, '#' + item.id, item.dataset.keywords];
+  });
   const sources = Array.from(document.querySelectorAll('.source'), a => [
     a.getAttribute('aria-label') || a.textContent, a.dataset.topic || a.dataset.ref, a.href,
     a.dataset.keywords, a.dataset.ref
@@ -237,6 +244,7 @@
   const links = [
     ['IRK', 'Interna riskklassificeringsmetoden för kreditrisk', irk + '#start'],
     ...navigation,
+    ...actors,
     ['Förvaltningsrätt', 'Förvaltningslagen', '#forvaltningsratt'],
     ['Ingripanden och sanktioner', '15 kap. LBF', 'lagar.html#lbf/K15P1', 'sanktionsavgift förelägganden varning'],
     ['Rörelsetillstånd', 'Bank- och finansieringsrörelse', '#rorelsetillstand', 'banktillstånd starta bank tillståndsplikt'],
@@ -311,7 +319,8 @@
     if (!literal) return ['#K5P2~comment', '#sv-p22-b', '#crr-178', '#K2P3~comment'].flatMap(byEnd);
     if (!q) return [];
     if (q === 'faq') return byEnd('#faq');
-    if (q==='fffs' || q==='fi' || q==='finansinspektionen' || q==='bank och kredit') return byEnd('#foreskrifter');
+    if (q==='fi' || q==='finansinspektionen') return [...byEnd('#aktor-fi'), ...byEnd('#foreskrifter')];
+    if (q==='fffs' || q==='bank och kredit') return byEnd('#foreskrifter');
     if (/^(?:fffs|bffs)\s*\d/.test(literal)) {
       const code=literal.replace(/\s/g,'');
       return (window.bankrattFFFS?.rows||[])

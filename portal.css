@@ -157,11 +157,12 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  .art h2{font-size:1.24rem}:is(.pending,.available) h2{font-size:1.13rem}
  .upcoming{display:block}
 }
+@media(max-width:800px){.head{gap:10px}nav a{padding-inline:8px}}
 @media(max-width:745px){
  .wrap{width:calc(100% - 32px)}
  .head{padding:7px 0;flex-wrap:wrap;gap:4px;justify-content:space-between}.brand{font-size:1.45rem;gap:8px}
  .brand svg{height:28px;width:28px}
- nav{order:3;display:grid;grid-template-columns:1fr 1.36fr 1fr minmax(44px,.56fr);width:100%;gap:3px}
+ nav{order:3;display:grid;grid-template-columns:repeat(5,auto);width:100%;gap:3px}
  nav a{padding:8px 0;font-size:.9rem;letter-spacing:-.02em}
  .intro{margin:18px 0 16px}.eyebrow{font-size:.72rem;margin-bottom:4px}h1{font-size:1.72rem;margin-bottom:13px}
  input{font-size:1rem}form{height:52px;padding:5px 5px 5px 12px;gap:8px}form kbd{display:none}
@@ -185,8 +186,9 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  nav a{font-size:.84rem}.related{column-gap:13px}.related a{font-size:.86rem}
  .body,.summary,.book ol,.shelf{padding-inline:14px}
 }
+@media(max-width:400px){nav a{font-size:.8rem}}
 @media(max-width:355px){
- .wrap{width:calc(100% - 22px)}nav a{font-size:.79rem}
+ .wrap{width:calc(100% - 22px)}nav{grid-template-columns:repeat(3,auto)}nav a{font-size:.84rem;min-height:40px}
  .related{column-gap:10px}.related a{font-size:.83rem}
  .art h2{font-size:1.24rem}:is(.pending,.available) h2{font-size:1.1rem}
 }
@@ -276,6 +278,25 @@ footer a{text-decoration:underline;text-underline-offset:3px}
  #faq section h2{margin:0 0 5px}
  #faq p{padding:0}
 }
+/* Lexikon */
+.lexikon>section{display:grid;grid-template-columns:1fr 2.8fr;gap:clamp(24px,4vw,60px);padding:14px 0 24px;border-top:1px solid var(--border)}
+.lexikon h2{position:sticky;top:0;align-self:start;margin:0;padding-top:14px;color:var(--accent);font-size:clamp(1.2rem,1.8vw,1.48rem);text-wrap:balance}
+.lexikon dl{margin:0;min-width:0}
+.lexikon dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:4px 28px;padding:13px 10px;scroll-margin-top:16px}
+.lexikon dl>div+div{border-top:1px solid var(--line)}
+.lexikon dl>div:target{background:var(--soft)}
+.lexikon dt{font-weight:730;line-height:1.45;letter-spacing:-.012em;overflow-wrap:break-word}
+.lexikon dt a:hover{text-decoration:underline;text-underline-offset:4px}
+.lexikon dt a:after{content:"\00a0↗";color:var(--accent);font-weight:500}
+.lexikon dt i{font-style:normal}
+.lexikon dt span{color:var(--muted);font-size:.9rem;font-weight:500;letter-spacing:normal;white-space:nowrap}
+.lexikon dd{margin:0;font-size:.95rem;line-height:1.55;text-wrap:pretty}
+@media(max-width:880px){
+ .lexikon>section{display:block;padding:18px 0 10px}
+ .lexikon h2{position:static;margin:0 0 5px;padding:0}
+ .lexikon dl>div{padding-inline:4px}
+}
+@media(max-width:600px){.lexikon dl>div{grid-template-columns:1fr}}
 .minimum{display:flex;gap:10px;max-width:760px;margin:16px 0}
 .minimum div{background:var(--soft);padding:12px 16px;flex:1;border-radius:10px}
 .minimum dt{font-size:.92rem}
