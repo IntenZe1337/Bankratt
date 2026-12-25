@@ -64,10 +64,20 @@ Stycken och punkter länkas av `withParts` i `lagar/lasning.js` när texten visa
 - Kontrollen 2026-12-25 omfattar 4 824 länkar i 1 139 texter. Ingen hänvisning saknar länk. SOU 1972:15 är hämtad från lagen.nu, eftersom riksdagen inte har den.
 - Höj versionen på `lagar/forarbeten.js` i `lagar/lasning.js` när filen har byggts om.
 
+### Buffertlagen och reservkällan · 25 december 2026
+
+Lagen (2014:966) om kapitalbuffertar har 11 kapitel med 50 paragrafnummer, varav fyra upphävda, och två övergångsbestämmelser. Arkiv med författningskommentarer och äldre lydelser saknas. Därför har `buffertlagen.lag.json` inget fält `historyOnly`, och läsaren döljer det som bygger på arkivet.
+
+Regeringskansliets databas svarade inte vid importen. Raden `"reserv": "lagen.nu"` gör att `importera.py` hämtar text och ändringsregister från lagen.nu, som återger databasen, med `verktyg/lagennu.py`. Texten ska stämma tecken för tecken med riksdagens. Dessutom är varje gällande paragraf och övergångsbestämmelse jämförd med den tryckta ändringen i Svensk författningssamling (SFS 2018:855, 2020:1212, 2021:482, 2024:390, 2026:228 och 2026:1071) eller med lagförslaget i prop. 2013/14:228 när paragrafen är oförändrad. SFS 2017:1150 och 2018:1957 kunde inte hämtas, men de paragrafer som de ändrade har ändrats igen.
+
+När databasen svarar igen: ta bort raden `reserv`, kör `python verktyg/importera.py --lag buffertlagen`, granska skillnaderna och ta bort meningen om lagen.nu i FAQ. Använd bara en reservkälla när ansvarig utgivare inte svarar.
+
+1 kap. 2 § 10 hänvisar till artikel 4.1.101 i tillsynsförordningen, som avser försäkringsföretagens primärkapital. Avvikelsen anges under paragrafen genom `related`.
+
 ### Lägga till en lag
 
 1. Kontrollera ansvarig utgivares fulltext, ändringsregister, kommande lydelser och ankare. Skapa en fil med suffixet `.lag.json` i `verktyg` med samma fält som för LBF. Ange en stabil unik nyckel, en verifierad grunddag, källa, antal kapitel och antal textposter inklusive dubbla lydelser och övergångsbestämmelser. Granska ord som delats vid radslut. Lägg bara in kontrollerade länkar.
-2. Kör `python verktyg/importera.py` från projektroten med Python 3, requests och beautifulsoup4. Skriptet hämtar källorna och skriver det gemensamma registret och lagfilerna. För lagar utan kapitel anger `sectionStarts` de paragrafer där två rubriknivåer inleder ett avsnitt. Se `fl.lag.json` för en källrubrik utan egen HTML-tagg vid 40 § samt kontrollerade hänvisningar till paragrafintervall. Granska ändringarna och kontrollera att tidigare data inte försvinner.
+2. Kör `python verktyg/importera.py` från projektroten med Python 3, requests och beautifulsoup4. Skriptet hämtar källorna och skriver det gemensamma registret och lagfilerna. Med `--lag <nyckel>` hämtas bara en lag och de övriga lämnas orörda. För lagar utan kapitel anger `sectionStarts` de paragrafer där två rubriknivåer inleder ett avsnitt. Se `fl.lag.json` för en källrubrik utan egen HTML-tagg vid 40 § samt kontrollerade hänvisningar till paragrafintervall. Granska ändringarna och kontrollera att tidigare data inte försvinner.
 3. En ny registerpost ger automatiskt en ingång under Rättskällor, paragrafuppslag, lagval i båda läsrutorna och förarbetsförteckning. Lägg till motsvarande namnlänkar i index.html för besökare utan JavaScript. Höj versionsnumren på ändrade resurser i båda HTML-filerna.
 4. Kör `python verktyg/importera.py --check` för att jämföra källorna med de sparade filerna utan att skriva om dem. Kör sedan `python tester/lagar.py` med Playwright, Chrome och WebKit. Testet startar en tillfällig lokal webbserver, jämför alla LBF-kapitel och prövar även en syntetisk andra lag i minnet. För kontroll på nätet anges portalens fullständiga rotadress med avslutande snedstreck som argument.
 5. För en fristående läskopia kan `python verktyg/offline.py ../Bankratt-LBF.html` bygga en ny fil utanför kodförrådet. Den innehåller lagdata och läsfunktioner. Portalen, originalkällorna och propositionerna nås via nätet. Inga sparade uppgifter följer med.

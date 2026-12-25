@@ -475,7 +475,10 @@ def run(browser, url, width):
     assert loc("footer").inner_text().startswith("Version: ")
     assert "Rättskällor och fördjupning" not in loc("footer").inner_text()
     names = ["LBF", "Tillsynslagen", "Förvaltningslagen"]
-    expect(loc("#forarbeten .source")).to_have_text(names)
+    # Buffertlagen har inga parallelluppställningar.
+    expect(loc("#forarbeten .source")).to_have_text(
+        [*names[:2], "Buffertlagen", names[2]]
+    )
     tables = loc("#parallelluppstallningar .source")
     expect(tables).to_have_text([*names, "Samtliga"])
     for i, key in enumerate(("lbf", "tillsynslagen", "fl", "alla")):
@@ -563,6 +566,13 @@ def run(browser, url, width):
         "FL 25": ["#fl/P25"],
         "25 § i förvaltningslagen": ["#fl/P25"],
         "5 § andra stycket FL": ["#fl/P5!s2"],
+        "Buffertlagen": ["#buffertlagen"],
+        "SFS 2014:966": ["#buffertlagen"],
+        "7 kap. 1 § buffertlagen": ["#buffertlagen/K7P1"],
+        "Buffertlagen 7:7 a": ["#buffertlagen/K7P7a"],
+        "Buffertlagen 3:3": ["#buffertlagen/K3P3"],
+        "Buffertlagen 3:9": [],
+        "Buffertlagen förarbeten": ["#buffertlagen/forarbeten"],
         "FL 50 §": [],
         "FL 1:1": [],
         "FFFS": ["#foreskrifter"],
@@ -588,7 +598,7 @@ def run(browser, url, width):
         "tillsynslagen": ["#tillsynslagen"],
         "tillsynslagen 5:2": ["#K5P2~comment"],
         "2:3": ["#K2P3~comment", "#lbf/K2P3"],
-        "5:2": ["#K5P2~comment", "#lbf/K5P2"],
+        "5:2": ["#K5P2~comment", "#lbf/K5P2", "#buffertlagen/K5P2"],
         "1a:8": ["#K1aP8~comment"],
         "2:1 c": ["#K2P1c~comment"],
         "CRR 178": ["#crr-178"],
@@ -1281,14 +1291,16 @@ def references(browser, url):
     expect(original).to_have_text("Läs hos riksdagen ↗")
     assert original.get_attribute("href").startswith("https://data.riksdagen.se/")
     broken = page.evaluate(r"""async () => {
-      for (const slug of ['lbf','fl']) for (const f of ['.js','.kallor.js']) {
+      for (const slug of ['lbf','buffertlagen','fl']) for (const f of bankrattLagar[slug].historyOnly?['.js','.kallor.js']:['.js']) {
         if (f==='.js' ? bankrattData[slug] : bankrattKallor?.[slug]) continue;
         const el=document.createElement('script'); el.src='lagar/'+slug+f;
         await new Promise((ok,no)=>{el.onload=ok;el.onerror=no;document.head.append(el);});
       }
       const {matches,external}=bankrattHanvisningar, bad=[];
+      // En lag utan arkiv har alla sina länkar i den gemensamma tabellen.
+      const cited=slug=>bankrattKallor[slug]?.refs.matches||{};
       for (const slug of Object.keys(matches)) {
-        const doc=bankrattData[slug], refs=bankrattKallor[slug].refs;
+        const doc=bankrattData[slug], own=cited(slug);
         for (const [key,rows] of Object.entries(matches[slug])) {
           const [id,from]=key.split('@');
           const row=doc.rows.find(r=>r.id===id&&(r.from||'')===(from||''));
@@ -1296,16 +1308,16 @@ def references(browser, url):
           const lines=row.text.split('\n');
           for (const [n,at,phrase,ids] of rows) {
             if (!lines[n]?.startsWith(phrase,at)) bad.push(key+' '+phrase);
-            if (refs.matches[key]?.some(([m,o,p])=>m===n&&o<at+phrase.length&&o+p.length>at))
+            if (own[key]?.some(([m,o,p])=>m===n&&o<at+phrase.length&&o+p.length>at))
               bad.push('dubbel '+key+' '+phrase);
             for (const t of ids) if (!external[t]?.[2]?.trim() && !doc.rows.some(r=>r.id===t))
               bad.push(key+' '+t);
           }
         }
       }
-      const linked=(slug,key,n,at)=>[...matches[slug][key]||[],...bankrattKallor[slug].refs.matches[key]||[]]
+      const linked=(slug,key,n,at)=>[...matches[slug][key]||[],...cited(slug)[key]||[]]
         .some(([m,o,p])=>m===n&&o<=at&&at<o+p.length);
-      for (const slug of ['lbf','fl']) for (const r of bankrattData[slug].rows) {
+      for (const slug of Object.keys(matches)) for (const r of bankrattData[slug].rows) {
         const key=r.id+(r.from?'@'+r.from:'');
         r.text.split('\n').forEach((line,n)=>{
           // Ändringsbeteckningen och noten om upphävande är inga hänvisningar.
@@ -1498,6 +1510,81 @@ def administration(browser, url):
     print("FL, 49 §§, arkiv och jämförelse OK", browser.browser_type.name)
 
 
+def capital_buffers(browser, url):
+    """Buffertlagen saknar arkiv med kommentarer. Inget i läsaren ska lova ett sådant."""
+    for width in (1390, 390):
+        page = browser.new_page(viewport={"width": width, "height": 900})
+        errors = []
+        page.on("pageerror", lambda exc, errors=errors: errors.append(str(exc)))
+        loc = page.locator
+        page.goto(url)
+        loc('#svenska-forfattningar a[href="lagar.html#buffertlagen"]').click()
+        expect(loc(".selected")).to_have_attribute("data-id", "K1P1")
+        expect(loc(".all-comments")).to_have_count(0)
+        expect(loc('button:has-text("Historik och kommentar")')).to_have_count(0)
+        expect(loc(".warning")).to_have_count(0)
+        assert "kommentar" not in loc(".versions button, .versions span").first.evaluate(
+            "e=>e.parentElement.innerHTML.toLowerCase()"
+        )
+        loc("#info").click()
+        faq = loc(".faq")
+        expect(faq.locator("details")).to_have_count(3)
+        expect(faq).not_to_contain_text("kommentar")
+        expect(faq).to_contain_text("lagen.nu")
+        expect(faq.locator("a").first).to_have_attribute(
+            "href", page.evaluate("bankrattLagar.buffertlagen.url")
+        )
+        loc("#dismiss").click()
+        page.goto(url + "lagar.html#buffertlagen/forarbeten")
+        expect(loc(".sourceblock")).to_have_count(9)
+        expect(loc("#detail")).to_contain_text("Prop. 2013/14:228")
+        expect(loc("#detail")).to_contain_text("ingår inte för den här lagen")
+        expect(loc("#detail select")).to_have_count(0)
+        loc("#dismiss").click()
+        page.goto(url + "lagar.html#buffertlagen/K7P2")
+        links = loc(".selected .cross")
+        expect(links).to_have_text(["artikel 136.2", "136.3", "kapitaltäckningsdirektivet"])
+        links.first.click()
+        expect(loc("#detail h3").first).to_contain_text("Artikel 136.2")
+        loc("#dismiss").click()
+        # Ett intervall av led visar alla led. Ett skrivfel hos utgivaren anges.
+        page.goto(url + "lagar.html#buffertlagen/K1P2")
+        loc(".selected .cross").get_by_text("artikel 26.1 b-e", exact=True).click()
+        expect(loc("#detail h3")).to_have_count(4)
+        expect(loc("#detail")).to_contain_text("i stället för ”ackumulerat”")
+        loc("#dismiss").click()
+        page.fill("#query", "buffertriktvärde")
+        expect(loc('#list button:has-text("7 kap. 1 §")')).to_be_visible()
+        expect(loc('#scope option[value="comment"]')).to_be_disabled()
+        page.fill("#query", "")
+        page.goto(url + "lagar.html#buffertlagen/K3P3")
+        expect(loc(".selected")).to_contain_text("Har upphävts genom lag (2021:482).")
+        page.goto(url + "lagar.html#buffertlagen/T2026-228")
+        expect(loc(".selected .lawtext")).to_contain_text("den 1 april 2026")
+        assert page.evaluate(
+            "document.documentElement.scrollWidth<=document.documentElement.clientWidth"
+        )
+        seen = []
+        for chapter in range(1, 12):
+            page.goto(url + f"lagar.html#buffertlagen/K{chapter}P1")
+            expect(loc(".selected")).to_have_attribute("data-id", f"K{chapter}P1")
+            seen.extend(
+                loc(".reading article").evaluate_all(r"""articles=>{
+              const compact = s=>s.replace(/\s+/g,'');
+              return articles.map(a=>{
+                const r=bankrattData.buffertlagen.rows.find(r=>r.id===a.dataset.id);
+                return compact(a.querySelector('.lawtext').textContent)===compact(r.text) ? r.id : null;
+              });
+            }""")
+            )
+        assert seen == page.evaluate(
+            "bankrattData.buffertlagen.rows.map(r=>r.id).filter(id=>id[0]==='K')"
+        )
+        assert not errors, errors
+        page.close()
+    print("Buffertlagen, 11 kapitel utan arkiv OK", browser.browser_type.name)
+
+
 if __name__ == "__main__":
     server = None
     cli = argparse.ArgumentParser()
@@ -1527,6 +1614,7 @@ if __name__ == "__main__":
             references(b, root)
             cited_preparations(b, root)
             administration(b, root)
+            capital_buffers(b, root)
             delayed_law(b, root)
             current_edition(b, root)
             later_editions(b, root)

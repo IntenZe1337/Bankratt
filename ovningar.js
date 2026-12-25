@@ -151,7 +151,7 @@ window.bankLab = (() => {
     },
     'tillstand/trosklar': {
       title: 'Spelar utgångsläget någon roll?',
-      task: 'Flytta samma ägare över en eller flera gränser. Kapital och röster följs åt. Vi antar att ingen annan grund för väsentligt inflytande eller dotterföretagsförhållande tillkommer.',
+      task: 'Flytta samma ägare över en eller flera gränser. Kapital och röster följs åt. Vi antar att ägaren inte har avtal eller andra rättigheter som ger mer inflytande än aktierna. Pröva också att gå från 50 till 51 %.',
       fields: [
         ['Före ändringen',0,60,19,pct],
         ['Efter ändringen',0,60,20,pct]
@@ -159,12 +159,17 @@ window.bankLab = (() => {
       solve(a,b) {
         const up = b > a;
         const levels = [10,20,30,50].filter(t => up ? a < t && b >= t : b < t && a >= t);
+        const control = up ? a <= 50 && b > 50 : a > 50 && b <= 50;
         return [
           ['Före',pct(a),a,null,60],
           ['Efter',pct(b),b,null,60],
           levels.length ? 'Berörda gränser är ' + levels.map(pct).join(', ') + '. ' +
             (up ? 'Förvärvaren behöver tillstånd i förväg.' : 'Den som beslutat att minska innehavet ska underrätta FI skriftligen.') :
-            'Ingen ny procentgräns passeras i exemplet. Jämför en ökning från 19 till 20 % med en minskning från 21 till 20 %.',
+            'Ingen ny procentgräns passeras i exemplet.' +
+            (control ? '' : ' Jämför en ökning från 19 till 20 % med en minskning från 21 till 20 %.'),
+          ...(control ? [up ?
+            'Är ägaren ett bolag får det mer än hälften av rösterna, och Åbanken blir dess dotterföretag. Det kräver tillstånd i förväg även om ingen procentgräns nås.' :
+            'Är ägaren ett bolag har det inte längre mer än hälften av rösterna, och Åbanken upphör att vara dess dotterföretag. Enligt artikel 25 i CRD ska även ett sådant beslut anmälas skriftligen.'] : []),
           'Vid ett köp räcker det att nå gränsen. Vid en minskning behöver innehavet komma under den.'
         ];
       }

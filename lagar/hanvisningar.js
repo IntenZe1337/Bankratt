@@ -5094,6 +5094,1294 @@ window.bankrattHanvisningar = {
     ]
    ]
   },
+  "buffertlagen": {
+   "K1P2": [
+    [
+     1,
+     74,
+     "artikel 4.1.33",
+     [
+      "32013R0575#4.1.33"
+     ]
+    ],
+    [
+     1,
+     121,
+     "förordning (EU) nr 575/2013",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     1,
+     222,
+     "förordning (EU) nr 648/2012",
+     [
+      "32012R0648#"
+     ]
+    ],
+    [
+     1,
+     251,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     2,
+     45,
+     "artikel 4.1.16",
+     [
+      "32013R0575#4.1.16"
+     ]
+    ],
+    [
+     2,
+     62,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     4,
+     75,
+     "förordning (EU) nr 1092/2010",
+     [
+      "32010R1092#"
+     ]
+    ],
+    [
+     5,
+     65,
+     "artikel 4.1.31",
+     [
+      "32013R0575#4.1.31"
+     ]
+    ],
+    [
+     5,
+     82,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     6,
+     35,
+     "lagen (2014:968)",
+     [
+      "2014:968#"
+     ]
+    ],
+    [
+     7,
+     3,
+     "kapitaltäckningsdirektivet",
+     [
+      "32013L0036#"
+     ]
+    ],
+    [
+     7,
+     61,
+     "direktiv 2013/36/EU",
+     [
+      "32013L0036#"
+     ]
+    ],
+    [
+     7,
+     201,
+     "direktiv 2002/87/EG",
+     [
+      "32002L0087#"
+     ]
+    ],
+    [
+     7,
+     242,
+     "direktiven 2006/48/EG",
+     [
+      "32006L0048#"
+     ]
+    ],
+    [
+     7,
+     268,
+     "2006/49/EG",
+     [
+      "32006L0049#"
+     ]
+    ],
+    [
+     7,
+     328,
+     "direktiv (EU) 2024/1619",
+     [
+      "32024L1619#"
+     ]
+    ],
+    [
+     8,
+     42,
+     "artikel 50",
+     [
+      "32013R0575#50"
+     ]
+    ],
+    [
+     8,
+     55,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     9,
+     47,
+     "artikel 4.1.29",
+     [
+      "32013R0575#4.1.29"
+     ]
+    ],
+    [
+     9,
+     64,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     10,
+     45,
+     "artikel 4.1.101",
+     [
+      "32013R0575#4.1.101"
+     ]
+    ],
+    [
+     10,
+     63,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     11,
+     113,
+     "artiklarna 6-24",
+     [
+      "32013R0575#6",
+      "32013R0575#7",
+      "32013R0575#8",
+      "32013R0575#9",
+      "32013R0575#10",
+      "32013R0575#10a",
+      "32013R0575#11",
+      "32013R0575#12a",
+      "32013R0575#13",
+      "32013R0575#14",
+      "32013R0575#18",
+      "32013R0575#19",
+      "32013R0575#20",
+      "32013R0575#21",
+      "32013R0575#22",
+      "32013R0575#23",
+      "32013R0575#24"
+     ]
+    ],
+    [
+     11,
+     131,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     14,
+     4,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     14,
+     56,
+     "förordning (EU) nr 575/2013",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     14,
+     157,
+     "förordning (EU) nr 648/2012",
+     [
+      "32012R0648#"
+     ]
+    ],
+    [
+     15,
+     62,
+     "artikel 92",
+     [
+      "32013R0575#92"
+     ]
+    ],
+    [
+     15,
+     75,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     18,
+     159,
+     "artikel 26.1 a",
+     [
+      "32013R0575#26.1 a"
+     ]
+    ],
+    [
+     18,
+     176,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     19,
+     95,
+     "artikel 26.1 a",
+     [
+      "32013R0575#26.1 a"
+     ]
+    ],
+    [
+     19,
+     112,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     20,
+     91,
+     "artikel 26.1 a",
+     [
+      "32013R0575#26.1 a"
+     ]
+    ],
+    [
+     20,
+     108,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     21,
+     55,
+     "artikel 26.1 b-e",
+     [
+      "32013R0575#26.1 b",
+      "32013R0575#26.1 c",
+      "32013R0575#26.1 d",
+      "32013R0575#26.1 e"
+     ]
+    ],
+    [
+     21,
+     74,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ]
+   ],
+   "K2P1": [
+    [
+     0,
+     93,
+     "2 §",
+     [
+      "K2P2"
+     ]
+    ],
+    [
+     3,
+     3,
+     "artikel 92.1 a-c",
+     [
+      "32013R0575#92.1 a",
+      "32013R0575#92.1 b",
+      "32013R0575#92.1 c"
+     ]
+    ],
+    [
+     3,
+     22,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     4,
+     48,
+     "2 kap. 1 § första stycket 2",
+     [
+      "2014:968#K2P1"
+     ]
+    ],
+    [
+     4,
+     76,
+     "lagen (2014:968)",
+     [
+      "2014:968#"
+     ]
+    ],
+    [
+     5,
+     27,
+     "2 kap. 1 c §",
+     [
+      "2014:968#K2P1c"
+     ]
+    ],
+    [
+     5,
+     40,
+     "lagen om särskild tillsyn över kreditinstitut och värdepappersbolag",
+     [
+      "2014:968#"
+     ]
+    ],
+    [
+     8,
+     3,
+     "artiklarna 92a",
+     [
+      "32013R0575#92a"
+     ]
+    ],
+    [
+     8,
+     22,
+     "92b",
+     [
+      "32013R0575#92b"
+     ]
+    ],
+    [
+     8,
+     28,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     9,
+     3,
+     "artiklarna 45c",
+     [
+      "32014L0059#45c"
+     ]
+    ],
+    [
+     9,
+     22,
+     "45d",
+     [
+      "32014L0059#45d"
+     ]
+    ],
+    [
+     9,
+     58,
+     "direktiv 2014/59/EU",
+     [
+      "32014L0059#"
+     ]
+    ],
+    [
+     9,
+     220,
+     "direktiv 82/891/EEG",
+     [
+      "31982L0891#"
+     ]
+    ],
+    [
+     9,
+     274,
+     "direktiv 2001/24/EG",
+     [
+      "32001L0024#"
+     ]
+    ],
+    [
+     9,
+     295,
+     "2002/47/EG",
+     [
+      "32002L0047#"
+     ]
+    ],
+    [
+     9,
+     307,
+     "2004/25/EG",
+     [
+      "32004L0025#"
+     ]
+    ],
+    [
+     9,
+     319,
+     "2005/56/EG",
+     [
+      "32005L0056#"
+     ]
+    ],
+    [
+     9,
+     331,
+     "2007/36/EG",
+     [
+      "32007L0036#"
+     ]
+    ],
+    [
+     9,
+     343,
+     "2011/35/EU",
+     [
+      "32011L0035#"
+     ]
+    ],
+    [
+     9,
+     355,
+     "2012/30/EU",
+     [
+      "32012L0030#"
+     ]
+    ],
+    [
+     9,
+     370,
+     "2013/36/EU",
+     [
+      "32013L0036#"
+     ]
+    ],
+    [
+     9,
+     416,
+     "förordningar (EU) nr 1093/2010",
+     [
+      "32010R1093#"
+     ]
+    ],
+    [
+     9,
+     459,
+     "648/2012",
+     [
+      "32012R0648#"
+     ]
+    ],
+    [
+     9,
+     517,
+     "direktiv (EU) 2019/879",
+     [
+      "32019L0879#"
+     ]
+    ]
+   ],
+   "K2P2": [
+    [
+     4,
+     36,
+     "5 kap. 6 §",
+     [
+      "K5P6"
+     ]
+    ]
+   ],
+   "K4P1": [
+    [
+     3,
+     58,
+     "artikel 92.3",
+     [
+      "32013R0575#92.3"
+     ]
+    ],
+    [
+     3,
+     73,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     5,
+     29,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     6,
+     28,
+     "5 eller 6 kap.",
+     [
+      "2014:966#K5",
+      "2014:966#K6"
+     ]
+    ]
+   ],
+   "K4P2": [
+    [
+     0,
+     27,
+     "1 §",
+     [
+      "K4P1"
+     ]
+    ],
+    [
+     0,
+     116,
+     "artikel 133.2",
+     [
+      "32013L0036#133.2"
+     ]
+    ],
+    [
+     0,
+     134,
+     "133.5",
+     [
+      "32013L0036#133.5"
+     ]
+    ],
+    [
+     0,
+     142,
+     "kapitaltäckningsdirektivet",
+     [
+      "32013L0036#"
+     ]
+    ]
+   ],
+   "K4P3": [
+    [
+     0,
+     66,
+     "artikel 133.9",
+     [
+      "32013L0036#133.9"
+     ]
+    ],
+    [
+     0,
+     82,
+     "kapitaltäckningsdirektivet",
+     [
+      "32013L0036#"
+     ]
+    ],
+    [
+     1,
+     58,
+     "artikel 133.10",
+     [
+      "32013L0036#133.10"
+     ]
+    ],
+    [
+     2,
+     72,
+     "artikel 133.11",
+     [
+      "32013L0036#133.11"
+     ]
+    ],
+    [
+     3,
+     53,
+     "artikel 133.12",
+     [
+      "32013L0036#133.12"
+     ]
+    ],
+    [
+     5,
+     92,
+     "7 §",
+     [
+      "K4P7"
+     ]
+    ]
+   ],
+   "K4P4": [
+    [
+     0,
+     37,
+     "3 §",
+     [
+      "K4P3"
+     ]
+    ],
+    [
+     0,
+     146,
+     "artikel 133.11",
+     [
+      "32013L0036#133.11"
+     ]
+    ],
+    [
+     0,
+     167,
+     "133.12",
+     [
+      "32013L0036#133.12"
+     ]
+    ],
+    [
+     0,
+     176,
+     "kapitaltäckningsdirektivet",
+     [
+      "32013L0036#"
+     ]
+    ]
+   ],
+   "K4P5": [
+    [
+     2,
+     98,
+     "7 §",
+     [
+      "K4P7"
+     ]
+    ]
+   ],
+   "K4P7": [
+    [
+     2,
+     83,
+     "1 §",
+     [
+      "K4P1"
+     ]
+    ]
+   ],
+   "K5P1": [
+    [
+     0,
+     130,
+     "2 §",
+     [
+      "K5P2"
+     ]
+    ]
+   ],
+   "K5P2": [
+    [
+     0,
+     24,
+     "1 §",
+     [
+      "K5P1"
+     ]
+    ]
+   ],
+   "K5P3": [
+    [
+     0,
+     49,
+     "1 och 2 §§",
+     [
+      "K5P1",
+      "K5P2"
+     ]
+    ],
+    [
+     0,
+     201,
+     "4 §",
+     [
+      "K5P4"
+     ]
+    ]
+   ],
+   "K5P4": [
+    [
+     2,
+     93,
+     "artikel 131.7",
+     [
+      "32013L0036#131.7"
+     ]
+    ],
+    [
+     2,
+     109,
+     "kapitaltäckningsdirektivet",
+     [
+      "32013L0036#"
+     ]
+    ],
+    [
+     2,
+     165,
+     "artikel 131.5a",
+     [
+      "32013L0036#131.5a"
+     ]
+    ]
+   ],
+   "K5P5": [
+    [
+     4,
+     63,
+     "4 § andra stycket",
+     [
+      "K5P4"
+     ]
+    ]
+   ],
+   "K5P6": [
+    [
+     0,
+     21,
+     "1–4 §§",
+     [
+      "K5P1",
+      "K5P2",
+      "K5P3",
+      "K5P4"
+     ]
+    ]
+   ],
+   "K5P7": [
+    [
+     0,
+     56,
+     "4 kap.",
+     [
+      "2014:966#K4"
+     ]
+    ],
+    [
+     2,
+     41,
+     "4 kap. 2 §",
+     [
+      "K4P2"
+     ]
+    ],
+    [
+     2,
+     201,
+     "artikel 131.7",
+     [
+      "32013L0036#131.7"
+     ]
+    ],
+    [
+     2,
+     217,
+     "kapitaltäckningsdirektivet",
+     [
+      "32013L0036#"
+     ]
+    ],
+    [
+     2,
+     273,
+     "artikel 131.5a",
+     [
+      "32013L0036#131.5a"
+     ]
+    ],
+    [
+     4,
+     34,
+     "4 kap. 3 §",
+     [
+      "K4P3"
+     ]
+    ],
+    [
+     4,
+     99,
+     "5 §",
+     [
+      "K5P5"
+     ]
+    ],
+    [
+     4,
+     201,
+     "artikel 131.5a",
+     [
+      "32013L0036#131.5a"
+     ]
+    ],
+    [
+     4,
+     218,
+     "kapitaltäckningsdirektivet",
+     [
+      "32013L0036#"
+     ]
+    ]
+   ],
+   "K6P1": [
+    [
+     0,
+     249,
+     "4 och 5 §§",
+     [
+      "K6P4",
+      "K6P5"
+     ]
+    ]
+   ],
+   "K6P4": [
+    [
+     0,
+     129,
+     "7 kap.",
+     [
+      "2014:966#K7"
+     ]
+    ]
+   ],
+   "K6P7": [
+    [
+     0,
+     106,
+     "10 kap. 1 §",
+     [
+      "K10P1"
+     ]
+    ]
+   ],
+   "K7P1": [
+    [
+     6,
+     155,
+     "6 kap.",
+     [
+      "2014:966#K6"
+     ]
+    ]
+   ],
+   "K7P2": [
+    [
+     0,
+     109,
+     "artikel 136.2",
+     [
+      "32013L0036#136.2"
+     ]
+    ],
+    [
+     0,
+     127,
+     "136.3",
+     [
+      "32013L0036#136.3"
+     ]
+    ],
+    [
+     0,
+     135,
+     "kapitaltäckningsdirektivet",
+     [
+      "32013L0036#"
+     ]
+    ]
+   ],
+   "K7P3": [
+    [
+     0,
+     196,
+     "artikel 136.2",
+     [
+      "32013L0036#136.2"
+     ]
+    ],
+    [
+     0,
+     214,
+     "136.3",
+     [
+      "32013L0036#136.3"
+     ]
+    ],
+    [
+     0,
+     222,
+     "kapitaltäckningsdirektivet",
+     [
+      "32013L0036#"
+     ]
+    ]
+   ],
+   "K7P8": [
+    [
+     0,
+     102,
+     "artiklarna 136.7",
+     [
+      "32013L0036#136.7"
+     ]
+    ],
+    [
+     0,
+     120,
+     "137.2",
+     [
+      "32013L0036#137.2"
+     ]
+    ],
+    [
+     0,
+     130,
+     "139.5",
+     [
+      "32013L0036#139.5"
+     ]
+    ],
+    [
+     0,
+     138,
+     "kapitaltäckningsdirektivet",
+     [
+      "32013L0036#"
+     ]
+    ]
+   ],
+   "K8P1": [
+    [
+     0,
+     69,
+     "2 kap. 2 §",
+     [
+      "K2P2"
+     ]
+    ],
+    [
+     0,
+     127,
+     "artikel 92.1a",
+     [
+      "32013R0575#92.1a"
+     ]
+    ],
+    [
+     0,
+     143,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     1,
+     57,
+     "10 kap. 1 §",
+     [
+      "K10P1"
+     ]
+    ]
+   ],
+   "K8P2": [
+    [
+     4,
+     138,
+     "3 §",
+     [
+      "K8P3"
+     ]
+    ]
+   ],
+   "K8P3": [
+    [
+     3,
+     85,
+     "artikel 52",
+     [
+      "32013R0575#52"
+     ]
+    ],
+    [
+     3,
+     98,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ]
+   ],
+   "K8P4": [
+    [
+     0,
+     11,
+     "3 §",
+     [
+      "K8P3"
+     ]
+    ],
+    [
+     1,
+     39,
+     "1 §",
+     [
+      "K8P1"
+     ]
+    ]
+   ],
+   "K8P5": [
+    [
+     0,
+     54,
+     "4 §",
+     [
+      "K8P4"
+     ]
+    ]
+   ],
+   "K8P6": [
+    [
+     3,
+     103,
+     "4 kap.",
+     [
+      "2014:966#K4"
+     ]
+    ],
+    [
+     4,
+     30,
+     "2 §",
+     [
+      "K8P2"
+     ]
+    ]
+   ],
+   "K8P7": [
+    [
+     0,
+     222,
+     "2 kap. 2 §",
+     [
+      "K2P2"
+     ]
+    ],
+    [
+     1,
+     3,
+     "artikel 92.1 a",
+     [
+      "32013R0575#92.1 a"
+     ]
+    ],
+    [
+     1,
+     31,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     2,
+     48,
+     "2 kap. 1 § första stycket 2",
+     [
+      "2014:968#K2P1"
+     ]
+    ],
+    [
+     2,
+     76,
+     "lagen (2014:968)",
+     [
+      "2014:968#"
+     ]
+    ],
+    [
+     4,
+     196,
+     "artikel 92.1a",
+     [
+      "32013R0575#92.1a"
+     ]
+    ],
+    [
+     4,
+     212,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ],
+    [
+     5,
+     3,
+     "artikel 92.1 d",
+     [
+      "32013R0575#92.1 d"
+     ]
+    ],
+    [
+     6,
+     48,
+     "2 kap. 1 § första stycket 1",
+     [
+      "2014:968#K2P1"
+     ]
+    ],
+    [
+     6,
+     76,
+     "lagen om särskild tillsyn över kreditinstitut och värdepappersbolag",
+     [
+      "2014:968#"
+     ]
+    ]
+   ],
+   "K10P1": [
+    [
+     1,
+     97,
+     "4 kap. 1 §",
+     [
+      "K4P1"
+     ]
+    ],
+    [
+     3,
+     47,
+     "4 kap. 2 §",
+     [
+      "K4P2"
+     ]
+    ],
+    [
+     5,
+     121,
+     "5 kap. 3 och 4 §§",
+     [
+      "K5P3",
+      "K5P4"
+     ]
+    ],
+    [
+     6,
+     47,
+     "6 kap. 1 §",
+     [
+      "K6P1"
+     ]
+    ],
+    [
+     7,
+     86,
+     "6 kap. 1 §",
+     [
+      "K6P1"
+     ]
+    ],
+    [
+     9,
+     38,
+     "8 kap. 1 §",
+     [
+      "K8P1"
+     ]
+    ],
+    [
+     10,
+     51,
+     "8 kap. 1 §",
+     [
+      "K8P1"
+     ]
+    ],
+    [
+     11,
+     37,
+     "8 kap. 5 §",
+     [
+      "K8P5"
+     ]
+    ]
+   ],
+   "K10P2": [
+    [
+     0,
+     67,
+     "9 kap. 1 §",
+     [
+      "K9P1"
+     ]
+    ]
+   ],
+   "T2020-1212": [
+    [
+     1,
+     20,
+     "8 kap.",
+     [
+      "2014:966#K8"
+     ]
+    ],
+    [
+     1,
+     77,
+     "artikel 92.1a",
+     [
+      "32013R0575#92.1a"
+     ]
+    ],
+    [
+     1,
+     93,
+     "tillsynsförordningen",
+     [
+      "32013R0575#"
+     ]
+    ]
+   ]
+  },
   "fl": {
    "P2": [
     [
@@ -6469,19 +7757,49 @@ window.bankrattHanvisningar = {
    "Lag (2014:966) om kapitalbuffertar",
    "lydelse t.o.m. SFS 2026:1071",
    "1 § Denna lag innehåller bestämmelser om olika slag av kapitalbuffertar och om ingripanden och restriktioner när ett institut inte uppfyller vissa krav på kapitalbuffertar.\nLag (2020:1212).\n\nKapitel\n1 kap. Inledande bestämmelser\n2 kap. Institutspecifika krav på kapitalbuffertar\n3 kap. Kapitalkonserveringsbuffert\n4 kap. Systemriskbuffert\n5 kap. Buffertar för systemviktiga institut och finansiella holdingföretag\n6 kap. Kontracyklisk kapitalbuffert\n7 kap. Beslut om kontracykliska buffertvärden\n8 kap. Ingripanden och restriktioner om vissa kapitalbuffertar inte uppfylls\n9 kap. Avgifter\n10 kap. Bemyndiganden\n11 kap. Överklaganden",
-   "https://data.riksdagen.se/dokument/sfs-2014-966.html#K1P1"
+   "bankrattsportalen/lagar.html#buffertlagen/K1P1"
+  ],
+  "2014:966#K4": [
+   "4 kap. Systemriskbuffert · lag (2014:966) om kapitalbuffertar",
+   "kapitlets innehåll, lydelse t.o.m. SFS 2026:1071",
+   "Allmänt om systemriskbuffert: 1–2 §§\nSystemriskbuffertvärde: 3–6 §§\nErkännande av andra länders systemriskbuffertar: 7 §",
+   "bankrattsportalen/lagar.html#buffertlagen/K4P1"
+  ],
+  "2014:966#K5": [
+   "5 kap. Buffertar för systemviktiga institut och finansiella holdingföretag · lag (2014:966) om kapitalbuffertar",
+   "kapitlets innehåll, lydelse t.o.m. SFS 2026:1071",
+   "Kapitalbuffert på gruppnivå för globalt systemviktiga institut: 1–2 §§\nKapitalbuffert för övriga systemviktiga institut: 3–5 §§\nKonkurrerande buffertkrav: 6–8 §§",
+   "bankrattsportalen/lagar.html#buffertlagen/K5P1"
+  ],
+  "2014:966#K6": [
+   "6 kap. Kontracyklisk kapitalbuffert · lag (2014:966) om kapitalbuffertar",
+   "kapitlets innehåll, lydelse t.o.m. SFS 2026:1071",
+   "Storleken på den institutspecifika kontracykliska kapitalbufferten: 1–3 §§\nKontracykliska buffertvärden: 4–6 §§\nKrav på metoder för att beräkna högsta förfogandebelopp: 7 §",
+   "bankrattsportalen/lagar.html#buffertlagen/K6P1"
+  ],
+  "2014:966#K7": [
+   "7 kap. Beslut om kontracykliska buffertvärden · lag (2014:966) om kapitalbuffertar",
+   "kapitlets innehåll, lydelse t.o.m. SFS 2026:1071",
+   "Beräkning och fastställande av kontracykliska buffertvärden: 1–3 §§\nBeslut om kontracykliska buffertvärden för exponeringar i andra länder: 4–5 §§\nDatum för när beslut om buffertvärden börjar gälla: 6–7 §§\nSamverkan: 7 a §\nOffentliggörande av beslut: 8 §",
+   "bankrattsportalen/lagar.html#buffertlagen/K7P1"
+  ],
+  "2014:966#K8": [
+   "8 kap. Ingripanden och restriktioner om vissa kapitalbuffertar inte uppfylls · lag (2014:966) om kapitalbuffertar",
+   "kapitlets innehåll, lydelse t.o.m. SFS 2026:1071",
+   "Högsta förfogandebelopp och kapitalkonserveringsplan: 1–2 §§\nInskränkningar i institutens rätt att vidta värdeöverföringar m.m.: 3–6 §§\nNär ett institut inte ska anses uppfylla ett buffertkrav: 7 §",
+   "bankrattsportalen/lagar.html#buffertlagen/K8P1"
   ],
   "2014:966#K8P3": [
    "8 kap. 3 § lag (2014:966) om kapitalbuffertar",
    "lydelse t.o.m. SFS 2026:1071",
    "Ett institut som inte uppfyller ett buffertkrav får inte\n1. göra en värdeöverföring som har koppling till institutets kärnprimärkapital när det gäller det kombinerade buffertkravet eller primärkapital när det gäller kravet på bruttosoliditetsbuffert,\n2. förbinda sig att betala ut rörlig ersättning eller diskretionära pensionsförmåner eller betala ut sådan rörlig ersättning där skyldigheten att betala uppstod vid en tidpunkt då institutet inte uppfyllde buffertkravet,\n3. göra utbetalningar som har koppling till primärkapitaltillskottsinstrument enligt artikel 52 i tillsynsförordningen.\nEtt institut får inte heller vidta en åtgärd som avses i första stycket, om åtgärden medför att institutet inte längre uppfyller buffertkravet.\nÅtgärder som inte medför en minskning av institutets vinst eller kärnprimärkapital när det gäller det kombinerade buffertkravet och primärkapital när det gäller kravet på bruttosoliditetsbuffert omfattas inte av förbudet i första stycket. Lag (2020:1212).",
-   "https://data.riksdagen.se/dokument/sfs-2014-966.html#K8P3"
+   "bankrattsportalen/lagar.html#buffertlagen/K8P3"
   ],
   "2014:966#K8P4": [
    "8 kap. 4 § lag (2014:966) om kapitalbuffertar",
    "lydelse t.o.m. SFS 2026:1071",
    "Förbudet i 3 § gäller inte\n1. för ett institut som i enlighet med 1 § har beräknat högsta förfogandebelopp och åtgärderna ryms inom detta belopp, eller\n2. om en tillämpning av bestämmelsen leder till en betalningsinställelse som kan utgöra grund för att försätta institutet i resolution eller konkurs. Lag (2020:1212).",
-   "https://data.riksdagen.se/dokument/sfs-2014-966.html#K8P4"
+   "bankrattsportalen/lagar.html#buffertlagen/K8P4"
   ],
   "2014:968#": [
    "Lag (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag",
@@ -6518,6 +7836,18 @@ window.bankrattHanvisningar = {
    "lydelse t.o.m. SFS 2026:1081",
    "Finansinspektionen ska avslå en ansökan om tillstånd att verkställa en fusionsplan, om\n1. fusionsplanen inte har godkänts i behörig ordning eller till sitt innehåll strider mot lag eller annan författning eller mot bolagsordningen eller stadgarna,\n2. fusionen har förbjudits enligt konkurrenslagen (2008:579) eller enligt rådets förordning (EG) nr 139/2004 av den 20 januari 2004 om kontroll av företagskoncentrationer eller om prövning av fusionen pågår enligt lagen eller förordningen,\n3. revisorsyttrandena enligt 23 kap. 11 § aktiebolagslagen (2005:551) vid kombination inte utvisar att de överlåtande bolagens sammanlagda verkliga värde för det övertagande bolaget uppgår till minst aktiekapitalet i detta,\n4. företagens borgenärer inte har tillförsäkrats sådan betryggande säkerhet som avses i 30 § första stycket 2 eller de fusionerande företagens ekonomiska förhållanden i övrigt är sådana att fusionen inte kan anses förenlig med insättares eller andra fordringsägares intressen,\n5. förutsättningarna enligt 30 § första stycket 1, 3 eller 4 inte är uppfyllda,\n6. det är motiverat av hänsyn till allmänintresset,\n7. det enligt 23 kap. 36 c § aktiebolagslagen eller 16 kap. 30 b § lagen (2018:672) om ekonomiska föreningar finns hinder mot att ett eller flera av de svenska företagen deltar i en gränsöverskridande fusion,\n8. fusionen genomförs för ändamål som är brottsliga eller medför eller syftar till ett otillbörligt kringgående av unionsrätten eller nationell rätt, eller\n9. fusionen förutsätter ett förfarande enligt lagen (2008:9) om arbetstagares medverkan vid gränsöverskridande fusioner, delningar och ombildningar men något sådant förfarande inte har inletts.\nOm ansökan inte kan bifallas på grund av att prövning pågår enligt konkurrenslagen eller rådets förordning (EG) nr 139/2004 och prövningen kan antas bli avslutad inom kort tid, får tillståndsfrågan förklaras vilande under högst sex månader. Lag (2026:1072).",
    "tillsynslagen-lasare/#K1aP33"
+  ],
+  "2014:968#K2P1": [
+   "2 kap. 1 § lag (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag",
+   "lydelse t.o.m. SFS 2026:1081",
+   "Finansinspektionen ska besluta att ett kreditinstitut utöver den kapitalbas som krävs enligt tillsynsförordningen ska uppfylla\n1. ett särskilt kapitalbaskrav för risken för alltför låg bruttosoliditet, och\n2. ett särskilt kapitalbaskrav för andra risker.\nFörsta stycket gäller om\n1. något av kraven i 6 kap. 1-3, 4 a, 4 b och 5 §§ lagen (2004:297) om bank- och finansieringsrörelse inte är uppfyllt och det inte är sannolikt att någon annan åtgärd är tillräcklig för att komma till rätta med bristen inom rimlig tid,\n2. ett särskilt kapitalbaskrav är nödvändigt för att täcka risker som institutet är eller kan bli exponerat för,\n3. det är sannolikt att institutet inom tolv månader inte längre kommer att uppfylla sina skyldigheter enligt 1,\n4. institutet vid upprepade tillfällen låtit bli att följa en underrättelse enligt 1 c §, eller\n5. det i övrigt har framkommit omständigheter som inger betänkligheter från tillsynssynpunkt.\nBeslutet ska vara skriftligt och fattas på grundval av en översyn och utvärdering av institutet. Lag (2021:481).",
+   "tillsynslagen-lasare/#K2P1"
+  ],
+  "2014:968#K2P1c": [
+   "2 kap. 1 c § lag (2014:968) om särskild tillsyn över kreditinstitut och värdepappersbolag",
+   "lydelse t.o.m. SFS 2026:1081",
+   "I samband med en översyn och utvärdering av ett kreditinstitut ska Finansinspektionen bestämma lämpliga kapitalbasnivåer för institutet. Inspektionen ska underrätta institutet om skillnaden mellan dessa nivåer och kapitalbaskraven enligt tillsynsförordningen, denna lag och lagen (2014:966) om kapitalbuffertar. Lag (2021:481).",
+   "tillsynslagen-lasare/#K2P1c"
   ],
   "2015:1016#": [
    "Lag (2015:1016) om resolution",
@@ -7371,6 +8701,12 @@ window.bankrattHanvisningar = {
    "Artikel 1\nSyfte\nGenom denna förordning införs gemensamma regleringsmetoder för att främja integritet, transparens, ansvar, goda styrelseformer och tillförlitlighet inom kreditvärderingsverksamhet och därmed bidra till bättre kvalitet på de kreditbetyg som utfärdas inom gemenskapen, vilket bidrar till att få den inre marknaden att fungera friktionsfritt samtidigt som en hög nivå uppnås på skyddet av konsumenter och investerare. Det fastställs villkor för utfärdande av kreditbetyg och bestämmelser om kreditvärderingsinstitutens organisation och uppförande för att främja deras oberoende och undvika intressekonflikter.",
    "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32009R1060"
   ],
+  "32010R1092#": [
+   "EUROPAPARLAMENTETS OCH RÅDETS FÖRORDNING (EU) nr 1092/2010 av den 24 november 2010 om makrotillsyn av det finansiella systemet på EU-nivå och om inrättande av en europeisk systemrisknämnd",
+   "lydelse enligt EUT",
+   "Artikel 1\nInrättande\n1. Härmed inrättas en europeisk systemrisknämnd (ESRB). Den ska ha sitt säte i Frankfurt am Main.\n2. ESRB ska ingå i det europeiska systemet för finansiell tillsyn (ESFS), vars syfte är att säkerställa tillsynen av unionens finansiella system.\n3. ESFS ska bestå av\na) ESRB,\nb) Europeiska tillsynsmyndigheten (Europeiska bankmyndigheten), inrättad genom förordning (EU) nr 1093/2010,\nc) Europeiska tillsynsmyndigheten (Europeiska försäkrings- och tjänstepensionsmyndigheten), inrättad genom förordning (EU) nr 1094/2010,\nd) Europeiska tillsynsmyndigheten (Europeiska värdepappers- och marknadsmyndigheten), inrättad genom förordning (EU) nr 1095/2010,\ne) Den gemensamma kommittén för de europeiska tillsynsmyndigheterna (den gemensamma kommittén), som avses i artikel 54 i förordning (EU) nr 1093/2010, i förordning nr 1094/2010 och i förordning nr 1095/2010,\nf) De behöriga myndigheter eller tillsynsmyndigheter i medlemsstaterna som anges i de unionsakter som avses i artikel 1.2 i förordning (EU) nr 1093/2010, i förordning (EU) nr 1094/2010 och i förordning (EU) nr 1095/2010.\n4. Enligt principen om lojalt samarbete i artikel 4.3 i fördraget om Europeiska unionen ska parterna i ESFS samarbeta med förtroende och fullständig ömsesidig respekt, i synnerhet när det gäller att säkerställa utbyte av lämplig och tillförlitlig information.",
+   "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32010R1092"
+  ],
   "32010R1093#": [
    "EUROPAPARLAMENTETS OCH RÅDETS FÖRORDNING (EU) nr 1093/2010 av den 24 november 2010 om inrättande av en europeisk tillsynsmyndighet (Europeiska bankmyndigheten), om ändring av beslut nr 716/2009/EG och om upphävande av kommissionens beslut 2009/78/EG",
    "2025-12-31",
@@ -7413,11 +8749,101 @@ window.bankrattHanvisningar = {
    "Artikel 1\nSyfte\nI detta direktiv fastställs regler för följande:\na) Behörighet att utöva verksamhet i kreditinstitut.\nb) Tillsynsbefogenheter och verktyg för de behöriga myndigheternas tillsyn över kreditinstitut.\nc) De behöriga myndigheternas tillsyn över kreditinstitut på ett sätt som överensstämmer med bestämmelserna i förordning (EU) nr 575/2013.\nd) Offentliggörandekrav för behöriga myndigheter inom området reglering och tillsyn av kreditinstitut.",
    "crr-rts-lasare/#dcrd-1"
   ],
+  "32013L0036#131.5a": [
+   "Artikel 131.5a i direktiv 2013/36/EU",
+   "2026-07-11",
+   "5a. Med förbehåll för kommissionens godkännande, som avses i tredje stycket i denna punkt, får den behöriga eller den utsedda myndigheten på gruppnivå, undergruppsnivå eller individuell nivå kräva att varje annat systemviktigt institut har en buffert för andra systemviktiga institut på över 3 % av det totala riskvägda exponeringsbeloppet beräknat i enlighet med artikel 92.3 i förordning (EU) nr 575/2013. Bufferten ska bestå av kärnprimärkapital.\nInom sex veckor från mottagandet av den anmälan som avses i punkt 7 i denna artikel ska ESRB avge ett yttrande till kommissionen om huruvida bufferten för andra systemviktiga institut bedöms vara lämplig. EBA får också avge ett yttrande till kommissionen angående bufferten i enlighet med artikel 16a.1 i förordning (EU) nr 1093/2010.\nInom tre månader från det att ESRB skickat den anmälan som avses i punkt 7 till kommissionen ska kommissionen, med beaktande av ESRB:s och EBA:s bedömning, om detta är lämpligt, och om den är övertygad om att bufferten för andra systemviktiga institut inte medför några oproportionella negativa effekter på hela eller delar av det finansiella systemet i andra medlemsstater eller i unionen som helhet som utgör eller skapar hinder för en väl fungerande inre marknad, anta en akt som ger den behöriga eller den utsedda myndigheten befogenhet att anta den föreslagna åtgärden.",
+   "crr-rts-lasare/#dcrd-131-5a"
+  ],
+  "32013L0036#131.7": [
+   "Artikel 131.7 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "7. Innan en buffert för andra systemviktiga institut fastställs eller ändras ska den behöriga eller den utsedda myndigheten anmäla det till ESRB en månad innan det beslut som avses i punkt 5 offentliggörs och tre månader innan det beslut av den behöriga myndigheten eller utsedda myndigheten som avses i punkt 5a offentliggörs. ESRB ska utan dröjsmål vidarebefordra sådana meddelanden till kommissionen, EBA och de behöriga och utsedda myndigheterna i de berörda medlemsstaterna. Sådana meddelanden ska i detalj redogöra för följande:\na) De bakomliggande skälen till varför det anses att bufferten för andra systemviktiga institut sannolikt är tillräckligt effektiv och proportionell för att kunna minska risken.\nb) En bedömning av de positiva eller negativa effekter som bufferten för andra systemviktiga institut sannolikt får på den inre marknaden, på grundval av information som medlemsstaterna har tillgång till.\nc) Det buffertvärde för andra systemviktiga institut som medlemsstaten vill kräva.",
+   "crr-rts-lasare/#dcrd-131-7"
+  ],
+  "32013L0036#133.10": [
+   "Artikel 133.10 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "10. Om fastställandet eller ändringen av ett eller flera systemriskbuffertvärden för någon grupp eller undergrupp av exponeringar i punkt 5 som omfattas av en eller flera systemriskbuffertar inte medför ett kombinerat systemriskbuffertvärde på mer än 3 % för någon av dessa exponeringar, ska den behöriga eller den utsedda myndigheten, beroende på vad som är tillämpligt, anmäla detta till ESRB i enlighet med punkt 9 en månad innan det beslut som avses i punkt 13 offentliggörs.\nVid tillämpning av denna punkt ska erkännandet av ett systemriskbuffertvärde som fastställts av en annan medlemsstat i enlighet med artikel 134 inte tas med i beräkningen av tröskelvärdet på 3 %.",
+   "crr-rts-lasare/#dcrd-133-10"
+  ],
+  "32013L0036#133.11": [
+   "Artikel 133.11 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "11. Om fastställandet eller ändringen av ett eller flera systemriskbuffertvärden för någon grupp eller undergrupp av exponeringar i punkt 5 som omfattas av en eller flera systemriskbuffertar medför ett kombinerat systemriskbuffertvärde på mer än 3 % och upp till 5 % för någon av dessa exponeringar, ska den behöriga myndigheten eller den utsedda myndigheten i den medlemsstat där den bufferten fastställs begära yttranden av kommissionen och ESRB i den anmälan som lämnats in i enlighet med punkt 9.\nInom en månad från mottagandet av den anmälan som avses i punkt 9 ska ESRB avge ett yttrande till kommissionen om huruvida systemriskbuffertvärdet eller systemriskbuffertvärdena bedöms vara lämpliga. Inom två månader från mottagandet av denna anmälan ska kommissionen, med beaktande av ESRB:s yttrande, avge sitt yttrande.\nOm kommissionens yttrande är negativt ska den behöriga eller den utsedda myndigheten, beroende på vad som är tillämpligt, i den medlemsstat där systemriskbufferten fastställts rätta sig efter det yttrandet eller förklara varför den inte gör det.\nOm ett eller flera institut som omfattas av ett eller flera systemriskbuffertvärden är ett dotterföretag vars moderföretag är etablerat i en annan medlemsstat ska ESRB och kommissionen i sina yttranden även överväga huruvida det anses lämpligt att tillämpa systemriskbuffertvärdet eller systemriskbuffertvärdena på de instituten.\nOm dotterföretagets och moderföretagets myndigheter är oense om det eller de systemriskbuffertvärden som gäller för det institutet och om såväl kommissionen som ESRB har avgett ett negativt yttrande, den behöriga eller den utsedda myndigheten, beroende på vad som är tillämpligt, hänskjuta frågan till EBA och begära bistånd i enlighet med artikel 19 i förordning (EU) nr 1093/2010. Beslutet att fastställa ett eller flera systemriskbuffertvärden för dessa exponeringar ska vila till dess att EBA har fattat ett beslut.\nVid tillämpning av denna punkt ska erkännandet av ett systemriskbuffertvärde som fastställts av en annan medlemsstat i enlighet med artikel 134 inte tas med i beräkningen av de tröskelvärden som avses i första stycket i denna punkt.",
+   "crr-rts-lasare/#dcrd-133-11"
+  ],
+  "32013L0036#133.12": [
+   "Artikel 133.12 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "12. Om fastställandet eller ändringen av ett eller flera systemriskbuffertvärden för någon av de grupper eller undergrupper av exponeringar i punkt 5 som omfattas av en eller flera systemriskbuffertar medför ett kombinerat systemriskbuffertvärde på mer än 5 % för någon av dessa exponeringar, ska den behöriga eller den utsedda myndigheten, beroende på vad som är tillämpligt, begära kommissionens auktorisation innan en systemriskbuffert tillämpas.\nInom sex veckor från mottagandet av den anmälan som avses i punkt 9 i denna artikel ska ESRB avge ett yttrande till kommissionen om huruvida systemriskbufferten bedöms vara lämplig. EBA får också avge ett yttrande till kommissionen om den systemriskbufferten i enlighet med artikel 16a.1 i förordning (EU) nr 1093/2010, inom sex veckor från mottagandet av denna anmälan.\nInom tre månader från mottagandet av den anmälan som avses i punkt 9 ska kommissionen, med beaktande av ESRB:s och EBA:s bedömning, om detta är lämpligt, och om den är övertygad om att systemriskbuffertvärdet eller systemriskbuffertvärdena inte medför några oproportionella negativa effekter på hela eller delar av det finansiella systemet i andra medlemsstater eller i unionen som helhet som utgör eller skapar hinder för en väl fungerande inre marknad, anta en akt som ger den behöriga eller den utsedda myndigheten beroende på vad som är tillämpligt, befogenhet att anta den föreslagna åtgärden.\nVid tillämpning av denna punkt ska erkännandet av ett systemriskbuffertvärde som fastställts av en annan medlemsstat i enlighet med artikel 134 inte tas med i beräkningen av det tröskelvärde som avses i första stycket i denna punkt.",
+   "crr-rts-lasare/#dcrd-133-12"
+  ],
+  "32013L0036#133.2": [
+   "Artikel 133.2 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "2. Instituten ska beräkna systemriskbufferten enligt följande:\ndär:\nBSR = systemriskbufferten,\nrT = det buffertvärde som är tillämpligt på ett instituts totala riskvägda exponeringsbelopp,\nET = ett instituts totala riskvägda exponeringsbelopp beräknat i enlighet med artikel 92.3 i förordning (EU) nr 575/2013,\ni = det index som anger undergruppen av exponeringar enligt punkt 5,\nri = det buffertvärde som är tillämpligt på det riskvägda exponeringsbeloppet för undergruppen av exponeringar ’i’, och\nEi = ett instituts riskvägda exponeringsbelopp för undergruppen av exponeringar ’i’, beräknat i enlighet med artikel 92.3 i förordning (EU) nr 575/2013.",
+   "crr-rts-lasare/#dcrd-133-2"
+  ],
+  "32013L0036#133.5": [
+   "Artikel 133.5 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "5. En systemriskbuffert får gälla följande:\na) Alla exponeringar i den medlemsstat där den bufferten fastställs.\nb) Följande sektorexponeringar i den medlemsstat där den bufferten fastställs:\ni) Alla hushållsexponeringar mot fysiska personer som är säkrade genom bostadsfastigheter.\nii) Alla exponeringar mot juridiska personer som är säkrade genom panträtt i kommersiella fastigheter.\niii) Alla exponeringar mot juridiska personer utom de som anges i led ii.\niv) Alla exponeringar mot fysiska personer utom de som anges i led i.\nc) Alla exponeringar i andra medlemsstater om inte annat följer av punkterna 12 och 15.\nd) Sektorexponeringar enligt led b i denna punkt som är belägna i andra medlemsstater endast för att det ska vara möjligt att erkänna ett buffertvärde som fastställts av en annan medlemsstat i enlighet med artikel 134.\ne) Exponeringar i tredjeländer.\nf) Undergrupper av de exponeringskategorier som anges i led b.",
+   "crr-rts-lasare/#dcrd-133-5"
+  ],
+  "32013L0036#133.9": [
+   "Artikel 133.9 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "9. Den behöriga eller den utsedda myndigheten ska, beroende på vad som är tillämpligt, innan det beslut som avses i punkt 13 offentliggörs anmäla detta till ESRB. ESRB ska utan dröjsmål vidarebefordra sådana anmälningar till kommissionen, EBA och de behöriga och utsedda myndigheterna i de berörda medlemsstaterna.\nOm det institut som omfattas av ett eller flera systemriskbuffertvärden är ett dotterföretag vars moderföretag är etablerat i en annan medlemsstat ska den behöriga eller den utsedda myndigheten även anmäla detta till myndigheterna i den medlemsstaten.\nOm ett systemriskbuffertvärde tillämpas på exponeringar i tredjeländer ska den behöriga eller den utsedda myndigheten, beroende på vad som är tillämpligt, också underrätta ESRB om detta. ESRB ska utan dröjsmål vidarebefordra underrättelsen till tillsynsmyndigheterna i dessa tredjeländer.\nUnderrättelsen ska innehålla detaljerade upplysningar om\na) makrotillsynsriskerna eller systemriskerna i medlemsstaten i fråga,\nb) orsakerna till att makrotillsynsrisker eller systemrisker hotar stabiliteten i det finansiella systemet på nationell nivå som motiverar systemriskbuffertvärdet,\nc) de bakomliggande skälen till varför det anses att systemriskbufferten sannolikt är tillräckligt effektiv och proportionell för att minska risken,\nd) en bedömning av systemriskbuffertens sannolika positiva eller negativa effekter på den inre marknaden, på grundval av information som medlemsstaten har tillgång till,\ne) det eller de systemriskbuffertvärden som den behöriga myndigheten eller den utsedda myndigheten, beroende på vad som är tillämpligt, avser att införa och de exponeringar på vilka dessa värden ska tillämpas och de institut som ska omfattas av dessa värden,\nf) i det fall systemriskbuffertvärdet gäller alla exponeringar, en motivering till varför myndigheten anser att systemriskbufferten inte innebär en dubblering av funktionen av den buffert för andra systemviktiga institut som föreskrivs i artikel 131.\nOm beslutet att fastställa systemriskbuffertvärdet medför en minskning eller ingen förändring jämfört med det tidigare fastställda buffertvärdet ska den behöriga eller den utsedda myndigheten, beroende på vad som är tillämpligt, endast rätta sig efter denna punkt.",
+   "crr-rts-lasare/#dcrd-133-9"
+  ],
+  "32013L0036#136.2": [
+   "Artikel 136.2 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "2. Varje utsedd myndighet ska för varje kvartal beräkna ett buffertriktvärde som ska fungera som referensvärde vid myndighetens bedömningar i syfte att fastställa det kontracykliska buffertvärdet i enlighet med punkt 3. Buffertriktvärdet ska på ett relevant sätt återspegla kreditcykeln och risker som beror på en alltför stor kredittillväxt i medlemsstaten och beakta den nationella ekonomins särdrag. Det ska baseras på avvikelsen från den långsiktiga utvecklingstrenden för kreditgivning som andel av BNP, med beaktande av bland annat\na) en indikator på ökningen av kreditgivningsnivåerna inom denna jurisdiktion och särskilt en indikator på förändringar när det gäller kreditgivningen som andel av BNP i den medlemsstaten, och\nb) alla gällande ESRB-riktlinjer i enlighet med artikel 135.1 b.",
+   "crr-rts-lasare/#dcrd-136-2"
+  ],
+  "32013L0036#136.3": [
+   "Artikel 136.3 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "3. Varje utsedd myndighet ska på kvartalsbasis bedöma intensiteten i cykliska systemrisker och lämpligheten hos det kontracykliska buffertvärdet för sin medlemsstat och vid behov fastställa eller justera det kontracykliska buffertvärdet. Varje utsedd myndighet ska därvid beakta\na) det buffertriktvärde som beräknats i enlighet med punkt 2 och\nb) alla gällande ESRB-riktlinjer i enlighet med artikel 135.1 a, c och d och alla rekommendationer som ESRB utfärdat om fastställande av ett buffertvärde,\nc) övriga variabler som den utsedda myndigheten anser relevanta för hanteringen av cykliska systemrisker.",
+   "crr-rts-lasare/#dcrd-136-3"
+  ],
+  "32013L0036#136.7": [
+   "Artikel 136.7 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "7. Varje utsedd myndighet ska på kvartalsbasis offentliggöra åtminstone följande information på sin webbplats:\na) Det gällande kontracykliska buffertvärdet.\nb) Den aktuella kredittillväxtnivån som andel av BNP och dess avvikelse från den långsiktiga utvecklingstrenden.\nc) Det buffertriktvärde som beräknats i enlighet med punkt 2.\nd) De bakomliggande skälen till det buffertvärdet.\ne) Vid en höjning av buffertvärdet, den dag från och med vilken instituten ska tillämpa det höjda buffertvärdet vid beräkningen av sin institutspecifika kontracykliska kapitalbuffert.\nf) När den dag som avses i led e infaller mindre än 12 månader från dagen för offentliggörandet enligt denna punkt, en hänvisning till de exceptionella omständigheter som motiverar en kortare tidsfrist för tillämpningen.\ng) Vid en sänkning av buffertvärdet, den preliminära tidsperiod under vilken ingen höjning av buffertvärdet väntas tillsammans med en motivering avseende denna period.\nDe utsedda myndigheterna ska vidta alla rimliga åtgärder för att tidsmässigt samordna offentliggörandet.\nDe utsedda myndigheterna ska anmäla varje ändring av det kontracykliska buffertvärdet samt den begärda information som anges i leden a–g i första stycket till ESRB. ESRB ska offentliggöra alla anmälda buffertvärden och tillhörande information på sin webbplats.",
+   "crr-rts-lasare/#dcrd-136-7"
+  ],
+  "32013L0036#137.2": [
+   "Artikel 137.2 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "2. När en utsedd myndighet i enlighet med punkt 1 i denna artikel godkänner ett buffertvärde som överstiger 2,5 % av det totala riskvägda exponeringsbeloppet som beräknas i enlighet med artikel 92.3 i förordning (EU) nr 575/2013, i enlighet med punkt 1 denna artikel, ska den offentliggöra godkännandet på sin webbplats. Anmälan ska åtminstone innehålla följande information:\na) Det gällande kontracykliska buffertvärdet.\nb) De medlemsstater eller tredjeländer som ska tillämpa det.\nc) Vid en höjning av buffertvärdet, den dag från och med vilken de institut som är auktoriserade i den utsedda myndighetens medlemsstat måste tillämpa det höjda buffertvärdet vid beräkningen av sin institutspecifika kontracykliska kapitalbuffert.\nd) När den dag som avses i led c infaller mindre än 12 månader från dagen för anmälan enligt denna punkt, en hänvisning till de exceptionella omständigheter som motiverar denna kortare tidsfrist för tillämpningen.",
+   "crr-rts-lasare/#dcrd-137-2"
+  ],
+  "32013L0036#139.5": [
+   "Artikel 139.5 i direktiv 2013/36/EU",
+   "2026-07-11",
+   "5. Utsedda myndigheter ska offentliggöra varje fastställande av ett kontracykliskt buffertvärde för ett tredjeland i enlighet med punkt 2 eller 3 på sina webbplatser, och ska bifoga följande information:\na) Det kontracykliska buffertvärdet och det tredjeland för vilket det gäller.\nb) De bakomliggande skälen till det buffertvärdet.\nc) Om buffertvärdet har fastställts över noll för första gången eller vid höjning av buffertvärdet, den dag från och med vilken instituten måste tillämpa det höjda buffertvärdet vid beräkningen av sin institutspecifika kontracykliska kapitalbuffert.\nd) När den dag som avses i led c infaller mindre än 12 månader från dagen för offentliggörandet av fastställandet enligt denna punkt, en hänvisning till de exceptionella omständigheter som motiverar denna kortare tidsfrist för tillämpningen.",
+   "crr-rts-lasare/#dcrd-139-5"
+  ],
   "32013R0575#": [
    "EUROPAPARLAMENTETS OCH RÅDETS FÖRORDNING (EU) nr 575/2013 av den 26 juni 2013 om tillsynskrav för kreditinstitut och om ändring av förordning (EU) nr 648/2012 (Text av betydelse för EES)",
    "2026-06-26",
    "Artikel 1\nTillämpningsområde\nI denna förordning fastställs enhetliga regler för allmänna tillsynskrav som institut, finansiella holdingföretag och blandade finansiella holdingföretag som omfattas av direktiv 2013/36/EU ska uppfylla med avseende på följande punkter:\na) Kapitalbaskrav rörande fullkomligt mätbara, enhetliga och standardiserade delar av kreditrisk, marknadsrisk, operativ risk, avvecklingsrisk och bruttosoliditet.\nb) Krav på begränsning av stora exponeringar.\nc) Likviditetskrav som rör fullständigt mätbara, enhetliga och standardiserade delar av likviditetsrisk.\nd) Rapporteringskrav i fråga om leden a, b och c.\ne) Krav på offentliggörande.\nI denna förordning fastställs enhetliga regler för kraven på kapitalbas och kvalificerade skulder som resolutionsenheter som är globala systemviktiga institut, en del av globala systemviktiga institut eller väsentliga dotterföretag till globala systemviktiga institut hemmahörande utanför EU ska uppfylla.\nDenna förordning reglerar inte de offentliggörandekrav för behöriga myndigheter inom området reglering och tillsyn av institut som anges i direktiv 2013/36/EU.",
    "crr-rts-lasare/#crr-1"
+  ],
+  "32013R0575#10": [
+   "Artikel 10 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Undantag för kreditinstitut som är permanent underställda ett centralt organ\n1. De behöriga myndigheterna får, i enlighet med nationell rätt, helt eller delvis bevilja undantag från kraven i delarna två till åtta i denna förordning och kapitel 2 i förordning (EU) 2017/2402 för ett eller flera kreditinstitut i samma medlemsstat som permanent underställts ett centralt organ som övervakar dem och som är etablerat i samma medlemsstat, om följande villkor är uppfyllda:\na) För åtaganden som gjorts av det centrala organet och dess underställda institut gäller antingen solidariskt ansvar eller också garanteras de senare institutens åtaganden fullt ut av det centrala organet.\nb) Solvens och likviditet för det centrala organet och alla dess underställda institut övervakas som en helhet grundat på den sammanställda redovisningen från dessa institut.\nc) Det centrala organets ledning är bemyndigad att utfärda instruktioner till ledningen för varje underställt institut.\nMedlemsstaterna får bibehålla och använda befintlig nationell lagstiftning avseende tillämpningen av det undantag som avses i första stycket förutsatt att den inte strider mot denna förordning eller direktiv 2013/36/EU.\n2. Om de behöriga myndigheterna är övertygade om att de villkor som fastställs i punkt 1 är uppfyllda, och om det centrala organets skuldförbindelser eller åtaganden garanteras fullt ut av de underställda instituten, får de behöriga myndigheterna bevilja undantag från delarna två till åtta för det centrala organet på individuell nivå.",
+   "crr-rts-lasare/#crr-10"
+  ],
+  "32013R0575#10a": [
+   "Artikel 10a i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Tillämpning av tillsynskrav på gruppnivå i fall då värdepappersföretag är moderföretag\nVid tillämpning av detta kapitel ska värdepappersföretag och värdepappersinriktade holdingföretag anses vara finansiella moderholdingföretag i en medlemsstat eller inom EU när sådana värdepappersföretag eller värdepappersinriktade holdingföretag är moderföretag för ett institut eller för ett värdepappersföretag som omfattas av denna förordning och som avses i artikel 1.2 eller 1.5 i förordning (EU) 2019/2033.",
+   "crr-rts-lasare/#crr-10a"
   ],
   "32013R0575#11": [
    "Artikel 11 i förordning (EU) nr 575/2013",
@@ -7479,11 +8905,167 @@ window.bankrattHanvisningar = {
    "Företag i tredjeländer\nVid tillämpning av gruppbaserad tillsyn enligt detta kapitel ska begreppen värdepappersföretag, kreditinstitut, finansiellt institut och institut även tillämpas på företag som etablerats i tredjeländer om dessa, ifall de varit etablerade i unionen, skulle uppfylla definitionerna av dessa termer i artikel 4.",
    "crr-rts-lasare/#crr-23"
   ],
+  "32013R0575#24": [
+   "Artikel 24 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Värderingen av tillgångar och poster utanför balansräkningen\n1. Värderingen av tillgångar och poster utanför balansräkningen ska utföras i enlighet med den tillämpliga redovisningsramen.\n2. Med avvikelse från punkt 1 får de behöriga myndigheterna kräva att institut utför värderingen av tillgångar och poster utanför balansräkningen samt fastställandet av kapitalbasen i enlighet med internationella redovisningsstandarder enligt förordning (EG) nr 1606/2002.",
+   "crr-rts-lasare/#crr-24"
+  ],
+  "32013R0575#26.1 a": [
+   "Artikel 26.1 a i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "a) kapitalinstrument, under förutsättning att villkoren i artikel 28, eller i tillämpliga fall artikel 29, är uppfyllda,",
+   "crr-rts-lasare/#crr-26-1"
+  ],
+  "32013R0575#26.1 b": [
+   "Artikel 26.1 b i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "b) överkursfonder relaterade till de instrument som avses i led a,",
+   "crr-rts-lasare/#crr-26-1"
+  ],
+  "32013R0575#26.1 c": [
+   "Artikel 26.1 c i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "c) balanserade vinstmedel,",
+   "crr-rts-lasare/#crr-26-1"
+  ],
+  "32013R0575#26.1 d": [
+   "Artikel 26.1 d i förordning (EU) nr 575/2013",
+   "2026-06-26 · utgivaren har skrivit ”ckumulerat” i stället för ”ackumulerat”",
+   "d) ckumulerat övrigt totalresultat,",
+   "crr-rts-lasare/#crr-26-1"
+  ],
+  "32013R0575#26.1 e": [
+   "Artikel 26.1 e i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "e) övriga reserver,",
+   "crr-rts-lasare/#crr-26-1"
+  ],
+  "32013R0575#4.1.101": [
+   "Artikel 4.1.101 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "(101) primärkapital : har den innebörd som avses i artikel 88 i direktiv 2009/138/EG.",
+   "crr-rts-lasare/#crr-4-1-101"
+  ],
+  "32013R0575#4.1.16": [
+   "Artikel 4.1.16 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "(16) dotterföretag : ett företag som i den mening som avses i led 37 kontrolleras av ett annat företag; dotterföretag till dotterföretag ska också anses vara dotterföretag till det moderföretag som är överordnat dessa företag.",
+   "crr-rts-lasare/#crr-4-1-16"
+  ],
+  "32013R0575#4.1.29": [
+   "Artikel 4.1.29 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "(29) moderinstitut inom EU : ett moderinstitut i en medlemsstat som inte självt är ett dotterföretag till ett annat institut som auktoriserats i en medlemsstat eller till ett finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i någon medlemsstat.\n(29a) modervärdepappersföretag i en medlemsstat : ett moderföretag i en medlemsstat som är ett värdepappersföretag.\n(29b) modervärdepappersföretag inom EU : ett moderföretag inom EU som är ett värdepappersföretag.\n(29c) moderkreditinstitut i en medlemsstat : ett moderinstitut i en medlemsstat som är ett kreditinstitut.\n(29d) moderkreditinstitut inom EU : ett moderinstitut inom EU som är ett kreditinstitut.",
+   "crr-rts-lasare/#crr-4-1-29"
+  ],
+  "32013R0575#4.1.31": [
+   "Artikel 4.1.31 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "(31) finansiellt moderholdingföretag inom EU : ett finansiellt moderholdingföretag i en medlemsstat som inte självt är ett dotterföretag till ett institut som auktoriserats i någon medlemsstat eller till ett annat finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i någon medlemsstat.",
+   "crr-rts-lasare/#crr-4-1-31"
+  ],
+  "32013R0575#4.1.33": [
+   "Artikel 4.1.33 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "(33) blandat finansiellt moderholdingföretag inom EU : ett blandat finansiellt moderholdingföretag i en medlemsstat som inte självt är ett dotterföretag till ett institut som auktoriserats i någon medlemsstat eller till ett annat finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i någon medlemsstat.",
+   "crr-rts-lasare/#crr-4-1-33"
+  ],
   "32013R0575#4.51": [
    "Artikel 4.51 i förordning (EU) nr 575/2013",
    "2026-06-26",
    "(51) startkapital : de belopp och typer av kapitalbas som anges i artikel 12 i direktiv 2013/36/EU.",
    "crr-rts-lasare/#crr-4-1-51"
+  ],
+  "32013R0575#50": [
+   "Artikel 50 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Kärnprimärkapital\nEtt instituts kärnprimärkapital ska utgöras av kärnprimärkapitalposter efter tillämpning av de justeringar som anges i artiklarna 32–35, avdragen i artikel 36 och undantagen och alternativen i artiklarna 48, 49 och 79.",
+   "crr-rts-lasare/#crr-50"
+  ],
+  "32013R0575#52": [
+   "Artikel 52 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Primärkapitaltillskott\n1. Kapitalinstrument ska endast räknas som primärkapitaltillskott, om följande villkor är uppfyllda:\na) Instrumenten har emitterats direkt av ett institut och är till fullo betalda.\nb) Instrumenten innehas inte av någon av följande:\ni) institutet eller dess dotterföretag, eller\nii) ett företag i vilket institutet har ett ägarintresse i form av ett innehav, direkt eller genom kontroll, av 20 % eller mer av rösterna eller kapitalet i det företaget.\nc) Förvärvet av äganderätten till instrumenten har inte direkt eller indirekt finansierats av institutet.\nd) Instrumenten prioriteras lägre än supplementärkapitalinstrument i händelse av institutets insolvens.\ne) Instrumenten är utan säkerhet och omfattas inte av någon garanti som ökar förmånsrätten för\ni) institutet eller dess dotterföretag,\nii) institutets moderföretag eller dess dotterföretag,\niii) det finansiella moderholdingföretaget eller dess dotterföretag,\niv) det finansiella holdingföretaget med blandad verksamhet eller dess dotterföretag,\nv) det blandade finansiella holdingföretaget och dess dotterföretag,\nvi) varje företag som har nära förbindelser med de enheter som avses i led i-v.\nf) Instrumenten omfattas inte av något arrangemang, avtalsmässigt eller annat, som ökar förmånsrätten vid insolvens eller likvidation.\ng) Instrumenten är eviga och i de bestämmelser som gäller instrumenten finns inget incitament för institutet att lösa in dem.\nh) Om instrumenten omfattar en eller flera optioner om förtida inlösen, inbegripet köpoptioner, beslutar emittenten ensam om dessa ska utnyttjas.\ni) Instrumenten kan endast lösas in eller återköpas om villkoren i artikel 77 är uppfyllda, och tidigast fem år efter utgivningsdatum, utom då villkoren i artikel 78.4 är uppfyllda.\nj) De bestämmelser som reglerar instrumenten anger inte uttryckligen eller implicit att instrumenten skulle kunna lösas in, eller återköpas, beroende på vad som är tillämpligt, av institutet, utom om institutet blir insolvent eller försätts i likvidation, och institutet ger inte på annat sätt någon sådan indikation.\nk) Institutet anger inte, varken uttryckligen eller underförstått, att den behöriga myndigheten skulle godkänna en begäran om inlösen eller återköp av instrumenten.\nl) Utdelningen från instrumenten uppfyller följande villkor:\ni) Den betalas ut från utdelningsbara medel.\nii) Utdelningens storlek ändras inte beroende på kreditvärdigheten hos institutet eller dess moderföretag.\niii) De bestämmelser som reglerar instrumenten ger institutet full bestämmanderätt att när som helst ställa in betalning av utdelning på instrumentet för obegränsad tid och på icke-kumulativ grund, och institutet får utan begränsning använda sådana inställda betalningsmedel för att uppfylla sina skyldigheter när de förfaller.\niv) Inställd utdelning innebär inte ett fallissemang från institutets sida.\nv) Inställd utdelning medför inte några begränsningar för institutet.\nm) Instrumenten bidrar inte till att fastställa att institutets skulder överstiger dess tillgångar, om ett sådant fastställande utgör ett test av insolvensen enligt tillämplig nationell lagstiftning.\nn) De bestämmelser som reglerar instrumenten kräver att instrumentens kapitalbelopp permanent eller tillfälligt skrivs ned eller omvandlas till kärnprimärkapitalinstrument om en utlösande händelse skulle inträffa.\no) De bestämmelser som reglerar instrumenten innehåller inget som skulle kunna hindra att institutet rekapitaliseras.\np) Om emittenten är etablerad i ett tredjeland och har utsetts i enlighet med artikel 12 i direktiv 2014/59/EU som en del i en resolutionsgrupp vars resolutionsenhet är etablerad i unionen eller om emittenten är etablerad i en medlemsstat ska, enligt lagar eller avtalsbestämmelser som reglerar instrumenten och efter resolutionsmyndighetens beslut att utöva de nedskrivnings- och konverteringsbefogenheter som avses i artikel 59 i det direktivet, instrumentens kapitalbelopp skrivas ned på permanent basis eller instrumenten konverteras till kärnprimärkapitalinstrument.\nOm emittenten är etablerad i ett tredjeland och inte har utsetts i enlighet med artikel 12 i direktiv 2014/59/EU som en del i en resolutionsgrupp vars resolutionsenhet är etablerad i unionen ska, enligt rätt eller avtalsbestämmelser som reglerar instrumenten och efter beslut av relevant myndighet i tredjeland, instrumentens kapitalbelopp skrivas ned på permanent basis eller instrumenten konverteras till kärnprimärkapitalinstrument.\nq) Om emittenten är etablerad i ett tredjeland och har utsetts i enlighet med artikel 12 i direktiv 2014/59/EU som en del i en resolutionsgrupp vars resolutionsenhet är etablerad i unionen eller om emittenten är etablerad i en medlemsstat får instrumenten bara emitteras enligt, eller på annat sätt vara underkastade, rätten i ett tredjeland om utövandet av de nedskrivnings- och konverteringsbefogenheter som avses i artikel 59 i det direktivet, i enlighet med den rätten, har rättsverkan och är verkställbar enligt lagstadgade bestämmelser eller rättsligt verkställbara avtalsbestämmelser som erkänner resolution eller andra nedskrivnings- eller konverteringsåtgärder.\nr) Instrumenten omfattas inte av något kvittnings- eller nettningsarrangemang som skulle undergräva deras förmåga att absorbera förluster.\nDet villkor som anges i punkt 1 d i första stycket ska anses vara uppfyllt oavsett om instrumenten räknas som primärkapital eller supplementärkapital enligt artikel 484.3, under förutsättning att dessa likställs.\nVid tillämpningen av led a i första stycket ska endast den del av ett kapitalinstrument som är till fullo betald räknas som kärnprimärkapitalsinstrument.\n2. EBA ska utarbeta förslag till tekniska standarder för tillsyn som specificerar\na) form och art för incitament till inlösen,\nb) arten av eventuell uppskrivning av ett primärkapitaltillskotts kapitalbelopp efter en tillfällig nedskrivning av dess kapitalbelopp,\nc) förfaranden och tidpunkter för att\ni) fastställa att en utlösande händelse har inträffat,\nii) skriva upp ett primärkapitaltillskotts kapitalbelopp efter en tillfällig nedskrivning av dess kapitalbelopp,\nd) egenskaper hos instrumenten som skulle kunna hindra institutets rekapitalisering,\ne) användning av specialföretag för indirekt utgivning av kapitalbasinstrument.\nEBA ska lägga fram dessa förslag till tekniska standarder för tillsyn för kommissionen senast den 28 juli 2013.\nTill kommissionen delegeras befogenhet att anta de tekniska standarder för tillsyn som avses i första stycket i enlighet med artiklarna 10-14 i förordning (EU) nr 1093/2010.",
+   "crr-rts-lasare/#crr-52"
+  ],
+  "32013R0575#6": [
+   "Artikel 6 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Allmänna principer\n1. Instituten ska uppfylla kraven i delarna två, tre, fyra, sju, sju a och åtta i denna förordning och i kapitel 2 i förordning (EU) 2017/2402 på individuell nivå, med undantag för artikel 430.1 d i den här förordningen.\n1a. Genom undantag från punkt 1 i denna artikel ska bara institut som fastställts vara resolutionsenheter, som även är G-SII-enheter och som inte har några dotterföretag uppfylla kraven i artikel 92a på individuell nivå.\nStörre dotterföretag till globala systemviktiga institut hemmahörande utanför EU ska uppfylla kraven i artikel 92b på individuell nivå om de uppfyller samtliga nedanstående villkor:\na) De utgör inte resolutionsenheter.\nb) De har inga dotterföretag.\nc) De är inte dotterföretag till moderinstitut inom EU.\n2. Inget institut som antingen är ett dotterföretag i den medlemsstat där det auktoriserats och står under tillsyn eller ett moderföretag, och inget institut som ingår i konsolideringen enligt artikel 18, ska vara skyldigt att uppfylla kraven i artiklarna 89, 90 och 91 på individuell nivå.\n3. Inget institut som antingen är ett moderföretag eller ett dotterföretag, och inget institut som ingår i konsolideringen enligt artikel 18, ska vara skyldigt att uppfylla kraven i del åtta på individuell nivå.\nGenom undantag från första stycket i denna punkt ska de institut som avses i punkt 1a i den här artikeln uppfylla artikel 437a och led h i artikel 447 på individuell nivå.\n4. Institut ska uppfylla kraven i del sex och i artikel 430.1 d i denna förordning på individuell nivå.\nFöljande institut ska inte vara skyldiga att uppfylla artikel 413.1 och de därtill hörande kraven på likviditetsrapportering i del sju A i denna förordning:\na) Institut som också har auktoriserats i enlighet med artikel 14 i förordning (EU) nr 648/2012.\nb) Institut som också har auktoriserats i enlighet med artiklarna 16 och 54.2 a i Europaparlamentets och rådets förordning (EU) nr 909/2014 ( 26 ), förutsatt att de inte utför några omfattande löptidstransformeringar.\nc) Institut som har utsetts i enlighet med artikel 54.2 b i förordning (EU) nr 909/2014, förutsatt att\ni) deras verksamhet är begränsad till att erbjuda banktjänster, som avses i avsnitt C i bilagan till den förordningen, till värdepapperscentraler som auktoriserats i enlighet med artikel 16 i den förordningen, och\nii) de inte utför några omfattande löptidstransformeringar.\n5. Institut för vilka behöriga myndigheter har gett undantag enligt artikel 7.1 eller 7.3 i denna förordning och institut som också auktoriserats i enlighet med artikel 14 i förordning (EU) nr 648/2012 ska inte vara skyldiga att uppfylla kraven i del sju och de därtill hörande kraven på rapportering av bruttosoliditetsgrad i del sju A i den här förordningen på individuell nivå.",
+   "crr-rts-lasare/#crr-6"
+  ],
+  "32013R0575#7": [
+   "Artikel 7 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Undantag från tillämpningen av tillsynskrav på individuell nivå\n1. Behöriga myndigheter får välja att inte tillämpa artikel 6.1 på ett dotterföretag till ett institut, om både dotterföretaget och institutet omfattas av auktorisation och tillsyn i den berörda medlemsstaten, dotterföretaget omfattas av den gruppbaserade tillsynen över det institut som är dess moderföretag och samtliga följande villkor är uppfyllda, i syfte att säkerställa att kapitalbasen är lämpligt fördelad mellan moderföretag och dotterföretag:\na) Det finns inte några rådande eller förutsebara väsentliga praktiska eller rättsliga hinder för att moderföretaget snabbt ska kunna överföra medel ur kapitalbasen eller återbetala skulder.\nb) Moderföretaget uppfyller behöriga myndigheters krav på sund förvaltning av dotterföretaget och har åtagit sig att, med samtycke av den behöriga myndigheten, svara för dotterföretagets åtaganden, alternativt löper dotterföretaget endast försumbara risker.\nc) Moderföretagets förfaranden för bedömning, värdering och kontroll av risker omfattar även dotterföretaget.\nd) Moderföretaget innehar mer än 50 % av rösträtten knuten till aktier och andelar i dotterföretagets kapital eller har rätt att utse eller avsätta en majoritet av medlemmarna i dotterföretagets ledningsorgan.\n2. De behöriga myndigheterna får utnyttja den möjlighet som anges i punkt 1 om moderföretaget är ett finansiellt holdingföretag eller ett blandat finansiellt holdingföretag som är etablerat i samma medlemsstat som institutet, under förutsättning att det omfattas av samma tillsyn som institut och särskilt av de standarder som fastställs i artikel 11.1.\n3. De behöriga myndigheterna får avstå från att tillämpa artikel 6.1 på ett moderinstitut i en medlemsstat om institutet omfattas av auktorisation och tillsyn i den berörda medlemsstaten och av den gruppbaserade tillsynen, och alla följande villkor är uppfyllda, i syfte att säkerställa att kapitalbasen är lämpligt fördelad mellan moderföretag och dotterföretag:\na) Det finns inte några rådande eller förutsebara väsentliga praktiska eller rättsliga hinder för att snabbt överföra medel ur kapitalbasen eller återbetala skulder till moderinstitutet i en medlemsstat.\nb) De förfaranden för bedömning, värdering och kontroll av risk som är av betydelse för gruppbaserad tillsyn omfattar moderinstitutet i en medlemsstat.\nDen behöriga myndighet som tillämpar denna punkt ska underrätta de behöriga myndigheterna i alla andra medlemsstater.",
+   "crr-rts-lasare/#crr-7"
+  ],
+  "32013R0575#8": [
+   "Artikel 8 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Undantag från tillämpningen av likviditetskrav på individuell nivå\n1. De behöriga myndigheterna får helt eller delvis avstå från att tillämpa del sex på ett institut och alla eller några av dess dotterföretag inom unionen och utöva tillsyn över dem som en enda likviditetsundergrupp så länge de uppfyller samtliga följande villkor:\na) Moderinstitutet uppfyller på gruppnivå eller dotterinstitutet uppfyller på undergruppsnivå kraven i del sex.\nb) På gruppnivå ansvarar moderinstitutet, och på undergruppsnivå dotterinstitutet, fortlöpande för övervakningen av och tillsynen över likviditetspositionerna, och de finansieringspositioner för vilka undantag beviljats för det krav på stabila nettofinansieringskvot som fastställs i del sex avdelning IV, hos alla institut i gruppen eller undergruppen som omfattas av undantaget och säkerställer en tillräcklig likviditetsnivå och stabil finansiering i de fall där undantag beviljats från det krav på stabil nettofinansieringskvot som fastställs i del sex avdelning IV för alla dessa institut.\nc) Instituten har ingått avtal, som av de behöriga myndigheterna bedöms som tillfredsställande, som medger fri överföring av medel dem emellan, i syfte att kunna uppfylla enskilda och gemensamma skyldigheter när de uppkommer.\nd) Det finns inte några rådande eller förutsebara praktiska eller rättsliga hinder mot att de avtal som åsyftas i led c uppfylls.\nKommissionen ska senast den 1 januari 2014 rapportera till Europaparlamentet och rådet om eventuella rättsliga hinder som skulle kunna omöjliggöra tillämpningen av led c i första stycket, och uppmanas att senast den 31 december 2015, i förekommande fall, lägga fram ett lagförslag för att eliminera dessa hinder.\n2. De behöriga myndigheterna får helt eller delvis avstå från att tillämpa del sex på ett institut och alla eller några av dess dotterföretag, om samtliga institut i likviditetsundergruppen är auktoriserade i samma medlemsstat och om villkoren i punkt 1 är uppfyllda.\n3. Om instituten i likviditetsundergruppen har auktoriserats i flera medlemsstater, ska punkt 1 tillämpas först efter att det förfarande som anges i artikel 21 har genomförts och endast på de institut vars behöriga myndigheter är eniga om följande delar:\na) Bedömningen av huruvida institutets organisation och dess behandling av likviditetsrisker uppfyller kraven i artikel 86 i direktiv 2013/36/EU och att detta är fallet för hela den enskilda likviditetsundergruppen.\nb) Fördelningen av belopp, lokalisering och ägande när det gäller de nödvändiga likvida tillgångarna inom den enskilda likviditetsundergruppen, där undantag beviljats från kravet på likviditetstäckningskvot enligt definitionen i den delegerade akt som avses i artikel 460.1, och fördelningen av belopp och lokaliseringen av tillgänglig stabil finansiering inom den enskilda likviditetsundergrupp för vilken undantag beviljats för NSFR-kravet som fastställs i del sex avdelning IV.\nc) Fastställandet av de minimibelopp av likvida tillgångar som måste innehas av institut som ska undantas från tillämpningen av kravet på likviditetstäckningskvot enligt definitionen i den delegerade akt som avses i artikel 460.1 och fastställandet av de minimibelopp för tillgänglig stabil finansiering som ska innehas av de institut för vilka undantag beviljas från tillämpning av det NSFR-krav som fastställs i del sex avdelning IV i denna förordning.\nd) Behovet av striktare parametrar än dem som anges i del sex.\ne) Ett oinskränkt och fullständigt informationsutbyte mellan de behöriga myndigheterna,\nf) Full insikt i konsekvenserna av ett sådant undantag.\n4. De behöriga myndigheterna får också tillämpa punkterna 1, 2 och 3 på institut som ingår i samma institutionella skyddssystem som avses i artikel 113.7, under förutsättning att de uppfyller samtliga krav i den artikeln, och på andra institut som har en sådan relation med varandra som avses i artikel 113.6, under förutsättning att de uppfyller samtliga krav i den artikeln. De behöriga myndigheterna ska i detta fall besluta att ett av de institut som omfattas av undantaget uppfyller del sex, grundat på den konsoliderade situationen för samtliga institut i den enskilda likviditetsundergruppen.\n5. Om ett undantag har beviljats i enlighet med punkt 1 eller punkt 2, får de behöriga myndigheterna också tillämpa artikel 86 i direktiv 2013/36/EU eller delar därav på en enskild likviditetsundergrupp och avstå från att tillämpa artikel 86 i direktiv 2013/36/EU eller delar därav på individuell nivå.\n6. När, i enlighet med den här artikeln, en behörig myndighet helt eller delvis beviljar undantag från tillämpningen av del sex för en institution, får den även bevilja undantag från tillämpningen av de därtill hörande rapporteringskraven på likviditet enligt artikel 430.1 d för den institutionen.",
+   "crr-rts-lasare/#crr-8"
+  ],
+  "32013R0575#9": [
+   "Artikel 9 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Individuell konsolideringsmetod\n1. Om inte annat föreskrivs i punkterna 2 och 3 i denna artikel och i artikel 144.3 i direktiv 2013/36/EU får de behöriga myndigheterna genom beslut i varje enskilt fall tillåta att ett moderinstitut i sin beräkning av kravet i artikel 6.1 medräknar dotterföretag som uppfyller kraven i artikel 7.1 c och 7.1 d och vilkas väsentliga exponeringar eller skulder avser detta moderinstitut.\n2. Förfarandet i punkt 1 ska endast vara tillåtet om moderinstitutet på ett tillfredsställande sätt kan påvisa för de behöriga myndigheterna att det föreligger omständigheter och förfaranden, däribland även rättsliga förfaranden, som gör att det inte finns några rådande eller förutsebara väsentliga praktiska eller rättsliga hinder för att dotterföretaget snabbt ska kunna överföra medel ur kapitalbasen eller återbetala förfallna skulder till moderföretaget.\n3. Om en behörig myndighet utnyttjar den valmöjlighet som anges i punkt 1 ska den regelbundet, dock minst en gång per år, informera de behöriga myndigheterna i alla övriga medlemsstater om användningen av punkt 1 och om de omständigheter och förfaranden som avses i punkt 2. Om dotterföretaget är beläget i tredjeland ska de behöriga myndigheterna även lämna samma information till de behöriga myndigheterna i detta tredjeland.",
+   "crr-rts-lasare/#crr-9"
+  ],
+  "32013R0575#92": [
+   "Artikel 92 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Kapitalbaskrav\n1. Om inte annat följer av artiklarna 93 och 94 ska instituten vid varje tidpunkt uppfylla följande kapitalbaskrav:\na) En kärnprimärkapitalrelation på 4,5 %.\nb) En primärkapitalrelation på 6 %.\nc) En total kapitalrelation på 8 %.\nd) En bruttosoliditetsgrad på 3 %.\n1a. Utöver kravet som föreskrivs i punkt 1 d i denna artikel ska ett globalt systemviktigt institut upprätthålla en bruttosoliditetsbuffert som motsvarar det globalt systemviktiga institutets totala exponeringsmått som avses i artikel 429.4 i denna förordning multiplicerat med 50 % av den buffert för globala systemviktiga institut som är tillämplig på globalt systemviktiga institut i enlighet med artikel 131 i direktiv 2013/36/EU.\nEtt globalt systemviktigt institut ska uppfylla kravet på bruttosoliditetsbuffert med enbart primärkapital. Primärkapital som används för att uppfylla kravet på bruttosoliditetsbuffert får inte användas för att uppfylla något av de bruttosoliditetsbaserade krav som anges i denna förordning och i direktiv 2013/36/EU, om så inte uttryckligen anges i dessa.\nOm ett globalt systemviktigt institut inte uppfyller kravet på bruttosoliditetsbuffert ska det omfattas av kapitalkonserveringskravet i enlighet med artikel 141b i direktiv 2013/36/EU.\nOm ett globalt systemviktigt institut inte uppfyller både kravet på bruttosoliditetsbuffert och det kombinerade buffertkravet enligt definitionen i 128.6 i direktiv 2013/36/EU samtidigt ska det omfattas av det högre kapitalkonserveringskravet i enlighet med artiklarna 141 och 141b i det direktivet.\n2. Instituten ska beräkna sina kapitalrelationer på följande sätt:\na) Kärnprimärkapitalrelationen är institutets kärnprimärkapital uttryckt som en procentandel av det totala riskvägda exponeringsbeloppet.\nb) Primärkapitalrelationen är institutets primärkapital uttryckt som en procentandel av det totala riskvägda exponeringsbeloppet.\nc) den totala kapitalrelationen är institutets kapitalbas uttryckt som en procentandel av det totala riskvägda exponeringsbeloppet.\n3. Instituten ska beräkna det totala riskvägda exponeringsbeloppet enligt följande:\nTREA = max {U-TREA; x·S-TREA}\ndär\nTREA = enhetens totala riskvägda exponeringsbelopp,\nU-TREA = enhetens totala riskvägda exponeringsbelopp utan golv, beräknat i enlighet med punkt 4,\nS-TREA = enhetens totala riskvägda exponeringsbelopp enligt schablonmetoden, beräknat i enlighet med punkt 5,\nx = 72,5 %.\nGenom undantag från första stycket i denna punkt får en medlemsstat besluta att det totala riskvägda exponeringsbeloppet ska vara det totala riskvägda exponeringsbeloppet utan golv, som beräknas i enlighet med punkt 4, för institut som ingår i en grupp med ett moderinstitut i samma medlemsstat, förutsatt att detta moderinstitut eller, i fallet med grupper som består av ett centralt organ och permanent underställda institut, den helhet som består av det centrala organet tillsammans med dess underställda institut beräknar sitt totala riskvägda exponeringsbelopp i enlighet med första stycket i denna punkt på gruppnivå.\n4. Det totala riskvägda exponeringsbeloppet utan golv ska beräknas som summan av leden a–g i denna punkt, efter beaktande av punkt 6 i denna artikel:\na) De riskvägda exponeringsbeloppen för kreditrisk, inbegripet motpartskreditrisk och utspädningsrisk, beräknade i enlighet med avdelning II i denna del och artikel 379, med avseende på all affärsverksamhet vid ett institut, med undantag av riskvägda exponeringsbelopp från ett instituts verksamhet i handelslagret.\nb) Kapitalbaskraven för ett instituts verksamhet i handelslagret, när det gäller\ni) marknadsrisk, beräknade i enlighet med avdelning IV i denna del,\nii) stora exponeringar som överskrider gränsvärdena i artiklarna 395–401, i den utsträckning institutet får överskrida dessa gränsvärden, fastställda i enlighet med del fyra.\nc) Kapitalbaskraven för marknadsrisk, beräknade i enlighet med avdelning IV i denna del, för all affärsverksamhet utanför handelslagret som är föremål för valutarisk eller råvarurisk.\nd) Kapitalbaskraven för avvecklingsrisk, beräknade i enlighet med artiklarna 378 och 380.\ne) Kapitalbaskraven för kreditvärdighetsjusteringsrisk, beräknade i enlighet med avdelning VI i denna del.\nf) Kapitalbaskraven för operativ risk, beräknade i enlighet med avdelning III i denna del.\ng) De riskvägda exponeringsbeloppen för institutets motpartskreditrisk som uppstår av verksamhet i handelslagret för följande slag av transaktioner och avtal, beräknade i enlighet med avdelning II i denna del:\ni) Kontrakt som förtecknas i bilaga II och kreditderivat.\nii) Repor eller värdepappers- och råvarulån baserade på värdepapper eller råvaror.\niii) Marginalutlåning baserad på värdepapper eller råvaror.\niv) Transaktioner med lång avvecklingscykel.\n5. Det totala riskvägda exponeringsbeloppet enligt schablonmetoden ska beräknas som summan av punkt 4 a–g, efter beaktande av punkt 6 och följande krav:\na) De riskvägda exponeringsbelopp för kreditrisk, inbegripet motpartskreditrisk, och utspädningsrisk som avses i punkt 4 a och för institutets motpartskreditrisk som uppstår av verksamhet i handelslagret som avses i led g i den punkten ska beräknas utan användning av någon av följande metoder:\ni) Den internmodellmetod för ramavtal om nettning som anges i artikel 221.\nii) Den metod som bygger på intern riskklassificering som föreskrivs i avdelning II kapitel 3.\niii) Den interna kreditvärderingsmetod för värdepapperiseringar som anges i artiklarna 258, 259 och 260 och den internbedömningsmetod som anges i artikel 265.\niv) Den internmodellmetod som anges i avdelning II kapitel 6 avsnitt 6.\nb) Kapitalbaskraven för marknadsrisk för sådan verksamhet i handelslagret som avses i punkt 4 b i ska beräknas utan användning av\ni) den alternativa internmodellmetod som anges i avdelning IV kapitel 1b, eller\nii) alla metoder som förtecknas i led a i denna punkt, i tillämpliga fall.\nc) Kapitalbaskraven för all affärsverksamhet utanför handelslagret vid ett institut som är föremål för valutarisk eller råvarurisk och som avses i punkt 4 c i denna artikel ska beräknas utan användning av den alternativa internmodellmetod som anges i avdelning IV kapitel 1b.\n6. Följande bestämmelser ska gälla för beräkningarna av det totala riskvägda exponeringsbelopp utan golv som avses i punkt 4 och av det totala riskvägda exponeringsbelopp enligt schablonmetoden som avses i punkt 5:\na) De kapitalbaskrav som avses i punkt 4 c, d, e och f ska inkludera de krav som uppkommer genom all affärsverksamhet vid ett institut.\nb) Institutet ska multiplicera de kapitalbaskrav som anges i punkt 4 b–f med 12,5 .",
+   "crr-rts-lasare/#crr-92"
+  ],
+  "32013R0575#92.1 a": [
+   "Artikel 92.1 a i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "a) En kärnprimärkapitalrelation på 4,5 %.",
+   "crr-rts-lasare/#crr-92-1"
+  ],
+  "32013R0575#92.1 b": [
+   "Artikel 92.1 b i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "b) En primärkapitalrelation på 6 %.",
+   "crr-rts-lasare/#crr-92-1"
+  ],
+  "32013R0575#92.1 c": [
+   "Artikel 92.1 c i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "c) En total kapitalrelation på 8 %.",
+   "crr-rts-lasare/#crr-92-1"
+  ],
+  "32013R0575#92.1 d": [
+   "Artikel 92.1 d i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "d) En bruttosoliditetsgrad på 3 %.",
+   "crr-rts-lasare/#crr-92-1"
+  ],
+  "32013R0575#92.1a": [
+   "Artikel 92.1a i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "1a. Utöver kravet som föreskrivs i punkt 1 d i denna artikel ska ett globalt systemviktigt institut upprätthålla en bruttosoliditetsbuffert som motsvarar det globalt systemviktiga institutets totala exponeringsmått som avses i artikel 429.4 i denna förordning multiplicerat med 50 % av den buffert för globala systemviktiga institut som är tillämplig på globalt systemviktiga institut i enlighet med artikel 131 i direktiv 2013/36/EU.\nEtt globalt systemviktigt institut ska uppfylla kravet på bruttosoliditetsbuffert med enbart primärkapital. Primärkapital som används för att uppfylla kravet på bruttosoliditetsbuffert får inte användas för att uppfylla något av de bruttosoliditetsbaserade krav som anges i denna förordning och i direktiv 2013/36/EU, om så inte uttryckligen anges i dessa.\nOm ett globalt systemviktigt institut inte uppfyller kravet på bruttosoliditetsbuffert ska det omfattas av kapitalkonserveringskravet i enlighet med artikel 141b i direktiv 2013/36/EU.\nOm ett globalt systemviktigt institut inte uppfyller både kravet på bruttosoliditetsbuffert och det kombinerade buffertkravet enligt definitionen i 128.6 i direktiv 2013/36/EU samtidigt ska det omfattas av det högre kapitalkonserveringskravet i enlighet med artiklarna 141 och 141b i det direktivet.",
+   "crr-rts-lasare/#crr-92-1a"
+  ],
+  "32013R0575#92.3": [
+   "Artikel 92.3 i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "3. Instituten ska beräkna det totala riskvägda exponeringsbeloppet enligt följande:\nTREA = max {U-TREA; x·S-TREA}\ndär\nTREA = enhetens totala riskvägda exponeringsbelopp,\nU-TREA = enhetens totala riskvägda exponeringsbelopp utan golv, beräknat i enlighet med punkt 4,\nS-TREA = enhetens totala riskvägda exponeringsbelopp enligt schablonmetoden, beräknat i enlighet med punkt 5,\nx = 72,5 %.\nGenom undantag från första stycket i denna punkt får en medlemsstat besluta att det totala riskvägda exponeringsbeloppet ska vara det totala riskvägda exponeringsbeloppet utan golv, som beräknas i enlighet med punkt 4, för institut som ingår i en grupp med ett moderinstitut i samma medlemsstat, förutsatt att detta moderinstitut eller, i fallet med grupper som består av ett centralt organ och permanent underställda institut, den helhet som består av det centrala organet tillsammans med dess underställda institut beräknar sitt totala riskvägda exponeringsbelopp i enlighet med första stycket i denna punkt på gruppnivå.",
+   "crr-rts-lasare/#crr-92-3"
+  ],
+  "32013R0575#92a": [
+   "Artikel 92a i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Kapitalbaskrav och krav på kvalificerade skulder för globala systemviktiga institut\n1. Om inte annat följer av artiklarna 93 och 94 eller av undantagen i punkt 2 i denna artikel ska institut som identifierats som resolutionsenheter och som är G-SII-enheter alltid leva upp till följande krav på kapitalbas och kvalificerade skulder:\na) En riskbaserad kvot på 18 % som representerar institutets kapitalbas och kvalificerade skulder uttryckt som en procentandel av det totala riskvägda exponeringsbelopp som beräknas i enlighet med artikel 92.3.\nb) En icke riskbaserad kvot på 6,75 % som representerar institutets kapitalbas och kvalificerade skulder uttryckt som en procentandel av det totala exponeringsmått som avses i artikel 429.4.\n2. Kraven i punkt 1 ska inte tillämpas i följande fall:\na) Inom tre år från dagen då institutet eller den grupp där institutet ingår identifierades som ett globalt systemviktigt institut.\nb) Inom två år från dagen då resolutionsmyndigheten började tillämpa skuldnedskrivningsverktyget i enlighet med direktiv 2014/59/EU.\nc) Inom två år från dagen då resolutionsenheten verkställt en sådan alternativ åtgärd från privata sektorn som avses i artikel 32.1 b i direktiv 2014/59/EU genom vilket kapitalinstrument och andra skulder har skrivits ned eller konverterats till kärnprimärkapitalposter i syfte att rekapitalisera resolutionsenheten utan tillämpning av resolutionsverktyg.",
+   "crr-rts-lasare/#crr-92a"
+  ],
+  "32013R0575#92b": [
+   "Artikel 92b i förordning (EU) nr 575/2013",
+   "2026-06-26",
+   "Kapitalbaskrav och krav på kvalificerade skulder för icke EU-baserade globala systemviktiga institut\n1. Institut som är betydande dotterföretag till icke EU-baserade globala systemviktiga institut och som inte är resolutionsenheter ska alltid uppfylla krav på kapitalbas och kvalificerade skulder motsvarande 90 % av kraven på kapitalbas och kvalificerade skulder som fastställs i artikel 92a.\n2. För att efterleva punkt 1 ska primärkapitaltillskott, supplementärkapitalinstrument och kvalificerade skuldinstrument endast beaktas om dessa instrument ägs av det yttersta moderföretaget till det globala systemviktiga institutet hemmahörande utanför EU och har emitterats direkt eller indirekt genom andra enheter inom samma koncern, förutsatt att alla sådana enheter är etablerade i samma tredjeland som det yttersta moderföretaget eller i en medlemsstat.\n3. Ett kvalificerat skuldinstrument ska endast beaktas för att efterleva punkt 1 om det uppfyller samtliga följande villkor:\na) I händelse av normala insolvensförfaranden enligt definitionen i artikel 2.1.47 i direktiv 2014/59/EU har den fordran som härrör från skuld lägre prioritet än fordringar som härrör från skulder som inte uppfyller villkoren i punkt 2 i den här artikeln och som inte räknas som kapitalbasinstrument.\nb) Det omfattas av nedskrivnings- eller konverteringsbefogenheterna i enlighet med artiklarna 59–62 i direktiv 2014/59/EU.",
+   "crr-rts-lasare/#crr-92b"
   ],
   "32013R0575#h|prt_II": [
    "DEL TVÅ. KAPITALBAS OCH KVALIFICERADE SKULDER · förordning (EU) nr 575/2013",
@@ -7605,6 +9187,18 @@ window.bankrattHanvisningar = {
    "7. Varje behörig myndighets beslut ska motiveras. Beslutet ska beakta de synpunkter och reservationer som de övriga behöriga myndigheterna har uttryckt under den samrådsperiod som avses i punkt 1 eller 3 eller den femdagarsperiod som avses i punkt 4 samt beslutets potentiella effekter på den finansiella stabiliteten i de berörda medlemsstaterna. Besluten ska av den samordnande tillsynsmyndigheten tillställas moderföretaget inom unionen och av respektive behöriga myndigheter tillställas dotterföretagen.\nOm, i de fall som avses i punkt 6 i den här artikeln, någon av de berörda behöriga myndigheterna före utgången av den samrådsperiod som avses i punkterna 1 och 3 i den här artikeln eller vid utgången av den femdagarsperiod som avses i punkt 4 i den här artikeln har hänskjutit ärendet till EBA i enlighet med artikel 19.3 i förordning (EU) nr 1093/2010, ska den samordnande tillsynsmyndigheten och de övriga behöriga myndigheterna skjuta upp sina beslut och invänta eventuella beslut som EBA kan komma att fatta enligt artikel 19.3 i den förordningen och ska fatta sina beslut i enlighet med EBA:s beslut. Femdagarsperioden ska anses utgöra förlikningsskedet i den mening som avses i den förordningen. EBA ska fatta sitt beslut inom tre dagar. Ärendet får inte hänskjutas till EBA efter det att femdagarsperioden har löpt ut eller efter det att ett gemensamt beslut har fattats.",
    "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02014L0059-20260511"
   ],
+  "32014L0059#45c": [
+   "Artikel 45c i direktiv 2014/59/EU",
+   "2026-05-11",
+   "Fastställande av minimikravet för kapitalbas och kvalificerade skulder\n1. Resolutionsmyndigheten ska efter samråd med den behöriga myndigheten fastställa det krav enligt artikel 45.1 som ska gälla på grundval av följande kriterier:\na) Behovet av att säkerställa att resolutionsgruppen kan försättas i resolution med tillämpning av resolutionsverktygen på resolutionsenheten, inbegripet, i lämpliga fall, skuldnedskrivningsverktyget, på ett sätt som uppfyller resolutionsmålen.\nb) Behovet av att i lämpliga fall säkerställa att resolutionsenheten och de av dess dotterföretag som är institut eller enheter som avses i artikel 1.1 a, c och d men som inte är resolutionsenheter har en tillräcklig nivå av kapitalbas och kvalificerade skulder som säkerställer att, om skuldnedskrivningsverktyget eller nedskrivnings- eller konverteringsbefogenheter tillämpas på dem, förluster skulle kunna absorberas och att det är möjligt att återgå till den totala kapitalrelationen och, i tillämpliga fall, bruttosoliditetsgraden för de berörda enheterna till den nivå som krävs för att de ska kunna fortsätta att uppfylla auktorisationskraven och bedriva den verksamhet för vilken de auktoriserats enligt direktiv 2013/36/EU eller direktiv 2014/65/EU.\nc) Behovet av att säkerställa, om resolutionsplanen förutser möjligheten att vissa klasser av kvalificerade skulder undantas från skuldnedskrivning enligt artikel 44.3 i detta direktiv eller kanske överförs i sin helhet till en mottagande enhet inom ramen för en partiell överföring, att resolutionsenheten har en tillräcklig nivå vad gäller kapitalbas och andra kvalificerade skulder för att absorbera förluster och att återställa den totala kapitalrelationen och, i tillämpliga fall, bruttosoliditetsgraden till den nivå som krävs för att den ska kunna fortsätta att uppfylla auktorisationskraven och bedriva den verksamhet för vilken den auktoriserats enligt direktiv 2013/36/EU eller direktiv 2014/65/EU.\nd) Enhetens storlek, affärsmodell, finansieringsmodell och riskprofil.\ne) I vilken utsträckning enhetens fallissemang skulle få negativa effekter på den finansiella stabiliteten, inklusive spridningseffekter till andra institut eller enheter till följd av enhetens sammankoppling med dessa andra institut eller enheter eller med det övriga finansiella systemet.\n2. Om resolutionsplanen föreskriver att resolutionsåtgärder ska vidtas eller att befogenheten att skriva ned eller konvertera relevanta kapitalinstrument och kvalificerade skulder i enlighet med artikel 59 ska utövas i enlighet med ett relevant scenario som avses i artikel 10.3 ska det krav som avses i artikel 45.1 motsvara ett belopp som är tillräckligt för att säkerställa följande:\na) Att de förluster som väntas uppstå för enheten absorberas till fullo (förlustabsorbering).\nb) Att resolutionsenheten och de av dess dotterföretag som är institut eller enheter som avses i artikel 1.1 b, c och d, men inte resolutionsenheter, rekapitaliseras till den nivå som krävs för att den eller de ska kunna fortsätta att uppfylla auktorisationskraven och bedriva den verksamhet för vilken den eller de auktoriserats enligt direktiv 2013/36/EU, direktiv 2014/65/EU eller en likvärdig lagstiftningsakt under en lämplig period som inte är längre än 1 år (rekapitalisering).\n2a. Resolutionsmyndigheterna ska inte fastställa det krav som avses i artikel 45.1 för avvecklingsenheter.\nGenom undantag från första stycket får en resolutionsmyndighet bedöma huruvida det är motiverat att fastställa det krav som avses i artikel 45.1 för en avvecklingsenhet på individuell basis till ett belopp som överstiger det belopp som är tillräckligt för att absorbera förluster i enlighet med punkt 2 a i den här artikeln. Resolutionsmyndigheten ska i sin bedömning särskilt beakta eventuella effekter på den finansiella stabiliteten och risken för spridning till det finansiella systemet, bland annat när det gäller insättningsgarantisystemens finansieringskapacitet. Om resolutionsmyndigheten fastställer det krav som avses i artikel 45.1 ska avvecklingsenheten uppfylla det kravet genom att använda något eller flera av följande:\na) Kapitalbas.\nb) Skulder som uppfyller de kvalificeringskriterier som avses i artikel 72a i förordning (EU) nr 575/2013, med undantag för artikel 72b.2 b och d i den förordningen.\nc) Skulder som avses i artikel 45b.2.\nArtiklarna 77.2 och 78a i förordning (EU) nr 575/2013 ska inte tillämpas på avvecklingsenheter för vilka resolutionsmyndigheten inte har fastställt det krav som avses i artikel 45.1 i detta direktiv.\nInnehav av kapitalbasinstrument och kvalificerade skuldinstrument som emitterats av dotterinstitut som är avvecklingsenheter för vilka resolutionsmyndigheten inte har fastställt det krav som avses i artikel 45.1 ska inte dras av i enlighet med artikel 72e.5 i förordning (EU) nr 575/2013.\nGenom undantag från fjärde stycket ska ett institut eller en enhet som avses i artikel 1.1 b, c eller d, som inte själv är en resolutionsenhet men som är ett dotterföretag till en resolutionsenhet eller till en enhet i tredjeland som skulle vara en resolutionsenhet om den var etablerad i unionen, dra av sina innehav av kapitalbasinstrument i dotterinstitut som tillhör samma resolutionsgrupp och som är avvecklingsenheter för vilka resolutionsmyndigheten inte har fastställt det krav som avses i artikel 45.1, om det sammanlagda beloppet av dessa innehav är lika med eller överstiger 7 % av det totala beloppet av dess kapitalbas och skulder som uppfyller de kvalificeringskriterier som anges i artikel 45f.2, beräknat årligen per den 31 december som ett genomsnitt under de föregående 12 månaderna.\n3. För resolutionsenheter ska det belopp som avses i punkt 2 första stycket bestå av följande belopp:\na) Vid beräkningen av det krav som avses i artikel 45.1 i enlighet med artikel 45.2 a, summan av\ni) det belopp av förluster som ska absorberas vid resolution och som motsvarar de krav som avses i artikel 92.1 c i förordning (EU) nr 575/2013 och artikel 104a i direktiv 2013/36/EU för resolutionsenheten på konsoliderad resolutionsgruppsnivå, och\nii) ett rekapitaliseringsbelopp som gör det möjligt för den resolutionsgrupp som blir resultatet av resolution att återigen uppfylla kravet vad gäller total kapitalrelation enligt artikel 92.1 c i förordning (EU) nr 575/2013 och dess krav enligt artikel 104a i direktiv 2013/36/EU på konsoliderad resolutionsgruppsnivå efter genomförandet av den föredragna resolutionsstrategin.\nb) Vid beräkningen av det krav som avses i artikel 45.1 i enlighet med artikel 45.2 b, summan av\ni) det belopp av de förluster som ska absorberas vid resolution och som motsvarar bruttosoliditetskravet för resolutionsenheten enligt artikel 92.1 d i förordning (EU) nr 575/2013 på konsoliderad resolutionsgruppnivå, och\nii) ett kapitaliseringsbelopp som gör det möjligt för den resolutionsgrupp som blir resultatet av resolution att återigen uppfylla kravet vad gäller bruttosoliditetsgrad enligt artikel 92.1 d i förordning (EU) nr 575/2013 på konsoliderad resolutionsgruppsnivå efter det att den föredragna resolutionsåtgärden har genomförts.\nFör tillämpning av artikel 45.2 a ska det krav som avses i artikel 45.1 uttryckas i procentandelar som beloppet beräknat enligt första stycket a i denna punkt dividerat med det totala riskvägda exponeringsbeloppet.\nFör tillämpning av artikel 45.2 b ska det krav som avses i artikel 45.1 uttryckas i procentandelar som beloppet beräknat enligt första stycket b i denna punkt dividerat med det totala exponeringsmåttet.\nVid fastställandet av det individuella krav som anges i första stycket b i denna punkt, ska resolutionsmyndigheten beakta de krav som avses i artiklarna 37.10, 44.5 och 44.8.\nNär resolutionsmyndigheten fastställer det rekapitaliseringsbelopp som avses i de föregående styckena ska den\na) använda de senast rapporterade värdena för det relevanta totala riskexponeringsbeloppet eller det totala exponeringsmåttet, efter justering för förändringar till följd av resolutionsåtgärder som föreskrivs i resolutionsplanen, och\nb) efter samråd med den behöriga myndigheten justera det belopp som motsvarar det nuvarande krav som avses i artikel 104a i direktiv 2013/36/EU nedåt eller uppåt för att fastställa det krav som ska tillämpas på resolutionsenheten efter genomförandet av den föredragna resolutionsstrategin.\nResolutionsmyndigheten ska kunna höja det krav som föreskrivs i första stycket led a ii med ett lämpligt belopp som är nödvändigt för att säkerställa att enheten efter resolution kan bibehålla tillräckligt marknadsförtroende under en lämplig tidsperiod som inte får överstiga ett år.\nI de fall sjätte stycket i denna punkt tillämpas ska det belopp som avses i det stycket fastställas till samma värde som det kombinerade buffertkrav som ska tillämpas efter användningen av resolutionsverktygen, minus det belopp som avses i artikel 128.6 a i direktiv 2013/36/EU.\nDet belopp som anges i sjätte stycket i den här punkten ska justeras nedåt om resolutionsmyndigheten, efter samråd med den behöriga myndigheten, bedömer att det skulle vara rimligt och trovärdigt att ett lägre belopp är tillräckligt för att upprätthålla marknadsförtroendet och för att säkerställa både institutets eller enhetens, som avses i artikel 1.1 b, c och d, fortsatta tillhandahållande av kritiska ekonomiska funktioner och dess tillgång till finansiering utan att ta i anspråk extraordinärt offentligt finansiellt stöd utöver bidrag från resolutionsfinansieringssystem, i enlighet med artikel 44.5 och 44.8 och artikel 101.2, efter genomförandet av resolutionsstrategin. Det beloppet ska justeras uppåt om resolutionsmyndigheten, efter samråd med den behöriga myndigheten, bedömer att det krävs ett högre belopp för att upprätthålla marknadsförtroendet och för att säkerställa både institutets eller enhetens, som avses i artikel 1.1.b, c och d, fortsatta tillhandahållande av kritiska ekonomiska funktioner och dess tillgång till finansiering utan att ta i anspråk extraordinärt offentligt finansiellt stöd utöver bidrag från resolutionsfinansieringssystem, i enlighet med artikel 44.5 och 44.8 samt artikel 101.2, under en lämplig period som inte får överstiga ett år.\n4. EBA ska utarbeta förslag till tekniska standarder för tillsyn för att specificera den metod som regleringsmyndigheterna ska använda för att beräkna det krav som avses i artikel 104a i direktiv 2013/36/EU och det kombinerade buffertkravet för resolutionsenheter på konsoliderad resolutionsgruppsnivå, om resolutionsgruppen i sig inte omfattas av dessa krav enligt det direktivet.\nEBA ska överlämna dessa förslag till tekniska standarder för tillsyn till kommissionen senast den 28 december 2019.\nBefogenhet delegeras till kommissionen att anta de tekniska standarder för tillsyn som avses i första stycket i denna punkt i enlighet med artiklarna 10–14 i förordning (EU) nr 1093/2010.\n5. För resolutionsenheter som inte omfattas av artikel 92a i förordning (EU) nr 575/2013 och som ingår i en resolutionsgrupp vars sammanlagda tillgångar överstiger 100 miljarder EUR ska nivån på det krav som avses i punkt 3 i den här artikeln åtminstone vara lika med\na) 13,5 % när beräkning sker i enlighet med artikel 45.2 a, och\nb) 5 % när beräkning sker i enlighet med artikel 45.2 b.\nGenom undantag från artikel 45b ska de resolutionsenheter som avses i första stycket i denna punkt uppfylla en nivå på det krav som avses i första stycket i denna punkt som är lika med 13,5 % när beräkning sker i enlighet med artikel 45.2 a och 5 % när beräkning sker i enlighet med artikel 45.2 b med användande av kapitalbas, efterställda kvalificerade instrument eller skulder som avses i artikel 45b.3 i detta direktiv.\n6. En resolutionsmyndighet får, efter samråd med den behöriga myndigheten, besluta att tillämpa de krav som fastställs i punkt 5 i denna artikel på en resolutionsenhet som inte omfattas av artikel 92a i förordning (EU) nr 575/2013 och som ingår i en resolutionsgrupp vars sammanlagda tillgångar understiger 100 miljarder EUR, och som resolutionsmyndigheten har bedömts utgöra en sannolik systemrisk i händelse av fallissemang.\nNär resolutionsmyndigheten fattar det beslut som avses i första stycket i denna punkt ska den även beakta följande:\na) Förekomsten av insättningar och avsaknaden av skuldinstrument, i finansieringsmodellen.\nb) I vilken utsträckning tillgången till kapitalmarknaderna för kvalificerade skulder är begränsad.\nc) I vilken utsträckning resolutionsenheten är beroende av kärnprimärkapital för att uppfylla det krav som avses i artikel 45e.\nOm inget beslut fattas enligt första stycket i denna punkt påverkar detta inte eventuella beslut enligt artikel 45b.5.\n7. För enheter som själva inte utgör resolutionsenheter ska det belopp som avses i första stycket i punkt 2 vara följande belopp:\na) Vid beräkningen av det krav som avses i artikel 45.1 i enlighet med artikel 45.2 a, summan av följande:\ni) Det belopp av enhetens förluster som ska absorberas och som motsvarar de krav som avses i artikel 92.1 c i förordning (EU) nr 575/2013 och artikel 104a i direktiv 2013/36/EU.\nii) Ett rekapitaliseringsbelopp som gör det möjligt för enheten att återigen uppfylla kravet vad gäller total kapitalrelation enligt artikel 92.1 c i förordning (EU) nr 575/2013 och dess krav enligt artikel 104a i direktiv 2013/36/EU, efter utövandet av befogenheten att skriva ned eller konvertera relevanta kapitalinstrument och kvalificerade skulder i enlighet med artikel 59 i detta direktiv, eller efter resolutionsgruppens resolution.\nb) Vid beräkningen av det krav som avses i artikel 45.1 i enlighet med artikel 45.2 b, summan av följande:\ni) Det belopp av de förluster som ska absorberas och som motsvarar bruttosoliditetskravet för enheten enligt artikel 92.1 d i förordning (EU) nr 575/2013.\nii) Ett rekapitaliseringsbelopp som gör det möjligt för enheten att återigen uppfylla kravet vad gäller bruttosoliditetsgrad enligt artikel 92.1 d i förordning (EU) nr 575/2013, efter utövandet av befogenheten att skriva ned eller konvertera relevanta kapitalinstrument och kvalificerade skulder i enlighet med artikel 59 i detta direktiv, eller efter resolutionsgruppens resolution.\nFör tillämpning av artikel 45.2 a ska det krav som avses i artikel 45.1 uttryckas i procentandelar som beloppet beräknat i enlighet med första stycket a i denna punkt dividerat med det totala riskvägda exponeringsbeloppet.\nFör tillämpning av artikel 45.2 b ska det krav som avses i artikel 45.1 uttryckas i procentandelar som beloppet beräknat enligt första stycket b i denna punkt dividerat med det totala exponeringsmåttet.\nVid fastställandet av det individuella krav som anges i led b i första stycket i denna punkt ska resolutionsmyndigheten beakta de krav som avses i artiklarna 37.10, 44.5 och 44.8.\nNär resolutionsmyndigheten fastställer de rekapitaliseringsbelopp som avses i de föregående styckena ska den\na) använda de senast rapporterade värdena för det relevanta totala riskexponeringsbeloppet eller det totala exponeringsmåttet, justerat för förändringar till följd av åtgärder som anges i resolutionsplanen, och\nb) efter samråd med den behöriga myndigheten justera det belopp som motsvarar det gällande krav som avses i artikel 104a i direktiv 2013/36/EU nedåt eller uppåt för att fastställa det krav som ska tillämpas på den relevanta enheten efter utövandet av befogenheten att skriva ned eller konvertera relevanta kapitalinstrument och kvalificerade skulder i enlighet med artikel 59 i det här direktivet, eller efter resolutionsgruppens resolution.\nResolutionsmyndigheten ska kunna höja det krav som föreskrivs i första stycket led a ii i denna punkt med ett lämpligt belopp som är nödvändigt för att säkerställa att enheten, efter utövandet av befogenheten att skriva ned eller konvertera relevanta kapitalinstrument och kvalificerade skulder i enlighet med artikel 59, kan bibehålla tillräckligt marknadsförtroende under en lämplig tidsperiod som inte får överstiga ett år.\nI de fall sjätte stycket i denna punkt tillämpas ska beloppet som avses i det stycket fastställas till samma som i det kombinerade buffertkravet som ska tillämpas efter utövandet av den befogenhet som avses i artikel 59 i detta direktiv eller efter resolutionsgruppens resolution minus det belopp som avses i artikel 128.6 i direktiv 2013/36/EU.\nBeloppet som avse i sjätte stycket i denna punkt ska justeras nedåt om resolutionsmyndigheten, efter samråd med den behöriga myndigheten, bedömer att det skulle vara rimligt och trovärdigt att ett lägre belopp är tillräckligt för att säkerställa marknadsförtroendet och säkerställa både det fortsatta tillhandahållande av institutet eller enheten som avses i artikel 1.1 b, c och d av kritiska ekonomiska funktioner och tillgången till finansiering utan att ta i anspråk extraordinärt offentligt finansiellt stöd utöver bidrag från finansieringsarrangemang för resolution, i enlighet med artikel 44.5 och 44.8 och artikel 101.2, efter utövandet av den befogenhet som avses i artikel 59, eller efter resolutionen av resolutionsgruppen. Det beloppet ska justeras uppåt om resolutionsmyndigheten, efter samråd med den behöriga myndigheten, bedömer att det krävs en högre nivå för att upprätthålla marknadsförtroendet och för att säkerställa både det fortsatta tillhandahållande av institutet eller enheten som avses i artikel 1.1 b, c och d av kritiska ekonomiska funktioner och tillgång till finansiering utan att ta i anspråk extraordinärt offentligt finansiellt stöd utöver bidrag från resolutionsfinansieringssystem, i enlighet med artikel 44.5 och 44.8, samt artikel 101.2 under en lämplig period som inte får överstiga ett år.\n8. Om resolutionsmyndigheten förutser att vissa klasser av kvalificerade skulder sannolikt kommer att undantas helt eller delvis från skuldnedskrivning enligt artikel 44.3 eller kanske överförs i sin helhet till en mottagande enhet inom ramen för en partiell överföring, ska det krav som avses i artikel 45.1 uppnås med användande av kapitalbas eller andra kvalificerade skulder som är tillräckliga för att\na) täcka beloppet av undantagna skulder som identifierats i enlighet med artikel 44.3,\nb) säkerställa att villkoren enligt punkt 2 är uppfyllda.\n9. Resolutionsmyndighetens beslut att ålägga ett minimikrav för kapitalbas och kvalificerade skulder enligt denna artikel ska innehålla skälen till beslutet, inbegripet en fullständig bedömning av de aspekter som avses i punkterna 2–8 i denna artikel, och ska utan onödigt dröjsmål ses över av resolutionsmyndigheten för att återspegla eventuella förändringar i nivån på det krav som avses i artikel 104a i direktiv 2013/36/EU.\n10. Vid tillämpning av punkterna 3 och 7 i denna artikel ska kapitalkraven tolkas i enlighet med den behöriga myndighetens tillämpning av de övergångsbestämmelser som anges i del tio avdelning I kapitlen 1, 2 och 4 i förordning (EU) nr 575/2013 och de bestämmelser i nationell lagstiftning där de valmöjligheter genomförs som i kraft av den förordningen beviljas behöriga myndigheter.",
+   "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02014L0059-20260511"
+  ],
+  "32014L0059#45d": [
+   "Artikel 45d i direktiv 2014/59/EU",
+   "2026-05-11",
+   "Fastställande av minimikravet för kapitalbas och kvalificerade skulder för resolutionsenheter inom globala systemviktiga institut och större unionsdotterföretag till icke EU-baserade globala systemviktiga institut\n1. Kravet enligt artikel 45.1 på en resolutionsenhet som utgör ett globalt systemviktigt institut eller som ingår i ett globalt systemviktigt institut ska bestå av följande:\na) De krav som avses i artiklarna 92a och 494 i förordning (EU) nr 575/2013.\nb) Det av resolutionsmyndigheten fastställda ytterligare krav för kapitalbas och kvalificerade skulder som är specifikt vad gäller den enheten i enlighet med punkt 3 i denna artikel.\n2. Det krav som avses i artikel 45.1 på ett större unionsdotterföretag till icke EU-baserade globala systemviktiga institut ska utgöras av följande:\na) De krav som avses i artiklarna 92b och 494 i förordning (EU) nr 575/2013.\nb) Det eventuella ytterligare krav för kapitalbas och kvalificerade skulder som resolutionsmyndigheten fastställt specifikt vad gäller det större dotterföretaget i enlighet med punkt 3 i denna artikel, som ska uppnås med användande av kapitalbas och skulder som uppfyller villkoren i artiklarna 45f och 89.2.\n3. Resolutionsmyndigheten ska ålägga ett ytterligare krav gällande kapitalbas och kvalificerade skulder enligt punkterna 1 b och 2 b enbart\na) när det krav som avses i punkt 1 a eller punkt 2 a i den här artikeln inte räcker till för att uppfylla villkoren i artikel 45c, och\nb) i en utsträckning som säkerställer att villkoren i artikel 45c är uppfyllda.\n4. Vid tillämpningen av artikel 45h.2, i de fall där mer än en G-SII-enhet som är en del av samma globala systemviktiga institut utgör resolutionsenheter eller enheter i tredjeland som skulle vara resolutionsenheter om de var etablerade i unionen, ska de berörda resolutionsmyndigheterna beräkna det belopp som avses i punkt 3 i den här artikeln\na) för varje resolutionsenhet eller enhet i tredjeland som skulle vara en resolutionsenhet om den var etablerad i unionen,\nb) för moderföretaget inom unionen som om den utgjorde den enda resolutionsenheten inom det globala systemviktiga institutet.\n5. Resolutionsmyndighetens beslut att ålägga ett ytterligare krav för kapitalbas och kvalificerade skulder enligt punkt 1 b eller punkt 2 b i denna artikel ska innehålla skälen till beslutet, inbegripet en fullständig bedömning av de aspekter som avses i punkt 3 i denna artikel, och ska utan onödigt dröjsmål ses över av resolutionsmyndigheten för att återspegla eventuella förändringar i nivån på det krav som avses i artikel 104a i direktiv 2013/36/EU och som är tillämpligt på resolutionsgruppen eller det större unionsdotterföretaget till icke EU-baserade globala systemviktiga institut.",
+   "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:02014L0059-20260511"
+  ],
   "32014L0059#5.10": [
    "Artikel 5.10 i direktiv 2014/59/EU",
    "2026-05-11",
@@ -7688,6 +9282,12 @@ window.bankrattHanvisningar = {
    "lydelse enligt EUT",
    "Artikel 1\nSyfte, tillämpningsområde och undantag\n1. Denna förordning fastställer krav för upprättande, godkännande och spridning av prospekt som ska offentliggöras när värdepapper erbjuds till allmänheten eller tas upp till handel på en reglerad marknad som är belägen eller bedriver verksamhet inom en medlemsstat.\n2. Denna förordning ska inte tillämpas på följande typer av värdepapper:\na) Andelar som emitterats av företag för kollektiva investeringar som inte är av sluten typ.\nb) Icke-aktierelaterade värdepapper emitterade av en medlemsstat eller av en medlemsstats regionala eller lokala myndigheter, av internationella offentliga organ i vilka en eller flera medlemsstater är medlemmar, av Europeiska centralbanken eller av medlemsstaternas centralbanker.\nc) Kapitalandelar i medlemsstaternas centralbanker.\nd) Värdepapper som villkorslöst och oåterkalleligen garanteras av en medlemsstat eller av regionala eller lokala myndigheter i en medlemsstat.\ne) Värdepapper emitterade av sammanslutningar vars verksamhet är författningsreglerad eller av organisationer som drivs utan vinstsyfte, som är erkända av en medlemsstat, i syfte att anskaffa finansiering som är nödvändig för att uppnå sammanslutningens eller organisationens icke-vinstgivande ändamål.\nf) Icke-utbytbara kapitalandelar vars huvudsakliga ändamål är att ge innehavaren rätt att disponera hela eller en del av en lägenhet eller en fastighet och som inte kan säljas utan att denna rätt ges upp.\n3. Utan att det påverkar tillämpningen av andra stycket i denna punkt och artikel 4 ska denna förordning inte vara tillämplig på erbjudanden av värdepapper till allmänheten för ett sammanlagt belopp i unionen på mindre än 1 000 000 EUR, vilket ska beräknas för en tolvmånadersperiod.\nMedlemsstaterna ska inte utöka skyldigheten att upprätta ett prospekt i enlighet med denna förordning till att omfatta de erbjudanden av värdepapper till allmänheten som avses i första stycket i denna punkt. I dessa fall ska medlemsstaterna dock kunna fastställa andra informationskrav på nationell nivå, i den mån dessa krav inte utgör en oproportionell eller onödig börda.\n4. Skyldigheten att offentliggöra ett prospekt som anges i artikel 3.1 ska inte tillämpas på följande typer av erbjudanden av värdepapper till allmänheten:\na) Erbjudanden av värdepapper som riktas endast till kvalificerade investerare.\nb) Erbjudanden av värdepapper som riktas till färre än 150 fysiska eller juridiska personer som inte är kvalificerade investerare, per medlemsstat.\n[…]",
    "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32017R1129"
+  ],
+  "32019L0879#": [
+   "EUROPAPARLAMENTETS OCH RÅDETS DIREKTIV (EU) 2019/879 av den 20 maj 2019 om ändring av direktiv 2014/59/EU vad gäller kreditinstituts och värdepappersföretags förlustabsorberings- och rekapitaliseringskapacitet och om direktiv 98/26/EG",
+   "lydelse enligt EUT",
+   "Artikel 1\nÄndringar av direktiv 2014/59/EU\nDirektiv 2014/59/EU ska ändras på följande sätt:\n1. Artikel 2.1 ska ändras på följande sätt:\na) Led 5 ska ersättas med följande:\n”5. dotterföretag : dotterföretag enligt definitionen i artikel 4.1.16 i förordning (EU) nr 575/2013 och vid tillämpning av artiklarna 7, 12, 17, 18, 45–45m, 59–62, 91 och 92 i detta direktiv på resolutionsgrupper som avses i led 83b b i denna punkt inbegriper, om lämpligt och på lämpligt sätt, kreditinstitut som är permanent underställda ett centralt organ, själva det centrala organet och dessas respektive dotterföretag, med beaktande av hur dessa resolutionsgrupper uppfyller kravet i artikel 45e.3 i detta direktiv.\n5a. större dotterföretag : större dotterföretag enligt definitionen i artikel 4.1.135 i förordning (EU) nr 575/2013.”\nb) Följande led ska införas:\n”68a. kärnprimärkapital : kärnprimärkapital beräknat i enlighet med artikel 50 i förordning (EU) nr 575/2013.”\nc) I led 70 ska ”kvalificerade skulder” ersättas med ”nedskrivningsbara skulder”.\nd) Led 71 ska ersättas med följande:\n”71. nedskrivningsbara skulder : skulder och kapitalinstrument som inte räknas som kärnprimärkapitalinstrument, övriga primärkapitalinstrument eller supplementärkapitalinstrument för ett institut eller enhet som avses i artikel 1.1 b, c eller d och som inte är undantagna från tillämpningsområdet för skuldnedskrivningsverktyget enligt artikel 44.2.\n71a. kvalificerade skulder : nedskrivningsbara skulder som uppfyller villkoren i artikel 45b eller, i tillämpliga fall, artikel 45f.2 a i detta direktiv samt supplementärkapitalinstrument som uppfyller villkoren i artikel 72a.1 b i förordning (EU) nr 575/2013.\n71b. efterställda kvalificerade instrument : instrument som uppfyller alla villkoren i artikel 72a i förordning (EU) nr 575/2013 förutom artikel 72b.3–72b.5 i den förordningen.”\ne) Följande led ska införas:\n”83a. resolutionsenhet :\na) en i unionen etablerad juridisk person som av resolutionsmyndigheten i enlighet med artikel 12 identifieras som en enhet för vilken resolutionsplanen föreskriver resolutionsåtgärder, eller\nb) ett institut som inte utgör en del av en koncern som är föremål för gruppbaserad tillsyn enligt artiklarna 111 och 112 i direktiv 2013/36/EU, för vilken resolutionsplanen som utarbetats enligt artikel 10 i det här direktivet föreskriver resolutionsåtgärder.\n83b. resolutionsgrupp :\na) en resolutionsenhet och dess dotterföretag som inte själva utgör\ni) resolutionsenheter,\n[…]",
+   "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32019L0879"
   ],
   "32019R2088#": [
    "EUROPAPARLAMENTETS OCH RÅDETS FÖRORDNING (EU) 2019/2088 av den 27 november 2019 om hållbarhetsrelaterade upplysningar som ska lämnas inom den finansiella tjänstesektorn (Text av betydelse för EES)",

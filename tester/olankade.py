@@ -63,7 +63,7 @@ def main(engine):
             if engine == "webkit"
             else pw.chromium.launch(channel=engine)
         )
-        for slug in ("lbf", "fl"):
+        for slug in ("lbf", "buffertlagen", "fl"):
             page = browser.new_page()
             page.route(
                 "**/lagar/lasning.js*",
@@ -79,7 +79,7 @@ def main(engine):
             page.evaluate("()=>{" + search + "}")
             result = page.evaluate(SAMLA, slug)
             faults += [f"{slug} {x}" for x in result["errors"]]
-            assert result["units"] > (400 if slug == "lbf" else 50), result["units"]
+            assert result["units"] > {"lbf": 400, "buffertlagen": 45, "fl": 50}[slug], result["units"]
             for unit, around in result["out"]:
                 name = slug + " " + unit
                 hit = next(

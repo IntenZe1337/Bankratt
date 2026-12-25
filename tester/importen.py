@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "verktyg"))
 
 import bevaka  # noqa: E402
 from bevakning import load, source  # noqa: E402
+import lagennu  # noqa: E402
 from lydelser import active, affected, group, headings, merge, shown  # noqa: E402
 
 __version__ = "2026.12.23"
@@ -101,7 +102,7 @@ class Editions(unittest.TestCase):
         return row and row.get("from") and row["from"] == start and start <= date
 
     def test_known_changes_leave_everything_as_it_was(self):
-        for slug in ("lbf", "fl"):
+        for slug in ("lbf", "buffertlagen", "fl"):
             old = stored(slug)
             for day in ("2026-12-23", "2027-01-01", "2027-01-12", "2030-01-10"):
                 for data in (old, official(old, day)):
@@ -275,6 +276,60 @@ class Editions(unittest.TestCase):
             if record.get("scope"):
                 found = affected(record["scope"])
                 self.assertEqual(found, acts.get(act, set()), act)
+
+
+class ReserveSource(unittest.TestCase):
+    """lagen.nu används när Regeringskansliets databas inte svarar."""
+
+    def amendment(self, act, start, content=(), **fields):
+        properties = {"dcterms:identifier": "SFS " + act}
+        properties |= {"rpubl:ikrafttradandedatum": start} | fields
+        works = ["rskr. 2025/26:3", "Prop. 2025/26:1", "bet. 2025/26:FiU2"]
+        return {"properties": properties, "content": content, "forarbeten": works}
+
+    def law(self):
+        def node(sort, text, children=(), **extra):
+            return {"type": sort, "text": text, "children": children} | extra
+
+        points = [
+            node("punkt", "ett, och", ordinal="1", kind="numrerad"),
+            node("punkt", "två.", ordinal="a", kind="bokstav"),
+        ]
+        section = node("paragraf", "", beteckning="1 §")
+        section["children"] = [
+            node("stycke", ["Lagen gäller enligt ", {"text": "2 kap."}], points)
+        ]
+        note = [node("stycke", "Lagen träder i kraft den 1 januari 2027.")]
+        return {
+            "artifact": {
+                "structure": [node("kapitel", "1 kap. Buffertar", [section])],
+                "amendments": [
+                    self.amendment("2026:1", "2026-08-02"),
+                    self.amendment(
+                        "2026:9", "2027-01-01", note, **{"rpubl:andrar": "ändr. 1 §"}
+                    ),
+                ],
+            }
+        }
+
+    def test_text_in_reading_order(self):
+        self.assertEqual(
+            " ".join(lagennu.fulltext(self.law()).split()),
+            "1 kap. Buffertar 1 § Lagen gäller enligt 2 kap. 1. ett, och a) två. "
+            "Övergångsbestämmelser 2026:9 Lagen träder i kraft den 1 januari 2027.",
+        )
+
+    def test_register(self):
+        works = "Prop. 2025/26:1, bet. 2025/26:FiU2, rskr. 2025/26:3"
+        self.assertEqual(
+            lagennu.register(self.law(), "2026:1"),
+            {
+                "2026:1": {"works": works, "start": "2026-08-02"},
+                "2026:9": {"works": works, "start": "2027-01-01", "scope": "ändr. 1 §"},
+            },
+        )
+        with self.assertRaises(ValueError):
+            lagennu.register(self.law(), "2026:2")
 
 
 if __name__ == "__main__":

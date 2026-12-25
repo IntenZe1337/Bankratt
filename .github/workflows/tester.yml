@@ -53,33 +53,13 @@ jobs:
     # Hoppas över om något av testerna faller.
     needs: [bevakning, webblasare, sokindex]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    concurrency:
-      group: publicering
-      cancel-in-progress: false
+    uses: ./.github/workflows/publicera.yml
     permissions:
       contents: write
       pages: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Flytta gh-pages till den testade versionen
-        id: flytta
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git fetch --quiet origin main
-          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
-            echo "::notice::main har en nyare version. Den publiceras av sin egen körning."
-            exit 0
-          fi
-          # Utan force. Om grenarna har glidit isär ska publiceringen stanna.
-          git push origin "$GITHUB_SHA:refs/heads/gh-pages"
-          # En push från ett arbetsflöde startar inte alltid GitHub Pages.
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
-          echo "klar=ja" >> "$GITHUB_OUTPUT"
-      - name: Jämför den publicerade sidan med den testade versionen
-        if: steps.flytta.outputs.klar == 'ja'
-        run: python3 verktyg/publicerad.py
+    with:
+      sidor: |
+        index.html main
+        lagar.html#lbf/K1P1 #lagtext
+        larobok.html#kapital/buffert #lektion
+        jamfor.html header

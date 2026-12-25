@@ -16,15 +16,20 @@ on:
       - 'verktyg/foreskrifter.py'
       - 'verktyg/importera.py'
       - 'verktyg/lydelser.py'
+      - 'verktyg/myndigheter.*'
+      - 'verktyg/praxis.*'
       - 'verktyg/requirements.txt'
       - 'verktyg/underlag.*'
 permissions:
   contents: read
 jobs:
   kallor:
-    name: LBF, FL och FFFS
+    # Rött här betyder att en källa avviker från portalen.
+    name: Källorna stämmer med portalen
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    outputs:
+      okontrollerat: ${{ steps.jamfor.outputs.okontrollerat }}
     env:
       TZ: Europe/Stockholm
       PYTHONDONTWRITEBYTECODE: '1'
@@ -36,5 +41,23 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r verktyg/requirements.txt
-      - name: Jämför med Regeringskansliet, riksdagen och FI
-        run: python verktyg/bevaka.py
+      - name: Jämför med källorna
+        id: jamfor
+        # Slutkod 2 är källor som inte kunde läsas. De redovisas i nästa jobb.
+        run: python verktyg/bevaka.py || [ $? -eq 2 ]
+  lasbara:
+    # Rött här betyder att en källa inte kunde kontrolleras, inte att den har ändrats.
+    name: Alla källor kunde kontrolleras
+    needs: kallor
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      OKONTROLLERAT: ${{ needs.kallor.outputs.okontrollerat }}
+    steps:
+      - run: |
+          case "$OKONTROLLERAT" in
+            inga) ;;
+            '') echo '::error::Källkontrollen avbröts'; exit 1 ;;
+            *) echo "::error::Kunde inte kontrolleras: $OKONTROLLERAT"; exit 1 ;;
+          esac

@@ -1,9 +1,14 @@
 """Bevaka källorna. Avvikelser rapporteras, men inga filer ändras.
 
-Lagtexten jämförs med dagens text hos både Regeringskansliet och riksdagen.
-Ändringar som portalen redan känner till får föras in i källans text från och med
-ikraftträdandet, men inte tidigare. FFFS jämförs med FI:s register. Författningar som
-böckerna och översikterna bygger på jämförs med lydelsen i underlag.json.
+Lagtexten jämförs med dagens text hos både Regeringskansliet och riksdagen, och
+ändringsregistret med Regeringskansliets. De tre redovisas var för sig. Ändringar som
+portalen redan känner till får föras in i källans text från och med ikraftträdandet,
+men inte tidigare. FFFS jämförs med FI:s register. Författningar, rättspraxis, metoder
+och riktlinjer som texterna bygger på jämförs med underlag.json, myndigheter.json och
+praxis.json.
+
+Slutkod 1 betyder att något avviker. Slutkod 2 betyder att allt som gick att läsa
+stämmer, men att minst en källa inte kunde kontrolleras.
 """
 
 import argparse
@@ -20,6 +25,8 @@ import requests
 from bs4 import BeautifulSoup
 
 import foreskrifter
+import myndigheter
+import praxis
 import underlag
 from importera import OUT, ROOT, compact, normalize, register
 from lydelser import DAY, headings
@@ -111,40 +118,66 @@ def compare_version(doc, version):
         return f"Ändrad t.o.m. SFS {found[1]}, portalen har t.o.m. SFS {version}"
 
 
-def law(cfg, day, fetch):
+def page(url, fetch):
+    return BeautifulSoup(fetch(url).decode("utf-8-sig"), "html.parser")
+
+
+def portal(cfg):
     prefix = f"window.bankrattData.{cfg['slug']} = "
     code = (OUT / (cfg["slug"] + ".js")).read_text(encoding="utf-8")
-    data = json.loads(code.removeprefix(prefix).removesuffix(";\n"))
+    return json.loads(code.removeprefix(prefix).removesuffix(";\n"))
 
-    def page(url):
-        return BeautifulSoup(fetch(url).decode("utf-8-sig"), "html.parser")
 
-    sfs = cfg["sfs"]
-    riksdagen = page(
-        f"https://data.riksdagen.se/dokument/sfs-{sfs.replace(':', '-')}.html"
-    )
-    government = page(f"{RK}sfst?bet={sfs}")
-    toc, body = riksdagen.select_one(".sfstoc"), government.select_one(".body-text")
-    texts = {
-        "Riksdagen": (riksdagen, toc and toc.find_next_sibling("div")),
-        "Regeringskansliet": (government, body),
-    }
-    result = []
-    for name, (doc, node) in texts.items():
-        if fault := compare_version(doc, cfg["version"]):
-            result.append(f"{name}: {fault}")
-        elif node is None:
-            result.append(f"{name}: Lagtexten hittades inte på sidan")
-        elif fault := compare_text(node.text, data, day, cfg.get("hyphenation", ())):
-            result.append(f"{name}: {fault}")
-    records = register(page(f"{RK}sfsr?bet={sfs}"), sfs)
-    return result + compare_register(records, data["records"])
+def compare_law(cfg, doc, node, day):
+    if fault := compare_version(doc, cfg["version"]):
+        return [fault]
+    if node is None:
+        raise ValueError("Lagtexten hittades inte på sidan")
+    fault = compare_text(node.text, portal(cfg), day, cfg.get("hyphenation", ()))
+    return [fault] if fault else []
+
+
+def riksdagen(cfg, day, fetch):
+    sfs = cfg["sfs"].replace(":", "-")
+    doc = page(f"https://data.riksdagen.se/dokument/sfs-{sfs}.html", fetch)
+    toc = doc.select_one(".sfstoc")
+    return compare_law(cfg, doc, toc and toc.find_next_sibling("div"), day)
+
+
+def government(cfg, day, fetch):
+    doc = page(f"{RK}sfst?bet={cfg['sfs']}", fetch)
+    return compare_law(cfg, doc, doc.select_one(".body-text"), day)
+
+
+def amendments(cfg, day, fetch):
+    records = register(page(f"{RK}sfsr?bet={cfg['sfs']}", fetch), cfg["sfs"])
+    known = portal(cfg)["records"]
+    if cfg.get("reserv"):
+        # Registret är hämtat via reservkällan, som skriver posterna på annat sätt.
+        # Ändringarnas nummer och ikraftträdande ska ändå stämma.
+        records, known = (
+            {act: record["start"] for act, record in posts.items()}
+            for posts in (records, known)
+        )
+    return compare_register(records, known)
+
+
+# Varje källa prövas för sig. Svarar en inte redovisas de andra ändå.
+SOURCES = {
+    "riksdagen": riksdagen,
+    "Regeringskansliet": government,
+    "ändringsregistret": amendments,
+}
 
 
 def regulations(day, fetch):
     with TemporaryDirectory() as folder:
         rows = foreskrifter.collect(Path(folder), date.fromisoformat(day), fetch)
     return foreskrifter.compare(rows, day)
+
+
+class Unread(list):
+    """Källan kunde inte läsas. Det säger inget om huruvida innehållet stämmer."""
 
 
 def run(checks, day, fetch=foreskrifter.fetch, waits=WAITS, pause=time.sleep):
@@ -159,38 +192,58 @@ def run(checks, day, fetch=foreskrifter.fetch, waits=WAITS, pause=time.sleep):
                 result[name] = check(day, fetch)
                 del left[name]
             except requests.exceptions.RequestException as exc:
-                result[name] = [f"Källan kunde inte läsas. {exc}"]
+                result[name] = Unread([f"Källan kunde inte läsas. {exc}"])
             except (ValueError, KeyError, AttributeError, TypeError) as exc:
                 # Kan även vara en tillfällig felsida. Pröva därför om.
-                result[name] = [f"Källsidan har ett oväntat innehåll. {exc!r}"]
+                fault = f"Källsidan har ett oväntat innehåll. {exc!r}"
+                result[name] = Unread([fault])
             if name in left:
                 print(name, *result[name], file=sys.stderr, flush=True)
     return {name: result[name] for name in checks}
 
 
 def report(result, day):
+    unread = [name for name, faults in result.items() if isinstance(faults, Unread)]
+    wrong = [name for name, faults in result.items() if faults and name not in unread]
     lines = [f"## Källkontroll {day}", ""]
-    for name, faults in result.items():
-        lines.append(f"- **{name}**: " + ("avvikelse" if faults else "stämmer"))
-        lines.extend(f"  - {compact(fault)}" for fault in faults)
-        for fault in faults:
-            if os.environ.get("GITHUB_ACTIONS"):
-                print(f"::error title={name}::{compact(fault)}")
-    text = "\n".join(lines) + "\n"
+    for title, names in (
+        ("Avviker", wrong),
+        ("Kunde inte kontrolleras", unread),
+        ("Stämmer", [name for name in result if name not in wrong + unread]),
+    ):
+        if names:
+            lines += [f"### {title}", ""]
+        for name in names:
+            lines.append(f"- **{name}**")
+            lines.extend(f"  - {compact(fault)}" for fault in result[name])
+        if names:
+            lines.append("")
+    if os.environ.get("GITHUB_ACTIONS"):
+        for level, names in (("error", wrong), ("warning", unread)):
+            for name in names:
+                for fault in result[name]:
+                    print(f"::{level} title={name}::{compact(fault)}")
+    text = "\n".join(lines)
     print(text)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(path, "a", encoding="utf-8") as f:
             f.write(text)
-    return int(any(result.values()))
+    if path := os.environ.get("GITHUB_OUTPUT"):
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(f"okontrollerat={'; '.join(unread) or 'inga'}\n")
+    return 1 if wrong else 2 if unread else 0
 
 
 def configured():
     checks = {}
     for path in sorted((ROOT / "verktyg").glob("*.lag.json")):
         cfg = json.loads(path.read_text(encoding="utf-8"))
-        checks[cfg["name"]] = lambda day, fetch, cfg=cfg: law(cfg, day, fetch)
+        for source, check in SOURCES.items():
+            checks[f"{cfg['name']}, {source}"] = (
+                lambda day, fetch, cfg=cfg, check=check: check(cfg, day, fetch)
+            )
     checks["FFFS, Bank och kredit"] = regulations
-    return checks | underlag.checks()
+    return checks | underlag.checks() | myndigheter.checks() | praxis.checks()
 
 
 if __name__ == "__main__":

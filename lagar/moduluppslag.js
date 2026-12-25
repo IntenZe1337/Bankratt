@@ -46,7 +46,7 @@
     const rest=q.slice(m[0].length).replace(/^(?:artikel|art\.?|punkt|p\.?)\s*/,'');
     const precise=rest.replace(/(\d[a-z]?)\s*\((\d+)\)/g,'$1.$2')
       .replace(/(\d+)\s*\(([a-z])\)/g,'$1 $2')
-      .replace(/(\d)\s+(?:punkt|p\.)\s*(\d+)/,'$1.$2').replace(/ led /,' ');
+      .replace(/(\d)\s+(?:punkt|p\.)\s*(\d+)/,'$1.$2').replace(/ led | punkt (?=[a-z]$)/,' ');
     return norm(source+' '+precise);
   }
   const same=new Set(data?.same);

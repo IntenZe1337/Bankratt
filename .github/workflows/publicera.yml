@@ -1,0 +1,68 @@
+name: Publicera
+# Anropas av Tester i portalen och i de tre läsarna när alla tester är gröna.
+# Flyttar gh-pages till den testade versionen och kontrollerar sedan webbplatsen.
+on:
+  workflow_call:
+    inputs:
+      sidor:
+        description: En sida per rad. Adress, mellanslag och väljare för det som ska synas.
+        type: string
+        required: true
+permissions:
+  contents: write
+  pages: write
+jobs:
+  publicera:
+    name: Flytta gh-pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: publicering
+      cancel-in-progress: false
+    env:
+      WEBBPLATS: https://intenze1337.github.io/${{ github.event.repository.name }}/
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: sida
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          repository: IntenZe1337/bankrattsportalen
+          path: portal
+          persist-credentials: false
+      - name: Flytta gh-pages till den testade versionen
+        id: flytta
+        working-directory: sida
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --quiet origin main
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "::notice::main har en nyare version. Den publiceras av sin egen körning."
+            exit 0
+          fi
+          # Utan force. Om grenarna har glidit isär ska publiceringen stanna.
+          git push origin "$GITHUB_SHA:refs/heads/gh-pages"
+          # En push från ett arbetsflöde startar inte alltid GitHub Pages.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          echo "klar=ja" >> "$GITHUB_OUTPUT"
+      - name: Jämför den publicerade sidan med den testade versionen
+        if: steps.flytta.outputs.klar == 'ja'
+        run: python3 portal/verktyg/publicerad.py --rot sida "$WEBBPLATS"
+      - name: Öppna den publicerade sidan i Chromium och WebKit
+        if: steps.flytta.outputs.klar == 'ja'
+        env:
+          SIDOR: ${{ inputs.sidor }}
+        run: |
+          python3 -m venv venv
+          venv/bin/pip install --quiet -r portal/tester/requirements.txt
+          venv/bin/python -m playwright install --with-deps chromium webkit
+          mapfile -t sidor < <(sed '/^$/d' <<< "$SIDOR")
+          venv/bin/python portal/verktyg/oppna.py "$WEBBPLATS" bilder "${sidor[@]}"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.flytta.outputs.klar == 'ja' }}
+        with:
+          name: skarmbilder
+          path: bilder/
+          retention-days: 14

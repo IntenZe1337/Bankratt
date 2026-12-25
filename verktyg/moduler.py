@@ -1,17 +1,25 @@
-"""Bygg portalens målkatalog ur monterade IRK-mål och de två övriga läsarna.
+"""Bygg portalens målkatalog, lagar/moduler.js, ur de tre läsarnas innehåll.
 
-tester/sokindex.py använder readers, crd_changes och pdf_pages för att jämföra
-det sparade indexet med läsarnas nuvarande innehåll.
+python verktyg/moduler.py --check jämför utan att skriva. Läsarnas kodförråd ska ligga
+bredvid portalens. IRK-läsaren öppnas i Chromium genom Playwright. tester/sokindex.py
+använder samma funktioner för att jämföra det sparade indexet med läsarna.
 """
 
 import argparse
 import base64
+import functools
 import gzip
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import re
+import threading
 
-__version__ = "2026.12.23"
+from playwright.sync_api import sync_playwright
+
+import irkindex
+
+__version__ = "2026.12.25"
 root = Path(__file__).resolve().parents[1]
 
 
@@ -67,28 +75,6 @@ def units(version):
         # Strecksatser i samma stycke delar första radens adress.
         found.setdefault(key, i)
     return found
-
-
-def versions(irk, base):
-    refs = {k: v for k, v in base.items() if k.startswith("crr-")}
-    changes = {}
-    for file in sorted(irk.parent.glob("index-????????.json")):
-        day = file.stem[6:]
-        if not day.isdigit() or file == irk:
-            continue
-        data = json.loads(file.read_text("utf8"))
-        if data["duplicate"] or data["bad"]:
-            raise ValueError(f"Oklara CRR-mål {day}")
-        current = {k: v for k, v in data["index"].items() if k.startswith("crr-")}
-        if len(current) != data["counts"]["crr"] or len(current) < 9000:
-            raise ValueError(f"Granska CRR-omfång {day}")
-        changes[day] = [
-            sorted(set(refs) - set(current)),
-            {k: v for k, v in current.items() if refs.get(k) != v},
-        ]
-    if len(changes) != 6:
-        raise ValueError("Kontrollera CRR-årgångar och datum")
-    return changes
 
 
 def crd_changes(crd, known):
@@ -174,21 +160,45 @@ def pdf_pages(path):
     return result
 
 
-def build(irk, oup, law, crd):
-    result = {"irk": {}, "oup": {}, "law": []}
-    index = json.loads(irk.read_text("utf8"))
-    if index["duplicate"] or len(index["index"]) < 15000:
-        raise ValueError("Granska IRK-indexets unika mål och omfång")
-    for key, name in index["index"].items():
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def irk_targets(folder):
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", 0), functools.partial(Quiet, directory=str(folder))
+    )
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as pw:
+            page = pw.chromium.launch().new_page()
+            return irkindex.collect(page, f"http://127.0.0.1:{server.server_port}/")
+    finally:
+        server.shutdown()
+
+
+def build(folder):
+    index, changes = irk_targets(folder)
+    if len(index) < 15000 or len(changes) != 6:
+        raise ValueError("Granska IRK-läsarens omfång och CRR-lydelser")
+    for key in index:
         if not re.fullmatch(r"[a-z0-9]+-[A-Za-z0-9_.-]+", key):
             raise ValueError(key)
-        result["irk"][key] = name
-    found, result["same"] = crd_changes(crd, index["index"])
-    result["irk"].update(found)
-    result["oup"], result["law"], result["units"] = readers(oup, law)
-    result["crr"] = versions(irk, index["index"])
-    result["pdf"] = pdf_pages(crd.with_name("eba-sidor.json"))
-
+    data = folder / irkindex.READER / "data"
+    found, same = crd_changes(data / "crd-2027-01-11.json", index)
+    oup, law, levels = readers(
+        folder / "oup-lasare/index.html", folder / "tillsynslagen-lasare/data.js"
+    )
+    result = {
+        "irk": index | found,
+        "oup": oup,
+        "law": law,
+        "same": same,
+        "units": levels,
+        "crr": changes,
+        "pdf": pdf_pages(data / "eba-sidor.json"),
+    }
     for k in ("sv", "en"):
         if k + "-p22-b" not in result["oup"]:
             raise ValueError("Kontrollera led i ÖUP, " + k)
@@ -204,17 +214,17 @@ def build(irk, oup, law, crd):
 
 
 if __name__ == "__main__":
-    cli = argparse.ArgumentParser()
-    cli.add_argument("irk", type=Path, help="IRK:s kontrollerade index-20260626.json")
-    cli.add_argument("oup", type=Path, help="ÖUP:s index.html med ledregister")
-    cli.add_argument("lag", type=Path, help="Tillsynslagens data.js")
-    cli.add_argument("crd", type=Path, help="IRK:s crd-2027-01-11.json")
-    cli.add_argument("--check", action="store_true")
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument(
+        "--lasare", type=Path, default=root.parent, help="Mapp med kodförråden"
+    )
+    cli.add_argument("--check", action="store_true", help="Jämför utan att skriva")
     args = cli.parse_args()
-    code = build(args.irk, args.oup, args.lag, args.crd)
+    code = build(args.lasare.resolve())
     out = root / "lagar/moduler.js"
     if args.check:
         if out.read_text("utf8") != code:
             raise ValueError("Modulindex avviker")
+        print("Modulindex stämmer")
     else:
         out.write_text(code, encoding="utf8", newline="\n")

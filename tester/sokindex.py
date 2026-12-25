@@ -20,26 +20,12 @@ from lagar import Handler, TestServer
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "verktyg"))
 
+import irkindex  # noqa: E402
 import moduler  # noqa: E402
 
 __version__ = "2026.12.23"
 
-IRK, OUP, LAW = "crr-rts-lasare", "oup-lasare", "tillsynslagen-lasare"
-BASE = "20260626"
-READY = '() => window.__rl && !document.querySelector("#loading")'
-
-# Alla mål i vald CRR-lydelse. Rubriker och fotnoter är inte egna sökmål.
-TARGETS = """async version => {
-  await __rl.setVersion(version);
-  const found = [];
-  for (const e of document.querySelectorAll('#content [id]')) {
-    const edition = e.closest('[data-vn]')?.dataset.vn.split(' ');
-    if (edition && !edition.includes(version)) continue;
-    if (e.matches('a.fnr, a.fnb, h2.hd, .notes, .notes *') || e.id.includes('-fn-')) continue;
-    found.push(e.id);
-  }
-  return found;
-}"""
+IRK, OUP, LAW = irkindex.READER, "oup-lasare", "tillsynslagen-lasare"
 
 # Uppslag som byggs i moduluppslag.js och därför saknas i moduler.js.
 DIRECT = """() => {
@@ -65,6 +51,7 @@ DIRECT = """() => {
     }
   }
   for (let n=1; n<=374; n++) ask('ECB sida ' + n);
+  for (const led of ['a', 'led a', 'punkt a']) ask('EBA/REP/2023/29 Focus box 6 ' + led);
   return found;
 }"""
 
@@ -100,14 +87,6 @@ class Report:
             self.faults.append(f"{name}: {len(keys)} mål saknas i läsaren: {shown}")
 
 
-def words(text):
-    """Beteckningens delar utan ordningsföljd och utan nivåernas benämningar."""
-    text = re.sub(r"[).,:]", " ", text.lower())
-    # Romerskt i är också en nivå. Den prövas genom målets id.
-    skip = {"artikel", "punkt", "led", "till", "avsnitt", "del", "i"}
-    return sorted(w for w in text.split() if w not in skip)
-
-
 def links():
     """Portalens fasta länkar till läsarna, även de som portal.js bygger."""
     found = defaultdict(set)
@@ -133,49 +112,18 @@ def book(found, prefix):
 
 
 def check_irk(page, root, index, fixed, report):
-    page.goto(root + IRK + "/?portal=bankratt#crr-top", timeout=90000)
-    page.wait_for_function(READY, timeout=90000)
-    page.evaluate("() => __rl.ensureEN()")
+    found, changes = irkindex.collect(page, root)
     current = {k: v for k, v in index["irk"].items() if not k.startswith("crd2027-")}
-    documents = {key.split("-")[0] for key in current}
-    shown = page.evaluate(TARGETS, BASE)
-    report.sets(
-        "IRK", current, (key for key in shown if key.split("-")[0] in documents)
-    )
+    report.equal("IRK", current, found)
+    report.sets("CRR-lydelser", index["crr"], changes)
+    for version in index["crr"].keys() & changes.keys():
+        for text, old, new in zip(
+            ("borttagna mål", "ändrade mål"), index["crr"][version], changes[version]
+        ):
+            compare = report.equal if isinstance(old, dict) else report.sets
+            compare(f"CRR {version}, {text}", old, new)
 
-    shown = set(shown)
-    common = [key for key in current if key in shown]
-    names = page.evaluate("ids => ids.map(id => __rl.formalRef(id))", common)
-    wrong = []
-    for key, name in zip(common, names):
-        label = current[key].partition(" ")[2]
-        if key.endswith("-top"):
-            continue
-        # Läsaren skriver ut rättsakten sist, till exempel "i förordning (EU) …".
-        name = re.split(
-            r" (?:i|till) (?=(?:genomförande|delegerad |)förordning|direktiv|EBA:s)",
-            name,
-        )[0]
-        if words(label) != words(name):
-            wrong.append(f"{key} ({current[key]} / {name})")
-    if wrong:
-        report.faults.append(
-            f"IRK: {len(wrong)} beteckningar avviker: " + "; ".join(wrong[:6])
-        )
-
-    crr = {k: v for k, v in current.items() if k.startswith("crr-")}
-    for version, (removed, extra) in index["crr"].items():
-        expected = (set(crr) - set(removed)) | set(extra)
-        shown = page.evaluate(TARGETS, version)
-        report.sets(
-            "CRR " + version, expected, (k for k in shown if k.startswith("crr-"))
-        )
-    editions = page.evaluate(
-        "() => [...document.querySelectorAll('#ver option')].map(e => e.value)"
-    )
-    report.sets("CRR-lydelser", [BASE, *index["crr"]], editions)
-
-    page.evaluate("version => __rl.setVersion(version)", BASE)
+    page.evaluate("version => __rl.setVersion(version)", irkindex.BASE)
     present = set(
         page.evaluate("() => [...document.querySelectorAll('[id]')].map(e => e.id)")
     )

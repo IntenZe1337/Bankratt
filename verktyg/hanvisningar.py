@@ -1,4 +1,4 @@
-"""Bygg länkar och utdrag för hänvisningar i LBF och förvaltningslagen.
+"""Bygg länkar och utdrag för hänvisningar i lagläsarens lagar.
 
     python verktyg/hanvisningar.py --cache MAPP
 
@@ -21,6 +21,16 @@ import urllib.request
 import eurattsakter
 
 ROOT = Path(__file__).resolve().parents[1]
+# Lagläsarens lagar: {nyckel: SFS-nummer}, i registrets ordning.
+LAWS = {
+    slug: law["sfs"]
+    for slug, law in json.loads(
+        (ROOT / "lagar" / "register.js")
+        .read_text(encoding="utf-8")
+        .removeprefix("window.bankrattLagar = ")
+        .removesuffix(";\n")
+    ).items()
+}
 RIKSDAGEN = "https://data.riksdagen.se/dokument/sfs-{}.html"
 LEVELS = "första|andra|tredje|fjärde|femte|sjätte|sjunde|åttonde"
 # Namn som används utan författningsnummer i lagtexten.
@@ -78,6 +88,10 @@ EU_NAMED = {
     "krishanteringsdirektivet": "32014L0059",
     "SE-förordningen": "32001R2157",
     "SCE-förordningen": "32003R1435",
+}
+# Skrivfel hos utgivaren. Texten visas oförändrad och felet anges efter datumet.
+ERRORS = {
+    "32013R0575#26.1 d": "utgivaren har skrivit ”ckumulerat” i stället för ”ackumulerat”",
 }
 NUM = r"\d+(?: [a-z](?![\wåäö]))?"
 SEP = r"(?:\s*[-–]\s*|\s*,\s*(?:och |eller |samt )?|\s+(?:och|eller|samt)\s+)"
@@ -298,10 +312,9 @@ class Builder:
     def href(self, sfs, name, later=None):
         if sfs == "2014:968":
             return "tillsynslagen-lasare/" + (f"?lydelse={later}" if later else "") + "#" + name
-        if sfs == "2017:900":
-            return "bankrattsportalen/lagar.html#fl/" + name
-        if sfs == "2004:297":
-            return "bankrattsportalen/lagar.html#lbf/" + name
+        for slug, own in LAWS.items():
+            if sfs == own:
+                return f"bankrattsportalen/lagar.html#{slug}/{name}"
         return RIKSDAGEN.format(sfs.replace(":", "-")) + "#" + self.law(sfs).anchors.get(name, name)
 
     def section(self, sfs, name, day):
@@ -384,6 +397,8 @@ class Builder:
             if not card:
                 self.missing.append(f"{code} {ref}")
                 return None
+            if error := ERRORS.get(ident):
+                card = [card[0], f"{card[1]} · {error}", *card[2:]]
             self.external[ident] = card
         return ident
 
@@ -544,6 +559,13 @@ class Builder:
                     refs += self.texts.between(act[2], refs[-1], items[i + 1][2])
                     end = items[i + 1][1]
                     i += 1
+                # "artikel 26.1 b-e" omfattar alla led mellan b och e.
+                letters = re.match(r"[-–]([a-z])(?![\wåäö])", text[end:])
+                if letters and re.search(r"\d [a-z]$", refs[-1]):
+                    first, final = refs[-1][-1], letters[1]
+                    stem = refs[-1][:-1]
+                    refs += [stem + chr(n) for n in range(ord(first) + 1, ord(final) + 1)]
+                    end += letters.end()
                 if start == base:
                     start = m.start()
                 ids = [self.eu_target(act[2], ref) for ref in refs]
@@ -555,14 +577,14 @@ class Builder:
 DECISION = re.compile(r"beslut (?:nr )?(?:(\d{1,3})/(\d{4})|(\d{4})/(\d+))/E[GU]\b")
 
 
-def singles(build, text, sfs):
+def singles(build, text, own):
     """EU-beslut med nummer och den egna lagen med SFS-nummer."""
     for m in DECISION.finditer(text):
         ident = build.eu_target(f"3{m[2] or m[3]}D{int(m[1] or m[4]):04}", "")
         if ident:
             yield m.start(), m[0], [ident]
-    for m in re.finditer(rf"lagen \({sfs}\)", text):
-        yield m.start(), m[0], ["K1P1" if sfs == "2004:297" else "P1"]
+    for m in re.finditer(rf"lagen \({own.sfs}\)", text):
+        yield m.start(), m[0], own.order[:1]
 
 
 def load():
@@ -572,7 +594,9 @@ def load():
         "for(const f of process.argv.slice(1))eval(fs.readFileSync(f,'utf8'));"
         "process.stdout.write(JSON.stringify([window.bankrattData,window.bankrattKallor]))"
     )
-    files = [str(ROOT / "lagar" / n) for n in ("lbf.js", "lbf.kallor.js", "fl.js", "fl.kallor.js")]
+    # En lag utan arkiv över förarbeten har ingen källfil.
+    names = [slug + end for slug in LAWS for end in (".js", ".kallor.js")]
+    files = [str(path) for name in names if (path := ROOT / "lagar" / name).exists()]
     code = code.replace("global.window={}", "global.window={bankrattData:{}}")
     return json.loads(subprocess.run(["node", "-e", code, *files], check=True, capture_output=True, text=True).stdout)
 
@@ -607,10 +631,10 @@ def main():
     result, added, seen = {}, 0, set()
     for slug, law in data.items():
         own = Law.__new__(Law)
-        own.sfs = {"lbf": "2004:297", "fl": "2017:900"}[slug]
+        own.sfs = LAWS[slug]
         own.order = list(dict.fromkeys(r["id"] for r in law["rows"] if not r["id"].startswith("T")))
         own.chapters = {k[1:]: 1 for k in law["chapters"] if re.fullmatch(r"K\w+", k)}
-        old = sources[slug]["refs"]["matches"]
+        old = sources[slug]["refs"]["matches"] if slug in sources else {}
         matches = {}
         for row in law["rows"]:
             name = row["id"] + ("@" + row["from"] if row.get("from") else "")
@@ -618,7 +642,7 @@ def main():
             context, rows = {}, []
             for n, text in enumerate(row["text"].split("\n")):
                 taken = [(o, o + len(p)) for i, o, p, _ in old.get(name, []) if i == n]
-                for start, phrase, ids in sorted(build.line(text, row, own, day, context) + list(singles(build, text, own.sfs)), key=lambda x: (x[0], -len(x[1]))):
+                for start, phrase, ids in sorted(build.line(text, row, own, day, context) + list(singles(build, text, own)), key=lambda x: (x[0], -len(x[1]))):
                     if any(a < start + len(phrase) and start < b for a, b in taken):
                         continue
                     ids = list(dict.fromkeys(ids))

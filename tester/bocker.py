@@ -31,6 +31,7 @@ def catalog(page, url):
     )
     registry = page.evaluate("""() => ({
         lbf:window.bankrattLagar.lbf.ids, tl:window.bankrattModuler.law,
+        buffertlagen:window.bankrattLagar.buffertlagen.ids,
         irk:Object.keys(window.bankrattModuler.irk)
     })""")
     assert len(set(t for t, _ in targets)) == 34
@@ -88,14 +89,14 @@ def chapters(page, targets, registry):
             kind, *parts = key.split(":")
             if kind == "https":
                 assert addr == key and addr.startswith("https://")
-            elif kind in ("lbf", "tl"):
+            elif kind in ("lbf", "buffertlagen", "tl"):
                 chap, par = parts
                 number = f"K{chap}P{par}"
                 assert number in registry[kind], (target, key)
-                if kind == "lbf":
-                    assert addr == f"lagar.html#lbf/{number}"
-                else:
+                if kind == "tl":
                     assert "tillsynslagen-lasare/" in addr and fragment == number
+                else:
+                    assert addr == f"lagar.html#{kind}/{number}"
             else:
                 code = {"crr": "crr", "crd": "dcrd"}[kind]
                 assert fragment == f"{code}-{parts[0]}" and "crr-rts-lasare/" in addr
@@ -152,6 +153,10 @@ def labs(page, base):
     inputs(19, 20, "tillstånd")
     inputs(21, 20, "Ingen ny procentgräns")
     inputs(20, 19, "underrätta")
+    inputs(50, 51, "dotterföretag. Det kräver tillstånd")
+    inputs(49, 50, "Berörda gränser är 50 %")
+    expect(loc(".readout")).not_to_contain_text("dotterföretag")
+    inputs(51, 50, "upphör att vara dess dotterföretag")
     go("tillstand/forvarv")
     inputs(9, 145, "Inget av")
     loc("#lab-2").check()
