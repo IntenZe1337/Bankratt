@@ -1442,13 +1442,16 @@ def cited_preparations(browser, url):
           if (rader[key]||own.has(text)) for (const m of text.matchAll(/§§?|\b[Aa]rtik(?:el|larna) \d|\(\d{4}:\d+\)/g))
             if (m[0]!=='(2004:297)'&&!(rader[key]||[]).some(([at,p])=>at<=m.index&&m.index<at+p.length))
               open.push(text.slice(Math.max(0,m.index-30),m.index+30));
-          for (const [at,phrase,ids] of rader[key]||[]) {
-            used.add(key);
-            if (at<end||!text.startsWith(phrase,at)) bad.push(key+' '+phrase);
-            end=at+phrase.length;
-            for (const id of ids) {
-              const [name,act]=id.includes('#')?[id]:id.split('@');
-              if (!(act?history[name]?.[act]?.extract:utdrag[id]?.[2]||history[name])) bad.push(key+' '+id);
+          // Samma text kan stå i flera förarbeten. Då har varje dag sina egna mål: nyckel@dag.
+          for (const row of Object.keys(rader).filter(x=>x===key||x.startsWith(key+'@'))) {
+            used.add(row); end=0;
+            for (const [at,phrase,ids] of rader[row]) {
+              if (at<end||!text.startsWith(phrase,at)) bad.push(row+' '+phrase);
+              end=at+phrase.length;
+              for (const id of ids) {
+                const [name,act]=id.includes('#')?[id]:id.split('@');
+                if (!(act?history[name]?.[act]?.extract:utdrag[id]?.[2]||history[name])) bad.push(row+' '+id);
+              }
             }
           }
         }

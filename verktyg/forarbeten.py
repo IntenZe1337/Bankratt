@@ -406,77 +406,126 @@ def wording(history, name, day, current):
     return None
 
 
-class Original(eurattsakter.Texts):
-    """Rättsakterna som de först publicerades."""
+def squeeze(text):
+    """Texten utan blanksteg, skiftläge och ändringsnummer, för jämförelse mellan lydelser."""
+    return re.sub(r"[\s\W]", "", re.sub(r"(?:Lag|Förordning) \(\d{4}:\d+\)\.", "", text)).lower()
 
-    def load(self, code):
-        if code not in self.acts:
-            path = eurattsakter.fetch(code, self.cache)
-            self.acts[code] = eurattsakter.segment(eurattsakter.lines(path))
-        return self.acts[code]
+
+def note_wanted(build, path):
+    """Lägg till de kapitel och dagar som behövs i filen som aldre_innehall.py läser."""
+    known = {tuple(x) for x in json.loads(path.read_text("utf-8"))} if path.exists() else set()
+    path.write_text(json.dumps(sorted(known | build.wanted)), "utf-8")
 
 
 class Builder(h.Builder):
     """Hänvisningarna leder till lydelsen den dag då ändringen trädde i kraft (self.then)."""
 
     then = LONG
+    ready = {}
     # Dagen då ändringen trädde i kraft. I propositionens skäl är self.then dagen före den.
     since = LONG
 
     # Lydelser före april 2018, jämförda med propositionerna, och paragrafer som infördes senare.
     quoted = json.loads((h.ROOT / "verktyg" / "propositionslydelser.json").read_text("utf-8"))
 
+    # Kapitel och kapitelrubriker de dagar som förarbetena avser, se aldre_innehall.py.
+    contents = json.loads((h.ROOT / "verktyg" / "aldre-innehall.json").read_text("utf-8"))
+    wanted = set()
+
     def moment(self, day, reasons):
         """Skälen beskriver rätten före ändringen, kommentarerna den nya."""
         self.since = day
         self.then = str(date.fromisoformat(day) - timedelta(days=1)) if reasons else day
 
-    def edition(self, code, name):
-        if name not in self.editions:
-            self.editions[name] = eurattsakter.Texts(self.cache, {code: name})
-        return self.editions[name]
-
     def known(self, code, ref):
         """Bestämmelsen finns i någon utgåva av akten."""
         return bool(self.texts.card(code, ref)) or any(self.edition(code, x).card(code, ref) for x in [code, *eurattsakter.editions(code, self.cache)])
 
+    def dates(self, code):
+        """Utgåvorna som kan läsas, äldst först: den publicerade lydelsen och därefter konsolideringarna."""
+        if code not in self.ready:
+            self.ready[code] = [x for x in [code, *eurattsakter.editions(code, self.cache)] if eurattsakter.readable_edition(x, self.cache)]
+        return self.ready[code]
+
+    def at(self, code, day):
+        """Utgåvan som gällde den dagen."""
+        if self.place:
+            name = eurattsakter.locked(self.place[0], code, *self.place[1:])
+            if name:
+                return name
+        day = min(day, self.day).replace("-", "")
+        return next((x for x in reversed(self.dates(code)) if x == code or x[-8:] <= day), code)
+
+    def between(self, code, first, last):
+        """Ett intervall omfattar de artiklar som fanns då."""
+        if not self.dates(code):
+            return self.texts.between(code, first, last)
+        for name in dict.fromkeys((self.at(code, self.then), self.at(code, self.since))):
+            units = self.edition(code, name).load(code)[1]
+            if first.split(".")[0] in units and last.split(".")[0] in units:
+                return self.edition(code, name).between(code, first, last)
+        return self.texts.between(code, first, last)
+
     def eu_target(self, code, ref):
-        """Bestämmelsen i den utgåva av akten som gällde self.then, annars i den närmaste senare eller tidigare som har den."""
+        """Bestämmelsen i den utgåva av akten som gällde self.then.
+
+        Finns den inte där visas den första senare eller den sista tidigare lydelsen, med besked
+        om det. Finns ledet inte i någon utgåva visas närmast överordnade punkt eller artikel.
+        """
         whole = re.sub(r"^(\d+) ([a-z]{1,2})(?=$|\.)", r"\1\2", ref)
         if whole != ref and not self.known(code, ref) and self.known(code, whole):
             # "artikel 160 b" är en egen artikel och inte ett led i artikel 160.
             ref = whole
         ref = re.sub(r"^(\d+[a-z]?\.\d+)([a-z])$", lambda m: m[0] if self.known(code, m[0]) else f"{m[1]} {m[2]}", ref)
-        ident = self.eu_now(code, ref)
-        if not ref or ident and "~" in ident:
-            return ident
-        ref = ident.split("#")[1] if ident else ref
-        names = eurattsakter.editions(code, self.cache)
-        day = min(self.then, self.day).replace("-", "")
-        past = [x for x in names if x[-8:] <= day]
-        first = [past[-1]] if past else []
-        for name in [*first, *([code] if len(past) < 2 else []), *(x for x in names if x[-8:] > day), *past[-2::-1]]:
-            card = self.edition(code, name).card(code, ref)
-            if not card:
-                continue
-            now = ident and self.external[ident]
-            if now and "".join(now[2].split()) == "".join(card[2].split()):
-                if len(names) < 2 or name == self.texts.source.get(code, code):
-                    return ident
-                same = f"{code}=#{ref}"
-                self.external[same] = [now[0], now[1] + ", samma lydelse då", *now[2:]]
-                return same
-            dated = f"{name}#{ref}"
-            stamp = "-".join((name[-8:-4], name[-4:-2], name[-2:]))
-            state = "ursprunglig lydelse" if name == code else ("kommande lydelse " if stamp > self.day else "lydelse ") + stamp
-            self.external[dated] = [card[0], state, card[2], card[3]]
-            return dated
+        names = self.dates(code)
+        if not names:
+            return super().eu_target(code, ref)
+        then, since = self.at(code, self.then), self.at(code, self.since)
+        place = names.index(then) if then in names else 0
+        chosen = eurattsakter.meant(code, ref, self.then, self.place and self.place[1])
+        order = [*([(chosen, "")] if chosen else []), (then, ""), (since, ""), *((x, "*") for x in names[place + 1 :]), *((x, "-") for x in names[:place][::-1])]
+        part = ref
+        while True:
+            for name, sign in order:
+                card = self.edition(code, name).card(code, part)
+                if card:
+                    return self.dated(code, part, name, sign, card)
+            if not part or part.startswith("h|"):
+                break
+            shorter = (re.sub(r"(?: \w+ stycket)?(?: (?:led(?:en)? )?[a-z])?$", "", part), re.sub(r"\.\d+[a-z]?$", "", part))
+            part = next((x for x in shorter if x != part), "")
+            if not part:
+                break
+        self.missing.append(f"{code} {ref}")
+        return None
+
+    def dated(self, code, ref, name, sign, card):
+        """Utdraget med uppgift om vilken lydelse som visas."""
+        shown = self.texts.current(code)
+        now = self.texts.card(code, ref)
+        stamp = "" if name == code else "-".join((name[-8:-4], name[-4:-2], name[-2:]))
+        if self.place and eurattsakter.locked(self.place[0], code, *self.place[1:]) == name:
+            ident = f"{name}!#{ref}"
+            state = ("lydelse " + stamp if stamp else "ursprunglig lydelse") + ", som lagen hänvisar till"
+        elif sign:
+            ident = f"{name}{sign}#{ref}"
+            state = f"finns först i lydelsen {stamp}" if sign == "*" else "har utgått, sista lydelse " + (stamp or "enligt EUT")
+        elif now and "".join(now[2].split()) == "".join(card[2].split()):
+            if len(self.dates(code)) < 2 or name == shown:
+                ident, state, card = f"{code}#{ref}", now[1], now
+            else:
+                ident, state, card = f"{code}=#{ref}", now[1] + ", samma lydelse då", now
+        else:
+            ident = f"{name}#{ref}"
+            state = ("kommande lydelse " if stamp > self.day else "lydelse ") + stamp if stamp else "ursprunglig lydelse"
+        self.external[ident] = [card[0], state, *card[2:]]
         return ident
 
     def section(self, sfs, name, day):
         ident = super().section(sfs, name, day)
         # En bestämmelse som är ny genom ändringen visas i sin första lydelse.
-        old = self.older(sfs, name, self.then) or self.older(sfs, name, self.since)
+        quoted = next((x for x in self.quoted.get(sfs, {}).get(name, []) if self.then in x["days"]), None)
+        old = self.older(sfs, name, self.then) or not quoted and self.older(sfs, name, self.since)
         gone = ident and re.fullmatch(r"Har upphävts genom \w+ \((\d{4}:\d+)\)\.", self.external[ident][2])
         ended = f", upphävd genom SFS {gone[1]}" if gone else ""
         if gone and not old:
@@ -490,7 +539,6 @@ class Builder(h.Builder):
             dated = f"{sfs}@{act}#{name}"
             self.external[dated] = [label, (f"träder i kraft {begin}" if begin > self.day else f"lydelse från {begin}") + f" enligt SFS {act}{ended}", text, url]
             return dated
-        quoted = next((x for x in self.quoted.get(sfs, {}).get(name, []) if self.then in x["days"]), None)
         plain = re.sub(r"\s*Lag \(\d{4}:\d+\)\.$", "", self.external[ident][2]) if ident else ""
         if quoted and "@" not in (ident or "") and "".join(quoted["text"].split()) != "".join(plain.split()):
             label = self.external[ident][0] if ident else f"{h.number(name)} {self.name(sfs)}"
@@ -507,7 +555,10 @@ class Builder(h.Builder):
         added = self.quoted["nya"].get(sfs, {}).get(name)
         known = self.quoted["ikraft"].get(sfs, {})
         days = (known.get(f"{acts[-1]} {name}") or law.begins.get(acts[-1]) or known.get(acts[-1])) if acts else [""]
-        if gone and added and int(added[:4]) > int(self.then[:4]):
+        moved = re.match(r"Ny beteckning genom lag \((\d{4}:\d+)\)", row[2])
+        if moved:
+            sign, note = "-", f"ny beteckning genom SFS {moved[1]}, den äldre lydelsen visas inte"
+        elif gone and added and int(added[:4]) > int(self.then[:4]):
             sign, note = "*", f"infördes senare, genom SFS {added}"
         elif gone:
             sign, note = "-", f"upphävd genom SFS {gone[1]}, den äldre lydelsen visas inte"
@@ -520,14 +571,63 @@ class Builder(h.Builder):
         else:
             sign, note = ".", f"senast ändrad genom SFS {acts[-1]}"
         dated = f"{sfs}{sign}#{name}"
-        self.external[dated] = [row[0], f"{row[1]}, {note}", *row[2:]]
+        state, cut, _ = row[1].partition(h.CUT_NOTE)
+        self.external[dated] = [row[0], f"{state}, {note}{cut}", *row[2:]]
+        return dated
+
+    def content(self, sfs, chapter):
+        """Kapitlet, eller lagens kapitelrubriker, den dagen enligt aldre-innehall.json."""
+        self.wanted.add((sfs, chapter, self.then))
+        self.wanted.add((sfs, chapter, self.since))
+        rows = lambda day: next((x["kapitel"].get(chapter) for x in self.contents.get(sfs, []) if day in x["days"]), None)
+        # Ett kapitel som är nytt genom ändringen visas i sin första lydelse.
+        return (self.then, rows(self.then)) if rows(self.then) or not rows(self.since) else (self.since, rows(self.since))
+
+    def chapter(self, sfs, chapter):
+        chapter = chapter.replace(" ", "")
+        ident = super().chapter(sfs, chapter)
+        day, rows = self.content(sfs, chapter)
+        if not rows:
+            return ident
+        title, text = rows
+        now = self.external[ident] if ident else None
+        same = now and squeeze(now[0].split(" · ")[0] + now[2]) == squeeze(title + text)
+        if same:
+            dated, row = f"{sfs}=#K{chapter}", [now[0], now[1] + ", samma innehåll då", *now[2:]]
+        else:
+            dated = f"{sfs}@{day}#K{chapter}"
+            row = [f"{title} · {self.name(sfs)}", f"kapitlets innehåll den {day}, hämtat från lagen.nu", text, now[3] if now else f"https://lagen.nu/{sfs}"]
+        self.external[dated] = row
+        return dated
+
+    def act(self, sfs):
+        ident = super().act(sfs)
+        if not ident:
+            return ident
+        now, law = self.external[ident], self.law(sfs)
+        first = self.section(sfs, law.order[0], self.day)
+        day, titles = self.content(sfs, "")
+        text = "1 § " + self.external[first][2] if first else ""
+        chapters = [rows[0] for rows in law.chapters.values()] if titles is None else titles
+        if chapters:
+            text += "\n\nKapitel\n" + "\n".join(chapters)
+        text = text.strip()
+        if squeeze(text) == squeeze(now[2]):
+            note = "1 § och kapitelrubrikerna löd likadant då" if chapters else "1 § löd likadant då"
+            dated, row = f"{sfs}=#", [now[0], f"{now[1]}, {note}", *now[2:]]
+        else:
+            state = re.sub(r"^lydelse t\.o\.m\. SFS [\d:]+, ", "", self.external[first][1]) if first else ""
+            state = ", ".join(x for x in (state and "1 §: " + state, chapters and f"kapitelrubriker den {day}") if x)
+            dated, row = f"{sfs}@{self.then}#", [now[0], state, text, now[3]]
+        self.external[dated] = row
         return dated
 
     def line(self, text, row, own, day, context):
-        """Ett intervall omfattar inte paragrafer som infördes senare."""
+        """Ett intervall omfattar inte paragrafer och kapitel som infördes senare."""
         out = []
         for start, words, ids in super().line(text, row, own, day, context):
-            then = [x for x in ids if "*#" not in x]
+            later = lambda x: "*#" in x or re.fullmatch(r"\d+:\d+#K\w+", x) and "P" not in x and x[: x.index("#")] in self.contents
+            then = [x for x in ids if not later(x)] if len(ids) > 1 and re.search(r"\d(?: ?[a-z])?\s*[-–]\s*\d", words) else ids
             out.append((start, words, then or ids))
         return out
 
@@ -535,27 +635,6 @@ class Builder(h.Builder):
         """(från, SFS, text, länk, till) för paragrafens lydelse den dagen, ur de egna arkiven."""
         fit = [x for x in self.archive.get(sfs, {}).get(name, []) if x[0] <= day < x[4]]
         return max(fit) if fit else None
-
-    def eu_now(self, code, ref):
-        """En bestämmelse som har upphävts eller skrivits om visas i den ursprungliga lydelsen.
-
-        Finns ledet inte heller där visas närmast överordnade punkt eller artikel.
-        """
-        ident = super().eu_target(code, ref)
-        if not ident and ref and code in eurattsakter.SOURCE:
-            card = self.original.card(code, ref)
-            if card and len(card[2]) < 6000:
-                self.missing.pop()
-                ident = f"{code}~#{ref}"
-                url = "https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:" + code
-                self.external[ident] = [card[0], "ursprunglig lydelse", card[2], url]
-        while not ident and ref and not ref.startswith("h|"):
-            ref = next((x for x in (re.sub(r"(?: \w+ stycket)?(?: (?:led(?:en)? )?[a-z])?$", "", ref), re.sub(r"\.\d+[a-z]?$", "", ref)) if x != ref), "")
-            card = ref and self.texts.card(code, ref)
-            if card and len(card[2]) < 6000:
-                ident = f"{code}#{ref}"
-                self.external[ident] = card
-        return ident
 
 
 def passages(slug, archive, reasons):
@@ -566,7 +645,7 @@ def passages(slug, archive, reasons):
             if not day:
                 continue
             if info.get("extract"):
-                yield info["extract"], name, day, "lagtext", None, None
+                yield info["extract"], name, day, "lagtext", None, act
             for n, x in enumerate(info.get("comments") or []):
                 where = f"{slug}/{name}/{act}/{n}"
                 yield x["text"], name, day, "kommentar", x["prop"], where
@@ -611,14 +690,14 @@ def main():
     cli.add_argument("--day", default="2026-12-24")
     cli.add_argument("--tillsyn", type=Path, default=h.ROOT.parent / "tillsynslagen-lasare")
     cli.add_argument("--lista", action="store_true", help="skriv ut alla länkar för granskning")
+    cli.add_argument("--behov", type=Path, help="samla kapitel och dagar till aldre_innehall.py")
     options = cli.parse_args()
     options.cache.mkdir(parents=True, exist_ok=True)
     data, sources = h.load()
     source = (h.ROOT / "lagar" / "overvaganden.js").read_text("utf-8")
     reasons = json.JSONDecoder().raw_decode(source[source.index("{") :])[0]
-    build = Builder(options.cache, options.day, eurattsakter.Texts(options.cache))
-    build.original = Original(options.cache)
-    build.editions, build.archive = {}, archives(options.tillsyn, sources)
+    build = Builder(options.cache, options.day, eurattsakter.Texts(options.cache, day=options.day))
+    build.archive = archives(options.tillsyn, sources)
     # Sidor och avsnitt i propositioner läses med samma verktyg som i tillsynslagens läsare.
     sys.path.insert(0, str(options.tillsyn / "granskning"))
     import forarbetssidor
@@ -630,7 +709,7 @@ def main():
         for number, x in parts.items():
             if x and x.get("excerpt"):
                 build.external[f"avsnitt {prop}/{number}"] = [f"Prop. {prop} avsnitt {number} · {x['title']}", "utdrag", x["excerpt"], x["url"]]
-    rows, seen, shown, used = {}, set(), [], set()
+    rows, days, seen, shown, used = {}, {}, set(), [], set()
     for slug, archive in sources.items():
         history = archive["history"]
         for acts in history.values():
@@ -648,12 +727,31 @@ def main():
             if name not in own.order and name[-1] > "a" and name[:-1] + chr(ord(name[-1]) - 1) in own.order:
                 own.order.insert(own.order.index(name[:-1] + chr(ord(name[-1]) - 1)) + 1, name)
         own.chapters = {k[1:]: 1 for k in data[slug]["chapters"] if re.fullmatch(r"K\w+", k)}
-        for text, name, day, kind, prop, where in passages(slug, archive, reasons):
+        everything = list(passages(slug, archive, reasons))
+        # Ett avsnitt ur en proposition som nämns vid flera ändringar avser rätten före den första.
+        earliest = {}
+        for text, _, day, kind, *_ in everything:
+            if kind == "skäl":
+                earliest[text] = min(day, earliest.get(text, day))
+        for text, name, day, kind, prop, where in everything:
             mark = f"{slug}/{fingerprint(text)}"
-            if mark in rows:
+            if kind == "skäl" and day != earliest[text]:
                 continue
+            if mark in rows:
+                if days[mark] == (day, kind == "skäl"):
+                    continue
+                if kind != "lagtext":
+                    print("SAMMA TEXT", slug, name, days[mark], day, kind, text[:80].replace("\n", " "))
+                    continue
+                # Samma lagtext gällde från flera dagar. Länkarna följer den dag som läsaren visar.
+                mark += "@" + day
+                if mark in rows:
+                    continue
+            days[mark] = day, kind == "skäl"
             names(slug, day)
             build.moment(day, kind == "skäl")
+            # Lagtexten kan låsa en EU-akt till en viss lydelse. Förarbetena avser akten som den löd då.
+            build.place = (own.sfs, f"{name}@{where}", day) if kind == "lagtext" else None
             links, context, named, at = [], {}, set(), 0
             for part in re.split(r"(\n+|(?<=:) +(?=– )|(?<=[,;a-zåäö]) (?=– ))" if ": – " in text else r"(\n+)", text):
                 if not part.strip():
@@ -715,6 +813,8 @@ def main():
     unused = [place for place, _, _ in GIVEN if place not in used]
     if unused:
         raise ValueError("oanvända rader i GIVEN: " + "; ".join(unused))
+    for mark in [x for x in rows if "@" in x and rows[x] == rows[x.partition("@")[0]]]:
+        del rows[mark]
     # Tecken utanför BMP förekommer inte, så positionerna är desamma i JavaScript.
     external = {k: v for k, v in sorted(build.external.items()) if k in seen}
     out = {"rader": {k: v for k, v in rows.items() if v}, "utdrag": external}
@@ -722,6 +822,8 @@ def main():
         "window.bankrattForarbeten = " + json.dumps(out, ensure_ascii=False, separators=(",", ":")).replace('],"', '],\n"') + ";\n",
         encoding="utf-8",
     )
+    if options.behov:
+        note_wanted(build, options.behov)
     print(sum(map(len, rows.values())), "länkar i", len(out["rader"]), "texter,", len(external), "utdrag")
     print("\n".join(dict.fromkeys(build.missing + pages.missing)))
     if options.lista:

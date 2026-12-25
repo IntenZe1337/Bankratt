@@ -89,6 +89,14 @@ EU_NAMED = {
     "SE-förordningen": "32001R2157",
     "SCE-förordningen": "32003R1435",
 }
+# Inledning som saknas i riksdagens text: (lag, paragraf): (text hos riksdagen, saknad början enligt lagen.nu).
+CUT = {
+    ("2018:672", "K8P60"): (
+        "misk förening vars",
+        "I samband med en koncernrevision avseende en ekono",
+    ),
+}
+CUT_NOTE = " · de första orden saknas hos riksdagen och är hämtade från lagen.nu"
 # Skrivfel hos utgivaren. Texten visas oförändrad och felet anges efter datumet.
 ERRORS = {
     "32013R0575#26.1 d": "utgivaren har skrivit ”ckumulerat” i stället för ”ackumulerat”",
@@ -121,6 +129,7 @@ EU = re.compile(
 EU_MORE = re.compile(
     r"\s*(?:,|och|samt)\s*(?:\((?:EU|EG|EEG)\)\s*)?(?:nr\s*)?(?P<a>\d+)/(?P<b>\d+)(?:/(?:EU|EG|EEG))?"
 )
+AMENDED_BY = re.compile(r"lydelsen? enligt (?:Europaparlamentets? och rådets (?:direktiv |förordning )?|rådets )?$")
 ART_ITEM = rf"\d+[a-z]{{0,2}}(?:\.\d+[a-z]?)*(?:\s+(?:{LEVELS}) stycket)?(?:\s+(?:led(?:en)? )?[a-hj-z](?![\wåäö]))?"
 ART = re.compile(
     rf"(?<![\wåäö])[Aa]rtik(?:el|eln|larna)\s+(?P<list>{ART_ITEM}(?:{SEP}{ART_ITEM})*)"
@@ -181,6 +190,41 @@ def begins(page):
     return out
 
 
+def unhead(body):
+    """Riksdagens HTML märker en del meningar i paragraferna som rubriker, så att resten av texten faller bort."""
+
+    def judge(m):
+        title = plain("<p>" + m[1])
+        rest = re.split(r'<h[2-5]|<a class="paragraf"', body[m.end() :], maxsplit=1)[0]
+        following = plain("<p>" + rest)
+        sentence = title[:1].islower() or title.endswith(":") or following[:1].islower() or re.search(r" (?:ska|skall|gäller)\b", title)
+        return f"<br />{m[1]}<br />" if following and sentence else m[0]
+
+    return re.sub(r"<h4[^>]*>(.*?)</h4>", judge, body, flags=re.S)
+
+
+def trailing(text):
+    """(texten, rubrikerna) när riksdagens HTML har låtit nästa rubrik stå kvar sist i paragrafen."""
+    heads = []
+    while True:
+        text = re.sub(r"\s*/(?:Rubriken|Kapitlet) (?:träder i kraft I|upphör att gälla U):[^/\n]*/?\s*$", "", text)
+        m = re.search(r"(?:(?<=[.:]\n)|(?<=\)\. )|(?<=\n))(?P<head>[A-ZÅÄÖ][^\n]{3,200}[^\s.:;,)!?”\"/])$", text)
+        inside = m and re.search(r"(?:Lag|Förordning) \(\d{4}:\d+\)\. (?=[A-ZÅÄÖ][^.]*$)", m["head"])
+        if inside:
+            m = re.compile(r"(?P<head>.+)$", re.S).search(text, m.start("head") + inside.end())
+        before = m and text[: m.start()].rstrip()
+        stamped = m and re.search(r"\(\d{4}:\d+\)\.?$", before)
+        if (
+            not m
+            or not (stamped or m[0] and text[m.start() - 1] == "\n" and (before.endswith(".") or re.match(r"[IVX]+\. ", m["head"]) or heads))
+            or re.search(r" (?:ska|skall|gäller)\b|§.*§|(?:\boch|\beller|\d)$", m["head"])
+            and not (stamped and "enligt" in m["head"])
+        ):
+            return text, heads[::-1]
+        heads.append(m["head"])
+        text = before
+
+
 class Law:
     """En författning i riksdagens konsoliderade fulltext."""
 
@@ -198,6 +242,11 @@ class Law:
             body = page.split('<div class="sfstoc">')[-1]
             body = body[body.index("</div>") :]
         body = re.split(r'<h3 name="overgang"', body)[0]
+        body = unhead(body)
+        # I en lag utan kapitel kan ett kapitelnummer i löptexten ha blivit en rubrik.
+        chaptered = '<h3 name="K1"' in body
+        if not chaptered:
+            body = re.sub(r'<h3 name="K\w+">(.*?)</h3>', r"<br />\1<br />", body, flags=re.S)
         self.rows, self.chapters, self.order, self.anchors = {}, {}, [], {}
         marks = list(
             re.finditer(
@@ -206,13 +255,9 @@ class Law:
                 re.S,
             )
         )
-        # I en lag utan kapitel kan ett kapitelnummer i löptexten ha blivit en rubrik.
-        chaptered = any(mark[2] == "1" for mark in marks)
         chapter = None
         for i, mark in enumerate(marks):
             if mark[2]:
-                if not chaptered:
-                    continue
                 chapter = mark[2]
                 self.chapters.setdefault(chapter, [plain("<p>" + mark[3])])
                 continue
@@ -225,6 +270,7 @@ class Law:
             begin = re.search(r"/Träder i kraft I:(\d{4}-\d\d-\d\d)/", text)
             stop = re.search(r"/Upphör att gälla U:(\d{4}-\d\d-\d\d)/", text)
             text = re.sub(r"/(?:Träder i kraft I|Upphör att gälla U):[^/]*/\s*", "", text).strip()
+            text, heads = trailing(text)
             anchor = mark[1].split("S")[0]
             name = anchor if chaptered else re.sub(r"^K\w+?(?=P)", "", anchor)
             self.anchors.setdefault(name, anchor)
@@ -232,6 +278,11 @@ class Law:
                 self.order.append(name)
                 if chapter:
                     self.chapters[chapter].append(("p", name))
+            if chapter:
+                self.chapters[chapter] += [("h", head) for head in heads if ("h", head) not in self.chapters[chapter]]
+            missing = CUT.get((sfs, name))
+            if missing and text.startswith(missing[0]):
+                text = missing[1] + text
             self.rows.setdefault(name, []).append(
                 (begin and begin[1], stop and stop[1], text)
             )
@@ -294,11 +345,29 @@ def number(name):
     return (spaced(chapter) + " kap. " if chapter else "") + spaced(section) + " §"
 
 
+def contents(rows):
+    """Kapitlets underrubriker med paragraferna under dem, ur [rubrik, ("h", text) | ("p", namn), ...]."""
+    lines, pending = [], []
+    for kind, value in rows[1:]:
+        if kind == "h":
+            pending.append(value)
+            continue
+        number = re.sub(r"(\d)([a-z])", r"\1 \2", value.split("P")[1]) + " §"
+        if pending or not lines:
+            lines.append([pending[-1] if pending else "", number, number])
+            pending = []
+        else:
+            lines[-1][2] = number
+    return "\n".join((title + ": " if title else "") + (a if a == b else a[:-2] + "–" + b + "§") for title, a, b in lines)
+
+
 class Builder:
     def __init__(self, cache, day, texts):
         self.cache, self.day, self.texts = cache, day, texts
         self.laws, self.external, self.missing = {}, {}, []
-        self.short, self.eu = {}, {}
+        self.short, self.eu, self.editions = {}, {}, {}
+        # (lag, paragraf, dag) för den lagtext som läses, None i andra texter.
+        self.place = None
 
     def law(self, sfs):
         if sfs not in self.laws:
@@ -327,6 +396,8 @@ class Builder:
         ident = f"{sfs}#{name}" + ("@" + begin if later else "")
         if ident not in self.external:
             state = "träder i kraft " + begin if later else law.state
+            if (sfs, name) in CUT and text.startswith(CUT[sfs, name][1]):
+                state += CUT_NOTE
             self.external[ident] = [
                 f"{number(name)} {self.name(sfs)}",
                 state,
@@ -346,21 +417,7 @@ class Builder:
             return None
         ident = f"{sfs}#K{chapter.replace(' ', '')}"
         if ident not in self.external:
-            lines, pending = [], []
-            for kind, value in rows[1:]:
-                if kind == "h":
-                    pending.append(value)
-                    continue
-                number = re.sub(r"(\d)([a-z])", r"\1 \2", value.split("P")[1]) + " §"
-                if pending or not lines:
-                    lines.append([pending[-1] if pending else "", number, number])
-                    pending = []
-                else:
-                    lines[-1][2] = number
-            text = "\n".join(
-                (title + ": " if title else "") + (a if a == b else a[:-2] + "–" + b + "§")
-                for title, a, b in lines
-            )
+            text = contents(rows)
             first = next(v for k, v in rows[1:] if k == "p")
             self.external[ident] = [
                 f"{rows[0]} · {self.name(sfs)}",
@@ -390,7 +447,27 @@ class Builder:
             ]
         return ident
 
+    def edition(self, code, name):
+        """Akten i en viss utgåva."""
+        if name not in self.editions:
+            self.editions[name] = eurattsakter.Texts(self.cache, {code: name})
+        return self.editions[name]
+
+    def between(self, code, first, last):
+        return self.texts.between(code, first, last)
+
     def eu_target(self, code, ref):
+        name = eurattsakter.locked(self.place[0], code, *self.place[1:]) if self.place else None
+        if name and name != self.texts.current(code):
+            # Lagen anger själv vilken lydelse av akten som avses.
+            card = self.edition(code, name).card(code, ref)
+            if not card:
+                self.missing.append(f"{name} {ref}")
+                return None
+            ident = f"{name}#{ref}"
+            state = "ursprunglig lydelse" if card[1] == "lydelse enligt EUT" else "lydelse " + card[1]
+            self.external[ident] = [card[0], state + ", som lagen hänvisar till", *card[2:]]
+            return ident
         ident = f"{code}#{ref}"
         if ident not in self.external:
             card = self.texts.card(code, ref)
@@ -465,13 +542,15 @@ class Builder:
                 r"\s*(?:,|och|eller|samt)\s*", text[atoms[i - 1].end() : m.start()]
             ) or i and CHAIN.fullmatch(text[atoms[i - 1].end() : m.start()])
             if m["kaps"]:
-                ids = []
-                for part in re.findall(NUM, m["kaps"]):
-                    ids.append(self.chapter(sfs, part))
-                if re.search(r"\d\s*[-–]\s*\d", m["kaps"]):
-                    order = list(source.chapters)
-                    a, b = [x.replace(" ", "") for x in re.findall(NUM, m["kaps"])][:: max(1, len(re.findall(NUM, m["kaps"])) - 1)][:2]
-                    ids = [self.chapter(sfs, x) for x in order[order.index(a) : order.index(b) + 1]] if a in order and b in order else [None]
+                order, ids = list(source.chapters), []
+                for part in re.finditer(rf"({SEP})?({NUM})", m["kaps"]):
+                    name = part[2].replace(" ", "")
+                    span = part[1] and re.fullmatch(r"\s*[-–]\s*", part[1])
+                    if span and last in order and name in order:
+                        ids += [self.chapter(sfs, x) for x in order[order.index(last) + 1 : order.index(name) + 1]]
+                    else:
+                        ids.append(None if span else self.chapter(sfs, name))
+                    last = name
                 chapter = None
             else:
                 chap = m["kap"] or given or (chapter if previous and owner.get(i, own.sfs) == owner.get(i - 1, own.sfs) else None)
@@ -505,7 +584,9 @@ class Builder:
             if m["bare"]:
                 code = EU_NAMED[m["bare"]]
             elif m["back"]:
-                code = acts[-1][2] if acts else context.get("eu")
+                # "förordning A, i lydelsen enligt förordning B": samma förordning är A.
+                named = [x for x in acts if not AMENDED_BY.search(text[: x[0]])]
+                code = named[-1][2] if named else context.get("eu")
             else:
                 code = eurattsakter.celex(m["kind"], m["a"], m["b"])
             if not code:
@@ -521,8 +602,9 @@ class Builder:
                 ident = self.eu_target(code, "")
                 if ident:
                     out.append((start, text[start:end], [ident]))
-        if acts:
-            context["eu"] = acts[-1][2]
+        named = [x for x in acts if not AMENDED_BY.search(text[: x[0]])] or acts
+        if named:
+            context["eu"] = named[-1][2]
         for m in [*ART.finditer(text), *PARTS.finditer(text)]:
             act = next((x for x in acts if x[0] >= m.end()), None)
             gap = act and text[m.end() : act[0]]
@@ -556,7 +638,7 @@ class Builder:
                 start, end, label, _ = items[i]
                 refs = [label]
                 while i + 1 < len(items) and items[i + 1][3]:
-                    refs += self.texts.between(act[2], refs[-1], items[i + 1][2])
+                    refs += self.between(act[2], refs[-1], items[i + 1][2])
                     end = items[i + 1][1]
                     i += 1
                 # "artikel 26.1 b-e" omfattar alla led mellan b och e.
@@ -621,7 +703,7 @@ def main():
                     while more := EU_MORE.match(row["text"], at):
                         codes.add(eurattsakter.celex(m["kind"], more["a"], more["b"]))
                         at = more.end()
-    texts = eurattsakter.Texts(options.cache)
+    texts = eurattsakter.Texts(options.cache, day=options.day)
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         jobs = [pool.submit(download, sfs, options.cache) for sfs in wanted]
         jobs += [pool.submit(texts.load, code) for code in codes if code]
@@ -640,6 +722,7 @@ def main():
             name = row["id"] + ("@" + row["from"] if row.get("from") else "")
             day = max(options.day, row.get("from") or "")
             context, rows = {}, []
+            build.place = own.sfs, row["id"], day
             for n, text in enumerate(row["text"].split("\n")):
                 taken = [(o, o + len(p)) for i, o, p, _ in old.get(name, []) if i == n]
                 for start, phrase, ids in sorted(build.line(text, row, own, day, context) + list(singles(build, text, own)), key=lambda x: (x[0], -len(x[1]))):

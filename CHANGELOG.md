@@ -4,6 +4,7 @@
 
 ### Tillagt
 
+- 2026-12-25. En hänvisning i förarbeten visar bestämmelsen i den lydelse som avsågs när texten skrevs, även när EU-akten började tillämpas senare än den svenska lagen. Hänvisningar till hela lagar och kapitel visar dåtidens kapitel och paragrafer. EU-hänvisningar i LBF följer den lydelse som lagen själv anger. Rättat: äldre förarbeten visade i flera fall en senare eller tidigare lydelse av EU-akter, 8 kap. 42 § lagen om värdepappersmarknaden visades utan text, inledningen till 8 kap. 60 § lagen om ekonomiska föreningar saknades, och "6–9, 13 och 15 kap." länkade även till 10–12 och 14 kap.
 - 2026-12-25. [Buffertlagen](https://intenze1337.github.io/bankrattsportalen/lagar.html#buffertlagen), lagen (2014:966) om kapitalbuffertar, finns i lagläsaren med sökning, länkade hänvisningar och förarbetsförteckning. Böckerna, Lexikon och översikten om kapitaltäckning länkar dit. Texten är hämtad från riksdagen och lagen.nu och jämförd med Svensk författningssamling och propositionen, eftersom Regeringskansliets databas inte svarar. Författningskommentarer och äldre lydelser ingår inte.
 - 2026-12-25. En hänvisning till flera led, till exempel artikel 26.1 b-e, visar alla led. Skrivfel i utgivarens text anges i rutan.
 - 2026-12-25. Rättat: övningen om ägargränser i boken om tillstånd angav att inget tillstånd behövdes när ett bolag ökar från 50 till 51 procent. Banken blir då dotterföretag, vilket är en egen grund för tillstånd enligt 14 kap. 1 § LBF. Övningen visar även när ett dotterföretagsförhållande upphör.
